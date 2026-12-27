@@ -10,5 +10,5 @@ Every name the bridges register for `intl` (2), with its tier and the corpus scr
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | DateFormat | class | Hardly Relevant | ⬜ | |
-| 2 | NumberFormat | class | Hardly Relevant | ⬜ | |
+| 1 | DateFormat | class | Important | ⬜ | |
+| 2 | NumberFormat | class | Important | ⬜ | |

@@ -5,5 +5,6 @@ The hand-maintained tiers of the bridged classes, the input of `tool/testplan_re
 ## Hardly Relevant
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | Immutable | Immutability annotation |
+| RecordUse | Record use |

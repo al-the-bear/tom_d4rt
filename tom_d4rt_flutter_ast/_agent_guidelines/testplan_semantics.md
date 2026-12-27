@@ -11,8 +11,8 @@ Every name the bridges register for `semantics` (27), with its tier and the corp
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
 | 1 | AccessibilityFocusBlockType | enum | Hardly Relevant | ✅ | semantics/accessibility_focus_block_type_test.dart |
-| 2 | AnnounceSemanticsEvent | class | Hardly Relevant | ✅ | semantics/announce_semantics_event_test.dart, semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, +2 |
-| 3 | Assertiveness | enum | Hardly Relevant | ✅ | semantics/assertiveness_test.dart, semantics/semantics_events_test.dart |
+| 2 | AnnounceSemanticsEvent | class | Secondary | ✅ | semantics/announce_semantics_event_test.dart, semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, +2 |
+| 3 | Assertiveness | enum | Secondary | ✅ | semantics/assertiveness_test.dart, semantics/semantics_events_test.dart |
 | 4 | AttributedString | class | Important | ✅ | semantics/attributed_string_property_test.dart, semantics/semantics_config_test.dart, semantics/semantics_data_test.dart, +2 |
 | 5 | AttributedStringProperty | class | Hardly Relevant | ✅ | semantics/attributed_string_property_test.dart |
 | 6 | ChildSemanticsConfigurationsResult | class | Secondary | ✅ | semantics/semantics_config_results_label_test.dart |
@@ -35,5 +35,5 @@ Every name the bridges register for `semantics` (27), with its tier and the corp
 | 23 | SemanticsService | class | Important | ✅ | semantics/semantics_sort_key_service_test.dart |
 | 24 | SemanticsSortKey | class | Important | ✅ | semantics/semantics_sort_key_service_test.dart |
 | 25 | SemanticsTag | class | Important | ✅ | semantics/semantics_data_test.dart |
-| 26 | TapSemanticEvent | class | Hardly Relevant | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +1 |
-| 27 | TooltipSemanticsEvent | class | Hardly Relevant | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +2 |
+| 26 | TapSemanticEvent | class | Secondary | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +1 |
+| 27 | TooltipSemanticsEvent | class | Secondary | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +2 |

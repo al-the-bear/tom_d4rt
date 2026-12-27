@@ -3,10 +3,11 @@
 The hand-maintained tiers of the bridged classes, the input of `tool/testplan_report.dart`. Every row names a class the bridges register (the guard `test/testplan_fresh_test.dart` checks it); a bridged class no priority file names is Hardly Relevant. The counts and coverage are measured in the generated `testplan_*.md` files.
 
 ## Essential
+
 Core rendering classes used in most Flutter applications.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | RenderBox | Box layout model - fundamental |
 | RenderObject | Base render object |
 | BoxConstraints | Box layout constraints |
@@ -24,12 +25,16 @@ Core rendering classes used in most Flutter applications.
 | PipelineOwner | Render pipeline |
 | ViewConfiguration | View config |
 | ViewportOffset | Scroll offset |
+| CrossAxisAlignment | How the children should be placed along the cross axis in a flex layout |
+| MainAxisAlignment | How the children should be placed along the main axis in a flex layout |
+| MainAxisSize | How much space should be occupied in the main axis |
 
 ## Important
+
 Commonly used rendering classes.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | RenderProxyBox | Proxy render box |
 | RenderOpacity | Opacity render |
 | RenderTransform | Transform render |
@@ -80,12 +85,18 @@ Commonly used rendering classes.
 | FixedColumnWidth | Fixed column |
 | FlexColumnWidth | Flex column |
 | IntrinsicColumnWidth | Intrinsic column |
+| FlexFit | How the child is inscribed into the available space |
+| HitTestBehavior | How to behave during hit tests |
+| StackFit | How to size the non-positioned children of a Stack |
+| WrapAlignment | How Wrap should align objects |
+| WrapCrossAlignment | Who Wrap should align children within a run in the cross axis |
 
 ## Secondary
+
 Specialized rendering classes.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | RenderAbsorbPointer | Absorb pointer |
 | RenderIgnorePointer | Ignore pointer |
 | RenderOffstage | Offstage |
@@ -193,12 +204,18 @@ Specialized rendering classes.
 | ShapeBorderClipper | Shape clipper |
 | Constraints | Base constraints |
 | TextSelectionPoint | Selection point |
+| DecorationPosition | Where to paint a box decoration |
+| OverflowBoxFit | How much space should be occupied by the OverflowBox if there is no overflow |
+| ScrollDirection | The direction of a scroll, relative to the positive scroll offset axis given by an... |
+| TableCellVerticalAlignment | Vertical alignment options for cells in RenderTable objects |
+| TextSelectionHandleType | The type of selection handle to be displayed |
 
 ## Hardly Relevant
+
 Internal/low-level rendering classes.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | PipelineManifold | Pipeline manifold |
 | RenderObjectWithLayoutCallbackMixin | Layout callback |
 | RenderAbstractViewport | Abstract viewport |
@@ -263,3 +280,24 @@ Internal/low-level rendering classes.
 | ImageFilterConfig | Filter config |
 | ImageFilterContext | Filter context |
 | DiagnosticsDebugCreator | Debug creator |
+| CacheExtentStyle | The unit of measurement for a Viewport.cacheExtent |
+| ClipOverlapBehavior | Describes how a sliver's clip reacts to the area overlapped by other slivers |
+| ContainerParentDataMixin | Parent data to support a doubly-linked list of children |
+| GrowthDirection | The direction in which a sliver's contents are ordered, relative to the scroll offset axis |
+| MultiChildLayoutParentData | ParentData used by RenderCustomMultiChildLayoutBox |
+| PerformanceOverlayOption | The options that control whether the performance overlay displays certain aspects of... |
+| PlatformViewHitTestBehavior | How an embedded platform view behave during hit tests |
+| RenderAnimatedOpacityMixin | Implementation of RenderAnimatedOpacity and RenderSliverAnimatedOpacity |
+| RenderAnimatedSizeState | A RenderAnimatedSize can be in exactly one of these states |
+| RenderDecoratedSliver | Paints a Decoration either before or after its child paints |
+| RenderPerformanceOverlay | Displays performance statistics |
+| RenderSliverClipRRect | A sliver render object that clips its child using a rounded rectangle |
+| RenderSliverClipRect | A sliver render object that clips its child using a rectangle |
+| RenderingServiceExtensions | Service extension constants for the rendering library |
+| ScrollCacheExtent | The amount of additional content to display and lay out around the viewport |
+| SelectionEventType | The type of a SelectionEvent |
+| SelectionExtendDirection | The direction to extend a selection |
+| SelectionResult | The result after handling a SelectionEvent |
+| SelectionStatus | The status that indicates whether there is a selection and whether the selection is... |
+| SliverPaintOrder | Specifies an order in which to paint the slivers of a Viewport |
+| TextGranularity | The unit of how selection handles move in text |

@@ -16,16 +16,16 @@ Every name the bridges register for `vector_math` (19), with its tier and the co
 | 4 | Frustum | class | Hardly Relevant | ⬜ | |
 | 5 | IntersectionResult | class | Hardly Relevant | ⬜ | |
 | 6 | Matrix2 | class | Hardly Relevant | ⬜ | |
-| 7 | Matrix3 | class | Hardly Relevant | ⬜ | |
+| 7 | Matrix3 | class | Secondary | ⬜ | |
 | 8 | Matrix4 | class | Important | ✅ | animation/tween_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +37 |
 | 9 | Obb3 | class | Hardly Relevant | ⬜ | |
 | 10 | Plane | class | Hardly Relevant | ⬜ | |
 | 11 | Quad | class | Hardly Relevant | ⬜ | |
-| 12 | Quaternion | class | Hardly Relevant | ⬜ | |
+| 12 | Quaternion | class | Secondary | ⬜ | |
 | 13 | Ray | class | Hardly Relevant | ⬜ | |
 | 14 | Sphere | class | Hardly Relevant | ⬜ | |
 | 15 | Triangle | class | Hardly Relevant | ⬜ | |
 | 16 | Vector | class | Hardly Relevant | ⬜ | |
 | 17 | Vector2 | class | Secondary | ✅ | dart_ui/offset_base_path_iterator_vector2_test.dart |
 | 18 | Vector3 | class | Hardly Relevant | 🟨 | open_issues/a4_vector_math_64_unreachable_test.dart |
-| 19 | Vector4 | class | Hardly Relevant | ⬜ | |
+| 19 | Vector4 | class | Secondary | ⬜ | |

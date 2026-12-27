@@ -17,31 +17,31 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 5 | CupertinoAlertDialog | class | Essential | ✅ | cupertino/dialog_test.dart |
 | 6 | CupertinoApp | class | Essential | ✅ | cupertino/controls_test.dart, cupertino/cupertino_colors_system_test.dart, cupertino/cupertino_controls_advanced_test.dart, +29 |
 | 7 | CupertinoButton | class | Essential | ✅ | cupertino/button_test.dart, cupertino/class_test.dart, cupertino/controls_test.dart, +19 |
-| 8 | CupertinoButtonSize | enum | Hardly Relevant | ✅ | cupertino/button_test.dart, cupertino/cupertino_button_size_test.dart, cupertino/cupertino_secondary_test.dart |
+| 8 | CupertinoButtonSize | enum | Secondary | ✅ | cupertino/button_test.dart, cupertino/cupertino_button_size_test.dart, cupertino/cupertino_secondary_test.dart |
 | 9 | CupertinoCheckbox | class | Essential | ✅ | cupertino/controls_test.dart |
 | 10 | CupertinoColors | class | Essential | ✅ | cupertino/button_test.dart, cupertino/cupertino_button_size_test.dart, cupertino/cupertino_colors_system_test.dart, +41 |
 | 11 | CupertinoContextMenu | class | Essential | ✅ | cupertino/contextmenu_test.dart |
 | 12 | CupertinoContextMenuAction | class | Essential | ✅ | cupertino/contextmenu_test.dart, cupertino/cupertino_secondary_test.dart |
 | 13 | CupertinoDatePicker | class | Essential | ✅ | cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, cupertino/datepicker_modes_test.dart, +2 |
 | 14 | CupertinoDatePickerMode | enum | Important | ✅ | cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, cupertino/datepicker_modes_test.dart, +2 |
-| 15 | CupertinoDesktopTextSelectionControls | class | Hardly Relevant | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart |
+| 15 | CupertinoDesktopTextSelectionControls | class | Secondary | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart |
 | 16 | CupertinoDesktopTextSelectionToolbar | class | Important | ✅ | cupertino/toolbar_test.dart |
 | 17 | CupertinoDesktopTextSelectionToolbarButton | class | Important | ✅ | cupertino/toolbar_test.dart |
 | 18 | CupertinoDialogAction | class | Essential | ✅ | cupertino/dialog_test.dart |
 | 19 | CupertinoDialogRoute | class | Important | ✅ | cupertino/cupertino_routes_test.dart |
 | 20 | CupertinoDynamicColor | class | Essential | ✅ | cupertino/cupertino_colors_system_test.dart, cupertino/cupertino_themes_batch2_test.dart |
-| 21 | CupertinoExpansionTile | class | Hardly Relevant | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/expansion_tile_transition_mode_test.dart |
-| 22 | CupertinoFocusHalo | class | Hardly Relevant | ⬜ | |
+| 21 | CupertinoExpansionTile | class | Secondary | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/expansion_tile_transition_mode_test.dart |
+| 22 | CupertinoFocusHalo | class | Secondary | ⬜ | |
 | 23 | CupertinoFormRow | class | Essential | ✅ | cupertino/cupertino_form_scroll_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/form_test.dart, +1 |
 | 24 | CupertinoFormSection | class | Essential | ✅ | cupertino/cupertino_form_scroll_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/form_test.dart, +1 |
 | 25 | CupertinoFullscreenDialogTransition | class | Essential | ✅ | cupertino/cupertino_page_test.dart, cupertino/cupertino_refresh_mag_test.dart |
 | 26 | CupertinoIconThemeData | class | Important | ✅ | cupertino/cupertino_icon_theme_data_test.dart |
 | 27 | CupertinoIcons | class | Essential | ✅ | cupertino/button_test.dart, cupertino/class_test.dart, cupertino/contextmenu_test.dart, +55 |
-| 28 | CupertinoLinearActivityIndicator | class | Hardly Relevant | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart |
+| 28 | CupertinoLinearActivityIndicator | class | Secondary | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart |
 | 29 | CupertinoListSection | class | Essential | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_section_type_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +6 |
-| 30 | CupertinoListSectionType | enum | Hardly Relevant | ✅ | cupertino/cupertino_list_section_type_test.dart |
+| 30 | CupertinoListSectionType | enum | Secondary | ✅ | cupertino/cupertino_list_section_type_test.dart |
 | 31 | CupertinoListTile | class | Essential | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_section_type_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +8 |
-| 32 | CupertinoListTileChevron | class | Hardly Relevant | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/cupertino_sections_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +3 |
+| 32 | CupertinoListTileChevron | class | Secondary | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/cupertino_sections_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +3 |
 | 33 | CupertinoLocalizationAf | class | Hardly Relevant | ⬜ | |
 | 34 | CupertinoLocalizationAm | class | Hardly Relevant | ⬜ | |
 | 35 | CupertinoLocalizationAr | class | Hardly Relevant | ⬜ | |
@@ -164,7 +164,7 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 152 | CupertinoMagnifier | class | Important | ✅ | cupertino/cupertino_refresh_mag_test.dart |
 | 153 | CupertinoMenuAnchor | class | Important | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | 154 | CupertinoMenuDivider | class | Important | ✅ | cupertino/cupertino_menu_anchor_test.dart |
-| 155 | CupertinoMenuEntry | class | Hardly Relevant | ✅ | cupertino/cupertino_menu_anchor_test.dart |
+| 155 | CupertinoMenuEntry | class | Secondary | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | 156 | CupertinoMenuItem | class | Important | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | 157 | CupertinoModalPopupRoute | class | Important | ✅ | cupertino/cupertino_routes_test.dart |
 | 158 | CupertinoNavigationBar | class | Essential | ✅ | cupertino/contextmenu_test.dart, cupertino/controls_test.dart, cupertino/cupertino_colors_system_test.dart, +34 |
@@ -214,11 +214,11 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 202 | DatePickerDateTimeOrder | enum | Important | ✅ | cupertino/localization_test.dart |
 | 203 | DefaultCupertinoLocalizations | class | Important | ✅ | cupertino/cupertino_localizations_test.dart, cupertino/cupertino_misc_adv_test.dart, cupertino/localization_test.dart |
 | 204 | ExpansionTileTransitionMode | enum | Hardly Relevant | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/expansion_tile_transition_mode_test.dart |
-| 205 | GlobalCupertinoLocalizations | class | Hardly Relevant | ⬜ | |
+| 205 | GlobalCupertinoLocalizations | class | Secondary | ⬜ | |
 | 206 | InheritedCupertinoTheme | class | Hardly Relevant | ⬜ | |
 | 207 | NavigationBarBottomMode | enum | Hardly Relevant | ✅ | cupertino/navigation_bar_bottom_mode_test.dart |
 | 208 | NoDefaultCupertinoThemeData | class | Important | ✅ | cupertino/cupertino_themes_batch2_test.dart, cupertino/cupertino_themes_batch4_test.dart |
 | 209 | ObstructingPreferredSizeWidget | class | Secondary | ✅ | cupertino/nav_bar_full_obstruction_test.dart |
-| 210 | OverlayVisibilityMode | enum | Hardly Relevant | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/form_test.dart, cupertino/overlay_visibility_mode_test.dart, +1 |
+| 210 | OverlayVisibilityMode | enum | Secondary | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/form_test.dart, cupertino/overlay_visibility_mode_test.dart, +1 |
 | 211 | RefreshIndicatorMode | enum | Important | ✅ | cupertino/refresh_indicator_mode_test.dart |
-| 212 | RestorableCupertinoTabController | class | Hardly Relevant | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart |
+| 212 | RestorableCupertinoTabController | class | Secondary | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart |

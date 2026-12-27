@@ -5,6 +5,6 @@ The hand-maintained tiers of the bridged classes, the input of `tool/testplan_re
 ## Hardly Relevant
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | CharacterRange | Char range |
 | Characters | String characters |

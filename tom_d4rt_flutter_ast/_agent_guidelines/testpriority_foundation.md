@@ -31,6 +31,8 @@ Commonly used classes for intermediate Flutter development.
 | LicenseEntryWithLineBreaks | License with formatting |
 | LicenseRegistry | License registry |
 | LicenseParagraph | License paragraph |
+| Diagnosticable | A mixin class for providing string and DiagnosticsNode debug representations... |
+| TargetPlatform | The platform the application is running on |
 
 ## Secondary
 
@@ -54,6 +56,17 @@ Specialized classes for advanced use cases.
 | PersistentHashMap | Immutable hash map |
 | Unicode | Unicode utilities |
 | BitField | Bit manipulation |
+| DiagnosticLevel | The various priority levels used to filter which diagnostics are shown and omitted |
+| DiagnosticableTree | A base class for providing string and DiagnosticsNode debug representations describing... |
+| DiagnosticableTreeMixin | A mixin that helps dump string and DiagnosticsNode representations of trees |
+| DiagnosticsProperty | Property with a value of type T |
+| DoubleProperty | Property describing a double value with an optional unit of measurement |
+| EnumProperty | DiagnosticsProperty that has an Enum as value |
+| Factory | A factory interface that also reports the type of the created objects |
+| FlagProperty | Property where the description is either ifTrue or ifFalse depending on whether value... |
+| IntProperty | An int valued property with an optional unit the value is measured in |
+| IterableProperty | Property with an `Iterable<T>` value that can be displayed with different... |
+| StringProperty | Property which encloses its string value in quotes |
 
 ## Hardly Relevant
 
@@ -70,3 +83,17 @@ Internal/low-level classes rarely used directly.
 | ObjectDisposed | Object lifecycle |
 | ObjectEvent | Object events |
 | Summary | Summary annotation |
+| CachingIterable | A lazy caching version of Iterable |
+| DiagnosticableNode | DiagnosticsNode that lazily calls the associated Diagnosticable value to implement... |
+| DiagnosticableTreeNode | DiagnosticsNode for an instance of DiagnosticableTree |
+| DiagnosticsBlock | DiagnosticsNode that exists mainly to provide a container for other diagnostics that... |
+| DiagnosticsSerializationDelegate | A delegate that configures how a hierarchy of DiagnosticsNodes should be serialized |
+| DiagnosticsTreeStyle | Styles for displaying a node in a DiagnosticsNode tree |
+| FlagsSummary | A summary of multiple properties, indicating whether each of them is present... |
+| FoundationServiceExtensions | Service extension constants for the foundation library |
+| MemoryAllocations | Memory allocations |
+| MessageProperty | Debugging message displayed like a property |
+| ObjectFlagProperty | A property where the important diagnostic information is primarily whether the value... |
+| PercentProperty | Property which clamps a double to between 0 and 1 and formats it as a percentage |
+| TextTreeConfiguration | Configuration specifying how a particular DiagnosticsTreeStyle should be rendered as... |
+| TextTreeRenderer | Renderer that creates ASCII art representations of trees of DiagnosticsNode objects |

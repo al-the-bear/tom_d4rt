@@ -13,7 +13,7 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 1 | AlwaysStoppedAnimation | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +163 |
 | 2 | Animatable | class | Important | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
 | 3 | Animation | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, +81 |
-| 4 | AnimationBehavior | enum | Hardly Relevant | ✅ | animation/animation_behavior_test.dart |
+| 4 | AnimationBehavior | enum | Secondary | ✅ | animation/animation_behavior_test.dart |
 | 5 | AnimationController | class | Essential | ✅ | rendering/pipeline_manifold_test.dart, rendering/render_abstract_viewport_test.dart, rendering/render_android_view_test.dart, +78 |
 | 6 | AnimationEagerListenerMixin | class | Hardly Relevant | ⬜ | |
 | 7 | AnimationLazyListenerMixin | class | Hardly Relevant | ⬜ | |
@@ -22,39 +22,39 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 10 | AnimationMax | class | Secondary | ✅ | animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, animation/compound_animation_test.dart, +2 |
 | 11 | AnimationMean | class | Secondary | ✅ | animation/animation_mean_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +2 |
 | 12 | AnimationMin | class | Secondary | ✅ | animation/animation_min_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +3 |
-| 13 | AnimationStatus | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +11 |
+| 13 | AnimationStatus | enum | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +11 |
 | 14 | AnimationStyle | class | Important | ✅ | animation/animationstyle_test.dart, material/chip_attribute_interfaces_test.dart, rendering/viewports_keepalive_tree_test.dart, +3 |
 | 15 | AnimationWithParentMixin | class | Secondary | ✅ | widgets/grid_paper_animation_parent_test.dart |
-| 16 | CatmullRomCurve | class | Hardly Relevant | ✅ | animation/catmull_rom_curve_test.dart, animation/curve_test.dart |
-| 17 | CatmullRomSpline | class | Hardly Relevant | ✅ | animation/catmull_rom_spline_test.dart, animation/curve2_d_sample_test.dart, animation/curve2_d_test.dart |
-| 18 | ColorTween | class | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/color_tween_test.dart, +10 |
+| 16 | CatmullRomCurve | class | Secondary | ✅ | animation/catmull_rom_curve_test.dart, animation/curve_test.dart |
+| 17 | CatmullRomSpline | class | Secondary | ✅ | animation/catmull_rom_spline_test.dart, animation/curve2_d_sample_test.dart, animation/curve2_d_test.dart |
+| 18 | ColorTween | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/color_tween_test.dart, +10 |
 | 19 | CompoundAnimation | class | Important | ✅ | animation/compound_animation_test.dart |
-| 20 | ConstantTween | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/constant_tween_test.dart, animation/flipped_tween_sequence_test.dart, +3 |
-| 21 | Cubic | class | Hardly Relevant | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
+| 20 | ConstantTween | class | Secondary | ✅ | animation/animatable_test.dart, animation/constant_tween_test.dart, animation/flipped_tween_sequence_test.dart, +3 |
+| 21 | Cubic | class | Secondary | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
 | 22 | Curve | class | Essential | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +45 |
 | 23 | Curve2D | class | Hardly Relevant | ⬜ | |
 | 24 | Curve2DSample | class | Hardly Relevant | ⬜ | |
-| 25 | CurveTween | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/curve_tween_test.dart, animation/tween_test.dart, +5 |
+| 25 | CurveTween | class | Important | ✅ | animation/animatable_test.dart, animation/curve_tween_test.dart, animation/tween_test.dart, +5 |
 | 26 | CurvedAnimation | class | Essential | ✅ | animation/animation_misc_adv_test.dart, widgets/align_transition_test.dart, widgets/animated_list_state_test.dart, +13 |
-| 27 | Curves | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +136 |
-| 28 | ElasticInCurve | class | Hardly Relevant | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/elastic_in_curve_test.dart, +2 |
-| 29 | ElasticInOutCurve | class | Hardly Relevant | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
-| 30 | ElasticOutCurve | class | Hardly Relevant | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
-| 31 | FlippedCurve | class | Hardly Relevant | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +3 |
+| 27 | Curves | class | Essential | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +136 |
+| 28 | ElasticInCurve | class | Secondary | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/elastic_in_curve_test.dart, +2 |
+| 29 | ElasticInOutCurve | class | Secondary | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
+| 30 | ElasticOutCurve | class | Secondary | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
+| 31 | FlippedCurve | class | Secondary | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +3 |
 | 32 | FlippedTweenSequence | class | Important | ✅ | animation/flipped_tween_sequence_test.dart |
-| 33 | IntTween | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/int_tween_test.dart, animation/reverse_tween_test.dart, +4 |
-| 34 | Interval | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +7 |
+| 33 | IntTween | class | Important | ✅ | animation/animatable_test.dart, animation/int_tween_test.dart, animation/reverse_tween_test.dart, +4 |
+| 34 | Interval | class | Important | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +7 |
 | 35 | ParametricCurve | class | Hardly Relevant | ⬜ | |
 | 36 | ProxyAnimation | class | Important | ✅ | animation/animation_lazy_listener_mixin_test.dart, animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, +3 |
-| 37 | RectTween | class | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/rect_tween_test.dart, animation/reverse_tween_test.dart, +7 |
+| 37 | RectTween | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/rect_tween_test.dart, animation/reverse_tween_test.dart, +7 |
 | 38 | ReverseAnimation | class | Important | ✅ | animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, animation/class_test.dart, +2 |
-| 39 | ReverseTween | class | Hardly Relevant | ✅ | animation/reverse_tween_test.dart, animation/tween_test.dart, retest/animation/reverse_tween_test.dart |
-| 40 | SawTooth | class | Hardly Relevant | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
-| 41 | SizeTween | class | Hardly Relevant | ✅ | animation/size_tween_test.dart, animation/tween_test.dart, widgets/animation_test.dart |
-| 42 | Split | class | Hardly Relevant | ✅ | animation/cubic_test.dart, animation/curves_test.dart, animation/split_test.dart |
-| 43 | StepTween | class | Hardly Relevant | ✅ | animation/step_tween_test.dart |
-| 44 | ThreePointCubic | class | Hardly Relevant | ✅ | animation/three_point_cubic_test.dart |
-| 45 | Threshold | class | Hardly Relevant | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
+| 39 | ReverseTween | class | Secondary | ✅ | animation/reverse_tween_test.dart, animation/tween_test.dart, retest/animation/reverse_tween_test.dart |
+| 40 | SawTooth | class | Secondary | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
+| 41 | SizeTween | class | Important | ✅ | animation/size_tween_test.dart, animation/tween_test.dart, widgets/animation_test.dart |
+| 42 | Split | class | Secondary | ✅ | animation/cubic_test.dart, animation/curves_test.dart, animation/split_test.dart |
+| 43 | StepTween | class | Secondary | ✅ | animation/step_tween_test.dart |
+| 44 | ThreePointCubic | class | Secondary | ✅ | animation/three_point_cubic_test.dart |
+| 45 | Threshold | class | Secondary | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
 | 46 | TrainHoppingAnimation | class | Important | ✅ | animation/compoundanimation_test.dart |
 | 47 | Tween | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/constant_tween_test.dart, +42 |
 | 48 | TweenSequence | class | Important | ✅ | animation/animatable_test.dart, animation/flipped_tween_sequence_test.dart, animation/tweensequence_test.dart, +3 |

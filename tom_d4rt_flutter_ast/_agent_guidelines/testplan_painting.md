@@ -18,8 +18,8 @@ Every name the bridges register for `painting` (100), with its tier and the corp
 | 6 | AssetBundleImageProvider | class | Hardly Relevant | ⬜ | |
 | 7 | AssetImage | class | Essential | ✅ | dart_ui/opacity_engine_layer_test.dart, painting/decoration_test.dart, painting/image_providers_test.dart, +4 |
 | 8 | AutomaticNotchedShape | class | Secondary | ✅ | material/bottom_app_bar_test.dart, material/bottomappbar_test.dart, painting/automatic_notched_shape_test.dart, +1 |
-| 9 | Axis | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animationstyle_test.dart, cupertino/cupertino_expansion_tile_test.dart, +307 |
-| 10 | AxisDirection | enum | Hardly Relevant | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +31 |
+| 9 | Axis | enum | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animationstyle_test.dart, cupertino/cupertino_expansion_tile_test.dart, +307 |
+| 10 | AxisDirection | enum | Important | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +31 |
 | 11 | BeveledRectangleBorder | class | Important | ✅ | material/button_style_button_test.dart, material/button_styles_misc_test.dart, material/buttonstyle_test.dart, +36 |
 | 12 | Border | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2012 |
 | 13 | BorderDirectional | class | Secondary | ✅ | painting/advanced_decorations_test.dart, painting/border_directional_test.dart, painting/border_test.dart, +1 |
@@ -27,13 +27,13 @@ Every name the bridges register for `painting` (100), with its tier and the corp
 | 15 | BorderRadiusDirectional | class | Essential | ✅ | painting/border_radius_test.dart, rendering/shape_border_clipper_test.dart |
 | 16 | BorderRadiusGeometry | class | Essential | ✅ | material/widgetstate_test.dart, painting/border_radius_test.dart, painting/rounded_superellipse_border_test.dart |
 | 17 | BorderSide | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_max_test.dart, +1086 |
-| 18 | BorderStyle | enum | Hardly Relevant | ✅ | dart_ui/offset_engine_layer_test.dart, dart_ui/opacity_engine_layer_test.dart, foundation/class_test.dart, +92 |
+| 18 | BorderStyle | enum | Important | ✅ | dart_ui/offset_engine_layer_test.dart, dart_ui/opacity_engine_layer_test.dart, foundation/class_test.dart, +92 |
 | 19 | BoxBorder | class | Secondary | ✅ | material/divider_listtile_test.dart, painting/advanced_decorations_test.dart, painting/border_test.dart, +1 |
 | 20 | BoxDecoration | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2032 |
-| 21 | BoxFit | enum | Hardly Relevant | ✅ | dart_ui/image_descriptor_test.dart, painting/advanced_decorations_test.dart, painting/box_fit_test.dart, +20 |
+| 21 | BoxFit | enum | Essential | ✅ | dart_ui/image_descriptor_test.dart, painting/advanced_decorations_test.dart, painting/box_fit_test.dart, +20 |
 | 22 | BoxPainter | class | Secondary | ✅ | painting/box_painter_test.dart, painting/decoration_test.dart, widgets/decoratedbox_test.dart |
 | 23 | BoxShadow | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1478 |
-| 24 | BoxShape | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1383 |
+| 24 | BoxShape | enum | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1383 |
 | 25 | CircleBorder | class | Important | ✅ | material/button_styles_misc_test.dart, material/buttons_test.dart, material/buttonstyle_test.dart, +36 |
 | 26 | CircularNotchedRectangle | class | Secondary | ✅ | material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, material/bottomappbar_test.dart, +6 |
 | 27 | ClipContext | class | Hardly Relevant | ⬜ | |
@@ -49,7 +49,7 @@ Every name the bridges register for `painting` (100), with its tier and the corp
 | 37 | ExactAssetImage | class | Important | ✅ | painting/image_providers_test.dart, services/asset_test.dart |
 | 38 | FittedSizes | class | Hardly Relevant | ✅ | painting/fitted_sizes_test.dart |
 | 39 | FlutterLogoDecoration | class | Secondary | ✅ | painting/box_painter_test.dart, painting/class_test.dart, painting/decoration_test.dart, +3 |
-| 40 | FlutterLogoStyle | enum | Hardly Relevant | ✅ | material/rounded_rect_range_slider_track_shape_test.dart, painting/box_painter_test.dart, painting/class_test.dart, +4 |
+| 40 | FlutterLogoStyle | enum | Secondary | ✅ | material/rounded_rect_range_slider_track_shape_test.dart, painting/box_painter_test.dart, painting/class_test.dart, +4 |
 | 41 | FractionalOffset | class | Important | ✅ | painting/class_test.dart, rendering/fractional_offset_tween_test.dart, widgets/fractional_translation_test.dart |
 | 42 | Gradient | class | Secondary | ✅ | cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/cupertino_sections_test.dart, +24 |
 | 43 | GradientRotation | class | Secondary | ✅ | painting/advanced_decorations_test.dart, painting/class_test.dart, painting/gradient_transform_test.dart, +5 |
@@ -62,7 +62,7 @@ Every name the bridges register for `painting` (100), with its tier and the corp
 | 50 | ImageConfiguration | class | Secondary | ✅ | painting/image_cache_completer_key_test.dart, painting/image_cache_test.dart, painting/image_stream_adv_test.dart, +1 |
 | 51 | ImageInfo | class | Secondary | ✅ | painting/image_cache_completer_key_test.dart, painting/image_info_test.dart, painting/image_stream_adv_test.dart, +1 |
 | 52 | ImageProvider | class | Important | ✅ | painting/image_providers_test.dart, painting/image_stream_adv_test.dart, services/asset_test.dart, +1 |
-| 53 | ImageRepeat | enum | Hardly Relevant | ✅ | dart_ui/opacity_engine_layer_test.dart, painting/advanced_decorations_test.dart, painting/decoration_image_painter_test.dart, +4 |
+| 53 | ImageRepeat | enum | Secondary | ✅ | dart_ui/opacity_engine_layer_test.dart, painting/advanced_decorations_test.dart, painting/decoration_image_painter_test.dart, +4 |
 | 54 | ImageSizeInfo | class | Hardly Relevant | ✅ | painting/image_size_info_test.dart |
 | 55 | ImageStream | class | Secondary | ✅ | painting/image_stream_adv_test.dart, painting/image_stream_test.dart |
 | 56 | ImageStreamCompleter | class | Secondary | ✅ | painting/image_cache_completer_key_test.dart |
@@ -100,13 +100,13 @@ Every name the bridges register for `painting` (100), with its tier and the corp
 | 88 | StrutStyle | class | Important | ✅ | dart_ui/text_leading_distribution_test.dart, painting/class_test.dart, painting/text_painting_test.dart, +2 |
 | 89 | SweepGradient | class | Important | ✅ | animation/animation_lazy_listener_mixin_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/painting_style_test.dart, +30 |
 | 90 | TextAlignVertical | class | Important | ✅ | cupertino/textfield_test.dart, widgets/text_editing_adv_test.dart |
-| 91 | TextOverflow | enum | Hardly Relevant | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/cupertino_colors_system_test.dart, +293 |
+| 91 | TextOverflow | enum | Essential | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/cupertino_colors_system_test.dart, +293 |
 | 92 | TextPainter | class | Important | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +254 |
 | 93 | TextScaler | class | Important | ✅ | material/material_text_selection_handle_controls_test.dart, material/navigation_destination_label_behavior_test.dart, widgets/icon_theme_data_test.dart, +3 |
 | 94 | TextSpan | class | Essential | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, animation/elastic_in_curve_test.dart, +466 |
 | 95 | TextStyle | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2046 |
-| 96 | TextWidthBasis | enum | Hardly Relevant | ✅ | painting/text_width_basis_test.dart, rendering/textpainter_test.dart, widgets/defaulttextstyle_test.dart, +2 |
+| 96 | TextWidthBasis | enum | Secondary | ✅ | painting/text_width_basis_test.dart, rendering/textpainter_test.dart, widgets/defaulttextstyle_test.dart, +2 |
 | 97 | TransformProperty | class | Hardly Relevant | ✅ | painting/transform_property_test.dart |
-| 98 | VerticalDirection | enum | Hardly Relevant | ✅ | material/button_bar_test.dart, material/button_bar_theme_data_test.dart, painting/vertical_direction_test.dart, +6 |
+| 98 | VerticalDirection | enum | Secondary | ✅ | material/button_bar_test.dart, material/button_bar_theme_data_test.dart, painting/vertical_direction_test.dart, +6 |
 | 99 | WebHtmlElementStrategy | enum | Hardly Relevant | ✅ | painting/web_html_element_strategy_test.dart |
 | 100 | WordBoundary | class | Secondary | ✅ | painting/decoration_painter_placeholder_word_test.dart |

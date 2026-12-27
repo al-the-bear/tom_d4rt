@@ -16,28 +16,28 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 4 | BitField | class | Secondary | ✅ | foundation/bit_field_test.dart, foundation/foundation_misc_adv_test.dart |
 | 5 | CachingIterable | class | Hardly Relevant | ✅ | foundation/caching_iterable_test.dart |
 | 6 | Category | class | Hardly Relevant | ⬜ | |
-| 7 | DiagnosticLevel | enum | Hardly Relevant | ✅ | foundation/diagnostic_level_test.dart, foundation/diagnostics_block_test.dart, foundation/diagnostics_property_test.dart, +12 |
+| 7 | DiagnosticLevel | enum | Secondary | ✅ | foundation/diagnostic_level_test.dart, foundation/diagnostics_block_test.dart, foundation/diagnostics_property_test.dart, +12 |
 | 8 | DiagnosticPropertiesBuilder | class | Important | ✅ | foundation/class_test.dart, foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +7 |
-| 9 | Diagnosticable | class | Hardly Relevant | ✅ | foundation/diagnosticable_test.dart, foundation/object_flag_property_test.dart |
+| 9 | Diagnosticable | class | Important | ✅ | foundation/diagnosticable_test.dart, foundation/object_flag_property_test.dart |
 | 10 | DiagnosticableNode | class | Hardly Relevant | ⬜ | |
-| 11 | DiagnosticableTree | class | Hardly Relevant | ✅ | foundation/diagnosticable_tree_node_test.dart, foundation/text_tree_configuration_test.dart |
-| 12 | DiagnosticableTreeMixin | class | Hardly Relevant | ✅ | foundation/class_test.dart, foundation/diagnosticable_tree_mixin_test.dart, widgets/shortcut_map_property_test.dart |
+| 11 | DiagnosticableTree | class | Secondary | ✅ | foundation/diagnosticable_tree_node_test.dart, foundation/text_tree_configuration_test.dart |
+| 12 | DiagnosticableTreeMixin | class | Secondary | ✅ | foundation/class_test.dart, foundation/diagnosticable_tree_mixin_test.dart, widgets/shortcut_map_property_test.dart |
 | 13 | DiagnosticableTreeNode | class | Hardly Relevant | ⬜ | |
 | 14 | DiagnosticsBlock | class | Hardly Relevant | ⬜ | |
 | 15 | DiagnosticsNode | class | Important | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +12 |
-| 16 | DiagnosticsProperty | class | Hardly Relevant | ✅ | foundation/diagnostics_property_test.dart, foundation/foundation_misc_adv_test.dart, foundation/string_property_test.dart, +4 |
+| 16 | DiagnosticsProperty | class | Secondary | ✅ | foundation/diagnostics_property_test.dart, foundation/foundation_misc_adv_test.dart, foundation/string_property_test.dart, +4 |
 | 17 | DiagnosticsSerializationDelegate | class | Hardly Relevant | ✅ | foundation/diagnostics_serialization_delegate_test.dart, foundation/flags_summary_test.dart, foundation/int_property_test.dart, +1 |
 | 18 | DiagnosticsStackTrace | class | Hardly Relevant | ⬜ | |
 | 19 | DiagnosticsTreeStyle | enum | Hardly Relevant | ✅ | foundation/diagnostics_block_test.dart, foundation/diagnostics_tree_style_test.dart, foundation/iterable_property_test.dart, +1 |
 | 20 | DocumentationIcon | class | Hardly Relevant | ✅ | foundation/documentation_icon_test.dart |
-| 21 | DoubleProperty | class | Hardly Relevant | ✅ | foundation/diagnosticable_test.dart, foundation/diagnostics_property_test.dart, foundation/documentation_icon_test.dart, +3 |
-| 22 | EnumProperty | class | Hardly Relevant | ✅ | foundation/diagnostics_property_test.dart, foundation/enum_property_test.dart, foundation/foundation_misc_adv_test.dart |
+| 21 | DoubleProperty | class | Secondary | ✅ | foundation/diagnosticable_test.dart, foundation/diagnostics_property_test.dart, foundation/documentation_icon_test.dart, +3 |
+| 22 | EnumProperty | class | Secondary | ✅ | foundation/diagnostics_property_test.dart, foundation/enum_property_test.dart, foundation/foundation_misc_adv_test.dart |
 | 23 | ErrorDescription | class | Important | ✅ | foundation/error_hint_summary_test.dart, foundation/error_test.dart, gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
 | 24 | ErrorHint | class | Important | ✅ | foundation/error_hint_summary_test.dart |
 | 25 | ErrorSpacer | class | Hardly Relevant | ✅ | foundation/error_spacer_test.dart |
 | 26 | ErrorSummary | class | Important | ✅ | foundation/error_hint_summary_test.dart |
-| 27 | Factory | class | Hardly Relevant | ✅ | foundation/foundation_misc_adv_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
-| 28 | FlagProperty | class | Hardly Relevant | ✅ | foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_node_test.dart, +6 |
+| 27 | Factory | class | Secondary | ✅ | foundation/foundation_misc_adv_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
+| 28 | FlagProperty | class | Secondary | ✅ | foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_node_test.dart, +6 |
 | 29 | FlagsSummary | class | Hardly Relevant | ✅ | foundation/flags_summary_test.dart |
 | 30 | FlutterError | class | Important | ✅ | foundation/error_hint_summary_test.dart, widgets/inherited_theme_test.dart, widgets/inherited_widget_test.dart, +1 |
 | 31 | FlutterErrorDetails | class | Important | ✅ | foundation/error_test.dart |
@@ -45,8 +45,8 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 33 | FlutterTimeline | class | Secondary | ✅ | foundation/flutter_timeline_test.dart |
 | 34 | FoundationServiceExtensions | enum | Hardly Relevant | ✅ | foundation/foundation_service_extensions_test.dart |
 | 35 | HashedObserverList | class | Secondary | ✅ | foundation/observer_list_test.dart |
-| 36 | IntProperty | class | Hardly Relevant | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_test.dart, +6 |
-| 37 | IterableProperty | class | Hardly Relevant | ✅ | foundation/diagnostics_property_test.dart, foundation/iterable_property_test.dart |
+| 36 | IntProperty | class | Secondary | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_test.dart, +6 |
+| 37 | IterableProperty | class | Secondary | ✅ | foundation/diagnostics_property_test.dart, foundation/iterable_property_test.dart |
 | 38 | Key | class | Essential | ✅ | foundation/key_test.dart, widgets/animated_cross_fade_test.dart, widgets/animated_widgets_adv_test.dart, +7 |
 | 39 | LicenseEntry | class | Important | ✅ | foundation/license_entry_registry_test.dart |
 | 40 | LicenseEntryWithLineBreaks | class | Important | ✅ | foundation/license_entry_registry_test.dart, foundation/license_test.dart |
@@ -67,10 +67,10 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 55 | RepetitiveStackFrameFilter | class | Secondary | ✅ | foundation/repetitive_stack_frame_filter_test.dart, foundation/stack_filter_test.dart |
 | 56 | StackFilter | class | Secondary | ✅ | foundation/stack_filter_test.dart |
 | 57 | StackFrame | class | Secondary | ✅ | foundation/partial_stack_frame_test.dart, foundation/stack_filter_test.dart, foundation/stack_frame_test.dart |
-| 58 | StringProperty | class | Hardly Relevant | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_test.dart, +8 |
+| 58 | StringProperty | class | Secondary | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_test.dart, +8 |
 | 59 | Summary | class | Hardly Relevant | ⬜ | |
 | 60 | SynchronousFuture | class | Secondary | ✅ | foundation/synchronousfuture_test.dart |
-| 61 | TargetPlatform | enum | Hardly Relevant | ✅ | dart_ui/system_color_palette_test.dart, foundation/enum_property_test.dart, foundation/foundation_misc_adv_test.dart, +49 |
+| 61 | TargetPlatform | enum | Important | ✅ | dart_ui/system_color_palette_test.dart, foundation/enum_property_test.dart, foundation/foundation_misc_adv_test.dart, +49 |
 | 62 | TextTreeConfiguration | class | Hardly Relevant | ⬜ | |
 | 63 | TextTreeRenderer | class | Hardly Relevant | ✅ | foundation/text_tree_renderer_test.dart |
 | 64 | TimedBlock | class | Secondary | ✅ | foundation/aggregated_timings_test.dart, foundation/timed_block_test.dart |

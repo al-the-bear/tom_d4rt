@@ -4,42 +4,19 @@
 
 The bridged names the priority files classify as Hardly Relevant, and every bridged name they do not classify. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 707 of 1290 (54.8%)
+- **Exercised:** 425 of 969 (43.9%)
 
-## animation (30)
+## animation (7)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| AnimationBehavior | (not classified) | ✅ | animation/animation_behavior_test.dart |
 | AnimationEagerListenerMixin | Eager listener mixin | ⬜ | |
 | AnimationLazyListenerMixin | Lazy listener mixin | ⬜ | |
 | AnimationLocalListenersMixin | Local listeners mixin | ⬜ | |
 | AnimationLocalStatusListenersMixin | Status listeners mixin | ⬜ | |
-| AnimationStatus | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +11 |
-| CatmullRomCurve | (not classified) | ✅ | animation/catmull_rom_curve_test.dart, animation/curve_test.dart |
-| CatmullRomSpline | (not classified) | ✅ | animation/catmull_rom_spline_test.dart, animation/curve2_d_sample_test.dart, animation/curve2_d_test.dart |
-| ColorTween | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/color_tween_test.dart, +10 |
-| ConstantTween | (not classified) | ✅ | animation/animatable_test.dart, animation/constant_tween_test.dart, animation/flipped_tween_sequence_test.dart, +3 |
-| Cubic | (not classified) | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
-| Curve2D | (not classified) | ⬜ | |
-| Curve2DSample | (not classified) | ⬜ | |
-| CurveTween | (not classified) | ✅ | animation/animatable_test.dart, animation/curve_tween_test.dart, animation/tween_test.dart, +5 |
-| Curves | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +136 |
-| ElasticInCurve | (not classified) | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/elastic_in_curve_test.dart, +2 |
-| ElasticInOutCurve | (not classified) | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
-| ElasticOutCurve | (not classified) | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
-| FlippedCurve | (not classified) | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +3 |
-| IntTween | (not classified) | ✅ | animation/animatable_test.dart, animation/int_tween_test.dart, animation/reverse_tween_test.dart, +4 |
-| Interval | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +7 |
-| ParametricCurve | (not classified) | ⬜ | |
-| RectTween | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/rect_tween_test.dart, animation/reverse_tween_test.dart, +7 |
-| ReverseTween | (not classified) | ✅ | animation/reverse_tween_test.dart, animation/tween_test.dart, retest/animation/reverse_tween_test.dart |
-| SawTooth | (not classified) | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
-| SizeTween | (not classified) | ✅ | animation/size_tween_test.dart, animation/tween_test.dart, widgets/animation_test.dart |
-| Split | (not classified) | ✅ | animation/cubic_test.dart, animation/curves_test.dart, animation/split_test.dart |
-| StepTween | (not classified) | ✅ | animation/step_tween_test.dart |
-| ThreePointCubic | (not classified) | ✅ | animation/three_point_cubic_test.dart |
-| Threshold | (not classified) | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
+| Curve2D | Abstract class that defines an API for evaluating 2D parametric curves | ⬜ | |
+| Curve2DSample | A class that holds a sample of a 2D parametric curve, containing the value (the X, Y... | ⬜ | |
+| ParametricCurve | An abstract class providing an interface for evaluating a parametric curve | ⬜ | |
 
 ## characters (2)
 
@@ -48,656 +25,501 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | CharacterRange | Char range | ⬜ | |
 | Characters | String characters | ⬜ | |
 
-## cupertino_ui (133)
+## cupertino_ui (122)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| CupertinoButtonSize | (not classified) | ✅ | cupertino/button_test.dart, cupertino/cupertino_button_size_test.dart, cupertino/cupertino_secondary_test.dart |
-| CupertinoDesktopTextSelectionControls | (not classified) | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart |
-| CupertinoExpansionTile | (not classified) | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/expansion_tile_transition_mode_test.dart |
-| CupertinoFocusHalo | (not classified) | ⬜ | |
-| CupertinoLinearActivityIndicator | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart |
-| CupertinoListSectionType | (not classified) | ✅ | cupertino/cupertino_list_section_type_test.dart |
-| CupertinoListTileChevron | (not classified) | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/cupertino_sections_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +3 |
-| CupertinoLocalizationAf | (not classified) | ⬜ | |
-| CupertinoLocalizationAm | (not classified) | ⬜ | |
-| CupertinoLocalizationAr | (not classified) | ⬜ | |
-| CupertinoLocalizationAs | (not classified) | ⬜ | |
-| CupertinoLocalizationAz | (not classified) | ⬜ | |
-| CupertinoLocalizationBe | (not classified) | ⬜ | |
-| CupertinoLocalizationBg | (not classified) | ⬜ | |
-| CupertinoLocalizationBn | (not classified) | ⬜ | |
-| CupertinoLocalizationBo | (not classified) | ⬜ | |
-| CupertinoLocalizationBs | (not classified) | ⬜ | |
-| CupertinoLocalizationCa | (not classified) | ⬜ | |
-| CupertinoLocalizationCs | (not classified) | ⬜ | |
-| CupertinoLocalizationCy | (not classified) | ⬜ | |
-| CupertinoLocalizationDa | (not classified) | ⬜ | |
-| CupertinoLocalizationDe | (not classified) | ⬜ | |
-| CupertinoLocalizationDeCh | (not classified) | ⬜ | |
-| CupertinoLocalizationEl | (not classified) | ⬜ | |
-| CupertinoLocalizationEn | (not classified) | ⬜ | |
-| CupertinoLocalizationEnAu | (not classified) | ⬜ | |
-| CupertinoLocalizationEnCa | (not classified) | ⬜ | |
-| CupertinoLocalizationEnGb | (not classified) | ⬜ | |
-| CupertinoLocalizationEnIe | (not classified) | ⬜ | |
-| CupertinoLocalizationEnIn | (not classified) | ⬜ | |
-| CupertinoLocalizationEnNz | (not classified) | ⬜ | |
-| CupertinoLocalizationEnSg | (not classified) | ⬜ | |
-| CupertinoLocalizationEnZa | (not classified) | ⬜ | |
-| CupertinoLocalizationEs | (not classified) | ⬜ | |
-| CupertinoLocalizationEs419 | (not classified) | ⬜ | |
-| CupertinoLocalizationEsAr | (not classified) | ⬜ | |
-| CupertinoLocalizationEsBo | (not classified) | ⬜ | |
-| CupertinoLocalizationEsCl | (not classified) | ⬜ | |
-| CupertinoLocalizationEsCo | (not classified) | ⬜ | |
-| CupertinoLocalizationEsCr | (not classified) | ⬜ | |
-| CupertinoLocalizationEsDo | (not classified) | ⬜ | |
-| CupertinoLocalizationEsEc | (not classified) | ⬜ | |
-| CupertinoLocalizationEsGt | (not classified) | ⬜ | |
-| CupertinoLocalizationEsHn | (not classified) | ⬜ | |
-| CupertinoLocalizationEsMx | (not classified) | ⬜ | |
-| CupertinoLocalizationEsNi | (not classified) | ⬜ | |
-| CupertinoLocalizationEsPa | (not classified) | ⬜ | |
-| CupertinoLocalizationEsPe | (not classified) | ⬜ | |
-| CupertinoLocalizationEsPr | (not classified) | ⬜ | |
-| CupertinoLocalizationEsPy | (not classified) | ⬜ | |
-| CupertinoLocalizationEsSv | (not classified) | ⬜ | |
-| CupertinoLocalizationEsUs | (not classified) | ⬜ | |
-| CupertinoLocalizationEsUy | (not classified) | ⬜ | |
-| CupertinoLocalizationEsVe | (not classified) | ⬜ | |
-| CupertinoLocalizationEt | (not classified) | ⬜ | |
-| CupertinoLocalizationEu | (not classified) | ⬜ | |
-| CupertinoLocalizationFa | (not classified) | ⬜ | |
-| CupertinoLocalizationFi | (not classified) | ⬜ | |
-| CupertinoLocalizationFil | (not classified) | ⬜ | |
-| CupertinoLocalizationFr | (not classified) | ⬜ | |
-| CupertinoLocalizationFrCa | (not classified) | ⬜ | |
-| CupertinoLocalizationGa | (not classified) | ⬜ | |
-| CupertinoLocalizationGl | (not classified) | ⬜ | |
-| CupertinoLocalizationGsw | (not classified) | ⬜ | |
-| CupertinoLocalizationGu | (not classified) | ⬜ | |
-| CupertinoLocalizationHe | (not classified) | ⬜ | |
-| CupertinoLocalizationHi | (not classified) | ⬜ | |
-| CupertinoLocalizationHr | (not classified) | ⬜ | |
-| CupertinoLocalizationHu | (not classified) | ⬜ | |
-| CupertinoLocalizationHy | (not classified) | ⬜ | |
-| CupertinoLocalizationId | (not classified) | ⬜ | |
-| CupertinoLocalizationIs | (not classified) | ⬜ | |
-| CupertinoLocalizationIt | (not classified) | ⬜ | |
-| CupertinoLocalizationJa | (not classified) | ⬜ | |
-| CupertinoLocalizationKa | (not classified) | ⬜ | |
-| CupertinoLocalizationKk | (not classified) | ⬜ | |
-| CupertinoLocalizationKm | (not classified) | ⬜ | |
-| CupertinoLocalizationKn | (not classified) | ⬜ | |
-| CupertinoLocalizationKo | (not classified) | ⬜ | |
-| CupertinoLocalizationKy | (not classified) | ⬜ | |
-| CupertinoLocalizationLo | (not classified) | ⬜ | |
-| CupertinoLocalizationLt | (not classified) | ⬜ | |
-| CupertinoLocalizationLv | (not classified) | ⬜ | |
-| CupertinoLocalizationMk | (not classified) | ⬜ | |
-| CupertinoLocalizationMl | (not classified) | ⬜ | |
-| CupertinoLocalizationMn | (not classified) | ⬜ | |
-| CupertinoLocalizationMr | (not classified) | ⬜ | |
-| CupertinoLocalizationMs | (not classified) | ⬜ | |
-| CupertinoLocalizationMy | (not classified) | ⬜ | |
-| CupertinoLocalizationNb | (not classified) | ⬜ | |
-| CupertinoLocalizationNe | (not classified) | ⬜ | |
-| CupertinoLocalizationNl | (not classified) | ⬜ | |
-| CupertinoLocalizationNo | (not classified) | ⬜ | |
-| CupertinoLocalizationOr | (not classified) | ⬜ | |
-| CupertinoLocalizationPa | (not classified) | ⬜ | |
-| CupertinoLocalizationPl | (not classified) | ⬜ | |
-| CupertinoLocalizationPt | (not classified) | ⬜ | |
-| CupertinoLocalizationPtPt | (not classified) | ⬜ | |
-| CupertinoLocalizationRo | (not classified) | ⬜ | |
-| CupertinoLocalizationRu | (not classified) | ⬜ | |
-| CupertinoLocalizationSi | (not classified) | ⬜ | |
-| CupertinoLocalizationSk | (not classified) | ⬜ | |
-| CupertinoLocalizationSl | (not classified) | ⬜ | |
-| CupertinoLocalizationSq | (not classified) | ⬜ | |
-| CupertinoLocalizationSr | (not classified) | ⬜ | |
-| CupertinoLocalizationSrCyrl | (not classified) | ⬜ | |
-| CupertinoLocalizationSrLatn | (not classified) | ⬜ | |
-| CupertinoLocalizationSv | (not classified) | ⬜ | |
-| CupertinoLocalizationSw | (not classified) | ⬜ | |
-| CupertinoLocalizationTa | (not classified) | ⬜ | |
-| CupertinoLocalizationTe | (not classified) | ⬜ | |
-| CupertinoLocalizationTh | (not classified) | ⬜ | |
-| CupertinoLocalizationTl | (not classified) | ⬜ | |
-| CupertinoLocalizationTr | (not classified) | ⬜ | |
-| CupertinoLocalizationUg | (not classified) | ⬜ | |
-| CupertinoLocalizationUk | (not classified) | ⬜ | |
-| CupertinoLocalizationUr | (not classified) | ⬜ | |
-| CupertinoLocalizationUz | (not classified) | ⬜ | |
-| CupertinoLocalizationVi | (not classified) | ⬜ | |
-| CupertinoLocalizationZh | (not classified) | ⬜ | |
-| CupertinoLocalizationZhHans | (not classified) | ⬜ | |
-| CupertinoLocalizationZhHant | (not classified) | ⬜ | |
-| CupertinoLocalizationZhHantHk | (not classified) | ⬜ | |
-| CupertinoLocalizationZhHantTw | (not classified) | ⬜ | |
-| CupertinoLocalizationZu | (not classified) | ⬜ | |
-| CupertinoMenuEntry | (not classified) | ✅ | cupertino/cupertino_menu_anchor_test.dart |
-| CupertinoThumbPainter | (not classified) | ✅ | cupertino/cupertino_thumb_painter_test.dart |
-| ExpansionTileTransitionMode | (not classified) | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/expansion_tile_transition_mode_test.dart |
-| GlobalCupertinoLocalizations | (not classified) | ⬜ | |
-| InheritedCupertinoTheme | (not classified) | ⬜ | |
-| NavigationBarBottomMode | (not classified) | ✅ | cupertino/navigation_bar_bottom_mode_test.dart |
-| OverlayVisibilityMode | (not classified) | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/form_test.dart, cupertino/overlay_visibility_mode_test.dart, +1 |
-| RestorableCupertinoTabController | (not classified) | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart |
+| CupertinoLocalizationAf | The translations for Afrikaans (af) | ⬜ | |
+| CupertinoLocalizationAm | The translations for Amharic (am) | ⬜ | |
+| CupertinoLocalizationAr | The translations for Arabic (ar) | ⬜ | |
+| CupertinoLocalizationAs | The translations for Assamese (as) | ⬜ | |
+| CupertinoLocalizationAz | The translations for Azerbaijani (az) | ⬜ | |
+| CupertinoLocalizationBe | The translations for Belarusian (be) | ⬜ | |
+| CupertinoLocalizationBg | The translations for Bulgarian (bg) | ⬜ | |
+| CupertinoLocalizationBn | The translations for Bengali Bangla (bn) | ⬜ | |
+| CupertinoLocalizationBo | The translations for Tibetan (bo) | ⬜ | |
+| CupertinoLocalizationBs | The translations for Bosnian (bs) | ⬜ | |
+| CupertinoLocalizationCa | The translations for Catalan Valencian (ca) | ⬜ | |
+| CupertinoLocalizationCs | The translations for Czech (cs) | ⬜ | |
+| CupertinoLocalizationCy | The translations for Welsh (cy) | ⬜ | |
+| CupertinoLocalizationDa | The translations for Danish (da) | ⬜ | |
+| CupertinoLocalizationDe | The translations for German (de) | ⬜ | |
+| CupertinoLocalizationDeCh | The translations for German, as used in Switzerland (de_CH) | ⬜ | |
+| CupertinoLocalizationEl | The translations for Modern Greek (el) | ⬜ | |
+| CupertinoLocalizationEn | The translations for English (en) | ⬜ | |
+| CupertinoLocalizationEnAu | The translations for English, as used in Australia (en_AU) | ⬜ | |
+| CupertinoLocalizationEnCa | The translations for English, as used in Canada (en_CA) | ⬜ | |
+| CupertinoLocalizationEnGb | The translations for English, as used in the United Kingdom (en_GB) | ⬜ | |
+| CupertinoLocalizationEnIe | The translations for English, as used in Ireland (en_IE) | ⬜ | |
+| CupertinoLocalizationEnIn | The translations for English, as used in India (en_IN) | ⬜ | |
+| CupertinoLocalizationEnNz | The translations for English, as used in New Zealand (en_NZ) | ⬜ | |
+| CupertinoLocalizationEnSg | The translations for English, as used in Singapore (en_SG) | ⬜ | |
+| CupertinoLocalizationEnZa | The translations for English, as used in South Africa (en_ZA) | ⬜ | |
+| CupertinoLocalizationEs | The translations for Spanish Castilian (es) | ⬜ | |
+| CupertinoLocalizationEs419 | The translations for Spanish Castilian, as used in Latin America and the Caribbean... | ⬜ | |
+| CupertinoLocalizationEsAr | The translations for Spanish Castilian, as used in Argentina (es_AR) | ⬜ | |
+| CupertinoLocalizationEsBo | The translations for Spanish Castilian, as used in Bolivia (es_BO) | ⬜ | |
+| CupertinoLocalizationEsCl | The translations for Spanish Castilian, as used in Chile (es_CL) | ⬜ | |
+| CupertinoLocalizationEsCo | The translations for Spanish Castilian, as used in Colombia (es_CO) | ⬜ | |
+| CupertinoLocalizationEsCr | The translations for Spanish Castilian, as used in Costa Rica (es_CR) | ⬜ | |
+| CupertinoLocalizationEsDo | The translations for Spanish Castilian, as used in the Dominican Republic (es_DO) | ⬜ | |
+| CupertinoLocalizationEsEc | The translations for Spanish Castilian, as used in Ecuador (es_EC) | ⬜ | |
+| CupertinoLocalizationEsGt | The translations for Spanish Castilian, as used in Guatemala (es_GT) | ⬜ | |
+| CupertinoLocalizationEsHn | The translations for Spanish Castilian, as used in Honduras (es_HN) | ⬜ | |
+| CupertinoLocalizationEsMx | The translations for Spanish Castilian, as used in Mexico (es_MX) | ⬜ | |
+| CupertinoLocalizationEsNi | The translations for Spanish Castilian, as used in Nicaragua (es_NI) | ⬜ | |
+| CupertinoLocalizationEsPa | The translations for Spanish Castilian, as used in Panama (es_PA) | ⬜ | |
+| CupertinoLocalizationEsPe | The translations for Spanish Castilian, as used in Peru (es_PE) | ⬜ | |
+| CupertinoLocalizationEsPr | The translations for Spanish Castilian, as used in Puerto Rico (es_PR) | ⬜ | |
+| CupertinoLocalizationEsPy | The translations for Spanish Castilian, as used in Paraguay (es_PY) | ⬜ | |
+| CupertinoLocalizationEsSv | The translations for Spanish Castilian, as used in El Salvador (es_SV) | ⬜ | |
+| CupertinoLocalizationEsUs | The translations for Spanish Castilian, as used in the United States (es_US) | ⬜ | |
+| CupertinoLocalizationEsUy | The translations for Spanish Castilian, as used in Uruguay (es_UY) | ⬜ | |
+| CupertinoLocalizationEsVe | The translations for Spanish Castilian, as used in Venezuela (es_VE) | ⬜ | |
+| CupertinoLocalizationEt | The translations for Estonian (et) | ⬜ | |
+| CupertinoLocalizationEu | The translations for Basque (eu) | ⬜ | |
+| CupertinoLocalizationFa | The translations for Persian (fa) | ⬜ | |
+| CupertinoLocalizationFi | The translations for Finnish (fi) | ⬜ | |
+| CupertinoLocalizationFil | The translations for Filipino Pilipino (fil) | ⬜ | |
+| CupertinoLocalizationFr | The translations for French (fr) | ⬜ | |
+| CupertinoLocalizationFrCa | The translations for French, as used in Canada (fr_CA) | ⬜ | |
+| CupertinoLocalizationGa | The translations for Irish (ga) | ⬜ | |
+| CupertinoLocalizationGl | The translations for Galician (gl) | ⬜ | |
+| CupertinoLocalizationGsw | The translations for Swiss German Alemannic Alsatian (gsw) | ⬜ | |
+| CupertinoLocalizationGu | The translations for Gujarati (gu) | ⬜ | |
+| CupertinoLocalizationHe | The translations for Hebrew (he) | ⬜ | |
+| CupertinoLocalizationHi | The translations for Hindi (hi) | ⬜ | |
+| CupertinoLocalizationHr | The translations for Croatian (hr) | ⬜ | |
+| CupertinoLocalizationHu | The translations for Hungarian (hu) | ⬜ | |
+| CupertinoLocalizationHy | The translations for Armenian (hy) | ⬜ | |
+| CupertinoLocalizationId | The translations for Indonesian (id) | ⬜ | |
+| CupertinoLocalizationIs | The translations for Icelandic (is) | ⬜ | |
+| CupertinoLocalizationIt | The translations for Italian (it) | ⬜ | |
+| CupertinoLocalizationJa | The translations for Japanese (ja) | ⬜ | |
+| CupertinoLocalizationKa | The translations for Georgian (ka) | ⬜ | |
+| CupertinoLocalizationKk | The translations for Kazakh (kk) | ⬜ | |
+| CupertinoLocalizationKm | The translations for Khmer Central Khmer (km) | ⬜ | |
+| CupertinoLocalizationKn | The translations for Kannada (kn) | ⬜ | |
+| CupertinoLocalizationKo | The translations for Korean (ko) | ⬜ | |
+| CupertinoLocalizationKy | The translations for Kirghiz Kyrgyz (ky) | ⬜ | |
+| CupertinoLocalizationLo | The translations for Lao (lo) | ⬜ | |
+| CupertinoLocalizationLt | The translations for Lithuanian (lt) | ⬜ | |
+| CupertinoLocalizationLv | The translations for Latvian (lv) | ⬜ | |
+| CupertinoLocalizationMk | The translations for Macedonian (mk) | ⬜ | |
+| CupertinoLocalizationMl | The translations for Malayalam (ml) | ⬜ | |
+| CupertinoLocalizationMn | The translations for Mongolian (mn) | ⬜ | |
+| CupertinoLocalizationMr | The translations for Marathi (mr) | ⬜ | |
+| CupertinoLocalizationMs | The translations for Malay (ms) | ⬜ | |
+| CupertinoLocalizationMy | The translations for Burmese (my) | ⬜ | |
+| CupertinoLocalizationNb | The translations for Norwegian Bokmål (nb) | ⬜ | |
+| CupertinoLocalizationNe | The translations for Nepali (ne) | ⬜ | |
+| CupertinoLocalizationNl | The translations for Dutch Flemish (nl) | ⬜ | |
+| CupertinoLocalizationNo | The translations for Norwegian (no) | ⬜ | |
+| CupertinoLocalizationOr | The translations for Oriya (or) | ⬜ | |
+| CupertinoLocalizationPa | The translations for Panjabi Punjabi (pa) | ⬜ | |
+| CupertinoLocalizationPl | The translations for Polish (pl) | ⬜ | |
+| CupertinoLocalizationPt | The translations for Portuguese (pt) | ⬜ | |
+| CupertinoLocalizationPtPt | The translations for Portuguese, as used in Portugal (pt_PT) | ⬜ | |
+| CupertinoLocalizationRo | The translations for Romanian Moldavian Moldovan (ro) | ⬜ | |
+| CupertinoLocalizationRu | The translations for Russian (ru) | ⬜ | |
+| CupertinoLocalizationSi | The translations for Sinhala Sinhalese (si) | ⬜ | |
+| CupertinoLocalizationSk | The translations for Slovak (sk) | ⬜ | |
+| CupertinoLocalizationSl | The translations for Slovenian (sl) | ⬜ | |
+| CupertinoLocalizationSq | The translations for Albanian (sq) | ⬜ | |
+| CupertinoLocalizationSr | The translations for Serbian (sr) | ⬜ | |
+| CupertinoLocalizationSrCyrl | The translations for Serbian, using the Cyrillic script (sr_Cyrl) | ⬜ | |
+| CupertinoLocalizationSrLatn | The translations for Serbian, using the Latin script (sr_Latn) | ⬜ | |
+| CupertinoLocalizationSv | The translations for Swedish (sv) | ⬜ | |
+| CupertinoLocalizationSw | The translations for Swahili (sw) | ⬜ | |
+| CupertinoLocalizationTa | The translations for Tamil (ta) | ⬜ | |
+| CupertinoLocalizationTe | The translations for Telugu (te) | ⬜ | |
+| CupertinoLocalizationTh | The translations for Thai (th) | ⬜ | |
+| CupertinoLocalizationTl | The translations for Tagalog (tl) | ⬜ | |
+| CupertinoLocalizationTr | The translations for Turkish (tr) | ⬜ | |
+| CupertinoLocalizationUg | The translations for Uighur Uyghur (ug) | ⬜ | |
+| CupertinoLocalizationUk | The translations for Ukrainian (uk) | ⬜ | |
+| CupertinoLocalizationUr | The translations for Urdu (ur) | ⬜ | |
+| CupertinoLocalizationUz | The translations for Uzbek (uz) | ⬜ | |
+| CupertinoLocalizationVi | The translations for Vietnamese (vi) | ⬜ | |
+| CupertinoLocalizationZh | The translations for Chinese (zh) | ⬜ | |
+| CupertinoLocalizationZhHans | The translations for Chinese, using the Han script (zh_Hans) | ⬜ | |
+| CupertinoLocalizationZhHant | The translations for Chinese, using the Han script (zh_Hant) | ⬜ | |
+| CupertinoLocalizationZhHantHk | The translations for Chinese, as used in Hong Kong, using the Han script (zh_Hant_HK) | ⬜ | |
+| CupertinoLocalizationZhHantTw | The translations for Chinese, as used in Taiwan, using the Han script (zh_Hant_TW) | ⬜ | |
+| CupertinoLocalizationZu | The translations for Zulu (zu) | ⬜ | |
+| CupertinoThumbPainter | Paints an iOS-style slider thumb or switch thumb | ✅ | cupertino/cupertino_thumb_painter_test.dart |
+| ExpansionTileTransitionMode | Defines how a CupertinoExpansionTile should transition its child between its collapsed... | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/expansion_tile_transition_mode_test.dart |
+| InheritedCupertinoTheme | Provides a CupertinoTheme to all descendants | ⬜ | |
+| NavigationBarBottomMode | Modes that determine how to display the navigation bar's bottom in relation to scroll... | ✅ | cupertino/navigation_bar_bottom_mode_test.dart |
 
-## dart_ui (83)
+## dart_ui (54)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| AppExitResponse | (not classified) | ✅ | dart_ui/app_exit_response_test.dart, widgets/widgets_binding_observer_test.dart |
-| AppExitType | (not classified) | ⬜ | |
-| AppLifecycleState | (not classified) | ✅ | dart_ui/app_lifecycle_state_test.dart, dart_ui/enums_ui_test.dart, scheduler/class_test.dart, +4 |
+| AppExitType | The type of application exit to perform when calling ServicesBinding.exitApplication | ⬜ | |
 | BackdropFilterEngineLayer | Backdrop filter layer | ⬜ | |
-| BlendMode | (not classified) | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/blend_mode_test.dart, dart_ui/clip_path_engine_layer_test.dart, +40 |
-| BlurStyle | (not classified) | ✅ | cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, cupertino/magnifier_test.dart, +32 |
-| BoxHeightStyle | (not classified) | ✅ | dart_ui/box_height_style_test.dart, dart_ui/enums_ui_test.dart |
-| BoxWidthStyle | (not classified) | ✅ | dart_ui/enums_ui_test.dart |
 | CallbackHandle | Callback registration | ✅ | dart_ui/plugin_utilities_test.dart |
 | ChannelBuffers | Platform channel buffers | ⬜ | |
-| CheckedState | (not classified) | ✅ | dart_ui/checked_state_test.dart |
-| Clip | (not classified) | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +302 |
-| ClipOp | (not classified) | ✅ | dart_ui/clip_op_test.dart |
+| CheckedState | Checked state of a semantics node | ✅ | dart_ui/checked_state_test.dart |
 | ClipPathEngineLayer | Clip path layer | ⬜ | |
 | ClipRRectEngineLayer | Clip rounded rect layer | ⬜ | |
 | ClipRSuperellipseEngineLayer | Clip superellipse layer | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart |
 | ClipRectEngineLayer | Clip rect layer | ✅ | dart_ui/clip_rect_engine_layer_test.dart |
 | ColorFilterEngineLayer | Color filter layer | ✅ | dart_ui/color_filter_engine_layer_test.dart |
-| ColorSpace | (not classified) | ✅ | dart_ui/color_space_test.dart, retest/dart_ui/color_space_test.dart |
-| DartPerformanceMode | (not classified) | ✅ | dart_ui/dart_performance_mode_test.dart, scheduler/frame_timing_performance_mode_test.dart, scheduler/performance_mode_request_handle_test.dart |
+| DartPerformanceMode | Various performance modes for tuning the Dart VM's GC performance | ✅ | dart_ui/dart_performance_mode_test.dart, scheduler/frame_timing_performance_mode_test.dart, scheduler/performance_mode_request_handle_test.dart |
 | DartPluginRegistrant | Plugin registration | ✅ | dart_ui/dart_plugin_registrant_test.dart |
-| DisplayCornerRadii | (not classified) | ✅ | dart_ui/display_corner_radii_test.dart |
-| DisplayFeatureState | (not classified) | ✅ | dart_ui/display_feature_state_test.dart, widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart, +1 |
-| DisplayFeatureType | (not classified) | ✅ | dart_ui/display_feature_type_test.dart, widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart, +1 |
+| DisplayCornerRadii | A set of radii for the four corners of the display | ✅ | dart_ui/display_corner_radii_test.dart |
+| DisplayFeatureState | State of the display feature, which contains information about the posture for... | ✅ | dart_ui/display_feature_state_test.dart, widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart, +1 |
+| DisplayFeatureType | Type of DisplayFeature, describing the DisplayFeature behaviour and if it obstructs... | ✅ | dart_ui/display_feature_type_test.dart, widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart, +1 |
 | EngineLayer | Base engine layer | ✅ | dart_ui/color_filter_engine_layer_test.dart |
-| FilterQuality | (not classified) | ✅ | dart_ui/filter_quality_test.dart, dart_ui/filters_test.dart, dart_ui/paint_test.dart, +14 |
-| FontStyle | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_mean_test.dart, animation/animation_min_test.dart, +1026 |
 | FragmentProgram | Fragment shader program | ✅ | dart_ui/image_sampler_slot_test.dart |
 | FragmentShader | Fragment shader instance | ✅ | dart_ui/image_sampler_slot_test.dart |
-| FramePhase | (not classified) | ✅ | dart_ui/frame_phase_test.dart |
-| HitTestRequest | (not classified) | ✅ | dart_ui/hit_test_request_response_test.dart |
-| HitTestResponse | (not classified) | ✅ | dart_ui/hit_test_request_response_test.dart |
-| Hyphens | (not classified) | ⬜ | |
-| ImageByteFormat | (not classified) | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_byte_format_test.dart, rendering/render_repaint_boundary_test.dart |
+| FramePhase | Various important time points in the lifetime of a frame | ✅ | dart_ui/frame_phase_test.dart |
+| HitTestRequest | A request to evaluate the content of a view at a specific position | ✅ | dart_ui/hit_test_request_response_test.dart |
+| HitTestResponse | The results of hit testing a view at a specific position | ✅ | dart_ui/hit_test_request_response_test.dart |
 | ImageFilterEngineLayer | Image filter layer | ✅ | dart_ui/image_filter_engine_layer_test.dart |
 | ImageSamplerSlot | Shader image sampler | ⬜ | |
 | IsolateNameServer | Isolate communication | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/isolate_name_server_test.dart |
-| KeyEventDeviceType | (not classified) | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +2 |
-| KeyEventType | (not classified) | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +1 |
+| KeyEventDeviceType | Key event device type | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +2 |
+| KeyEventType | Key event type | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +1 |
 | OffsetEngineLayer | Offset layer | ⬜ | |
 | OpacityEngineLayer | Opacity layer | ⬜ | |
-| PaintingStyle | (not classified) | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +386 |
-| PathFillType | (not classified) | ✅ | dart_ui/path_fill_type_test.dart |
-| PathOperation | (not classified) | ✅ | dart_ui/path_operation_test.dart, dart_ui/primitives_test.dart, material/input_borders_test.dart, +1 |
 | PictureRasterizationException | Picture error | ⬜ | |
-| PixelFormat | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/pixel_format_test.dart |
-| PlaceholderAlignment | (not classified) | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_test.dart, painting/decoration_painter_placeholder_word_test.dart, +13 |
+| PixelFormat | The format of pixel data given to decodeImageFromPixels | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/pixel_format_test.dart |
 | PluginUtilities | Plugin utilities | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/plugin_utilities_test.dart |
-| PointMode | (not classified) | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart, dart_ui/picture_test.dart, dart_ui/point_mode_test.dart, +3 |
-| PointerChange | (not classified) | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_change_test.dart, dart_ui/pointer_data_packet_test.dart, +1 |
-| PointerDeviceKind | (not classified) | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart, dart_ui/pointer_data_test.dart, +40 |
-| PointerSignalKind | (not classified) | ✅ | dart_ui/pointer_signal_kind_test.dart |
+| PointerChange | How the pointer has changed since the last report | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_change_test.dart, dart_ui/pointer_data_packet_test.dart, +1 |
+| PointerSignalKind | The kind of pointer signal event | ✅ | dart_ui/pointer_signal_kind_test.dart |
 | RootIsolateToken | Root isolate token | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/root_isolate_token_test.dart |
-| SemanticsHitTestBehavior | (not classified) | ✅ | dart_ui/semantics_hit_test_behavior_test.dart |
-| SemanticsInputType | (not classified) | ✅ | dart_ui/semantics_input_type_test.dart |
-| SemanticsRole | (not classified) | ✅ | dart_ui/semantics_role_test.dart |
-| SemanticsValidationResult | (not classified) | ✅ | dart_ui/semantics_validation_result_test.dart |
+| SemanticsHitTestBehavior | Describes how a semantic node should behave during hit testing | ✅ | dart_ui/semantics_hit_test_behavior_test.dart |
+| SemanticsInputType | Describe the type of data for an input field | ✅ | dart_ui/semantics_input_type_test.dart |
+| SemanticsRole | An enum to describe the role for a semantics node | ✅ | dart_ui/semantics_role_test.dart |
+| SemanticsValidationResult | The validation result of a form field | ✅ | dart_ui/semantics_validation_result_test.dart |
 | ShaderMaskEngineLayer | Shader mask layer | ⬜ | |
-| StrokeCap | (not classified) | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +111 |
-| StrokeJoin | (not classified) | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +26 |
 | SystemColorPalette | System color palette | ✅ | dart_ui/system_color_palette_test.dart, retest/dart_ui/system_color_palette_test.dart |
-| TargetPixelFormat | (not classified) | ✅ | dart_ui/target_pixel_format_test.dart |
-| TextAffinity | (not classified) | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_selection_test.dart, +5 |
-| TextAlign | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_behavior_test.dart, animation/animation_eager_listener_mixin_test.dart, +1111 |
-| TextBaseline | (not classified) | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_baseline_test.dart, dart_ui/text_test.dart, +29 |
-| TextDecorationStyle | (not classified) | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/text_data_test.dart, dart_ui/text_decoration_style_test.dart, +15 |
-| TextDirection | (not classified) | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +370 |
-| TextLeadingDistribution | (not classified) | ✅ | dart_ui/text_data_test.dart, dart_ui/text_leading_distribution_test.dart, painting/textstyle_test.dart, +4 |
-| TileMode | (not classified) | ✅ | dart_ui/filters_test.dart, dart_ui/image_shader_test.dart, dart_ui/shader_mask_engine_layer_test.dart, +8 |
+| TargetPixelFormat | The format of pixel data of the texture generated by decodeImageFromPixels | ✅ | dart_ui/target_pixel_format_test.dart |
 | TransformEngineLayer | Transform layer | ✅ | dart_ui/transform_engine_layer_test.dart |
-| Tristate | (not classified) | ✅ | dart_ui/tristate_test.dart |
-| UniformArray | (not classified) | ✅ | dart_ui/uniform_slots_new_test.dart |
+| Tristate | Tristate flags for a semantics not | ✅ | dart_ui/tristate_test.dart |
+| UniformArray | An array of bindings to uniforms of the same type T | ✅ | dart_ui/uniform_slots_new_test.dart |
 | UniformFloatSlot | Shader uniform slot | ✅ | dart_ui/uniform_float_slot_test.dart |
-| UniformMat2Slot | (not classified) | ✅ | dart_ui/uniform_slots_new_test.dart |
-| UniformMat3Slot | (not classified) | ✅ | dart_ui/uniform_slots_new_test.dart |
-| UniformMat4Slot | (not classified) | ⬜ | |
-| UniformType | (not classified) | ✅ | dart_ui/uniform_slots_new_test.dart |
+| UniformMat2Slot | A binding to a uniform of type mat2 | ✅ | dart_ui/uniform_slots_new_test.dart |
+| UniformMat3Slot | A binding to a uniform of type mat3 | ✅ | dart_ui/uniform_slots_new_test.dart |
+| UniformMat4Slot | A binding to a uniform of type mat4 | ⬜ | |
+| UniformType | A binding into a uniform defined in a shader | ✅ | dart_ui/uniform_slots_new_test.dart |
 | UniformVec2Slot | Shader vec2 slot | ⬜ | |
 | UniformVec3Slot | Shader vec3 slot | ⬜ | |
 | UniformVec4Slot | Shader vec4 slot | ✅ | dart_ui/uniform_vec4_slot_test.dart |
-| VertexMode | (not classified) | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
-| ViewFocusDirection | (not classified) | ✅ | dart_ui/view_focus_direction_test.dart, dart_ui/view_focus_event_test.dart |
-| ViewFocusState | (not classified) | ✅ | dart_ui/view_focus_event_test.dart, dart_ui/view_focus_state_test.dart |
+| ViewFocusDirection | Represents the direction in which the focus transitioned across FlutterViews | ✅ | dart_ui/view_focus_direction_test.dart, dart_ui/view_focus_event_test.dart |
+| ViewFocusState | Represents the focus state of a given FlutterView | ✅ | dart_ui/view_focus_event_test.dart, dart_ui/view_focus_state_test.dart |
 
-## foundation (36)
+## foundation (23)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| CachingIterable | (not classified) | ✅ | foundation/caching_iterable_test.dart |
+| CachingIterable | A lazy caching version of Iterable | ✅ | foundation/caching_iterable_test.dart |
 | Category | Internal category | ⬜ | |
-| DiagnosticLevel | (not classified) | ✅ | foundation/diagnostic_level_test.dart, foundation/diagnostics_block_test.dart, foundation/diagnostics_property_test.dart, +12 |
-| Diagnosticable | (not classified) | ✅ | foundation/diagnosticable_test.dart, foundation/object_flag_property_test.dart |
-| DiagnosticableNode | (not classified) | ⬜ | |
-| DiagnosticableTree | (not classified) | ✅ | foundation/diagnosticable_tree_node_test.dart, foundation/text_tree_configuration_test.dart |
-| DiagnosticableTreeMixin | (not classified) | ✅ | foundation/class_test.dart, foundation/diagnosticable_tree_mixin_test.dart, widgets/shortcut_map_property_test.dart |
-| DiagnosticableTreeNode | (not classified) | ⬜ | |
-| DiagnosticsBlock | (not classified) | ⬜ | |
-| DiagnosticsProperty | (not classified) | ✅ | foundation/diagnostics_property_test.dart, foundation/foundation_misc_adv_test.dart, foundation/string_property_test.dart, +4 |
-| DiagnosticsSerializationDelegate | (not classified) | ✅ | foundation/diagnostics_serialization_delegate_test.dart, foundation/flags_summary_test.dart, foundation/int_property_test.dart, +1 |
+| DiagnosticableNode | DiagnosticsNode that lazily calls the associated Diagnosticable value to implement... | ⬜ | |
+| DiagnosticableTreeNode | DiagnosticsNode for an instance of DiagnosticableTree | ⬜ | |
+| DiagnosticsBlock | DiagnosticsNode that exists mainly to provide a container for other diagnostics that... | ⬜ | |
+| DiagnosticsSerializationDelegate | A delegate that configures how a hierarchy of DiagnosticsNodes should be serialized | ✅ | foundation/diagnostics_serialization_delegate_test.dart, foundation/flags_summary_test.dart, foundation/int_property_test.dart, +1 |
 | DiagnosticsStackTrace | Stack diagnostics | ⬜ | |
-| DiagnosticsTreeStyle | (not classified) | ✅ | foundation/diagnostics_block_test.dart, foundation/diagnostics_tree_style_test.dart, foundation/iterable_property_test.dart, +1 |
+| DiagnosticsTreeStyle | Styles for displaying a node in a DiagnosticsNode tree | ✅ | foundation/diagnostics_block_test.dart, foundation/diagnostics_tree_style_test.dart, foundation/iterable_property_test.dart, +1 |
 | DocumentationIcon | Doc icon annotation | ✅ | foundation/documentation_icon_test.dart |
-| DoubleProperty | (not classified) | ✅ | foundation/diagnosticable_test.dart, foundation/diagnostics_property_test.dart, foundation/documentation_icon_test.dart, +3 |
-| EnumProperty | (not classified) | ✅ | foundation/diagnostics_property_test.dart, foundation/enum_property_test.dart, foundation/foundation_misc_adv_test.dart |
 | ErrorSpacer | Error formatting | ✅ | foundation/error_spacer_test.dart |
-| Factory | (not classified) | ✅ | foundation/foundation_misc_adv_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
-| FlagProperty | (not classified) | ✅ | foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_node_test.dart, +6 |
-| FlagsSummary | (not classified) | ✅ | foundation/flags_summary_test.dart |
+| FlagsSummary | A summary of multiple properties, indicating whether each of them is present... | ✅ | foundation/flags_summary_test.dart |
 | FlutterMemoryAllocations | Memory tracking | ✅ | foundation/flutter_memory_allocations_test.dart |
-| FoundationServiceExtensions | (not classified) | ✅ | foundation/foundation_service_extensions_test.dart |
-| IntProperty | (not classified) | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_test.dart, +6 |
-| IterableProperty | (not classified) | ✅ | foundation/diagnostics_property_test.dart, foundation/iterable_property_test.dart |
-| MemoryAllocations | (not classified) | ⬜ | |
-| MessageProperty | (not classified) | ✅ | foundation/diagnostic_level_test.dart, foundation/message_property_test.dart |
+| FoundationServiceExtensions | Service extension constants for the foundation library | ✅ | foundation/foundation_service_extensions_test.dart |
+| MemoryAllocations | Memory allocations | ⬜ | |
+| MessageProperty | Debugging message displayed like a property | ✅ | foundation/diagnostic_level_test.dart, foundation/message_property_test.dart |
 | ObjectCreated | Object lifecycle | ✅ | foundation/object_created_test.dart, foundation/object_event_test.dart, retest/foundation/object_created_test.dart, +1 |
 | ObjectDisposed | Object lifecycle | ✅ | foundation/object_event_test.dart, retest/foundation/object_event_test.dart |
 | ObjectEvent | Object events | ✅ | foundation/flutter_memory_allocations_test.dart, foundation/object_event_test.dart, retest/foundation/object_event_test.dart |
-| ObjectFlagProperty | (not classified) | ✅ | foundation/object_flag_property_test.dart |
-| PercentProperty | (not classified) | ✅ | foundation/int_property_test.dart, foundation/percent_property_test.dart |
-| StringProperty | (not classified) | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_test.dart, +8 |
+| ObjectFlagProperty | A property where the important diagnostic information is primarily whether the value... | ✅ | foundation/object_flag_property_test.dart |
+| PercentProperty | Property which clamps a double to between 0 and 1 and formats it as a percentage | ✅ | foundation/int_property_test.dart, foundation/percent_property_test.dart |
 | Summary | Summary annotation | ⬜ | |
-| TargetPlatform | (not classified) | ✅ | dart_ui/system_color_palette_test.dart, foundation/enum_property_test.dart, foundation/foundation_misc_adv_test.dart, +49 |
-| TextTreeConfiguration | (not classified) | ⬜ | |
-| TextTreeRenderer | (not classified) | ✅ | foundation/text_tree_renderer_test.dart |
+| TextTreeConfiguration | Configuration specifying how a particular DiagnosticsTreeStyle should be rendered as... | ⬜ | |
+| TextTreeRenderer | Renderer that creates ASCII art representations of trees of DiagnosticsNode objects | ✅ | foundation/text_tree_renderer_test.dart |
 
-## gestures (44)
+## gestures (31)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| BaseTapGestureRecognizer | (not classified) | ⬜ | |
-| DragDownDetails | (not classified) | ✅ | gestures/drag_down_details_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/gesture_callbacks_test.dart, +6 |
-| DragStartBehavior | (not classified) | ✅ | gestures/class_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/drag_recognizers_test.dart, +9 |
-| DragStartDetails | (not classified) | ✅ | gestures/details_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/drag_recognizers_test.dart, +13 |
+| BaseTapGestureRecognizer | A base class for gesture recognizers that recognize taps | ⬜ | |
 | FlutterErrorDetailsForPointerEventDispatcher | Error details | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
-| GestureDisposition | (not classified) | ✅ | gestures/gesture_arena_manager_test.dart, gestures/gesture_disposition_test.dart |
-| GestureRecognizer | (not classified) | ✅ | gestures/recognizers_test.dart |
-| GestureRecognizerState | (not classified) | ✅ | gestures/gesture_recognizer_state_test.dart |
-| HitTestDispatcher | (not classified) | ⬜ | |
-| HitTestable | (not classified) | ⬜ | |
-| IOSScrollViewFlingVelocityTracker | (not classified) | ⬜ | |
+| GestureDisposition | Whether the gesture was accepted or rejected | ✅ | gestures/gesture_arena_manager_test.dart, gestures/gesture_disposition_test.dart |
+| GestureRecognizerState | The possible states of a PrimaryPointerGestureRecognizer | ✅ | gestures/gesture_recognizer_state_test.dart |
+| HitTestDispatcher | An object that can dispatch events | ⬜ | |
+| HitTestable | An object that can hit-test pointers | ⬜ | |
+| IOSScrollViewFlingVelocityTracker | A VelocityTracker subclass that provides a close approximation of iOS scroll view's... | ⬜ | |
 | LeastSquaresSolver | Math solver | ✅ | gestures/least_squares_solver_test.dart, gestures/polynomial_fit_test.dart |
-| MacOSScrollViewFlingVelocityTracker | (not classified) | ✅ | gestures/mac_o_s_scroll_view_fling_velocity_tracker_test.dart |
-| MultitouchDragStrategy | (not classified) | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/multitouch_drag_strategy_test.dart |
-| NativeHitTestTarget | (not classified) | ✅ | gestures/native_hit_test_target_test.dart |
-| OffsetPair | (not classified) | ✅ | gestures/offset_pair_test.dart, gestures/primary_pointer_gesture_recognizer_test.dart, gestures/tap_force_test.dart |
-| OneSequenceGestureRecognizer | (not classified) | ✅ | gestures/one_sequence_gesture_recognizer_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
-| PointerAddedEvent | (not classified) | ✅ | gestures/pointer_added_event_test.dart, gestures/pointer_event_resampler_test.dart |
+| MacOSScrollViewFlingVelocityTracker | A VelocityTracker subclass that provides a close approximation of macOS scroll view's... | ✅ | gestures/mac_o_s_scroll_view_fling_velocity_tracker_test.dart |
+| MultitouchDragStrategy | Configuration of multi-finger drag strategy on multi-touch devices | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/multitouch_drag_strategy_test.dart |
+| NativeHitTestTarget | Native hit test target | ✅ | gestures/native_hit_test_target_test.dart |
+| OffsetPair | A container for a local and global Offset pair | ✅ | gestures/offset_pair_test.dart, gestures/primary_pointer_gesture_recognizer_test.dart, gestures/tap_force_test.dart |
+| PointerAddedEvent | The device has started tracking the pointer | ✅ | gestures/pointer_added_event_test.dart, gestures/pointer_event_resampler_test.dart |
 | PointerCancelEvent | Pointer cancel | ✅ | gestures/pointer_cancel_event_test.dart, gestures/tap_force_test.dart, rendering/render_pointer_listener_test.dart, +1 |
 | PointerDownEvent | Pointer down | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +14 |
-| PointerEnterEvent | (not classified) | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/pointer_enter_event_test.dart, +4 |
 | PointerEvent | Base pointer event | ✅ | gestures/hit_testable_test.dart, gestures/pointer_event_resampler_test.dart, gestures/pointer_move_event_test.dart, +4 |
 | PointerEventConverter | Event conversion | ⬜ | |
 | PointerEventResampler | Event resampling | ✅ | gestures/pointer_event_resampler_test.dart |
-| PointerExitEvent | (not classified) | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_exit_event_test.dart, rendering/render_mouse_region_test.dart, +3 |
-| PointerHoverEvent | (not classified) | ✅ | gestures/details_test.dart, gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/gesture_callbacks_adv_test.dart, +8 |
-| PointerMoveEvent | (not classified) | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/pointer_cancel_event_test.dart, gestures/pointer_event_resampler_test.dart, +8 |
-| PointerPanZoomEndEvent | (not classified) | ✅ | gestures/pointer_pan_zoom_end_event_test.dart |
+| PointerPanZoomEndEvent | The pan/zoom on this pointer has ended | ✅ | gestures/pointer_pan_zoom_end_event_test.dart |
 | PointerPanZoomStartEvent | Pan zoom start | ✅ | gestures/pointer_pan_zoom_start_event_test.dart |
-| PointerPanZoomUpdateEvent | (not classified) | ✅ | gestures/pointer_pan_zoom_update_event_test.dart |
-| PointerRemovedEvent | (not classified) | ✅ | gestures/pointer_removed_event_test.dart |
-| PointerScaleEvent | (not classified) | ✅ | gestures/pointer_scale_event_test.dart, gestures/pointer_signal_event_test.dart |
-| PointerScrollEvent | (not classified) | ✅ | gestures/pointer_scroll_event_test.dart, gestures/pointer_signal_event_test.dart, rendering/render_pointer_listener_test.dart, +1 |
-| PointerScrollInertiaCancelEvent | (not classified) | ✅ | gestures/pointer_scroll_inertia_cancel_event_test.dart, gestures/pointer_signal_event_test.dart |
+| PointerPanZoomUpdateEvent | The active pan/zoom on this pointer has updated | ✅ | gestures/pointer_pan_zoom_update_event_test.dart |
+| PointerRemovedEvent | The device is no longer tracking the pointer | ✅ | gestures/pointer_removed_event_test.dart |
+| PointerScaleEvent | The pointer issued a scale event | ✅ | gestures/pointer_scale_event_test.dart, gestures/pointer_signal_event_test.dart |
+| PointerScrollInertiaCancelEvent | The pointer issued a scroll-inertia cancel event | ✅ | gestures/pointer_scroll_inertia_cancel_event_test.dart, gestures/pointer_signal_event_test.dart |
 | PointerSignalEvent | Pointer signal | ✅ | rendering/render_pointer_listener_test.dart, rendering/render_proxy_box_with_hit_test_behavior_test.dart |
 | PointerSignalResolver | Signal resolution | ✅ | gestures/pointer_signal_resolver_test.dart |
 | PointerUpEvent | Pointer up | ✅ | gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, gestures/pointer_cancel_event_test.dart, +5 |
 | PolynomialFit | Polynomial fitting | ✅ | gestures/least_squares_solver_test.dart, gestures/polynomial_fit_test.dart |
-| PrimaryPointerGestureRecognizer | (not classified) | ⬜ | |
+| PrimaryPointerGestureRecognizer | A base class for gesture recognizers that track a single primary pointer | ⬜ | |
 | SamplingClock | Sampling clock | ⬜ | |
-| TapGestureRecognizer | (not classified) | ✅ | gestures/base_tap_gesture_recognizer_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +11 |
-| TapMoveDetails | (not classified) | ✅ | gestures/tap_move_details_test.dart |
-| VelocityEstimate | (not classified) | ✅ | gestures/velocity_drag_test.dart |
-| VelocityTracker | (not classified) | ✅ | gestures/i_o_s_scroll_view_fling_velocity_tracker_test.dart, gestures/velocity_drag_test.dart |
+| TapMoveDetails | Details object for callbacks that use GestureTapMoveCallback | ✅ | gestures/tap_move_details_test.dart |
 
-## intl (2)
+## material_ui (223)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| DateFormat | (not classified) | ⬜ | |
-| NumberFormat | (not classified) | ⬜ | |
-
-## material_ui (298)
-
-| Name | Description | Status | Scripts |
-| --- | --- | --- | --- |
-| Adaptation | (not classified) | ⬜ | |
-| AnimatedIconData | (not classified) | ✅ | material/animated_icon_data_test.dart, material/animatedicon_test.dart |
+| Adaptation | Defines a customized theme for components with an adaptive factory constructor | ⬜ | |
+| AnimatedIconData | Vector graphics data for icons used by AnimatedIcon | ✅ | material/animated_icon_data_test.dart, material/animatedicon_test.dart |
 | AnimatedTheme | Theme | ✅ | animation/animatable_test.dart, material/animated_theme_test.dart, widgets/animated_widgets_adv_test.dart, +1 |
-| Autocomplete | (not classified) | ✅ | material/autocomplete_chips_test.dart, widgets/autocomplete_first_option_intent_test.dart, widgets/options_view_open_direction_test.dart |
-| BackButton | (not classified) | ✅ | material/back_button_test.dart, material/button_types_test.dart, material/close_button_test.dart, +4 |
-| BackButtonIcon | (not classified) | ✅ | material/drawer_button_test.dart, widgets/backbutton_test.dart |
-| BottomNavigationBarLandscapeLayout | (not classified) | ✅ | material/bottomnavigationbar_test.dart, material/navigation_themes_test.dart |
-| BottomNavigationBarTheme | (not classified) | ✅ | material/bottom_navigation_bar_theme_test.dart |
-| BottomNavigationBarThemeData | (not classified) | ✅ | material/bottom_navigation_bar_theme_test.dart, material/bottom_navigation_bar_type_test.dart, material/bottomnavigationbar_test.dart, +1 |
-| BottomNavigationBarType | (not classified) | ✅ | material/badge_test.dart, material/bottom_navigation_bar_theme_data_test.dart, material/bottom_navigation_bar_theme_test.dart, +5 |
-| ButtonBarLayoutBehavior | (not classified) | ✅ | material/button_bar_layout_behavior_test.dart |
-| ButtonBarTheme | (not classified) | ✅ | material/button_bar_theme_test.dart |
-| ButtonShapeVariant | (not classified) | ⬜ | |
-| ButtonSizeVariant | (not classified) | ⬜ | |
-| ButtonTextTheme | (not classified) | ✅ | material/button_text_theme_test.dart, retest/material/button_text_theme_test.dart |
-| CalendarDatePickerDayDetails | (not classified) | ⬜ | |
-| CalendarDatePickerWeekdayDetails | (not classified) | ⬜ | |
-| CarouselController | (not classified) | ✅ | material/carousel_controller_test.dart |
-| CarouselScrollPhysics | (not classified) | ⬜ | |
-| CarouselView | (not classified) | ✅ | material/carousel_controller_test.dart |
-| CarouselViewTheme | (not classified) | ⬜ | |
-| CarouselViewThemeData | (not classified) | ⬜ | |
-| CheckedPopupMenuItem | (not classified) | ✅ | material/buttonstyle_popup_test.dart, material/popup_menu_entry_test.dart, material/popup_menu_position_test.dart |
-| CloseButton | (not classified) | ✅ | material/button_types_test.dart, material/close_button_test.dart, material/drawer_button_test.dart, +2 |
-| CloseButtonIcon | (not classified) | ✅ | material/drawer_button_test.dart |
-| CollapseMode | (not classified) | ✅ | material/collapse_mode_test.dart, material/sliverappbar_test.dart, retest/widgets/render_nested_scroll_view_viewport_test.dart |
-| ContrastLevel | (not classified) | ⬜ | |
-| CornerRounding | (not classified) | ⬜ | |
-| CupertinoBasedMaterialThemeData | (not classified) | ⬜ | |
-| DatePickerEntryMode | (not classified) | ✅ | material/calendar_delegate_range_dialog_test.dart, material/date_picker_entry_mode_test.dart, material/datepicker_widgets_test.dart, +1 |
-| DatePickerMode | (not classified) | ✅ | material/date_picker_mode_test.dart, material/datepicker_widgets_test.dart, material/datetime_utils_test.dart, +1 |
-| DayPeriod | (not classified) | ✅ | material/day_period_test.dart, material/restorable_time_of_day_test.dart, material/time_picker_entry_mode_test.dart, +3 |
-| DialogRoute | (not classified) | ⬜ | |
-| DrawerAlignment | (not classified) | ✅ | material/drawer_controller_state_test.dart |
-| DrawerButton | (not classified) | ✅ | material/drawer_button_test.dart, material/end_drawer_button_test.dart |
-| DrawerButtonIcon | (not classified) | ✅ | material/drawer_button_test.dart, material/end_drawer_button_icon_test.dart |
-| DrawerController | (not classified) | ✅ | material/drawer_controller_state_test.dart |
-| DrawerControllerState | (not classified) | ✅ | material/drawer_controller_state_test.dart |
-| DropRangeSliderValueIndicatorShape | (not classified) | ✅ | material/drop_range_slider_value_indicator_shape_test.dart |
-| DropSliderValueIndicatorShape | (not classified) | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, material/rounded_rect_slider_value_indicator_shape_test.dart, +1 |
-| DropdownButtonHideUnderline | (not classified) | ✅ | material/dropdown_button_hide_underline_test.dart, material/dropdown_test.dart, material/dropdownform_test.dart, +8 |
-| DropdownMenuCloseBehavior | (not classified) | ✅ | material/dropdown_menu_close_behavior_test.dart, retest/material/dropdown_menu_close_behavior_test.dart |
-| DropdownMenuEntry | (not classified) | ✅ | material/dropdown_menu_close_behavior_test.dart, material/dropdown_menu_entry_test.dart, material/dropdown_menu_form_field_test.dart, +4 |
-| DropdownMenuFormField | (not classified) | ✅ | material/dropdownform_test.dart |
-| DropdownMenuItem | (not classified) | ✅ | dart_ui/image_sampler_slot_test.dart, dart_ui/immutable_buffer_test.dart, dart_ui/isolate_name_server_test.dart, +54 |
-| Durations | (not classified) | ✅ | material/durations_test.dart |
-| DynamicSchemeVariant | (not classified) | ✅ | material/dynamic_scheme_variant_test.dart |
-| Easing | (not classified) | ✅ | material/easing_test.dart |
-| ElevationOverlay | (not classified) | ✅ | material/elevation_overlay_test.dart |
-| EndDrawerButton | (not classified) | ✅ | material/drawer_button_test.dart, material/end_drawer_button_test.dart |
-| EndDrawerButtonIcon | (not classified) | ✅ | material/drawer_button_test.dart, material/end_drawer_button_icon_test.dart |
-| ExpandIcon | (not classified) | ⬜ | |
-| ExpansionPanelRadio | (not classified) | ✅ | material/expansion_test.dart, material/expansionpanel_test.dart, material/expansiontile_test.dart |
-| FabCenterOffsetX | (not classified) | ⬜ | |
-| FabContainedOffsetY | (not classified) | ⬜ | |
-| FabDockedOffsetY | (not classified) | ⬜ | |
-| FabEndOffsetX | (not classified) | ⬜ | |
-| FabFloatOffsetY | (not classified) | ⬜ | |
-| FabMiniOffsetAdjustment | (not classified) | ⬜ | |
-| FabStartOffsetX | (not classified) | ⬜ | |
-| FabTopOffsetY | (not classified) | ⬜ | |
-| FadeForwardsPageTransitionsBuilder | (not classified) | ✅ | material/fade_forwards_page_transitions_builder_test.dart |
-| FlexibleSpaceBarSettings | (not classified) | ⬜ | |
-| FloatingLabelAlignment | (not classified) | ✅ | material/floating_label_alignment_test.dart, material/input_borders_test.dart, material/input_themes_test.dart, +1 |
-| FloatingLabelBehavior | (not classified) | ✅ | material/dropdownform_test.dart, material/floating_label_alignment_test.dart, material/floating_label_behavior_test.dart, +9 |
-| GappedRangeSliderTrackShape | (not classified) | ✅ | material/gapped_range_slider_track_shape_test.dart, retest/material/gapped_range_slider_track_shape_test.dart |
-| GappedSliderTrackShape | (not classified) | ✅ | material/gapped_slider_track_shape_test.dart |
-| GlobalMaterialLocalizations | (not classified) | ⬜ | |
-| GregorianCalendarDelegate | (not classified) | ✅ | material/calendar_delegate_range_dialog_test.dart |
-| GridTile | (not classified) | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
-| GridTileBar | (not classified) | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
-| HandleRangeSliderThumbShape | (not classified) | ⬜ | |
-| HandleThumbShape | (not classified) | ✅ | material/gapped_slider_track_shape_test.dart |
-| HourFormat | (not classified) | ✅ | material/hour_format_test.dart, retest/material/hour_format_test.dart |
-| IconAlignment | (not classified) | ✅ | material/buttons_test.dart, material/icon_alignment_test.dart, material/text_button_test.dart |
-| IconButtonWidthVariant | (not classified) | ⬜ | |
-| Icons | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1821 |
-| InkDecoration | (not classified) | ⬜ | |
-| InkSparkle | (not classified) | ✅ | material/ink_sparkle_test.dart |
-| InputDatePickerFormField | (not classified) | ✅ | material/datepicker_widgets_test.dart, material/datetime_utils_test.dart, material/input_date_picker_form_field_test.dart |
-| InputDecorationThemeData | (not classified) | ✅ | material/input_decoration_theme_test.dart |
-| InputDecorator | (not classified) | ✅ | material/input_decorator_test.dart, painting/border_style_test.dart, widgets/form_test.dart |
-| InteractiveInkFeatureFactory | (not classified) | ✅ | material/card_ink_splash_test.dart, material/ink_sparkle_test.dart, material/interactive_ink_feature_factory_test.dart, +1 |
-| ListTileControlAffinity | (not classified) | ✅ | material/checkbox_list_tile_test.dart, material/divider_listtile_test.dart, material/expansion_test.dart, +9 |
-| ListTileStyle | (not classified) | ✅ | material/list_tile_style_test.dart, material/listtile_test.dart |
-| ListTileTitleAlignment | (not classified) | ✅ | material/list_tile_title_alignment_test.dart, material/listtile_test.dart |
-| LoadingIndicator | (not classified) | ⬜ | |
-| LoadingIndicatorTheme | (not classified) | ⬜ | |
-| LoadingIndicatorThemeData | (not classified) | ⬜ | |
-| Magnifier | (not classified) | ✅ | material/magnifier_test.dart |
-| MaterialBannerClosedReason | (not classified) | ✅ | material/fablocation_messenger_test.dart, material/material_banner_closed_reason_test.dart, material/scaffold_messenger_test.dart, +1 |
-| MaterialLocalizationAf | (not classified) | ⬜ | |
-| MaterialLocalizationAm | (not classified) | ⬜ | |
-| MaterialLocalizationAr | (not classified) | ⬜ | |
-| MaterialLocalizationAs | (not classified) | ⬜ | |
-| MaterialLocalizationAz | (not classified) | ⬜ | |
-| MaterialLocalizationBe | (not classified) | ⬜ | |
-| MaterialLocalizationBg | (not classified) | ⬜ | |
-| MaterialLocalizationBn | (not classified) | ⬜ | |
-| MaterialLocalizationBo | (not classified) | ⬜ | |
-| MaterialLocalizationBs | (not classified) | ⬜ | |
-| MaterialLocalizationCa | (not classified) | ⬜ | |
-| MaterialLocalizationCs | (not classified) | ⬜ | |
-| MaterialLocalizationCy | (not classified) | ⬜ | |
-| MaterialLocalizationDa | (not classified) | ⬜ | |
-| MaterialLocalizationDe | (not classified) | ⬜ | |
-| MaterialLocalizationDeCh | (not classified) | ⬜ | |
-| MaterialLocalizationEl | (not classified) | ⬜ | |
-| MaterialLocalizationEn | (not classified) | ⬜ | |
-| MaterialLocalizationEnAu | (not classified) | ⬜ | |
-| MaterialLocalizationEnCa | (not classified) | ⬜ | |
-| MaterialLocalizationEnGb | (not classified) | ⬜ | |
-| MaterialLocalizationEnIe | (not classified) | ⬜ | |
-| MaterialLocalizationEnIn | (not classified) | ⬜ | |
-| MaterialLocalizationEnNz | (not classified) | ⬜ | |
-| MaterialLocalizationEnSg | (not classified) | ⬜ | |
-| MaterialLocalizationEnZa | (not classified) | ⬜ | |
-| MaterialLocalizationEs | (not classified) | ⬜ | |
-| MaterialLocalizationEs419 | (not classified) | ⬜ | |
-| MaterialLocalizationEsAr | (not classified) | ⬜ | |
-| MaterialLocalizationEsBo | (not classified) | ⬜ | |
-| MaterialLocalizationEsCl | (not classified) | ⬜ | |
-| MaterialLocalizationEsCo | (not classified) | ⬜ | |
-| MaterialLocalizationEsCr | (not classified) | ⬜ | |
-| MaterialLocalizationEsDo | (not classified) | ⬜ | |
-| MaterialLocalizationEsEc | (not classified) | ⬜ | |
-| MaterialLocalizationEsGt | (not classified) | ⬜ | |
-| MaterialLocalizationEsHn | (not classified) | ⬜ | |
-| MaterialLocalizationEsMx | (not classified) | ⬜ | |
-| MaterialLocalizationEsNi | (not classified) | ⬜ | |
-| MaterialLocalizationEsPa | (not classified) | ⬜ | |
-| MaterialLocalizationEsPe | (not classified) | ⬜ | |
-| MaterialLocalizationEsPr | (not classified) | ⬜ | |
-| MaterialLocalizationEsPy | (not classified) | ⬜ | |
-| MaterialLocalizationEsSv | (not classified) | ⬜ | |
-| MaterialLocalizationEsUs | (not classified) | ⬜ | |
-| MaterialLocalizationEsUy | (not classified) | ⬜ | |
-| MaterialLocalizationEsVe | (not classified) | ⬜ | |
-| MaterialLocalizationEt | (not classified) | ⬜ | |
-| MaterialLocalizationEu | (not classified) | ⬜ | |
-| MaterialLocalizationFa | (not classified) | ⬜ | |
-| MaterialLocalizationFi | (not classified) | ⬜ | |
-| MaterialLocalizationFil | (not classified) | ⬜ | |
-| MaterialLocalizationFr | (not classified) | ⬜ | |
-| MaterialLocalizationFrCa | (not classified) | ⬜ | |
-| MaterialLocalizationGa | (not classified) | ⬜ | |
-| MaterialLocalizationGl | (not classified) | ⬜ | |
-| MaterialLocalizationGsw | (not classified) | ⬜ | |
-| MaterialLocalizationGu | (not classified) | ⬜ | |
-| MaterialLocalizationHe | (not classified) | ⬜ | |
-| MaterialLocalizationHi | (not classified) | ⬜ | |
-| MaterialLocalizationHr | (not classified) | ⬜ | |
-| MaterialLocalizationHu | (not classified) | ⬜ | |
-| MaterialLocalizationHy | (not classified) | ⬜ | |
-| MaterialLocalizationId | (not classified) | ⬜ | |
-| MaterialLocalizationIs | (not classified) | ⬜ | |
-| MaterialLocalizationIt | (not classified) | ⬜ | |
-| MaterialLocalizationJa | (not classified) | ⬜ | |
-| MaterialLocalizationKa | (not classified) | ⬜ | |
-| MaterialLocalizationKk | (not classified) | ⬜ | |
-| MaterialLocalizationKm | (not classified) | ⬜ | |
-| MaterialLocalizationKn | (not classified) | ⬜ | |
-| MaterialLocalizationKo | (not classified) | ⬜ | |
-| MaterialLocalizationKy | (not classified) | ⬜ | |
-| MaterialLocalizationLo | (not classified) | ⬜ | |
-| MaterialLocalizationLt | (not classified) | ⬜ | |
-| MaterialLocalizationLv | (not classified) | ⬜ | |
-| MaterialLocalizationMk | (not classified) | ⬜ | |
-| MaterialLocalizationMl | (not classified) | ⬜ | |
-| MaterialLocalizationMn | (not classified) | ⬜ | |
-| MaterialLocalizationMr | (not classified) | ⬜ | |
-| MaterialLocalizationMs | (not classified) | ⬜ | |
-| MaterialLocalizationMy | (not classified) | ⬜ | |
-| MaterialLocalizationNb | (not classified) | ⬜ | |
-| MaterialLocalizationNe | (not classified) | ⬜ | |
-| MaterialLocalizationNl | (not classified) | ⬜ | |
-| MaterialLocalizationNo | (not classified) | ⬜ | |
-| MaterialLocalizationOr | (not classified) | ⬜ | |
-| MaterialLocalizationPa | (not classified) | ⬜ | |
-| MaterialLocalizationPl | (not classified) | ⬜ | |
-| MaterialLocalizationPs | (not classified) | ⬜ | |
-| MaterialLocalizationPt | (not classified) | ⬜ | |
-| MaterialLocalizationPtPt | (not classified) | ⬜ | |
-| MaterialLocalizationRo | (not classified) | ⬜ | |
-| MaterialLocalizationRu | (not classified) | ⬜ | |
-| MaterialLocalizationSi | (not classified) | ⬜ | |
-| MaterialLocalizationSk | (not classified) | ⬜ | |
-| MaterialLocalizationSl | (not classified) | ⬜ | |
-| MaterialLocalizationSq | (not classified) | ⬜ | |
-| MaterialLocalizationSr | (not classified) | ⬜ | |
-| MaterialLocalizationSrCyrl | (not classified) | ⬜ | |
-| MaterialLocalizationSrLatn | (not classified) | ⬜ | |
-| MaterialLocalizationSv | (not classified) | ⬜ | |
-| MaterialLocalizationSw | (not classified) | ⬜ | |
-| MaterialLocalizationTa | (not classified) | ⬜ | |
-| MaterialLocalizationTe | (not classified) | ⬜ | |
-| MaterialLocalizationTh | (not classified) | ⬜ | |
-| MaterialLocalizationTl | (not classified) | ⬜ | |
-| MaterialLocalizationTr | (not classified) | ⬜ | |
-| MaterialLocalizationUg | (not classified) | ⬜ | |
-| MaterialLocalizationUk | (not classified) | ⬜ | |
-| MaterialLocalizationUr | (not classified) | ⬜ | |
-| MaterialLocalizationUz | (not classified) | ⬜ | |
-| MaterialLocalizationVi | (not classified) | ⬜ | |
-| MaterialLocalizationZh | (not classified) | ⬜ | |
-| MaterialLocalizationZhHans | (not classified) | ⬜ | |
-| MaterialLocalizationZhHant | (not classified) | ⬜ | |
-| MaterialLocalizationZhHantHk | (not classified) | ⬜ | |
-| MaterialLocalizationZhHantTw | (not classified) | ⬜ | |
-| MaterialLocalizationZu | (not classified) | ⬜ | |
-| MaterialPointArcTween | (not classified) | ✅ | material/material_point_arc_tween_test.dart, material/material_rect_arc_tween_test.dart, material/material_rect_center_arc_tween_test.dart |
-| MaterialRectArcTween | (not classified) | ✅ | material/material_rect_arc_tween_test.dart, material/material_rect_center_arc_tween_test.dart |
-| MaterialRectCenterArcTween | (not classified) | ✅ | material/material_rect_center_arc_tween_test.dart |
-| MaterialScrollBehavior | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/materialapp_test.dart, widgets/android_overscroll_indicator_test.dart, +1 |
-| MaterialShapeBorder | (not classified) | ⬜ | |
-| MaterialShapes | (not classified) | ⬜ | |
-| MaterialStateMixin | (not classified) | ⬜ | |
-| MaterialTapTargetSize | (not classified) | ✅ | dart_ui/vertex_mode_test.dart, material/button_styles_misc_test.dart, material/chip_attributes_test.dart, +10 |
-| MenuAcceleratorCallbackBinding | (not classified) | ✅ | material/menu_accelerator_callback_binding_test.dart |
-| MenuAcceleratorLabel | (not classified) | ✅ | material/menu_accelerator_callback_binding_test.dart, material/menu_accelerator_label_test.dart, material/menubar_test.dart |
-| MenuButtonTheme | (not classified) | ✅ | material/menu_button_theme_data_test.dart, material/menu_button_theme_test.dart |
-| MenuButtonThemeData | (not classified) | ✅ | material/buttonstyle_popup_test.dart, material/menu_button_theme_data_test.dart, material/menu_button_theme_test.dart, +2 |
-| MergeableMaterialItem | (not classified) | ✅ | material/mergeable_test.dart |
-| ModalBottomSheetRoute | (not classified) | ⬜ | |
-| NavigationDestinationLabelBehavior | (not classified) | ✅ | material/nav_badge_advanced_test.dart, material/nav_destinations_test.dart, material/navigation_destination_label_behavior_test.dart, +4 |
-| NavigationDrawerTheme | (not classified) | ✅ | material/navigation_drawer_theme_test.dart |
-| NavigationIndicator | (not classified) | ⬜ | |
-| NavigationRailLabelType | (not classified) | ✅ | material/component_themes_test.dart, material/nav_badge_advanced_test.dart, material/nav_destinations_test.dart, +9 |
-| NoSplash | (not classified) | ✅ | material/card_ink_splash_test.dart, material/interactive_ink_feature_factory_test.dart, material/navigation_themes_test.dart, +2 |
-| PaddleRangeSliderValueIndicatorShape | (not classified) | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, material/paddle_range_slider_value_indicator_shape_test.dart, +5 |
-| PaddleSliderValueIndicatorShape | (not classified) | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/paddle_slider_value_indicator_shape_test.dart, material/rectangular_slider_track_shape_test.dart, +3 |
-| PaginatedDataTableState | (not classified) | ✅ | material/paginated_data_table_state_test.dart |
-| PersistentBottomSheetController | (not classified) | ⬜ | |
-| PlatformAdaptiveIcons | (not classified) | ⬜ | |
-| PopupMenuButtonState | (not classified) | ✅ | material/popup_menu_button_state_test.dart |
-| PopupMenuDivider | (not classified) | ✅ | material/buttonstyle_popup_test.dart, material/popup_menu_button_state_test.dart, material/popup_menu_divider_test.dart, +4 |
-| PopupMenuEntry | (not classified) | ✅ | material/buttonstyle_popup_test.dart, material/menu_themes_test.dart, material/popup_menu_button_state_test.dart, +4 |
-| PopupMenuItem | (not classified) | ✅ | material/buttonstyle_popup_test.dart, material/menu_themes_test.dart, material/popup_menu_button_state_test.dart, +8 |
-| PopupMenuItemState | (not classified) | ⬜ | |
-| PopupMenuPosition | (not classified) | ✅ | material/menu_themes_test.dart, material/picker_themes_test.dart, material/popup_menu_position_test.dart, +1 |
-| PredictiveBackFullscreenPageTransitionsBuilder | (not classified) | ✅ | material/predictive_back_fullscreen_page_transitions_builder_test.dart |
-| ProgressIndicator | (not classified) | ⬜ | |
-| RawChip | (not classified) | ✅ | material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, material/chip_variants_test.dart, +3 |
-| RectangularRangeSliderTrackShape | (not classified) | ✅ | material/range_slider_track_shape_test.dart, material/rectangular_range_slider_track_shape_test.dart, material/rounded_rect_range_slider_track_shape_test.dart |
-| RectangularRangeSliderValueIndicatorShape | (not classified) | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/range_slider_value_indicator_shape_test.dart, material/rectangular_range_slider_track_shape_test.dart, +3 |
-| RectangularSliderValueIndicatorShape | (not classified) | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/rectangular_slider_value_indicator_shape_test.dart, material/rounded_rect_slider_value_indicator_shape_test.dart, +2 |
-| RefreshIndicatorState | (not classified) | ⬜ | |
-| RefreshIndicatorStatus | (not classified) | ⬜ | |
-| RefreshIndicatorTriggerMode | (not classified) | ✅ | material/refresh_indicator_trigger_mode_test.dart, material/refreshindicator_test.dart |
-| RefreshProgressIndicator | (not classified) | ✅ | material/progress_indicator_test.dart, material/progress_sheet_test.dart, material/progress_test.dart, +1 |
-| RestorableTimeOfDay | (not classified) | ⬜ | |
-| RoundRangeSliderThumbShape | (not classified) | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, +14 |
-| RoundRangeSliderTickMarkShape | (not classified) | ✅ | material/range_slider_tick_mark_shape_test.dart, material/round_range_slider_tick_mark_shape_test.dart, material/slider_shape_bases_test.dart |
-| RoundedPolygon | (not classified) | ⬜ | |
-| RoundedRectRangeSliderTrackShape | (not classified) | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/gapped_range_slider_track_shape_test.dart, +9 |
-| RoundedRectRangeSliderValueIndicatorShape | (not classified) | ✅ | material/range_slider_value_indicator_shape_test.dart, material/rounded_rect_range_slider_value_indicator_shape_test.dart |
-| RoundedRectSliderValueIndicatorShape | (not classified) | ✅ | material/rounded_rect_slider_value_indicator_shape_test.dart |
-| ScaffoldGeometry | (not classified) | ⬜ | |
-| ScaffoldPrelayoutGeometry | (not classified) | ✅ | material/bottom_app_bar_test.dart |
-| ScriptCategory | (not classified) | ✅ | material/script_category_test.dart |
-| ScrollbarThemeData | (not classified) | ✅ | material/rawscrollbar_test.dart, material/scrollbar_test.dart, material/scrollbar_theme_data_test.dart, +1 |
-| SearchController | (not classified) | ✅ | material/search_anchor_test.dart, material/search_controller_test.dart, material/search_filled_test.dart, +1 |
-| SearchDelegate | (not classified) | ✅ | material/search_delegate_test.dart |
-| SegmentedButtonState | (not classified) | ⬜ | |
-| SelectionArea | (not classified) | ✅ | material/material_text_selection_controls_test.dart, material/material_text_selection_handle_controls_test.dart, material/selection_area_state_test.dart, +27 |
-| SelectionAreaState | (not classified) | ⬜ | |
-| ShapeBorderTween | (not classified) | ✅ | material/shape_border_tween_test.dart |
-| ShapedInputBorder | (not classified) | ✅ | material/shaped_input_border_test.dart |
-| ShowValueIndicator | (not classified) | ✅ | material/base_range_slider_track_shape_test.dart, material/component_themes_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +15 |
-| SimpleDialogOption | (not classified) | ✅ | material/dialog_advanced_test.dart, material/dialog_bottom_sheet_test.dart, material/dialog_test.dart, +3 |
-| SliderInteraction | (not classified) | ✅ | material/slider_interaction_test.dart |
-| SnackBarThemeData | (not classified) | ✅ | material/component_themes_navigation_test.dart, material/component_themes_test.dart, material/fablocation_messenger_test.dart, +4 |
-| SpellCheckSuggestionsToolbarLayoutDelegate | (not classified) | ✅ | material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart |
-| Springs | (not classified) | ⬜ | |
-| StandardFabLocation | (not classified) | ⬜ | |
-| StepStyle | (not classified) | ✅ | material/step_style_test.dart |
-| StretchMode | (not classified) | ✅ | material/collapse_mode_test.dart, material/sliverappbar_test.dart, material/stretch_mode_test.dart, +2 |
-| StyleVariant | (not classified) | ⬜ | |
-| TabAlignment | (not classified) | ✅ | material/list_tile_style_test.dart, material/tab_alignment_test.dart, material/tab_bar_theme_data_test.dart, +24 |
-| TabBarScrollController | (not classified) | ✅ | material/tab_bar_scroll_controller_test.dart |
-| TabIndicatorAnimation | (not classified) | ✅ | material/tab_indicator_animation_test.dart |
-| TabPageSelector | (not classified) | ⬜ | |
-| TabPageSelectorIndicator | (not classified) | ✅ | material/tab_page_selector_indicator_test.dart |
-| TableRowInkWell | (not classified) | ✅ | material/table_row_ink_well_test.dart |
-| TappableChipAttributes | (not classified) | ⬜ | |
-| TextMagnifier | (not classified) | ✅ | material/selection_area_state_test.dart, widgets/text_editing_adv_test.dart |
-| ThemeDataTween | (not classified) | ✅ | material/theme_data_tween_test.dart, retest/material/theme_extension_test.dart |
-| ThemeExtension | (not classified) | ✅ | material/themadata_test.dart, material/theme_extension_test.dart, retest/material/theme_extension_test.dart |
-| ThemeMode | (not classified) | ✅ | material/materialapp_test.dart, material/theme_mode_test.dart |
-| Thumb | (not classified) | ⬜ | |
-| TimeOfDayFormat | (not classified) | ✅ | material/material_localizations_test.dart, material/time_of_day_format_test.dart, retest/material/hour_format_test.dart |
-| TimePickerEntryMode | (not classified) | ✅ | material/time_picker_entry_mode_test.dart, material/timepicker_widget_test.dart |
-| ToggleButtonsTheme | (not classified) | ✅ | material/toggle_buttons_theme_test.dart, retest/material/toggle_buttons_theme_test.dart |
-| ToggleButtonsThemeData | (not classified) | ✅ | material/toggle_buttons_theme_data_test.dart, material/toggle_buttons_theme_test.dart, retest/material/toggle_buttons_theme_data_test.dart, +1 |
-| TooltipState | (not classified) | ✅ | material/tooltip_state_test.dart, widgets/tooltip_window_test.dart |
-| UnderlineTabIndicator | (not classified) | ✅ | material/component_themes_test.dart, material/tabs_test.dart, material/underline_tab_indicator_test.dart, +2 |
-| VerticalDivider | (not classified) | ✅ | material/divider_listtile_test.dart, material/divider_test.dart, material/nav_destinations_test.dart, +13 |
-| WidgetStateInputBorder | (not classified) | ⬜ | |
+| BottomNavigationBarLandscapeLayout | Refines the layout of a BottomNavigationBar when the enclosing... | ✅ | material/bottomnavigationbar_test.dart, material/navigation_themes_test.dart |
+| ButtonBarLayoutBehavior | Used with ButtonTheme and ButtonThemeData to define how the button bar should size... | ✅ | material/button_bar_layout_behavior_test.dart |
+| ButtonBarTheme | Applies a button bar theme to descendant ButtonBar widgets | ✅ | material/button_bar_theme_test.dart |
+| ButtonShapeVariant | Defines shape variants for Material 3 Expressive button components | ⬜ | |
+| ButtonSizeVariant | Defines size variants for Material 3 Expressive button components | ⬜ | |
+| ButtonTextTheme | Used with ButtonTheme and ButtonThemeData to define a button's base colors, and the... | ✅ | material/button_text_theme_test.dart, retest/material/button_text_theme_test.dart |
+| CalendarDatePickerDayDetails | Details for building a day in a CalendarDatePickerDayBuilder | ⬜ | |
+| CalendarDatePickerWeekdayDetails | Details for building a weekday header in a CalendarDatePickerWeekdayBuilder | ⬜ | |
+| CarouselScrollPhysics | Scroll physics used by a CarouselView | ⬜ | |
+| CollapseMode | The collapsing effect while the space bar collapses from its full size | ✅ | material/collapse_mode_test.dart, material/sliverappbar_test.dart, retest/widgets/render_nested_scroll_view_viewport_test.dart |
+| ContrastLevel | Named contrast levels for Material 3 color schemes | ⬜ | |
+| CornerRounding | Defines the amount and quality of rounding around a given vertex of a shape | ⬜ | |
+| CupertinoBasedMaterialThemeData | A class for creating a Material theme with a color scheme based off of the colors from... | ⬜ | |
+| DayPeriod | Whether the TimeOfDay is before or after noon | ✅ | material/day_period_test.dart, material/restorable_time_of_day_test.dart, material/time_picker_entry_mode_test.dart, +3 |
+| DrawerAlignment | The possible alignments of a Drawer | ✅ | material/drawer_controller_state_test.dart |
+| DrawerButtonIcon | A "drawer" icon that's appropriate for the current TargetPlatform | ✅ | material/drawer_button_test.dart, material/end_drawer_button_icon_test.dart |
+| DrawerController | Provides interactive behavior for Drawer widgets | ✅ | material/drawer_controller_state_test.dart |
+| DrawerControllerState | State for a DrawerController | ✅ | material/drawer_controller_state_test.dart |
+| DropRangeSliderValueIndicatorShape | The shape of a Material 3 RangeSlider's value indicators | ✅ | material/drop_range_slider_value_indicator_shape_test.dart |
+| DropSliderValueIndicatorShape | The default shape of a Material 3 Slider's value indicator | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, material/rounded_rect_slider_value_indicator_shape_test.dart, +1 |
+| DropdownMenuCloseBehavior | Defines the behavior for closing the dropdown menu when an item is selected | ✅ | material/dropdown_menu_close_behavior_test.dart, retest/material/dropdown_menu_close_behavior_test.dart |
+| DynamicSchemeVariant | The algorithm used to construct a ColorScheme in ColorScheme.fromSeed | ✅ | material/dynamic_scheme_variant_test.dart |
+| ElevationOverlay | A utility class for dealing with the overlay color needed to indicate elevation of... | ✅ | material/elevation_overlay_test.dart |
+| EndDrawerButtonIcon | A "end drawer" icon that's appropriate for the current TargetPlatform | ✅ | material/drawer_button_test.dart, material/end_drawer_button_icon_test.dart |
+| FabCenterOffsetX | Mixin for a "center" floating action button location, such as... | ⬜ | |
+| FabContainedOffsetY | Mixin for a "contained" floating action button location, such as... | ⬜ | |
+| FabDockedOffsetY | Mixin for a "docked" floating action button location, such as... | ⬜ | |
+| FabEndOffsetX | Mixin for an "end" floating action button location, such as... | ⬜ | |
+| FabFloatOffsetY | Mixin for a "float" floating action button location, such as... | ⬜ | |
+| FabMiniOffsetAdjustment | Mixin for a "mini" floating action button location, such as... | ⬜ | |
+| FabStartOffsetX | Mixin for a "start" floating action button location, such as... | ⬜ | |
+| FabTopOffsetY | Mixin for a "top" floating action button location, such as... | ⬜ | |
+| FadeForwardsPageTransitionsBuilder | Page transition that fades the new page in while sliding it forwards | ✅ | material/fade_forwards_page_transitions_builder_test.dart |
+| FlexibleSpaceBarSettings | Provides sizing and opacity information to a FlexibleSpaceBar | ⬜ | |
+| GappedRangeSliderTrackShape | The GappedRangeSliderTrackShape consists of active and inactive tracks | ✅ | material/gapped_range_slider_track_shape_test.dart, retest/material/gapped_range_slider_track_shape_test.dart |
+| GappedSliderTrackShape | The gapped shape of a Slider's track | ✅ | material/gapped_slider_track_shape_test.dart |
+| GregorianCalendarDelegate | A CalendarDelegate implementation for the Gregorian calendar system | ✅ | material/calendar_delegate_range_dialog_test.dart |
+| HandleRangeSliderThumbShape | The bar shape of RangeSlider's thumbs | ⬜ | |
+| HandleThumbShape | The bar shape of a Slider's thumb | ✅ | material/gapped_slider_track_shape_test.dart |
+| HourFormat | Describes how hours are formatted | ✅ | material/hour_format_test.dart, retest/material/hour_format_test.dart |
+| IconAlignment | Where the icon of a button is placed relative to its label | ✅ | material/buttons_test.dart, material/icon_alignment_test.dart, material/text_button_test.dart |
+| IconButtonWidthVariant | Defines the width variants for Material 3 Expressive IconButton | ⬜ | |
+| InkDecoration | A decoration on a part of a Material | ⬜ | |
+| InkSparkle | For typical use, pass the InkSparkle.splashFactory to the splashFactory parameter of a... | ✅ | material/ink_sparkle_test.dart |
+| InteractiveInkFeatureFactory | An encapsulation of an InteractiveInkFeature constructor used by InkWell, InkResponse,... | ✅ | material/card_ink_splash_test.dart, material/ink_sparkle_test.dart, material/interactive_ink_feature_factory_test.dart, +1 |
+| Magnifier | A Material-styled magnifying glass | ✅ | material/magnifier_test.dart |
+| MaterialBannerClosedReason | Specify how a MaterialBanner was closed | ✅ | material/fablocation_messenger_test.dart, material/material_banner_closed_reason_test.dart, material/scaffold_messenger_test.dart, +1 |
+| MaterialLocalizationAf | The translations for Afrikaans (af) | ⬜ | |
+| MaterialLocalizationAm | The translations for Amharic (am) | ⬜ | |
+| MaterialLocalizationAr | The translations for Arabic (ar) | ⬜ | |
+| MaterialLocalizationAs | The translations for Assamese (as) | ⬜ | |
+| MaterialLocalizationAz | The translations for Azerbaijani (az) | ⬜ | |
+| MaterialLocalizationBe | The translations for Belarusian (be) | ⬜ | |
+| MaterialLocalizationBg | The translations for Bulgarian (bg) | ⬜ | |
+| MaterialLocalizationBn | The translations for Bengali Bangla (bn) | ⬜ | |
+| MaterialLocalizationBo | The translations for Tibetan (bo) | ⬜ | |
+| MaterialLocalizationBs | The translations for Bosnian (bs) | ⬜ | |
+| MaterialLocalizationCa | The translations for Catalan Valencian (ca) | ⬜ | |
+| MaterialLocalizationCs | The translations for Czech (cs) | ⬜ | |
+| MaterialLocalizationCy | The translations for Welsh (cy) | ⬜ | |
+| MaterialLocalizationDa | The translations for Danish (da) | ⬜ | |
+| MaterialLocalizationDe | The translations for German (de) | ⬜ | |
+| MaterialLocalizationDeCh | The translations for German, as used in Switzerland (de_CH) | ⬜ | |
+| MaterialLocalizationEl | The translations for Modern Greek (el) | ⬜ | |
+| MaterialLocalizationEn | The translations for English (en) | ⬜ | |
+| MaterialLocalizationEnAu | The translations for English, as used in Australia (en_AU) | ⬜ | |
+| MaterialLocalizationEnCa | The translations for English, as used in Canada (en_CA) | ⬜ | |
+| MaterialLocalizationEnGb | The translations for English, as used in the United Kingdom (en_GB) | ⬜ | |
+| MaterialLocalizationEnIe | The translations for English, as used in Ireland (en_IE) | ⬜ | |
+| MaterialLocalizationEnIn | The translations for English, as used in India (en_IN) | ⬜ | |
+| MaterialLocalizationEnNz | The translations for English, as used in New Zealand (en_NZ) | ⬜ | |
+| MaterialLocalizationEnSg | The translations for English, as used in Singapore (en_SG) | ⬜ | |
+| MaterialLocalizationEnZa | The translations for English, as used in South Africa (en_ZA) | ⬜ | |
+| MaterialLocalizationEs | The translations for Spanish Castilian (es) | ⬜ | |
+| MaterialLocalizationEs419 | The translations for Spanish Castilian, as used in Latin America and the Caribbean... | ⬜ | |
+| MaterialLocalizationEsAr | The translations for Spanish Castilian, as used in Argentina (es_AR) | ⬜ | |
+| MaterialLocalizationEsBo | The translations for Spanish Castilian, as used in Bolivia (es_BO) | ⬜ | |
+| MaterialLocalizationEsCl | The translations for Spanish Castilian, as used in Chile (es_CL) | ⬜ | |
+| MaterialLocalizationEsCo | The translations for Spanish Castilian, as used in Colombia (es_CO) | ⬜ | |
+| MaterialLocalizationEsCr | The translations for Spanish Castilian, as used in Costa Rica (es_CR) | ⬜ | |
+| MaterialLocalizationEsDo | The translations for Spanish Castilian, as used in the Dominican Republic (es_DO) | ⬜ | |
+| MaterialLocalizationEsEc | The translations for Spanish Castilian, as used in Ecuador (es_EC) | ⬜ | |
+| MaterialLocalizationEsGt | The translations for Spanish Castilian, as used in Guatemala (es_GT) | ⬜ | |
+| MaterialLocalizationEsHn | The translations for Spanish Castilian, as used in Honduras (es_HN) | ⬜ | |
+| MaterialLocalizationEsMx | The translations for Spanish Castilian, as used in Mexico (es_MX) | ⬜ | |
+| MaterialLocalizationEsNi | The translations for Spanish Castilian, as used in Nicaragua (es_NI) | ⬜ | |
+| MaterialLocalizationEsPa | The translations for Spanish Castilian, as used in Panama (es_PA) | ⬜ | |
+| MaterialLocalizationEsPe | The translations for Spanish Castilian, as used in Peru (es_PE) | ⬜ | |
+| MaterialLocalizationEsPr | The translations for Spanish Castilian, as used in Puerto Rico (es_PR) | ⬜ | |
+| MaterialLocalizationEsPy | The translations for Spanish Castilian, as used in Paraguay (es_PY) | ⬜ | |
+| MaterialLocalizationEsSv | The translations for Spanish Castilian, as used in El Salvador (es_SV) | ⬜ | |
+| MaterialLocalizationEsUs | The translations for Spanish Castilian, as used in the United States (es_US) | ⬜ | |
+| MaterialLocalizationEsUy | The translations for Spanish Castilian, as used in Uruguay (es_UY) | ⬜ | |
+| MaterialLocalizationEsVe | The translations for Spanish Castilian, as used in Venezuela (es_VE) | ⬜ | |
+| MaterialLocalizationEt | The translations for Estonian (et) | ⬜ | |
+| MaterialLocalizationEu | The translations for Basque (eu) | ⬜ | |
+| MaterialLocalizationFa | The translations for Persian (fa) | ⬜ | |
+| MaterialLocalizationFi | The translations for Finnish (fi) | ⬜ | |
+| MaterialLocalizationFil | The translations for Filipino Pilipino (fil) | ⬜ | |
+| MaterialLocalizationFr | The translations for French (fr) | ⬜ | |
+| MaterialLocalizationFrCa | The translations for French, as used in Canada (fr_CA) | ⬜ | |
+| MaterialLocalizationGa | The translations for Irish (ga) | ⬜ | |
+| MaterialLocalizationGl | The translations for Galician (gl) | ⬜ | |
+| MaterialLocalizationGsw | The translations for Swiss German Alemannic Alsatian (gsw) | ⬜ | |
+| MaterialLocalizationGu | The translations for Gujarati (gu) | ⬜ | |
+| MaterialLocalizationHe | The translations for Hebrew (he) | ⬜ | |
+| MaterialLocalizationHi | The translations for Hindi (hi) | ⬜ | |
+| MaterialLocalizationHr | The translations for Croatian (hr) | ⬜ | |
+| MaterialLocalizationHu | The translations for Hungarian (hu) | ⬜ | |
+| MaterialLocalizationHy | The translations for Armenian (hy) | ⬜ | |
+| MaterialLocalizationId | The translations for Indonesian (id) | ⬜ | |
+| MaterialLocalizationIs | The translations for Icelandic (is) | ⬜ | |
+| MaterialLocalizationIt | The translations for Italian (it) | ⬜ | |
+| MaterialLocalizationJa | The translations for Japanese (ja) | ⬜ | |
+| MaterialLocalizationKa | The translations for Georgian (ka) | ⬜ | |
+| MaterialLocalizationKk | The translations for Kazakh (kk) | ⬜ | |
+| MaterialLocalizationKm | The translations for Khmer Central Khmer (km) | ⬜ | |
+| MaterialLocalizationKn | The translations for Kannada (kn) | ⬜ | |
+| MaterialLocalizationKo | The translations for Korean (ko) | ⬜ | |
+| MaterialLocalizationKy | The translations for Kirghiz Kyrgyz (ky) | ⬜ | |
+| MaterialLocalizationLo | The translations for Lao (lo) | ⬜ | |
+| MaterialLocalizationLt | The translations for Lithuanian (lt) | ⬜ | |
+| MaterialLocalizationLv | The translations for Latvian (lv) | ⬜ | |
+| MaterialLocalizationMk | The translations for Macedonian (mk) | ⬜ | |
+| MaterialLocalizationMl | The translations for Malayalam (ml) | ⬜ | |
+| MaterialLocalizationMn | The translations for Mongolian (mn) | ⬜ | |
+| MaterialLocalizationMr | The translations for Marathi (mr) | ⬜ | |
+| MaterialLocalizationMs | The translations for Malay (ms) | ⬜ | |
+| MaterialLocalizationMy | The translations for Burmese (my) | ⬜ | |
+| MaterialLocalizationNb | The translations for Norwegian Bokmål (nb) | ⬜ | |
+| MaterialLocalizationNe | The translations for Nepali (ne) | ⬜ | |
+| MaterialLocalizationNl | The translations for Dutch Flemish (nl) | ⬜ | |
+| MaterialLocalizationNo | The translations for Norwegian (no) | ⬜ | |
+| MaterialLocalizationOr | The translations for Oriya (or) | ⬜ | |
+| MaterialLocalizationPa | The translations for Panjabi Punjabi (pa) | ⬜ | |
+| MaterialLocalizationPl | The translations for Polish (pl) | ⬜ | |
+| MaterialLocalizationPs | The translations for Pushto Pashto (ps) | ⬜ | |
+| MaterialLocalizationPt | The translations for Portuguese (pt) | ⬜ | |
+| MaterialLocalizationPtPt | The translations for Portuguese, as used in Portugal (pt_PT) | ⬜ | |
+| MaterialLocalizationRo | The translations for Romanian Moldavian Moldovan (ro) | ⬜ | |
+| MaterialLocalizationRu | The translations for Russian (ru) | ⬜ | |
+| MaterialLocalizationSi | The translations for Sinhala Sinhalese (si) | ⬜ | |
+| MaterialLocalizationSk | The translations for Slovak (sk) | ⬜ | |
+| MaterialLocalizationSl | The translations for Slovenian (sl) | ⬜ | |
+| MaterialLocalizationSq | The translations for Albanian (sq) | ⬜ | |
+| MaterialLocalizationSr | The translations for Serbian (sr) | ⬜ | |
+| MaterialLocalizationSrCyrl | The translations for Serbian, using the Cyrillic script (sr_Cyrl) | ⬜ | |
+| MaterialLocalizationSrLatn | The translations for Serbian, using the Latin script (sr_Latn) | ⬜ | |
+| MaterialLocalizationSv | The translations for Swedish (sv) | ⬜ | |
+| MaterialLocalizationSw | The translations for Swahili (sw) | ⬜ | |
+| MaterialLocalizationTa | The translations for Tamil (ta) | ⬜ | |
+| MaterialLocalizationTe | The translations for Telugu (te) | ⬜ | |
+| MaterialLocalizationTh | The translations for Thai (th) | ⬜ | |
+| MaterialLocalizationTl | The translations for Tagalog (tl) | ⬜ | |
+| MaterialLocalizationTr | The translations for Turkish (tr) | ⬜ | |
+| MaterialLocalizationUg | The translations for Uighur Uyghur (ug) | ⬜ | |
+| MaterialLocalizationUk | The translations for Ukrainian (uk) | ⬜ | |
+| MaterialLocalizationUr | The translations for Urdu (ur) | ⬜ | |
+| MaterialLocalizationUz | The translations for Uzbek (uz) | ⬜ | |
+| MaterialLocalizationVi | The translations for Vietnamese (vi) | ⬜ | |
+| MaterialLocalizationZh | The translations for Chinese (zh) | ⬜ | |
+| MaterialLocalizationZhHans | The translations for Chinese, using the Han script (zh_Hans) | ⬜ | |
+| MaterialLocalizationZhHant | The translations for Chinese, using the Han script (zh_Hant) | ⬜ | |
+| MaterialLocalizationZhHantHk | The translations for Chinese, as used in Hong Kong, using the Han script (zh_Hant_HK) | ⬜ | |
+| MaterialLocalizationZhHantTw | The translations for Chinese, as used in Taiwan, using the Han script (zh_Hant_TW) | ⬜ | |
+| MaterialLocalizationZu | The translations for Zulu (zu) | ⬜ | |
+| MaterialPointArcTween | A Tween that interpolates an Offset along a circular arc | ✅ | material/material_point_arc_tween_test.dart, material/material_rect_arc_tween_test.dart, material/material_rect_center_arc_tween_test.dart |
+| MaterialRectArcTween | A Tween that interpolates a Rect by having its opposite corners follow circular arcs | ✅ | material/material_rect_arc_tween_test.dart, material/material_rect_center_arc_tween_test.dart |
+| MaterialRectCenterArcTween | A Tween that interpolates a Rect by moving it along a circular arc from begin's... | ✅ | material/material_rect_center_arc_tween_test.dart |
+| MaterialShapeBorder | A border that fits a material-shaped border within the rectangle of the widget it is... | ⬜ | |
+| MaterialShapes | The predefined Material Design shapes | ⬜ | |
+| MaterialStateMixin | Mixin for a State that tracks its WidgetStates (deprecated name) | ⬜ | |
+| MenuAcceleratorCallbackBinding | An InheritedWidget that provides a descendant MenuAcceleratorLabel with the function... | ✅ | material/menu_accelerator_callback_binding_test.dart |
+| MenuAcceleratorLabel | A label for a menu item that shows its keyboard accelerator | ✅ | material/menu_accelerator_callback_binding_test.dart, material/menu_accelerator_label_test.dart, material/menubar_test.dart |
+| MergeableMaterialItem | The base type for MaterialSlice and MaterialGap | ✅ | material/mergeable_test.dart |
+| NavigationDrawerTheme | An inherited widget that defines visual properties for NavigationDrawers and... | ✅ | material/navigation_drawer_theme_test.dart |
+| NavigationIndicator | Selection Indicator for the Material 3 NavigationBar and NavigationRail components | ⬜ | |
+| PaddleRangeSliderValueIndicatorShape | A variant shape of a RangeSlider's value indicators | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, material/paddle_range_slider_value_indicator_shape_test.dart, +5 |
+| PaddleSliderValueIndicatorShape | A variant shape of a Slider's value indicator | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/paddle_slider_value_indicator_shape_test.dart, material/rectangular_slider_track_shape_test.dart, +3 |
+| PaginatedDataTableState | Holds the state of a PaginatedDataTable | ✅ | material/paginated_data_table_state_test.dart |
+| PlatformAdaptiveIcons | A set of platform-adaptive Material Design icons | ⬜ | |
+| PopupMenuButtonState | The State for a PopupMenuButton | ✅ | material/popup_menu_button_state_test.dart |
+| PopupMenuItemState | The State for PopupMenuItem subclasses | ⬜ | |
+| PredictiveBackFullscreenPageTransitionsBuilder | Used by PageTransitionsTheme to define a MaterialPageRoute page transition animation... | ✅ | material/predictive_back_fullscreen_page_transitions_builder_test.dart |
+| RectangularRangeSliderTrackShape | A RangeSlider track that's a simple rectangle | ✅ | material/range_slider_track_shape_test.dart, material/rectangular_range_slider_track_shape_test.dart, material/rounded_rect_range_slider_track_shape_test.dart |
+| RectangularRangeSliderValueIndicatorShape | The default shape of a RangeSlider's value indicators | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/range_slider_value_indicator_shape_test.dart, material/rectangular_range_slider_track_shape_test.dart, +3 |
+| RectangularSliderValueIndicatorShape | The default shape of a Slider's value indicator | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/rectangular_slider_value_indicator_shape_test.dart, material/rounded_rect_slider_value_indicator_shape_test.dart, +2 |
+| RefreshIndicatorState | Contains the state for a RefreshIndicator | ⬜ | |
+| RefreshIndicatorStatus | Indicates current status of Material RefreshIndicator | ⬜ | |
+| RoundRangeSliderThumbShape | The default shape of a RangeSlider's thumbs | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, +14 |
+| RoundRangeSliderTickMarkShape | The default shape of each RangeSlider tick mark | ✅ | material/range_slider_tick_mark_shape_test.dart, material/round_range_slider_tick_mark_shape_test.dart, material/slider_shape_bases_test.dart |
+| RoundedPolygon | A closed polygonal shape, with optional rounding at its vertices | ⬜ | |
+| RoundedRectRangeSliderTrackShape | The default shape of a RangeSlider's track | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/gapped_range_slider_track_shape_test.dart, +9 |
+| RoundedRectRangeSliderValueIndicatorShape | The rounded rectangle shape of a RangeSlider's value indicators | ✅ | material/range_slider_value_indicator_shape_test.dart, material/rounded_rect_range_slider_value_indicator_shape_test.dart |
+| RoundedRectSliderValueIndicatorShape | The rounded rectangle shape of a Slider's value indicator | ✅ | material/rounded_rect_slider_value_indicator_shape_test.dart |
+| ScaffoldGeometry | Geometry information for Scaffold components after layout is finished | ⬜ | |
+| ScaffoldPrelayoutGeometry | The geometry of the Scaffold after all its contents have been laid out except the... | ✅ | material/bottom_app_bar_test.dart |
+| ScriptCategory | A characterization of the of a TextTheme's glyphs that is used to define its localized... | ✅ | material/script_category_test.dart |
+| SegmentedButtonState | State for SegmentedButton | ⬜ | |
+| SelectionAreaState | State for a SelectionArea | ⬜ | |
+| ShapeBorderTween | An interpolation between two ShapeBorders | ✅ | material/shape_border_tween_test.dart |
+| ShapedInputBorder | An input border drawn with a given ShapeBorder | ✅ | material/shaped_input_border_test.dart |
+| SliderInteraction | Possible ways for a user to interact with a Slider | ✅ | material/slider_interaction_test.dart |
+| SpellCheckSuggestionsToolbarLayoutDelegate | Positions the toolbar below anchor or adjusts it higher to fit above the bottom view... | ✅ | material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart |
+| Springs | The set of spring descriptions in the Material motion specification | ⬜ | |
+| StandardFabLocation | Base class for the standard floating action button locations | ⬜ | |
+| StepStyle | Overrides the default style of a Step in a Stepper | ✅ | material/step_style_test.dart |
+| StretchMode | The stretching effect while the space bar stretches beyond its full size | ✅ | material/collapse_mode_test.dart, material/sliverappbar_test.dart, material/stretch_mode_test.dart, +2 |
+| StyleVariant | Defines the Material Design style variant used by Material components | ⬜ | |
+| TabBarScrollController | The ScrollController for a TabBar widget | ✅ | material/tab_bar_scroll_controller_test.dart |
+| TabIndicatorAnimation | Defines how the tab indicator animates when the selected tab changes | ✅ | material/tab_indicator_animation_test.dart |
+| TabPageSelectorIndicator | Displays a single circle with the specified size, border style, border color and... | ✅ | material/tab_page_selector_indicator_test.dart |
+| TableRowInkWell | A rectangular area of a Material that responds to touch but clips its ink splashes to... | ✅ | material/table_row_ink_well_test.dart |
+| TappableChipAttributes | An interface for Material Design chips that can be tapped | ⬜ | |
+| TextMagnifier | A Magnifier positioned by rules dictated by the native Android magnifier | ✅ | material/selection_area_state_test.dart, widgets/text_editing_adv_test.dart |
+| ThemeDataTween | An interpolation between two ThemeDatas | ✅ | material/theme_data_tween_test.dart, retest/material/theme_extension_test.dart |
+| Thumb | Identifier for a thumb | ⬜ | |
+| TimeOfDayFormat | Determines how the time picker invoked using showTimePicker formats and lays out the... | ✅ | material/material_localizations_test.dart, material/time_of_day_format_test.dart, retest/material/hour_format_test.dart |
+| TooltipState | Contains the state for a Tooltip | ✅ | material/tooltip_state_test.dart, widgets/tooltip_window_test.dart |
+| WidgetStateInputBorder | An input border whose value depends on a set of WidgetStates | ⬜ | |
 
 ## meta (2)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
 | Immutable | Immutability annotation | ⬜ | |
-| RecordUse | (not classified) | ⬜ | |
+| RecordUse | Record use | ⬜ | |
 
-## painting (30)
+## painting (20)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
 | Accumulator | Internal accumulation | ✅ | painting/accumulator_test.dart |
 | AssetBundleImageKey | Asset cache key | ⬜ | |
 | AssetBundleImageProvider | Asset image base | ⬜ | |
-| Axis | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animationstyle_test.dart, cupertino/cupertino_expansion_tile_test.dart, +307 |
-| AxisDirection | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +31 |
-| BorderStyle | (not classified) | ✅ | dart_ui/offset_engine_layer_test.dart, dart_ui/opacity_engine_layer_test.dart, foundation/class_test.dart, +92 |
-| BoxFit | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, painting/advanced_decorations_test.dart, painting/box_fit_test.dart, +20 |
-| BoxShape | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1383 |
 | ClipContext | Clipping context | ⬜ | |
 | ColorProperty | Diagnostics property | ✅ | foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/documentation_icon_test.dart, +1 |
 | FittedSizes | Fitted size calculation | ✅ | painting/fitted_sizes_test.dart |
-| FlutterLogoStyle | (not classified) | ✅ | material/rounded_rect_range_slider_track_shape_test.dart, painting/box_painter_test.dart, painting/class_test.dart, +4 |
-| ImageRepeat | (not classified) | ✅ | dart_ui/opacity_engine_layer_test.dart, painting/advanced_decorations_test.dart, painting/decoration_image_painter_test.dart, +4 |
 | ImageSizeInfo | Image size debugging | ✅ | painting/image_size_info_test.dart |
 | ImageStreamCompleterHandle | Stream handle | ⬜ | |
 | InlineSpan | Inline text span | ✅ | animation/cubic_test.dart, cupertino/class_test.dart, cupertino/contextmenu_test.dart, +67 |
@@ -707,23 +529,20 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | NetworkImageLoadException | Network error | ✅ | painting/network_image_load_exception_test.dart |
 | OneFrameImageStreamCompleter | Single-frame images | ⬜ | |
 | PaintingBinding | Painting binding | ✅ | painting/image_cache_test.dart |
-| RenderComparison | (not classified) | ✅ | painting/enums_painting_test.dart, painting/render_comparison_test.dart |
-| ResizeImagePolicy | (not classified) | ✅ | painting/image_providers_test.dart, painting/resize_image_policy_test.dart, painting/resize_image_test.dart |
+| RenderComparison | The description of the difference between two objects, in the context of how it will... | ✅ | painting/enums_painting_test.dart, painting/render_comparison_test.dart |
+| ResizeImagePolicy | Configures the behavior for ResizeImage | ✅ | painting/image_providers_test.dart, painting/resize_image_policy_test.dart, painting/resize_image_test.dart |
 | ShaderWarmUp | Shader precompilation | ⬜ | |
-| TextOverflow | (not classified) | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/cupertino_colors_system_test.dart, +293 |
-| TextWidthBasis | (not classified) | ✅ | painting/text_width_basis_test.dart, rendering/textpainter_test.dart, widgets/defaulttextstyle_test.dart, +2 |
 | TransformProperty | Transform diagnostics | ✅ | painting/transform_property_test.dart |
-| VerticalDirection | (not classified) | ✅ | material/button_bar_test.dart, material/button_bar_theme_data_test.dart, painting/vertical_direction_test.dart, +6 |
-| WebHtmlElementStrategy | (not classified) | ✅ | painting/web_html_element_strategy_test.dart |
+| WebHtmlElementStrategy | The strategy for Image.network and NetworkImage to decide whether to display images in... | ✅ | painting/web_html_element_strategy_test.dart |
 
 ## physics (2)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
 | BoundedFrictionSimulation | Bounded friction | ✅ | physics/bounded_friction_simulation_test.dart |
-| SpringType | (not classified) | ✅ | physics/spring_test.dart, physics/spring_type_test.dart |
+| SpringType | The kind of spring solution that the SpringSimulation is using to simulate the spring | ✅ | physics/spring_test.dart, physics/spring_type_test.dart |
 
-## rendering (98)
+## rendering (85)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
@@ -733,56 +552,49 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | AnnotationEntry | Annotation entry | ✅ | rendering/annotation_entry_test.dart, rendering/annotation_result_test.dart |
 | AnnotationResult | Annotation result | ⬜ | |
 | BackdropKey | Backdrop key | ⬜ | |
-| CacheExtentStyle | (not classified) | ✅ | rendering/cache_extent_style_test.dart, rendering/scroll_cache_extent_test.dart |
+| CacheExtentStyle | The unit of measurement for a Viewport.cacheExtent | ✅ | rendering/cache_extent_style_test.dart, rendering/scroll_cache_extent_test.dart |
 | ChildLayoutHelper | Layout helper | ⬜ | |
 | ClearSelectionEvent | Clear selection | ✅ | rendering/clear_selection_event_test.dart, widgets/selection_types_test.dart |
-| ClipOverlapBehavior | (not classified) | ⬜ | |
-| ContainerParentDataMixin | (not classified) | ⬜ | |
-| CrossAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
-| DecorationPosition | (not classified) | ✅ | rendering/decoration_position_test.dart, widgets/decorated_sliver_test.dart, widgets/decoratedbox_test.dart |
+| ClipOverlapBehavior | Describes how a sliver's clip reacts to the area overlapped by other slivers | ⬜ | |
+| ContainerParentDataMixin | Parent data to support a doubly-linked list of children | ⬜ | |
 | DiagnosticsDebugCreator | Debug creator | ⬜ | |
 | DirectionallyExtendSelectionEvent | Directional extend | ✅ | widgets/selection_types_test.dart |
-| FlexFit | (not classified) | ✅ | rendering/flex_fit_test.dart, rendering/parent_data_test.dart, rendering/parentdata_test.dart, +7 |
 | FloatingHeaderSnapConfiguration | Header snap config | ✅ | widgets/sliver_persistent_header_delegate_test.dart |
 | FlowPaintingContext | Flow context | ✅ | proxies/flowdelegate_proxy_test.dart, rendering/flow_painting_context_test.dart, rendering/render_view_layer_flow_test.dart, +1 |
 | FlowParentData | Flow parent data | ✅ | rendering/flow_parent_data_test.dart |
 | FractionColumnWidth | Fraction column | ✅ | rendering/fraction_column_width_test.dart, widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | FractionalOffsetTween | Offset tween | ✅ | rendering/fractional_offset_tween_test.dart |
 | GranularlyExtendSelectionEvent | Granular extend | ✅ | rendering/granularly_extend_selection_event_test.dart, widgets/selection_types_test.dart |
-| GrowthDirection | (not classified) | ✅ | rendering/constraints_base_kinds_test.dart, rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, +5 |
-| HitTestBehavior | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +44 |
+| GrowthDirection | The direction in which a sliver's contents are ordered, relative to the scroll offset axis | ✅ | rendering/constraints_base_kinds_test.dart, rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, +5 |
 | ImageFilterConfig | Filter config | ⬜ | |
 | ImageFilterContext | Filter context | ⬜ | |
 | ListWheelChildManager | Wheel manager | ⬜ | |
-| MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1038 |
-| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1036 |
 | MaxColumnWidth | Max column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MinColumnWidth | Min column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
-| MultiChildLayoutParentData | (not classified) | ✅ | rendering/render_custom_layout_boxes_test.dart |
+| MultiChildLayoutParentData | ParentData used by RenderCustomMultiChildLayoutBox | ✅ | rendering/render_custom_layout_boxes_test.dart |
 | OverScrollHeaderStretchConfiguration | Stretch config | ⬜ | |
-| OverflowBoxFit | (not classified) | ⬜ | |
-| PerformanceOverlayOption | (not classified) | ✅ | rendering/layer_kinds_test.dart, rendering/performance_overlay_option_test.dart |
+| PerformanceOverlayOption | The options that control whether the performance overlay displays certain aspects of... | ✅ | rendering/layer_kinds_test.dart, rendering/performance_overlay_option_test.dart |
 | PersistentHeaderShowOnScreenConfiguration | Show on screen | ✅ | rendering/persistent_header_show_on_screen_configuration_test.dart |
 | PipelineManifold | Pipeline manifold | ⬜ | |
 | PlaceholderSpanIndexSemanticsTag | Placeholder tag | ✅ | rendering/placeholder_span_index_semantics_tag_test.dart |
-| PlatformViewHitTestBehavior | (not classified) | ✅ | rendering/platform_view_hit_test_behavior_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +3 |
+| PlatformViewHitTestBehavior | How an embedded platform view behave during hit tests | ✅ | rendering/platform_view_hit_test_behavior_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +3 |
 | PlatformViewRenderBox | Platform view box | ⬜ | |
 | RenderAbstractViewport | Abstract viewport | ⬜ | |
 | RenderAndroidView | Android view | ⬜ | |
-| RenderAnimatedOpacityMixin | (not classified) | ⬜ | |
-| RenderAnimatedSizeState | (not classified) | ⬜ | |
+| RenderAnimatedOpacityMixin | Implementation of RenderAnimatedOpacity and RenderSliverAnimatedOpacity | ⬜ | |
+| RenderAnimatedSizeState | A RenderAnimatedSize can be in exactly one of these states | ⬜ | |
 | RenderAppKitView | macOS view | ⬜ | |
 | RenderClipRSuperellipse | Clip superellipse | ⬜ | |
 | RenderDarwinPlatformView | Darwin view | ⬜ | |
-| RenderDecoratedSliver | (not classified) | ⬜ | |
+| RenderDecoratedSliver | Paints a Decoration either before or after its child paints | ⬜ | |
 | RenderEditablePainter | Editable painter | ⬜ | |
 | RenderInlineChildrenContainerDefaults | Inline defaults | ⬜ | |
 | RenderObjectWithLayoutCallbackMixin | Layout callback | ⬜ | |
-| RenderPerformanceOverlay | (not classified) | ⬜ | |
+| RenderPerformanceOverlay | Displays performance statistics | ⬜ | |
 | RenderProxySliver | Proxy sliver | ⬜ | |
 | RenderSliverBoxChildManager | Box child manager | ⬜ | |
-| RenderSliverClipRRect | (not classified) | ⬜ | |
-| RenderSliverClipRect | (not classified) | ⬜ | |
+| RenderSliverClipRRect | A sliver render object that clips its child using a rounded rectangle | ⬜ | |
+| RenderSliverClipRect | A sliver render object that clips its child using a rectangle | ⬜ | |
 | RenderSliverConstrainedCrossAxis | Constrained cross | ⬜ | |
 | RenderSliverCrossAxisGroup | Cross axis group | ⬜ | |
 | RenderSliverEdgeInsetsPadding | Edge insets padding | ⬜ | |
@@ -794,60 +606,50 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RenderSliverSemanticsAnnotations | Sliver semantics | ⬜ | |
 | RenderSliverSingleBoxAdapter | Single box adapter | ⬜ | |
 | RenderUiKitView | iOS view | ⬜ | |
-| RenderingServiceExtensions | (not classified) | ✅ | rendering/rendering_service_extensions_test.dart |
+| RenderingServiceExtensions | Service extension constants for the rendering library | ✅ | rendering/rendering_service_extensions_test.dart |
 | RevealedOffset | Revealed offset | ⬜ | |
-| ScrollCacheExtent | (not classified) | ✅ | rendering/scroll_cache_extent_test.dart |
-| ScrollDirection | (not classified) | ✅ | rendering/constraints_base_kinds_test.dart, rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, +6 |
+| ScrollCacheExtent | The amount of additional content to display and lay out around the viewport | ✅ | rendering/scroll_cache_extent_test.dart |
 | SelectAllSelectionEvent | Select all | ✅ | widgets/selection_types_test.dart |
 | SelectParagraphSelectionEvent | Select paragraph | ✅ | rendering/select_paragraph_selection_event_test.dart, widgets/selection_types_test.dart |
 | SelectWordSelectionEvent | Select word | ✅ | rendering/select_word_selection_event_test.dart, widgets/selection_types_test.dart |
 | SelectedContentRange | Content range | ✅ | widgets/selection_details_test.dart |
 | SelectionEdgeUpdateEvent | Edge update | ⬜ | |
 | SelectionEvent | Selection event | ✅ | widgets/selection_types_test.dart |
-| SelectionEventType | (not classified) | ✅ | rendering/clear_selection_event_test.dart, rendering/select_word_selection_event_test.dart, rendering/selection_event_type_test.dart, +1 |
-| SelectionExtendDirection | (not classified) | ✅ | rendering/selection_extend_direction_test.dart, widgets/selection_types_test.dart |
+| SelectionEventType | The type of a SelectionEvent | ✅ | rendering/clear_selection_event_test.dart, rendering/select_word_selection_event_test.dart, rendering/selection_event_type_test.dart, +1 |
+| SelectionExtendDirection | The direction to extend a selection | ✅ | rendering/selection_extend_direction_test.dart, widgets/selection_types_test.dart |
 | SelectionHandler | Selection handler | ⬜ | |
 | SelectionRegistrant | Selection registrant | ⬜ | |
-| SelectionResult | (not classified) | ✅ | rendering/selection_result_test.dart |
-| SelectionStatus | (not classified) | ✅ | rendering/selection_status_test.dart, widgets/selection_details_test.dart, widgets/selection_types_test.dart, +1 |
+| SelectionResult | The result after handling a SelectionEvent | ✅ | rendering/selection_result_test.dart |
+| SelectionStatus | The status that indicates whether there is a selection and whether the selection is... | ✅ | rendering/selection_status_test.dart, widgets/selection_details_test.dart, widgets/selection_types_test.dart, +1 |
 | SelectionUtils | Selection utils | ✅ | widgets/selection_types_test.dart |
 | SliverLogicalContainerParentData | Logical container | ⬜ | |
-| SliverPaintOrder | (not classified) | ✅ | rendering/sliver_paint_order_test.dart |
+| SliverPaintOrder | Specifies an order in which to paint the slivers of a Viewport | ✅ | rendering/sliver_paint_order_test.dart |
 | SliverPhysicalContainerParentData | Physical container | ⬜ | |
-| StackFit | (not classified) | ✅ | material/collapse_mode_test.dart, painting/decoration_image_painter_test.dart, painting/image_stream_adv_test.dart, +54 |
 | TableBorder | Table border | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/tab_test.dart, dart_ui/image_byte_format_test.dart, +136 |
-| TableCellVerticalAlignment | (not classified) | ✅ | foundation/aggregated_timed_block_test.dart, foundation/foundation_service_extensions_test.dart, material/hour_format_test.dart, +25 |
-| TextGranularity | (not classified) | ✅ | rendering/granularly_extend_selection_event_test.dart, rendering/text_granularity_test.dart, widgets/selection_types_test.dart |
-| TextSelectionHandleType | (not classified) | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, cupertino/text_selection_controls_handles_test.dart, +4 |
+| TextGranularity | The unit of how selection handles move in text | ✅ | rendering/granularly_extend_selection_event_test.dart, rendering/text_granularity_test.dart, widgets/selection_types_test.dart |
 | TextureBox | Texture box | ⬜ | |
 | TreeSliverIndentationType | Tree indent | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | TreeSliverNodeParentData | Tree node data | ⬜ | |
 | VerticalCaretMovementRun | Caret movement | ⬜ | |
-| WrapAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +293 |
-| WrapCrossAlignment | (not classified) | ✅ | cupertino/class_test.dart, cupertino/icons_test.dart, dart_ui/primitives_test.dart, +102 |
 
 ## scheduler (2)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| SchedulerPhase | (not classified) | ✅ | scheduler/class_test.dart, scheduler/scheduler_misc_test.dart, scheduler/scheduler_phase_test.dart, +1 |
-| SchedulerServiceExtensions | (not classified) | ✅ | scheduler/scheduler_service_extensions_test.dart |
+| SchedulerPhase | The various phases that a SchedulerBinding goes through during... | ✅ | scheduler/class_test.dart, scheduler/scheduler_misc_test.dart, scheduler/scheduler_phase_test.dart, +1 |
+| SchedulerServiceExtensions | Service extension constants for the scheduler library | ✅ | scheduler/scheduler_service_extensions_test.dart |
 
-## semantics (9)
+## semantics (5)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| AccessibilityFocusBlockType | (not classified) | ✅ | semantics/accessibility_focus_block_type_test.dart |
-| AnnounceSemanticsEvent | (not classified) | ✅ | semantics/announce_semantics_event_test.dart, semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, +2 |
-| Assertiveness | (not classified) | ✅ | semantics/assertiveness_test.dart, semantics/semantics_events_test.dart |
+| AccessibilityFocusBlockType | Controls how accessibility focus is blocked | ✅ | semantics/accessibility_focus_block_type_test.dart |
 | AttributedStringProperty | Diagnostics property | ✅ | semantics/attributed_string_property_test.dart |
-| DebugSemanticsDumpOrder | (not classified) | ✅ | semantics/debug_semantics_dump_order_test.dart |
-| FocusSemanticEvent | (not classified) | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +1 |
-| LongPressSemanticsEvent | (not classified) | ✅ | semantics/focus_semantic_event_test.dart, semantics/long_press_semantics_event_test.dart, semantics/semantics_event_test.dart, +2 |
-| TapSemanticEvent | (not classified) | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +1 |
-| TooltipSemanticsEvent | (not classified) | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +2 |
+| DebugSemanticsDumpOrder | Used by debugDumpSemanticsTree to specify the order in which child nodes are printed | ✅ | semantics/debug_semantics_dump_order_test.dart |
+| FocusSemanticEvent | An event to move the accessibility focus | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +1 |
+| LongPressSemanticsEvent | An event which triggers long press semantic feedback | ✅ | semantics/focus_semantic_event_test.dart, semantics/long_press_semantics_event_test.dart, semantics/semantics_event_test.dart, +2 |
 
-## services (70)
+## services (46)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
@@ -855,32 +657,25 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | AndroidPointerCoords | Android coords | ✅ | services/android_motion_event_test.dart, services/android_pointer_properties_test.dart |
 | AndroidPointerProperties | Android properties | ✅ | services/android_motion_event_test.dart, services/android_pointer_properties_test.dart |
 | ApplicationSwitcherDescription | App switcher | ⬜ | |
-| AutofillClient | (not classified) | ⬜ | |
-| AutofillHints | (not classified) | ✅ | services/autofill_configuration_test.dart, widgets/autofill_context_action_test.dart, widgets/autofill_context_test.dart, +3 |
-| AutofillScopeMixin | (not classified) | ⬜ | |
+| AutofillClient | An object that represents an autofillable input field in the autofill workflow | ⬜ | |
+| AutofillScopeMixin | A partial implementation of AutofillScope | ⬜ | |
 | BinaryMessenger | Binary messaging | ✅ | services/services_binding_test.dart |
-| ContentSensitivity | (not classified) | ✅ | services/content_sensitivity_test.dart, widgets/sensitive_content_host_test.dart, widgets/sensitive_content_test.dart |
+| ContentSensitivity | The possible values for a widget tree's content sensitivity | ✅ | services/content_sensitivity_test.dart, widgets/sensitive_content_host_test.dart, widgets/sensitive_content_test.dart |
 | DeferredComponent | Deferred loading | ⬜ | |
-| DeltaTextInputClient | (not classified) | ⬜ | |
-| DeviceOrientation | (not classified) | ✅ | services/device_orientation_test.dart, services/services_advanced_test.dart, services/system_chrome_test.dart |
-| FloatingCursorDragState | (not classified) | ✅ | services/floating_cursor_drag_state_test.dart, services/raw_floating_cursor_point_test.dart |
-| IOSSystemContextMenuItemData | (not classified) | ✅ | services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, services/i_o_s_system_context_menu_item_data_paste_test.dart, +1 |
-| IOSSystemContextMenuItemDataCopy | (not classified) | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +2 |
-| IOSSystemContextMenuItemDataCustom | (not classified) | ✅ | services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart |
-| IOSSystemContextMenuItemDataCut | (not classified) | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_cut_test.dart, +3 |
-| IOSSystemContextMenuItemDataLiveText | (not classified) | ✅ | services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, services/i_o_s_system_context_menu_item_data_share_test.dart |
-| IOSSystemContextMenuItemDataLookUp | (not classified) | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +2 |
-| IOSSystemContextMenuItemDataPaste | (not classified) | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +3 |
-| IOSSystemContextMenuItemDataSearchWeb | (not classified) | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +1 |
-| IOSSystemContextMenuItemDataSelectAll | (not classified) | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +2 |
-| IOSSystemContextMenuItemDataShare | (not classified) | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +1 |
-| KeyDownEvent | (not classified) | ✅ | services/key_message_test.dart, services/key_repeat_event_test.dart, services/keyboard_test.dart, +5 |
-| KeyEvent | (not classified) | ✅ | services/key_message_test.dart, services/keyboard_test.dart, widgets/do_nothing_and_stop_propagation_intent_test.dart, +5 |
-| KeyRepeatEvent | (not classified) | ✅ | services/key_message_test.dart, services/key_repeat_event_test.dart, services/keyboard_test.dart, +2 |
-| KeyUpEvent | (not classified) | ✅ | services/key_message_test.dart, services/key_repeat_event_test.dart, services/key_up_event_test.dart, +3 |
-| KeyboardKey | (not classified) | ⬜ | |
-| KeyboardLockMode | (not classified) | ✅ | services/keyboard_lock_mode_test.dart, services/keyboard_test.dart |
-| MaxLengthEnforcement | (not classified) | ✅ | services/max_length_enforcement_test.dart, services/services_advanced_test.dart, services/text_editing_value_test.dart |
+| DeltaTextInputClient | An interface to receive granular information from TextInput | ⬜ | |
+| FloatingCursorDragState | The state of a "floating cursor" drag on an iOS soft keyboard | ✅ | services/floating_cursor_drag_state_test.dart, services/raw_floating_cursor_point_test.dart |
+| IOSSystemContextMenuItemData | Describes a context menu button that will be rendered in the system context menu | ✅ | services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, services/i_o_s_system_context_menu_item_data_paste_test.dart, +1 |
+| IOSSystemContextMenuItemDataCopy | An IOSSystemContextMenuItemData for the system's built-in copy button | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +2 |
+| IOSSystemContextMenuItemDataCustom | An IOSSystemContextMenuItemData for custom action buttons defined by the developer | ✅ | services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart |
+| IOSSystemContextMenuItemDataCut | An IOSSystemContextMenuItemData for the system's built-in cut button | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_cut_test.dart, +3 |
+| IOSSystemContextMenuItemDataLiveText | An IOSSystemContextMenuItemData for the system's built-in Live Text (OCR) button | ✅ | services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, services/i_o_s_system_context_menu_item_data_share_test.dart |
+| IOSSystemContextMenuItemDataLookUp | An IOSSystemContextMenuItemData for the system's built-in look up button | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +2 |
+| IOSSystemContextMenuItemDataPaste | An IOSSystemContextMenuItemData for the system's built-in paste button | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +3 |
+| IOSSystemContextMenuItemDataSearchWeb | An IOSSystemContextMenuItemData for the system's built-in search web button | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +1 |
+| IOSSystemContextMenuItemDataSelectAll | An IOSSystemContextMenuItemData for the system's built-in select all button | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +2 |
+| IOSSystemContextMenuItemDataShare | An IOSSystemContextMenuItemData for the system's built-in share button | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +1 |
+| KeyboardKey | A base class for all keyboard key types | ⬜ | |
+| KeyboardLockMode | Represents a lock mode of a keyboard, such as KeyboardLockMode.capsLock | ✅ | services/keyboard_lock_mode_test.dart, services/keyboard_test.dart |
 | MessageCodec | Message codec base | ⬜ | |
 | MethodCodec | Method codec base | ✅ | services/method_codec_test.dart |
 | MissingPluginException | Plugin error | ✅ | services/missing_plugin_exception_test.dart, services/platform_channels_test.dart |
@@ -888,495 +683,374 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | MouseCursorSession | Cursor session | ✅ | widgets/widget_state_mouse_cursor_test.dart |
 | MouseTrackerAnnotation | Mouse tracking | ✅ | services/mouse_tracker_annotation_test.dart |
 | PlatformException | Platform error | ✅ | services/platform_channels_test.dart, services/platform_exception_test.dart |
-| RawFloatingCursorPoint | (not classified) | ✅ | services/raw_floating_cursor_point_test.dart |
-| RestorationBucket | (not classified) | ✅ | widgets/restorable_bool_test.dart, widgets/restorable_date_time_n_test.dart, widgets/restorable_date_time_test.dart, +15 |
-| ScribbleClient | (not classified) | ⬜ | |
-| SelectionChangedCause | (not classified) | ✅ | material/selection_area_state_test.dart, material/selection_area_test.dart, retest/widgets/replace_text_intent_test.dart, +12 |
-| SelectionRect | (not classified) | ✅ | services/selection_rect_test.dart |
+| RawFloatingCursorPoint | The current state and position of the floating cursor | ✅ | services/raw_floating_cursor_point_test.dart |
+| RestorationBucket | A RestorationBucket holds pieces of the restoration data that a part of the... | ✅ | widgets/restorable_bool_test.dart, widgets/restorable_date_time_n_test.dart, widgets/restorable_date_time_test.dart, +15 |
+| ScribbleClient | An interface into iOS's stylus handwriting text input | ⬜ | |
+| SelectionRect | Represents a selection rect for a character and it's position in the text | ✅ | services/selection_rect_test.dart |
 | SensitiveContentService | Sensitive content | ⬜ | |
-| ServicesServiceExtensions | (not classified) | ✅ | services/services_service_extensions_test.dart |
-| SmartDashesType | (not classified) | ✅ | services/smart_quotes_type_test.dart, services/text_input_configuration_test.dart, widgets/editable_text_misc_test.dart, +1 |
-| SmartQuotesType | (not classified) | ✅ | services/smart_quotes_type_test.dart, services/text_input_configuration_test.dart, widgets/editable_text_misc_test.dart, +1 |
-| SwipeEdge | (not classified) | ✅ | services/swipe_edge_test.dart |
+| ServicesServiceExtensions | Service extension constants for the services library | ✅ | services/services_service_extensions_test.dart |
+| SwipeEdge | Enum representing the edge from which a swipe starts in a back gesture | ✅ | services/swipe_edge_test.dart |
 | SystemContextMenuClient | Context menu | ⬜ | |
-| SystemContextMenuController | (not classified) | ⬜ | |
-| SystemSoundType | (not classified) | ✅ | services/system_chrome_navigator_sound_test.dart, services/system_sound_type_test.dart |
-| SystemUiMode | (not classified) | ✅ | services/services_advanced_test.dart, services/system_chrome_test.dart, services/system_ui_mode_test.dart |
-| SystemUiOverlay | (not classified) | ✅ | services/system_chrome_test.dart, services/system_ui_overlay_test.dart, widgets/restorable_values_test.dart |
-| TextCapitalization | (not classified) | ✅ | cupertino/form_test.dart, cupertino/list_test.dart, services/text_capitalization_test.dart, +4 |
-| TextEditingDeltaDeletion | (not classified) | ✅ | services/text_editing_delta_deletion_test.dart, services/text_editing_delta_non_text_update_test.dart, services/text_editing_delta_test.dart |
-| TextEditingDeltaInsertion | (not classified) | ✅ | services/text_editing_delta_insertion_test.dart, services/text_editing_delta_non_text_update_test.dart, services/text_editing_delta_test.dart |
-| TextEditingDeltaNonTextUpdate | (not classified) | ✅ | services/text_editing_delta_non_text_update_test.dart |
-| TextEditingDeltaReplacement | (not classified) | ✅ | services/text_editing_delta_non_text_update_test.dart, services/text_editing_delta_test.dart |
-| TextEditingValue | (not classified) | ✅ | material/autocomplete_chips_test.dart, material/search_controller_test.dart, retest/widgets/replace_text_intent_test.dart, +16 |
-| TextInput | (not classified) | ✅ | widgets/autofill_group_test.dart |
-| TextInputAction | (not classified) | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, cupertino/form_test.dart, services/smart_quotes_type_test.dart, +8 |
-| TextInputClient | (not classified) | ⬜ | |
-| TextInputConfiguration | (not classified) | ✅ | services/text_input_configuration_test.dart |
-| TextInputConnection | (not classified) | ⬜ | |
-| TextInputControl | (not classified) | ⬜ | |
-| TextInputStyle | (not classified) | ✅ | services/text_input_style_test.dart |
-| TextInputType | (not classified) | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_form_scroll_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +24 |
+| TextEditingDeltaNonTextUpdate | A structure representing changes to the selection and/or composing regions of an... | ✅ | services/text_editing_delta_non_text_update_test.dart |
+| TextInput | An low-level interface to the system's text input control | ✅ | widgets/autofill_group_test.dart |
+| TextInputClient | An interface to receive information from TextInput | ⬜ | |
+| TextInputControl | An interface for implementing text input controls that receive text editing state... | ⬜ | |
+| TextInputStyle | Text styling information for the current input client | ✅ | services/text_input_style_test.dart |
 | TextSelection | Text selection | ✅ | material/search_controller_test.dart, painting/text_selection_test.dart, rendering/render_editable_painter_test.dart, +25 |
-| TextSelectionDelegate | (not classified) | ✅ | widgets/text_selection_controls_test.dart |
-| UiKitViewGestureBlockingPolicy | (not classified) | ✅ | services/uikit_view_gesture_blocking_policy_test.dart |
-| UndoDirection | (not classified) | ✅ | services/undo_direction_test.dart |
+| UiKitViewGestureBlockingPolicy | How touch event callbacks and gesture recognizers of a platform view are blocked | ✅ | services/uikit_view_gesture_blocking_policy_test.dart |
+| UndoDirection | The direction in which an undo action should be performed, whether undo or redo | ✅ | services/undo_direction_test.dart |
 
-## vector_math (17)
+## vector_math (14)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| Aabb2 | (not classified) | ⬜ | |
-| Aabb3 | (not classified) | ⬜ | |
-| Colors | (not classified) | ⬜ | |
-| Frustum | (not classified) | ⬜ | |
-| IntersectionResult | (not classified) | ⬜ | |
-| Matrix2 | (not classified) | ⬜ | |
-| Matrix3 | (not classified) | ⬜ | |
-| Obb3 | (not classified) | ⬜ | |
-| Plane | (not classified) | ⬜ | |
-| Quad | (not classified) | ⬜ | |
-| Quaternion | (not classified) | ⬜ | |
-| Ray | (not classified) | ⬜ | |
-| Sphere | (not classified) | ⬜ | |
-| Triangle | (not classified) | ⬜ | |
-| Vector | (not classified) | ⬜ | |
+| Aabb2 | Defines a 2-dimensional axis-aligned bounding box between a min and a max position | ⬜ | |
+| Aabb3 | Defines a 3-dimensional axis-aligned bounding box between a min and a max position | ⬜ | |
+| Colors | Contains functions for converting between different color models and manipulating colors | ⬜ | |
+| Frustum | Defines a frustum constructed out of six Planes | ⬜ | |
+| IntersectionResult | Defines a result of an intersection test | ⬜ | |
+| Matrix2 | 2D Matrix | ⬜ | |
+| Obb3 | Defines a 3-dimensional oriented bounding box defined with a center, halfExtents and axes | ⬜ | |
+| Plane | Defines a plane with a normal vector and a constant | ⬜ | |
+| Quad | Defines a quad by four points | ⬜ | |
+| Ray | Defines a Ray by an origin and a direction | ⬜ | |
+| Sphere | Defines a sphere with a center and a radius | ⬜ | |
+| Triangle | Defines a triangle by three points | ⬜ | |
+| Vector | Base class for vectors | ⬜ | |
 | Vector3 | 3D vector | 🟨 | open_issues/a4_vector_math_64_unreachable_test.dart |
-| Vector4 | (not classified) | ⬜ | |
 
-## widgets (432)
+## widgets (331)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
 | AbstractLayoutBuilder | Layout builder base | ⬜ | |
-| AccessibilityServiceExtensions | (not classified) | ⬜ | |
+| AccessibilityServiceExtensions | Service extension constants for accessibility and semantics | ⬜ | |
 | ActionDispatcher | Action dispatch | ✅ | widgets/action_dispatcher_test.dart, widgets/actions_intents_test.dart, widgets/actions_test.dart, +1 |
 | ActionListener | Action listener | ✅ | widgets/action_listener_test.dart, widgets/actions_test.dart |
 | ActivateAction | Activate action | ⬜ | |
 | ActivateIntent | Activate intent | ✅ | material/menu_accelerator_callback_binding_test.dart, services/key_events_test.dart, widgets/action_dispatcher_test.dart, +5 |
 | AlignTransition | Transition | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/align_transition_test.dart |
-| AndroidOverscrollIndicator | (not classified) | ✅ | widgets/android_overscroll_indicator_test.dart |
 | AndroidViewSurface | Surface | ✅ | retest/widgets/android_view_surface_test.dart |
 | AnimatedGridState | Grid state | ✅ | widgets/animated_grid_state_test.dart, widgets/animatedgrid_test.dart |
 | AnimatedListState | List state | ✅ | widgets/animated_list_state_test.dart, widgets/object_key_test.dart |
 | AnimatedPositionedDirectional | Directional | ✅ | widgets/animated_positioned_directional_test.dart |
 | AnimatedWidgetBaseState | State | ⬜ | |
 | AnnotatedRegion | Region | ✅ | rendering/annotated_region_layer_test.dart, rendering/layers_data_test.dart, rendering/render_annotated_region_test.dart, +4 |
-| AppKitView | (not classified) | ✅ | rendering/render_app_kit_view_test.dart, retest/widgets/app_kit_view_test.dart, widgets/app_kit_view_test.dart |
-| AppLifecycleListener | (not classified) | ⬜ | |
+| AppKitView | Widget that contains a macOS AppKit view | ✅ | rendering/render_app_kit_view_test.dart, retest/widgets/app_kit_view_test.dart, widgets/app_kit_view_test.dart |
 | AsyncSnapshot | Async snapshot | ✅ | services/spell_check_service_test.dart, widgets/futurebuilder_test.dart, widgets/streambuilder_test.dart |
 | AutocompleteFirstOptionIntent | First option | ✅ | widgets/autocomplete_first_option_intent_test.dart |
 | AutocompleteHighlightedOption | Autocomplete | ✅ | widgets/autocomplete_highlighted_option_test.dart |
-| AutocompleteLastOptionIntent | (not classified) | ⬜ | |
+| AutocompleteLastOptionIntent | An Intent to highlight the last option in the autocomplete list | ⬜ | |
 | AutocompleteNextOptionIntent | Next option | ⬜ | |
-| AutocompleteNextPageOptionIntent | (not classified) | ⬜ | |
+| AutocompleteNextPageOptionIntent | An Intent to highlight the option one page after the currently highlighted option in... | ⬜ | |
 | AutocompletePreviousOptionIntent | Prev option | ⬜ | |
-| AutocompletePreviousPageOptionIntent | (not classified) | ⬜ | |
-| AutofillContextAction | (not classified) | ✅ | widgets/autofill_context_action_test.dart, widgets/autofill_context_test.dart, widgets/autofill_group_state_test.dart, +2 |
+| AutocompletePreviousPageOptionIntent | An Intent to highlight the option one page before the currently highlighted option in... | ⬜ | |
+| AutofillContextAction | Predefined autofill context clean up actions | ✅ | widgets/autofill_context_action_test.dart, widgets/autofill_context_test.dart, widgets/autofill_group_state_test.dart, +2 |
 | AutofillGroupState | Autofill state | ✅ | widgets/autofill_group_state_test.dart |
 | AutomaticKeepAliveClientMixin | Keep alive mixin | ✅ | widgets/keep_alive_handle_test.dart, widgets/shortcut_registry_entry_test.dart, widgets/shortcut_serialization_test.dart, +4 |
-| AutovalidateMode | (not classified) | ✅ | material/dropdownform_test.dart, material/formcontrols_test.dart, widgets/autovalidate_mode_test.dart, +4 |
 | BackButtonListener | Back button | ✅ | retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart |
-| BackdropGroup | (not classified) | ✅ | widgets/backdrop_group_test.dart |
+| BackdropGroup | A widget that establishes a shared backdrop layer for all child BackdropFilter widgets... | ✅ | widgets/backdrop_group_test.dart |
 | BallisticScrollActivity | Scroll activity | ⬜ | |
-| BannerLocation | (not classified) | ✅ | widgets/banner_location_test.dart, widgets/banner_painter_test.dart, widgets/banner_test.dart, +1 |
+| BannerLocation | Where to show a Banner | ✅ | widgets/banner_location_test.dart, widgets/banner_painter_test.dart, widgets/banner_test.dart, +1 |
 | BannerPainter | Banner painter | ✅ | widgets/banner_painter_test.dart, widgets/banner_test.dart |
 | BorderRadiusTween | Radius tween | ✅ | animation/tween_test.dart, widgets/border_radius_tween_test.dart, widgets/border_tween_test.dart |
 | BorderTween | Border tween | ✅ | animation/tween_test.dart, widgets/animation_test.dart, widgets/border_tween_test.dart |
-| BottomNavigationBarItem | (not classified) | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/cupertino_tabbar_scaffold_test.dart, cupertino/scaffold_test.dart, +18 |
 | BouncingScrollSimulation | Bounce sim | ✅ | physics/clamped_simulation_test.dart, physics/simulations_test.dart, physics/spring_test.dart, +2 |
 | BoxConstraintsTween | Constraints tween | ✅ | widgets/box_constraints_tween_test.dart |
 | BoxScrollView | Scroll view base | ✅ | retest/widgets/box_scroll_view_test.dart, widgets/box_scroll_view_test.dart |
 | ButtonActivateIntent | Button activate | ⬜ | |
 | CallbackShortcuts | Callback shortcuts | ✅ | widgets/callback_shortcuts_test.dart |
 | CapturedThemes | Captured themes | ⬜ | |
-| ChangeReportingBehavior | (not classified) | ⬜ | |
+| ChangeReportingBehavior | The behavior of reporting the selected item index in a ListWheelScrollView | ⬜ | |
 | CharacterActivator | Char activator | ✅ | services/key_events_test.dart, widgets/callback_shortcuts_test.dart, widgets/context_action_test.dart, +7 |
 | ChildBackButtonDispatcher | Child dispatcher | ✅ | retest/widgets/back_button_listener_test.dart, widgets/child_back_button_dispatcher_test.dart |
 | ChildVicinity | Child location | ✅ | widgets/render_two_dimensional_viewport_test.dart, widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_delegate_test.dart, +3 |
 | ClampingScrollSimulation | Clamp sim | ✅ | physics/simulations_test.dart, physics/spring_test.dart, widgets/clamping_scroll_simulation_test.dart, +1 |
-| ClipRSuperellipse | (not classified) | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, rendering/layer_kinds_test.dart, rendering/render_clip_r_superellipse_test.dart, +1 |
-| ClipboardStatus | (not classified) | ✅ | widgets/text_selection_controls_test.dart |
+| ClipRSuperellipse | A widget that clips its child using a rounded superellipse | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, rendering/layer_kinds_test.dart, rendering/render_clip_r_superellipse_test.dart, +1 |
+| ClipboardStatus | An enumeration of the status of the content on the user's clipboard | ✅ | widgets/text_selection_controls_test.dart |
 | ClipboardStatusNotifier | Clipboard status | ⬜ | |
-| ConnectionState | (not classified) | ✅ | widgets/futurebuilder_test.dart |
-| ConstrainedLayoutBuilder | (not classified) | ⬜ | |
-| ConstraintsTransformBox | (not classified) | ✅ | rendering/render_constraints_transform_box_test.dart, rendering/rendering_binding_overflow_mixin_test.dart, widgets/constraints_transform_box_test.dart |
-| ContextAction | (not classified) | ✅ | retest/widgets/context_action_test.dart, widgets/context_action_test.dart |
-| ContextMenuButtonKind | (not classified) | ✅ | widgets/context_menu_button_kind_test.dart |
-| ContextMenuButtonType | (not classified) | ✅ | cupertino/cupertino_text_selection_controls_test.dart, material/selection_area_test.dart, material/spell_check_suggestions_toolbar_test.dart, +1 |
-| CopySelectionTextIntent | (not classified) | ✅ | widgets/selectable_region_state_test.dart, widgets/static_selection_container_delegate_test.dart |
-| CrossFadeState | (not classified) | ✅ | animation/animatable_test.dart, widgets/animated_cross_fade_test.dart, widgets/animated_widgets_adv_test.dart, +3 |
-| DebugCreator | (not classified) | ⬜ | |
-| DecoratedSliver | (not classified) | ✅ | rendering/render_decorated_sliver_test.dart, widgets/decorated_sliver_test.dart |
-| DecorationTween | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/border_tween_test.dart, widgets/decoratedbox_test.dart, +1 |
-| DefaultPlatformMenuDelegate | (not classified) | ⬜ | |
-| DefaultSelectionStyle | (not classified) | ✅ | retest/widgets/default_selection_style_test.dart, widgets/default_selection_style_test.dart |
-| DefaultTextEditingShortcuts | (not classified) | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, widgets/default_text_editing_shortcuts_test.dart |
-| DefaultTextStyleTransition | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/default_text_style_transition_test.dart |
-| DefaultTransitionDelegate | (not classified) | ✅ | widgets/transition_delegate_test.dart |
-| DeleteCharacterIntent | (not classified) | ⬜ | |
-| DeleteToLineBreakIntent | (not classified) | ⬜ | |
-| DeleteToNextWordBoundaryIntent | (not classified) | ⬜ | |
-| DesktopTextSelectionToolbarLayoutDelegate | (not classified) | ⬜ | |
-| DevToolsDeepLinkProperty | (not classified) | ⬜ | |
-| DeviceOrientationBuilder | (not classified) | ✅ | widgets/device_orientation_builder_test.dart |
-| DiagonalDragBehavior | (not classified) | ✅ | widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_list_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
-| DirectionalCaretMovementIntent | (not classified) | ⬜ | |
-| DirectionalFocusAction | (not classified) | ⬜ | |
-| DirectionalFocusIntent | (not classified) | ⬜ | |
-| DirectionalFocusTraversalPolicyMixin | (not classified) | ⬜ | |
-| DirectionalTextEditingIntent | (not classified) | ⬜ | |
-| DisableWidgetInspectorScope | (not classified) | ⬜ | |
-| DismissAction | (not classified) | ⬜ | |
-| DismissDirection | (not classified) | ✅ | material/scaffold_messenger_test.dart, widgets/dismissible_test.dart |
-| DismissIntent | (not classified) | ✅ | services/key_events_test.dart, widgets/action_dispatcher_test.dart, widgets/actions_intents_test.dart, +6 |
-| DismissMenuAction | (not classified) | ⬜ | |
-| DismissUpdateDetails | (not classified) | ✅ | widgets/dismissible_test.dart |
-| Dismissible | (not classified) | ✅ | widgets/dismissible_test.dart |
-| DisposableBuildContext | (not classified) | ⬜ | |
-| DoNothingAction | (not classified) | ✅ | widgets/do_nothing_action_test.dart, widgets/shortcuts_actions_test.dart |
-| DoNothingAndStopPropagationIntent | (not classified) | ✅ | widgets/do_nothing_and_stop_propagation_intent_test.dart |
-| DoNothingAndStopPropagationTextIntent | (not classified) | ⬜ | |
-| DoNothingIntent | (not classified) | ✅ | widgets/do_nothing_and_stop_propagation_intent_test.dart |
-| DragBoundary | (not classified) | ⬜ | |
-| DragBoundaryDelegate | (not classified) | ⬜ | |
-| DragScrollActivity | (not classified) | ⬜ | |
-| DragTargetDetails | (not classified) | ⬜ | |
-| DraggableDetails | (not classified) | ⬜ | |
-| DraggableScrollableActuator | (not classified) | ✅ | widgets/draggable_scrollable_actuator_test.dart |
-| DraggableScrollableController | (not classified) | ✅ | widgets/draggable_sheet_test.dart |
-| DraggableScrollableNotification | (not classified) | ✅ | widgets/draggable_scrollable_actuator_test.dart |
-| DrivenScrollActivity | (not classified) | ⬜ | |
-| EdgeDraggingAutoScroller | (not classified) | ⬜ | |
-| EdgeInsetsGeometryTween | (not classified) | ⬜ | |
-| EdgeInsetsTween | (not classified) | ✅ | animation/tween_test.dart, widgets/animation_test.dart, widgets/mediaquery_test.dart |
-| EditableTextTapOutsideIntent | (not classified) | ⬜ | |
-| EditableTextTapUpOutsideIntent | (not classified) | ⬜ | |
-| EmptyTextSelectionControls | (not classified) | ⬜ | |
-| EnableWidgetInspectorScope | (not classified) | ⬜ | |
-| ExcludeFocus | (not classified) | ✅ | widgets/focusnode_test.dart |
-| ExcludeFocusTraversal | (not classified) | ⬜ | |
-| ExpandSelectionToDocumentBoundaryIntent | (not classified) | ⬜ | |
-| ExpandSelectionToLineBreakIntent | (not classified) | ⬜ | |
-| Expansible | (not classified) | ✅ | widgets/expansible_test.dart |
-| ExpansibleController | (not classified) | ✅ | widgets/expansible_test.dart |
-| ExpansionTileController | (not classified) | ✅ | material/expansiontile_test.dart |
-| ExtendSelectionByCharacterIntent | (not classified) | ⬜ | |
-| ExtendSelectionToDocumentBoundaryIntent | (not classified) | ⬜ | |
-| ExtendSelectionToLineBreakIntent | (not classified) | ⬜ | |
-| ExtendSelectionToNextParagraphBoundaryIntent | (not classified) | ⬜ | |
-| ExtendSelectionToNextParagraphBoundaryOrCaretLocationIntent | (not classified) | ⬜ | |
-| ExtendSelectionToNextWordBoundaryIntent | (not classified) | ⬜ | |
-| ExtendSelectionToNextWordBoundaryOrCaretLocationIntent | (not classified) | ⬜ | |
-| ExtendSelectionVerticallyToAdjacentLineIntent | (not classified) | ⬜ | |
-| ExtendSelectionVerticallyToAdjacentPageIntent | (not classified) | ⬜ | |
-| FadeInImageTransition | (not classified) | ⬜ | |
-| Feedback | (not classified) | ⬜ | |
-| FixedScrollMetrics | (not classified) | ✅ | material/rawscrollbar_test.dart, widgets/scroll_increment_details_test.dart, widgets/scroll_increment_type_test.dart, +2 |
-| Flex | (not classified) | ✅ | gestures/drag_down_details_test.dart, painting/enums_painting_test.dart, widgets/flex_test.dart |
-| FloatingHeaderSnapMode | (not classified) | ⬜ | |
-| FocusAttachment | (not classified) | ⬜ | |
-| FocusHighlightMode | (not classified) | ⬜ | |
-| FocusHighlightStrategy | (not classified) | ⬜ | |
-| FocusOrder | (not classified) | ⬜ | |
-| FocusScopeNode | (not classified) | ✅ | widgets/context_action_test.dart, widgets/focusnode_test.dart, widgets/focustraversal_test.dart, +1 |
-| FocusTraversalOrder | (not classified) | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, widgets/focustraversal_test.dart, +4 |
-| FractionalTranslation | (not classified) | ✅ | rendering/render_fractional_translation_test.dart, widgets/fractional_translation_test.dart |
-| GestureRecognizerFactory | (not classified) | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +5 |
-| GestureRecognizerFactoryWithHandlers | (not classified) | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +5 |
-| GlobalObjectKey | (not classified) | ✅ | foundation/key_test.dart, widgets/key_test.dart |
-| HeroController | (not classified) | ✅ | widgets/hero_controller_scope_test.dart |
-| HeroControllerScope | (not classified) | ✅ | widgets/hero_controller_scope_test.dart |
-| HeroFlightDirection | (not classified) | ✅ | widgets/hero_controller_scope_test.dart, widgets/heromode_test.dart |
-| HoldScrollActivity | (not classified) | ⬜ | |
-| IOSSystemContextMenuItem | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
-| IOSSystemContextMenuItemCopy | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
-| IOSSystemContextMenuItemCustom | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_cut_test.dart |
-| IOSSystemContextMenuItemCut | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
-| IOSSystemContextMenuItemLiveText | (not classified) | ⬜ | |
-| IOSSystemContextMenuItemLookUp | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
-| IOSSystemContextMenuItemPaste | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
-| IOSSystemContextMenuItemSearchWeb | (not classified) | ⬜ | |
-| IOSSystemContextMenuItemSelectAll | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
-| IOSSystemContextMenuItemShare | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
-| IconData | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1488 |
-| IconDataProperty | (not classified) | ✅ | foundation/documentation_icon_test.dart |
-| IconThemeData | (not classified) | ✅ | animation/animatable_test.dart, cupertino/cupertino_icon_theme_data_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +36 |
-| IdleScrollActivity | (not classified) | ⬜ | |
-| IgnoreBaseline | (not classified) | ✅ | widgets/ignore_baseline_test.dart |
-| ImageIcon | (not classified) | ✅ | widgets/image_icon_test.dart |
-| IndexedSlot | (not classified) | ⬜ | |
-| InheritedModelElement | (not classified) | ⬜ | |
-| InspectorButton | (not classified) | ⬜ | |
-| InspectorButtonVariant | (not classified) | ⬜ | |
-| InspectorReferenceData | (not classified) | ⬜ | |
-| InspectorSelection | (not classified) | ⬜ | |
-| InspectorSerializationDelegate | (not classified) | ⬜ | |
-| KeepAliveHandle | (not classified) | ✅ | widgets/keep_alive_handle_test.dart |
-| KeepAliveNotification | (not classified) | ✅ | widgets/keep_alive_handle_test.dart |
-| KeyEventResult | (not classified) | ✅ | services/key_events_test.dart, services/keyboard_test.dart, widgets/do_nothing_and_stop_propagation_intent_test.dart, +2 |
-| KeySet | (not classified) | ✅ | widgets/key_set_test.dart |
-| KeyboardListener | (not classified) | ✅ | services/key_events_test.dart, widgets/keyboard_listener_test.dart, widgets/raw_keyboard_listener_test.dart |
-| LabeledGlobalKey | (not classified) | ✅ | foundation/key_test.dart, widgets/key_test.dart, widgets/labeled_global_key_test.dart |
-| LayoutId | (not classified) | ✅ | proxies/multichildlayout_proxy_test.dart, rendering/render_custom_layout_boxes_test.dart, rendering/render_custom_multi_child_layout_box_test.dart, +4 |
-| LexicalFocusOrder | (not classified) | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focustraversal_test.dart, widgets/lexical_focus_order_test.dart |
-| LiveTextInputStatus | (not classified) | ✅ | retest/widgets/live_text_input_status_test.dart, widgets/live_text_input_status_notifier_test.dart |
-| LiveTextInputStatusNotifier | (not classified) | ✅ | widgets/live_text_input_status_notifier_test.dart |
-| LocalHistoryEntry | (not classified) | ✅ | widgets/local_history_entry_test.dart |
-| LocalizationsResolver | (not classified) | ⬜ | |
-| LockState | (not classified) | ✅ | retest/widgets/lock_state_test.dart |
-| LogicalKeySet | (not classified) | ✅ | services/key_events_test.dart, widgets/actions_intents_test.dart, widgets/actions_test.dart, +8 |
-| LookupBoundary | (not classified) | ✅ | widgets/lookup_boundary_test.dart |
-| MaterialStateBorderSide | (not classified) | ⬜ | |
-| MaterialStateColor | (not classified) | ⬜ | |
-| MaterialStateMouseCursor | (not classified) | ✅ | services/cursor_test.dart |
-| MaterialStateOutlinedBorder | (not classified) | ⬜ | |
-| MaterialStatePropertyAll | (not classified) | ⬜ | |
-| MaterialStateTextStyle | (not classified) | ⬜ | |
-| MaterialStatesController | (not classified) | ⬜ | |
-| Matrix4Tween | (not classified) | ✅ | animation/tween_test.dart, widgets/interactiveviewer_test.dart, widgets/matrix4_tween_test.dart |
-| MatrixTransition | (not classified) | ✅ | widgets/matrix_transition_test.dart |
-| MenuController | (not classified) | ✅ | cupertino/cupertino_menu_anchor_test.dart, material/dropdown_menu_close_behavior_test.dart, material/menu_advanced_test.dart, +6 |
-| MenuSerializableShortcut | (not classified) | ⬜ | |
-| MetaData | (not classified) | ✅ | rendering/render_meta_data_test.dart, widgets/meta_data_test.dart |
-| ModalBarrier | (not classified) | ✅ | widgets/modal_barrier_test.dart |
-| MultiSelectableSelectionContainerDelegate | (not classified) | ⬜ | |
-| NavigationMode | (not classified) | ✅ | widgets/media_query_adv_test.dart, widgets/navigation_mode_test.dart |
-| NavigationNotification | (not classified) | ✅ | widgets/navigation_notification_test.dart |
-| NavigatorPopHandler | (not classified) | ⬜ | |
-| NestedScrollViewState | (not classified) | ✅ | widgets/nested_scroll_view_state_test.dart |
-| NestedScrollViewViewport | (not classified) | ⬜ | |
-| NextFocusAction | (not classified) | ⬜ | |
-| NextFocusIntent | (not classified) | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, retest/widgets/next_focus_intent_test.dart, widgets/next_focus_intent_test.dart |
-| NotifiableElementMixin | (not classified) | ⬜ | |
-| Notification | (not classified) | ✅ | widgets/keepalive_test.dart, widgets/notification_test.dart |
-| NumericFocusOrder | (not classified) | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, widgets/focustraversal_test.dart, +5 |
-| ObjectKey | (not classified) | ✅ | foundation/key_test.dart, foundation/local_key_test.dart, material/mergeable_material_item_test.dart, +4 |
-| OptionsViewOpenDirection | (not classified) | ✅ | widgets/options_view_open_direction_test.dart |
-| OrderedTraversalPolicy | (not classified) | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, +5 |
-| Orientation | (not classified) | ✅ | rendering/render_object_with_layout_callback_mixin_test.dart, widgets/device_orientation_builder_test.dart, widgets/layout_builder_adv_test.dart, +3 |
-| OrientationBuilder | (not classified) | ✅ | rendering/render_object_with_layout_callback_mixin_test.dart, widgets/device_orientation_builder_test.dart, widgets/layout_builder_adv_test.dart, +2 |
-| OverflowBarAlignment | (not classified) | ✅ | material/materialbanner_test.dart, material/scaffold_messenger_state_test.dart, rendering/render_objects_misc_test.dart, +4 |
-| OverlayChildLocation | (not classified) | ✅ | widgets/overlay_child_location_test.dart |
-| OverlayPortal | (not classified) | ✅ | widgets/overlay_child_location_test.dart |
-| OverlayPortalController | (not classified) | ✅ | widgets/overlay_child_location_test.dart, widgets/overlay_portal_test.dart |
-| OverlayRoute | (not classified) | ⬜ | |
-| OverlayState | (not classified) | ⬜ | |
-| OverscrollIndicatorNotification | (not classified) | ✅ | widgets/glowing_overscroll_indicator_test.dart |
-| OverscrollNotification | (not classified) | ✅ | widgets/scroll_activity_delegate_test.dart, widgets/scroll_context_test.dart, widgets/scroll_drag_controller_test.dart, +2 |
-| Page | (not classified) | ✅ | material/materialapp_test.dart, widgets/navigator_test.dart |
-| PageMetrics | (not classified) | ✅ | widgets/page_metrics_test.dart, widgets/scroll_metrics_test.dart |
-| PageRouteBuilder | (not classified) | ✅ | material/pageroute_test.dart, widgets/page_transitions_builder_test.dart, widgets/route_observer_test.dart, +1 |
-| PanAxis | (not classified) | ✅ | widgets/interactive_viewer_test.dart, widgets/pan_axis_test.dart |
-| PasteTextIntent | (not classified) | ⬜ | |
-| PlatformMenuDelegate | (not classified) | ⬜ | |
-| PlatformProvidedMenuItemType | (not classified) | ✅ | services/restoration_platform_test.dart |
-| PlatformRouteInformationProvider | (not classified) | ✅ | widgets/route_information_provider_test.dart |
-| PlatformViewCreationParams | (not classified) | ✅ | widgets/platform_view_link_surface_test.dart |
-| PopEntry | (not classified) | ⬜ | |
-| PopNavigatorRouterDelegateMixin | (not classified) | ✅ | material/materialapp_test.dart |
-| PredictiveBackRoute | (not classified) | ⬜ | |
-| PreferredSize | (not classified) | ✅ | cupertino/obstructing_preferred_size_widget_test.dart, dart_ui/text_test.dart, foundation/class_test.dart, +39 |
-| PreferredSizeWidget | (not classified) | ✅ | cupertino/nav_bar_full_obstruction_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, foundation/license_test.dart, +17 |
-| PreviousFocusAction | (not classified) | ⬜ | |
-| PreviousFocusIntent | (not classified) | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, widgets/next_focus_intent_test.dart |
-| PrioritizedAction | (not classified) | ✅ | widgets/prioritized_action_test.dart, widgets/prioritized_intents_test.dart |
-| PrioritizedIntents | (not classified) | ✅ | widgets/prioritized_action_test.dart, widgets/prioritized_intents_test.dart |
-| RadioClient | (not classified) | ⬜ | |
-| RadioGroupRegistry | (not classified) | ⬜ | |
-| RawAutocomplete | (not classified) | ✅ | material/autocomplete_chips_test.dart, widgets/autocomplete_highlighted_option_test.dart, widgets/raw_autocomplete_test.dart |
-| RawDialogRoute | (not classified) | ✅ | retest/widgets/raw_dialog_route_test.dart, widgets/popup_local_history_route_test.dart, widgets/raw_dialog_route_test.dart |
-| RawGestureDetector | (not classified) | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +5 |
-| RawGestureDetectorState | (not classified) | ⬜ | |
-| RawImage | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, widgets/raw_image_test.dart, widgets/render_object_elements_test.dart |
-| RawMenuAnchor | (not classified) | ✅ | widgets/raw_menu_anchor_group_test.dart, widgets/raw_menu_anchor_test.dart, widgets/raw_menu_overlay_info_test.dart |
-| RawMenuAnchorGroup | (not classified) | ✅ | widgets/raw_menu_anchor_group_test.dart |
-| RawMenuOverlayInfo | (not classified) | ✅ | retest/widgets/raw_menu_overlay_info_test.dart, widgets/raw_menu_anchor_group_test.dart, widgets/raw_menu_anchor_test.dart, +1 |
-| RawRadio | (not classified) | ✅ | retest/widgets/raw_radio_test.dart, widgets/raw_radio_test.dart |
-| RawScrollbarState | (not classified) | ⬜ | |
-| RawTooltip | (not classified) | ✅ | widgets/raw_tooltip_test.dart |
-| RawTooltipState | (not classified) | ⬜ | |
-| ReadingOrderTraversalPolicy | (not classified) | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, widgets/focustraversal_test.dart, +3 |
-| RedoTextIntent | (not classified) | ✅ | widgets/redo_text_intent_test.dart |
-| RelativePositionedTransition | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/relative_positioned_transition_test.dart |
-| RelativeRectTween | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/relative_rect_tween_test.dart |
-| RenderAbstractLayoutBuilderMixin | (not classified) | ⬜ | |
-| RenderConstrainedLayoutBuilder | (not classified) | ⬜ | |
-| RenderNestedScrollViewViewport | (not classified) | ⬜ | |
-| RenderObjectToWidgetAdapter | (not classified) | ⬜ | |
-| RenderObjectToWidgetElement | (not classified) | ⬜ | |
-| RenderSliverOverlapAbsorber | (not classified) | ⬜ | |
-| RenderSliverOverlapInjector | (not classified) | ⬜ | |
-| RenderTapRegion | (not classified) | ⬜ | |
-| RenderTapRegionSurface | (not classified) | ⬜ | |
-| RenderTreeRootElement | (not classified) | ⬜ | |
-| RenderTwoDimensionalViewport | (not classified) | ✅ | widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_list_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
-| ReorderableDelayedDragStartListener | (not classified) | ✅ | material/reorderable_material_test.dart, widgets/sliver_reorderable_list_state_test.dart |
-| ReorderableDragStartListener | (not classified) | ✅ | material/reorderable_material_test.dart, widgets/sliver_reorderable_list_state_test.dart, widgets/sliver_reorderable_list_test.dart |
-| ReorderableList | (not classified) | ⬜ | |
-| ReorderableListState | (not classified) | ⬜ | |
-| RepeatMode | (not classified) | ⬜ | |
-| RepeatingAnimationBuilder | (not classified) | ⬜ | |
-| ReplaceTextIntent | (not classified) | ✅ | retest/widgets/replace_text_intent_test.dart, widgets/replace_text_intent_test.dart |
-| RequestFocusAction | (not classified) | ✅ | widgets/request_focus_action_test.dart |
-| RequestFocusIntent | (not classified) | ✅ | retest/widgets/request_focus_action_test.dart, widgets/request_focus_action_test.dart, widgets/request_focus_intent_test.dart |
-| RestorableBoolN | (not classified) | ✅ | widgets/restorable_bool_n_test.dart, widgets/restorable_values_test.dart |
-| RestorableChangeNotifier | (not classified) | ⬜ | |
-| RestorableDateTimeN | (not classified) | ✅ | widgets/restorable_date_time_n_test.dart, widgets/restorable_values_test.dart, widgets/restoration_mixin_test.dart |
-| RestorableDoubleN | (not classified) | ✅ | widgets/restorable_double_n_test.dart, widgets/restorable_num_n_test.dart, widgets/restorable_values_test.dart |
-| RestorableEnumN | (not classified) | ✅ | widgets/restorable_values_test.dart |
-| RestorableIntN | (not classified) | ✅ | widgets/restorable_int_n_test.dart, widgets/restorable_num_n_test.dart, widgets/restorable_route_future_test.dart, +1 |
-| RestorableListenable | (not classified) | ⬜ | |
-| RestorableNum | (not classified) | ✅ | widgets/restorable_num_test.dart, widgets/restorable_values_test.dart, widgets/restoration_scope_test.dart |
-| RestorableNumN | (not classified) | ✅ | widgets/restorable_num_n_test.dart, widgets/restorable_values_test.dart, widgets/restoration_scope_test.dart |
-| RestorableRouteFuture | (not classified) | ✅ | widgets/restorable_route_future_test.dart |
-| RestorableStringN | (not classified) | ✅ | widgets/restorable_route_future_test.dart, widgets/restorable_string_n_test.dart, widgets/restorable_values_test.dart |
-| RootBackButtonDispatcher | (not classified) | ✅ | retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart, widgets/child_back_button_dispatcher_test.dart |
-| RootElementMixin | (not classified) | ⬜ | |
-| RouteAware | (not classified) | ✅ | widgets/route_observer_test.dart |
-| RouteBarrierDetails | (not classified) | ⬜ | |
-| RouteInformation | (not classified) | ✅ | material/materialapp_test.dart, widgets/route_information_provider_test.dart, widgets/router_test.dart, +1 |
-| RouteInformationReportingType | (not classified) | ✅ | widgets/route_information_provider_test.dart, widgets/route_information_reporting_type_test.dart |
-| RouteObserver | (not classified) | ✅ | widgets/route_observer_test.dart |
-| RoutePopDisposition | (not classified) | ✅ | widgets/route_pop_disposition_test.dart, widgets/route_test.dart |
-| RouteTransitionRecord | (not classified) | ✅ | widgets/route_transition_record_test.dart, widgets/transition_delegate_test.dart |
-| RouterConfig | (not classified) | ⬜ | |
-| ScrollActivity | (not classified) | ✅ | widgets/scroll_position_with_single_context_test.dart |
-| ScrollActivityDelegate | (not classified) | ⬜ | |
-| ScrollAwareImageProvider | (not classified) | ⬜ | |
-| ScrollContext | (not classified) | ⬜ | |
-| ScrollDecelerationRate | (not classified) | ✅ | widgets/scroll_deceleration_rate_test.dart |
-| ScrollDragController | (not classified) | ⬜ | |
-| ScrollEndNotification | (not classified) | ✅ | widgets/android_overscroll_indicator_test.dart, widgets/notification_test.dart, widgets/scroll_activity_delegate_test.dart, +7 |
-| ScrollHoldController | (not classified) | ✅ | widgets/scroll_hold_controller_test.dart, widgets/scroll_position_with_single_context_test.dart |
-| ScrollIncrementDetails | (not classified) | ✅ | widgets/scroll_increment_details_test.dart, widgets/scroll_increment_type_test.dart |
-| ScrollIncrementType | (not classified) | ✅ | widgets/scroll_action_test.dart, widgets/scroll_increment_details_test.dart, widgets/scroll_increment_type_test.dart, +1 |
-| ScrollMetricsNotification | (not classified) | ✅ | widgets/scroll_metrics_notification_test.dart, widgets/scroll_notification_observer_test.dart |
-| ScrollNotificationObserver | (not classified) | ✅ | widgets/scroll_notification_observer_test.dart |
-| ScrollNotificationObserverState | (not classified) | ✅ | widgets/scroll_notification_observer_test.dart |
-| ScrollPositionAlignmentPolicy | (not classified) | ✅ | widgets/scroll_position_alignment_policy_test.dart |
-| ScrollPositionWithSingleContext | (not classified) | ⬜ | |
-| ScrollStartNotification | (not classified) | ✅ | widgets/notification_test.dart, widgets/scroll_activity_delegate_test.dart, widgets/scroll_context_test.dart, +7 |
-| ScrollToDocumentBoundaryIntent | (not classified) | ✅ | widgets/scroll_to_document_boundary_intent_test.dart |
-| ScrollUpdateNotification | (not classified) | ✅ | rendering/hit_test_behavior_test.dart, widgets/render_nested_scroll_view_viewport_test.dart, widgets/scroll_activity_delegate_test.dart, +6 |
-| ScrollView | (not classified) | ⬜ | |
-| ScrollViewKeyboardDismissBehavior | (not classified) | ✅ | cupertino/form_test.dart, widgets/customscrollview_test.dart, widgets/scroll_behavior_test.dart, +3 |
-| ScrollableDetails | (not classified) | ✅ | material/materialapp_test.dart, widgets/android_overscroll_indicator_test.dart, widgets/listview_test.dart, +4 |
-| ScrollbarOrientation | (not classified) | ✅ | material/rawscrollbar_test.dart, material/scrollbar_test.dart, widgets/raw_widgets_test.dart, +3 |
-| ScrollbarPainter | (not classified) | ✅ | widgets/scrollbar_painter_test.dart |
-| SelectAction | (not classified) | ⬜ | |
-| SelectAllTextIntent | (not classified) | ✅ | widgets/select_all_text_intent_test.dart, widgets/static_selection_container_delegate_test.dart |
-| SelectIntent | (not classified) | ✅ | widgets/select_intent_test.dart |
-| SelectableRegionSelectionStatus | (not classified) | ✅ | widgets/selectable_region_selection_status_test.dart |
-| SelectableRegionSelectionStatusScope | (not classified) | ⬜ | |
-| SelectableRegionState | (not classified) | ✅ | material/selection_area_state_test.dart, material/selection_area_test.dart, widgets/selectable_region_state_test.dart, +1 |
-| SelectionContainerDelegate | (not classified) | ⬜ | |
-| SelectionDetails | (not classified) | ✅ | widgets/selection_details_test.dart |
-| SelectionListenerNotifier | (not classified) | ✅ | widgets/selection_details_test.dart, widgets/selection_listener_test.dart |
-| SelectionRegistrarScope | (not classified) | ⬜ | |
-| SemanticsDebugger | (not classified) | ✅ | widgets/semantics_debugger_test.dart |
-| SemanticsGestureDelegate | (not classified) | ✅ | widgets/semantics_gesture_delegate_test.dart |
-| SensitiveContent | (not classified) | ✅ | widgets/sensitive_content_host_test.dart, widgets/sensitive_content_test.dart |
-| SensitiveContentHost | (not classified) | ⬜ | |
-| ShortcutActivator | (not classified) | ✅ | material/materialapp_test.dart, retest/widgets/default_text_editing_shortcuts_test.dart, services/key_events_test.dart, +23 |
-| ShortcutManager | (not classified) | ✅ | widgets/default_text_editing_shortcuts_test.dart, widgets/shortcut_manager_test.dart |
-| ShortcutMapProperty | (not classified) | ✅ | widgets/shortcut_map_property_test.dart |
-| ShortcutRegistrar | (not classified) | ⬜ | |
-| ShortcutRegistry | (not classified) | ⬜ | |
-| ShortcutRegistryEntry | (not classified) | ⬜ | |
-| ShortcutSerialization | (not classified) | ⬜ | |
-| SingleActivator | (not classified) | ✅ | material/buttonstyle_popup_test.dart, material/materialapp_test.dart, material/menu_themes_test.dart, +28 |
-| SizeChangedLayoutNotification | (not classified) | ✅ | widgets/size_changed_layout_notification_test.dart, widgets/size_changed_layout_notifier_test.dart |
-| SizeChangedLayoutNotifier | (not classified) | ✅ | widgets/size_changed_layout_notification_test.dart, widgets/size_changed_layout_notifier_test.dart |
-| SizedOverflowBox | (not classified) | ✅ | rendering/render_constrained_overflow_box_test.dart, rendering/render_sized_overflow_box_test.dart, rendering/renderobjects_layout_test.dart, +2 |
-| SliverAnimatedGridState | (not classified) | ✅ | widgets/sliver_animated_grid_state_test.dart, widgets/sliver_animated_grid_test.dart |
-| SliverAnimatedListState | (not classified) | ✅ | widgets/sliver_animated_list_state_test.dart, widgets/sliver_animated_list_test.dart |
-| SliverChildBuilderDelegate | (not classified) | ✅ | cupertino/cupertino_refresh_mag_test.dart, material/reorderable_material_test.dart, painting/axis_direction_test.dart, +77 |
-| SliverChildDelegate | (not classified) | ✅ | widgets/sliver_child_delegate_test.dart |
-| SliverChildListDelegate | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, +28 |
-| SliverClipRRect | (not classified) | ⬜ | |
-| SliverClipRect | (not classified) | ⬜ | |
-| SliverEnsureSemantics | (not classified) | ✅ | widgets/sliver_ensure_semantics_test.dart |
-| SliverFadeTransition | (not classified) | ✅ | widgets/fadetransition_test.dart |
-| SliverMultiBoxAdaptorElement | (not classified) | ⬜ | |
-| SliverMultiBoxAdaptorWidget | (not classified) | ⬜ | |
-| SliverOverlapAbsorber | (not classified) | ✅ | retest/widgets/render_nested_scroll_view_viewport_test.dart, widgets/nested_scroll_view_state_test.dart, widgets/nested_scroll_view_viewport_test.dart, +6 |
-| SliverOverlapAbsorberHandle | (not classified) | ✅ | widgets/render_sliver_overlap_injector_test.dart |
-| SliverOverlapInjector | (not classified) | ✅ | retest/widgets/render_nested_scroll_view_viewport_test.dart, widgets/nested_scroll_view_state_test.dart, widgets/nested_scroll_view_viewport_test.dart, +6 |
-| SliverPersistentHeaderDelegate | (not classified) | ✅ | rendering/render_sliver_animated_opacity_test.dart, rendering/render_sliver_floating_pinned_persistent_header_test.dart, rendering/render_sliver_persistent_header_test.dart, +14 |
-| SliverReorderableListState | (not classified) | ✅ | widgets/sliver_reorderable_list_state_test.dart |
-| SliverWithKeepAliveWidget | (not classified) | ⬜ | |
-| SlottedContainerRenderObjectMixin | (not classified) | ✅ | widgets/slotted_container_render_object_mixin_test.dart, widgets/slotted_multi_child_render_object_widget_mixin_test.dart, widgets/slotted_multi_child_render_object_widget_test.dart, +1 |
-| SlottedMultiChildRenderObjectWidget | (not classified) | ✅ | widgets/slotted_container_render_object_mixin_test.dart, widgets/slotted_multi_child_render_object_widget_mixin_test.dart, widgets/slotted_multi_child_render_object_widget_test.dart, +1 |
-| SlottedRenderObjectElement | (not classified) | ⬜ | |
-| SnapshotController | (not classified) | ✅ | widgets/snapshot_controller_test.dart, widgets/snapshot_mode_test.dart |
-| SnapshotMode | (not classified) | ✅ | widgets/snapshot_mode_test.dart |
-| SnapshotPainter | (not classified) | ⬜ | |
-| SnapshotWidget | (not classified) | ✅ | widgets/snapshot_mode_test.dart |
-| StandardComponentType | (not classified) | ✅ | widgets/standard_component_type_test.dart |
-| StaticSelectionContainerDelegate | (not classified) | ✅ | rendering/selection_registrar_content_test.dart, widgets/static_selection_container_delegate_test.dart |
-| StatusTransitionWidget | (not classified) | ⬜ | |
-| StreamBuilderBase | (not classified) | ⬜ | |
-| StretchEffect | (not classified) | ⬜ | |
-| SystemContextMenu | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
-| SystemTextScaler | (not classified) | ⬜ | |
-| TapRegionRegistry | (not classified) | ⬜ | |
-| TextSelectionGestureDetectorBuilder | (not classified) | ✅ | widgets/text_selection_gesture_detector_builder_delegate_test.dart |
-| TextSelectionGestureDetectorBuilderDelegate | (not classified) | ✅ | widgets/text_selection_gesture_detector_builder_delegate_test.dart |
-| TextSelectionHandleControls | (not classified) | ⬜ | |
-| TextSelectionToolbarLayoutDelegate | (not classified) | ✅ | widgets/text_selection_toolbar_layout_delegate_test.dart |
-| TextStyleTween | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/tween_test.dart, widgets/default_text_style_transition_test.dart, +1 |
-| Texture | (not classified) | ⬜ | |
-| TickerModeData | (not classified) | ⬜ | |
-| ToggleablePainter | (not classified) | ⬜ | |
-| ToggleableStateMixin | (not classified) | ✅ | retest/widgets/raw_radio_test.dart, widgets/raw_radio_test.dart |
-| ToolbarItemsParentData | (not classified) | ⬜ | |
-| TooltipPositionContext | (not classified) | ✅ | widgets/tooltip_position_context_test.dart |
-| TrackingScrollController | (not classified) | ✅ | widgets/scroll_controllers_types_test.dart |
-| TransformationController | (not classified) | ✅ | widgets/interactiveviewer_test.dart, widgets/transformation_controller_test.dart |
-| TransitionDelegate | (not classified) | ✅ | widgets/transition_delegate_test.dart |
-| TransitionRoute | (not classified) | ⬜ | |
-| TransposeCharactersIntent | (not classified) | ✅ | widgets/transpose_characters_intent_test.dart |
-| TraversalDirection | (not classified) | ✅ | widgets/context_action_test.dart, widgets/traversal_direction_test.dart, widgets/widget_order_traversal_policy_test.dart |
-| TraversalEdgeBehavior | (not classified) | ⬜ | |
-| TreeSliver | (not classified) | ✅ | rendering/viewports_keepalive_tree_test.dart, widgets/tree_sliver_state_mixin_test.dart |
-| TreeSliverController | (not classified) | ✅ | widgets/tree_sliver_state_mixin_test.dart |
-| TreeSliverNode | (not classified) | ✅ | rendering/viewports_keepalive_tree_test.dart, widgets/tree_sliver_state_mixin_test.dart |
-| TreeSliverStateMixin | (not classified) | ⬜ | |
-| TwoDimensionalChildBuilderDelegate | (not classified) | ✅ | widgets/render_two_dimensional_viewport_test.dart, widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
-| TwoDimensionalChildDelegate | (not classified) | ✅ | widgets/two_dimensional_child_delegate_test.dart |
-| TwoDimensionalChildListDelegate | (not classified) | ✅ | widgets/two_dimensional_child_list_delegate_test.dart |
-| TwoDimensionalChildManager | (not classified) | ✅ | widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_list_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
-| TwoDimensionalScrollView | (not classified) | ✅ | widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_list_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart |
-| TwoDimensionalScrollable | (not classified) | ✅ | widgets/two_dimensional_scrollable_state_test.dart |
-| TwoDimensionalScrollableState | (not classified) | ✅ | widgets/two_dimensional_scrollable_state_test.dart |
-| TwoDimensionalViewport | (not classified) | ✅ | widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_list_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
-| TwoDimensionalViewportParentData | (not classified) | ⬜ | |
-| UndoHistoryState | (not classified) | ⬜ | |
-| UndoHistoryValue | (not classified) | ✅ | widgets/undo_history_controller_test.dart, widgets/undo_history_state_test.dart, widgets/undo_history_value_test.dart |
-| UndoTextIntent | (not classified) | ✅ | widgets/prioritized_intents_test.dart, widgets/redo_text_intent_test.dart, widgets/undo_text_intent_test.dart |
-| UnfocusDisposition | (not classified) | ✅ | widgets/unfocus_disposition_test.dart |
-| UniqueWidget | (not classified) | ⬜ | |
-| UnmanagedRestorationScope | (not classified) | ✅ | widgets/restoration_adv_test.dart, widgets/restoration_scope_test.dart, widgets/unmanaged_restoration_scope_test.dart |
-| UpdateSelectionIntent | (not classified) | ✅ | widgets/update_selection_intent_test.dart |
-| UserScrollNotification | (not classified) | ✅ | widgets/scroll_context_test.dart, widgets/scrollable_test.dart, widgets/user_scroll_notification_test.dart, +1 |
-| ViewportElementMixin | (not classified) | ⬜ | |
-| ViewportNotificationMixin | (not classified) | ⬜ | |
-| VoidCallbackAction | (not classified) | ✅ | widgets/void_callback_action_test.dart, widgets/void_callback_intent_test.dart |
-| VoidCallbackIntent | (not classified) | ✅ | widgets/void_callback_action_test.dart, widgets/void_callback_intent_test.dart |
-| WeakMap | (not classified) | ✅ | widgets/weak_map_test.dart |
-| WidgetInspectorService | (not classified) | ✅ | widgets/widget_inspector_service_test.dart |
-| WidgetInspectorServiceExtensions | (not classified) | ✅ | widgets/widget_inspector_service_extensions_test.dart |
-| WidgetOrderTraversalPolicy | (not classified) | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, widgets/focustraversal_test.dart, +1 |
-| WidgetState | (not classified) | ✅ | material/app_bar_theme_data_style_button_test.dart, material/button_style_button_test.dart, material/button_styles_misc_test.dart, +48 |
-| WidgetStateBorderSide | (not classified) | ✅ | material/widgetstate_test.dart, widgets/widget_state_border_side_test.dart |
-| WidgetStateColor | (not classified) | ✅ | material/picker_themes_test.dart, material/widgetstate_test.dart, widgets/widget_state_color_test.dart, +3 |
-| WidgetStateMapper | (not classified) | ✅ | widgets/widget_state_mapper_test.dart |
-| WidgetStateMouseCursor | (not classified) | ✅ | material/widgetstate_test.dart, services/cursor_test.dart, services/mouse_tracker_annotation_test.dart, +1 |
-| WidgetStateOutlinedBorder | (not classified) | ✅ | widgets/widget_state_outlined_border_test.dart |
-| WidgetStatePropertyAll | (not classified) | ✅ | material/button_styles_misc_test.dart, material/buttonstyle_popup_test.dart, material/datarow_test.dart, +25 |
-| WidgetStateTextStyle | (not classified) | ✅ | material/widgetstate_test.dart, widgets/widget_state_text_style_test.dart |
-| WidgetStatesConstraint | (not classified) | ✅ | material/widgetstate_test.dart, widgets/widget_state_border_side_test.dart, widgets/widget_state_color_test.dart, +7 |
-| WidgetToRenderBoxAdapter | (not classified) | ⬜ | |
-| WidgetsLocalizations | (not classified) | ✅ | widgets/localizations_resolver_test.dart, widgets/widgets_localizations_delegate_test.dart, widgets/widgets_localizations_test.dart |
-| WidgetsServiceExtensions | (not classified) | ⬜ | |
+| ConstrainedLayoutBuilder | A specialized AbstractLayoutBuilder whose widget subtree depends on the incoming... | ⬜ | |
+| ConstraintsTransformBox | A container widget that applies an arbitrary transform to its constraints, and sizes... | ✅ | rendering/render_constraints_transform_box_test.dart, rendering/rendering_binding_overflow_mixin_test.dart, widgets/constraints_transform_box_test.dart |
+| ContextAction | An abstract Action subclass that adds an optional BuildContext to the isEnabled and... | ✅ | retest/widgets/context_action_test.dart, widgets/context_action_test.dart |
+| ContextMenuButtonKind | The kinds of buttons that can appear in a context menu by default | ✅ | widgets/context_menu_button_kind_test.dart |
+| ContextMenuButtonType | The buttons that can appear in a context menu by default | ✅ | cupertino/cupertino_text_selection_controls_test.dart, material/selection_area_test.dart, material/spell_check_suggestions_toolbar_test.dart, +1 |
+| CopySelectionTextIntent | An Intent that represents a user interaction that attempts to copy or cut the current... | ✅ | widgets/selectable_region_state_test.dart, widgets/static_selection_container_delegate_test.dart |
+| DebugCreator | A wrapper class for the Element that is the creator of a RenderObject | ⬜ | |
+| DefaultPlatformMenuDelegate | The platform menu delegate that handles the built-in macOS platform menu generation... | ⬜ | |
+| DefaultTextEditingShortcuts | A widget with the shortcuts used for the default text editing behavior | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, widgets/default_text_editing_shortcuts_test.dart |
+| DefaultTransitionDelegate | The default implementation of TransitionDelegate that the Navigator will use if its... | ✅ | widgets/transition_delegate_test.dart |
+| DeleteCharacterIntent | Deletes the character before or after the caret location, based on whether forward is true | ⬜ | |
+| DeleteToLineBreakIntent | Deletes from the current caret location to the previous or next soft or hard line... | ⬜ | |
+| DeleteToNextWordBoundaryIntent | Deletes from the current caret location to the previous or next word boundary, based... | ⬜ | |
+| DesktopTextSelectionToolbarLayoutDelegate | Positions the toolbar at anchor if it fits, otherwise moves it so that it just fits... | ⬜ | |
+| DevToolsDeepLinkProperty | Debugging message for DevTools deep links | ⬜ | |
+| DeviceOrientationBuilder | Builds a widget tree that can depend on the device's orientation | ✅ | widgets/device_orientation_builder_test.dart |
+| DiagonalDragBehavior | Diagonal drag behavior | ✅ | widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_list_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
+| DirectionalCaretMovementIntent | A DirectionalTextEditingIntent that moves the caret or the selection to a new location | ⬜ | |
+| DirectionalFocusAction | An Action that moves the focus to the focusable node in the direction configured by... | ⬜ | |
+| DirectionalFocusIntent | An Intent that represents moving to the next focusable node in the given direction | ⬜ | |
+| DirectionalFocusTraversalPolicyMixin | A mixin class that provides an implementation for finding a node in a particular direction | ⬜ | |
+| DirectionalTextEditingIntent | A text editing related Intent that performs an operation towards a given direction of... | ⬜ | |
+| DisableWidgetInspectorScope | Disables the Flutter DevTools Widget Inspector for a Widget subtree | ⬜ | |
+| DismissAction | An Action that dismisses the focused widget | ⬜ | |
+| DismissIntent | An Intent that dismisses the currently focused widget | ✅ | services/key_events_test.dart, widgets/action_dispatcher_test.dart, widgets/actions_intents_test.dart, +6 |
+| DismissMenuAction | An action that closes all the menus associated with the given MenuController | ⬜ | |
+| DismissUpdateDetails | Details for DismissUpdateCallback | ✅ | widgets/dismissible_test.dart |
+| DisposableBuildContext | Provides non-leaking access to a BuildContext | ⬜ | |
+| DoNothingAction | An Action that doesn't perform any action when invoked | ✅ | widgets/do_nothing_action_test.dart, widgets/shortcuts_actions_test.dart |
+| DoNothingAndStopPropagationIntent | An Intent that is bound to a DoNothingAction, but, in addition to not performing an... | ✅ | widgets/do_nothing_and_stop_propagation_intent_test.dart |
+| DoNothingAndStopPropagationTextIntent | An Intent to send the event straight to the engine | ⬜ | |
+| DoNothingIntent | An Intent that is bound to a DoNothingAction | ✅ | widgets/do_nothing_and_stop_propagation_intent_test.dart |
+| DragBoundaryDelegate | The interface for defining the algorithm for a boundary that a specified shape is... | ⬜ | |
+| DragScrollActivity | The activity a scroll view performs when the user drags their finger across the screen | ⬜ | |
+| DrivenScrollActivity | An activity that drives a scroll view through a given animation | ⬜ | |
+| EdgeDraggingAutoScroller | An auto scroller that scrolls the scrollable if a drag gesture drags close to its edge | ⬜ | |
+| EdgeInsetsGeometryTween | An interpolation between two EdgeInsetsGeometrys | ⬜ | |
+| EditableTextTapOutsideIntent | An Intent that represents a tap outside the field | ⬜ | |
+| EditableTextTapUpOutsideIntent | An Intent that represents a tap outside the field | ⬜ | |
+| EmptyTextSelectionControls | Text selection controls that do not show any toolbars or handles | ⬜ | |
+| EnableWidgetInspectorScope | Enables the Flutter DevTools Widget Inspector for a Widget subtree | ⬜ | |
+| ExcludeFocusTraversal | A widget that controls whether or not the descendants of this widget are traversable | ⬜ | |
+| ExpandSelectionToDocumentBoundaryIntent | Expands the current selection to the document boundary in the direction given by forward | ⬜ | |
+| ExpandSelectionToLineBreakIntent | Expands the current selection to the closest line break in the direction given by forward | ⬜ | |
+| ExpansionTileController | Deprecated alias of ExpansibleController | ✅ | material/expansiontile_test.dart |
+| ExtendSelectionByCharacterIntent | Extends, or moves the current selection from the current TextSelection.extent position... | ⬜ | |
+| ExtendSelectionToDocumentBoundaryIntent | Extends, or moves the current selection from the current TextSelection.extent position... | ⬜ | |
+| ExtendSelectionToLineBreakIntent | Extends, or moves the current selection from the current TextSelection.extent position... | ⬜ | |
+| ExtendSelectionToNextParagraphBoundaryIntent | Extends, or moves the current selection from the current TextSelection.extent position... | ⬜ | |
+| ExtendSelectionToNextParagraphBoundaryOrCaretLocationIntent | Extends, or moves the current selection from the current TextSelection.extent position... | ⬜ | |
+| ExtendSelectionToNextWordBoundaryIntent | Extends, or moves the current selection from the current TextSelection.extent position... | ⬜ | |
+| ExtendSelectionToNextWordBoundaryOrCaretLocationIntent | Extends, or moves the current selection from the current TextSelection.extent position... | ⬜ | |
+| ExtendSelectionVerticallyToAdjacentLineIntent | Extends, or moves the current selection from the current TextSelection.extent position... | ⬜ | |
+| ExtendSelectionVerticallyToAdjacentPageIntent | Expands, or moves the current selection from the current TextSelection.extent position... | ⬜ | |
+| FadeInImageTransition | Defines how a FadeInImage transitions from its FadeInImage.placeholder to its... | ⬜ | |
+| FixedScrollMetrics | An immutable snapshot of values associated with a Scrollable viewport | ✅ | material/rawscrollbar_test.dart, widgets/scroll_increment_details_test.dart, widgets/scroll_increment_type_test.dart, +2 |
+| FloatingHeaderSnapMode | Specifies how a partially visible SliverFloatingHeader animates into a view when a... | ⬜ | |
+| FocusAttachment | An attachment point for a FocusNode | ⬜ | |
+| FocusHighlightMode | An enum to describe which kind of focus highlight behavior to use when displaying... | ⬜ | |
+| FocusHighlightStrategy | An enum to describe how the current value of FocusManager.highlightMode is determined | ⬜ | |
+| FocusOrder | Base class for all sort orders for OrderedTraversalPolicy traversal | ⬜ | |
+| GestureRecognizerFactory | Factory for creating gesture recognizers | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +5 |
+| GestureRecognizerFactoryWithHandlers | Factory for creating gesture recognizers that delegates to callbacks | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +5 |
+| HeroFlightDirection | Direction of the hero's flight based on the navigation operation | ✅ | widgets/hero_controller_scope_test.dart, widgets/heromode_test.dart |
+| HoldScrollActivity | A scroll activity that does nothing but can be released to resume normal idle behavior | ⬜ | |
+| IOSSystemContextMenuItem | Describes a context menu button that will be rendered in the iOS system context menu... | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
+| IOSSystemContextMenuItemCopy | Creates an instance of IOSSystemContextMenuItem for the system's built-in copy button | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
+| IOSSystemContextMenuItemCustom | Creates an instance of IOSSystemContextMenuItem for custom action buttons defined by... | ✅ | widgets/i_o_s_system_context_menu_item_cut_test.dart |
+| IOSSystemContextMenuItemCut | Creates an instance of IOSSystemContextMenuItem for the system's built-in cut button | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
+| IOSSystemContextMenuItemLiveText | Creates an instance of IOSSystemContextMenuItem for the system's built-in Live Text button | ⬜ | |
+| IOSSystemContextMenuItemLookUp | Creates an instance of IOSSystemContextMenuItem for the system's built-in look up button | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
+| IOSSystemContextMenuItemPaste | Creates an instance of IOSSystemContextMenuItem for the system's built-in paste button | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
+| IOSSystemContextMenuItemSearchWeb | Creates an instance of IOSSystemContextMenuItem for the system's built-in search web... | ⬜ | |
+| IOSSystemContextMenuItemSelectAll | Creates an instance of IOSSystemContextMenuItem for the system's built-in select all... | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
+| IOSSystemContextMenuItemShare | Creates an instance of IOSSystemContextMenuItem for the system's built-in share button | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
+| IconDataProperty | DiagnosticsProperty that has an IconData as value | ✅ | foundation/documentation_icon_test.dart |
+| IdleScrollActivity | A scroll activity that does nothing | ⬜ | |
+| IgnoreBaseline | A widget that causes the parent to ignore the child for the purposes of baseline alignment | ✅ | widgets/ignore_baseline_test.dart |
+| IndexedSlot | A value for Element.slot used for children of MultiChildRenderObjectElements | ⬜ | |
+| InheritedModelElement | An Element that uses a InheritedModel as its configuration | ⬜ | |
+| InspectorButton | An abstract base class for creating Material or Cupertino-styled inspector buttons | ⬜ | |
+| InspectorButtonVariant | Defines the visual and behavioral variants for an InspectorButton | ⬜ | |
+| InspectorReferenceData | Structure to help reference count Dart objects referenced by a GUI tool using... | ⬜ | |
+| InspectorSelection | Mutable selection state of the inspector | ⬜ | |
+| InspectorSerializationDelegate | A delegate that configures how a hierarchy of DiagnosticsNodes are serialized by the... | ⬜ | |
+| KeepAliveHandle | A Listenable which can be manually triggered | ✅ | widgets/keep_alive_handle_test.dart |
+| KeySet | A set of KeyboardKeys that can be used as the keys in a Map | ✅ | widgets/key_set_test.dart |
+| LabeledGlobalKey | A global key with a debugging label | ✅ | foundation/key_test.dart, widgets/key_test.dart, widgets/labeled_global_key_test.dart |
+| LexicalFocusOrder | Can be given to a FocusTraversalOrder widget to use a String to assign a lexical order... | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focustraversal_test.dart, widgets/lexical_focus_order_test.dart |
+| LiveTextInputStatus | An enumeration that indicates whether the current device is available for Live Text input | ✅ | retest/widgets/live_text_input_status_test.dart, widgets/live_text_input_status_notifier_test.dart |
+| LiveTextInputStatusNotifier | A ValueNotifier whose value indicates whether the current device supports the Live... | ✅ | widgets/live_text_input_status_notifier_test.dart |
+| LocalHistoryEntry | An entry in the history of a LocalHistoryRoute | ✅ | widgets/local_history_entry_test.dart |
+| LocalizationsResolver | A helper class used to manage localization resolution | ⬜ | |
+| LockState | Determines how the state of a lock key is used to accept a shortcut | ✅ | retest/widgets/lock_state_test.dart |
+| LookupBoundary | A lookup boundary controls what entities are visible to descendants of the boundary... | ✅ | widgets/lookup_boundary_test.dart |
+| MaterialStateBorderSide | Deprecated alias of WidgetStateBorderSide | ⬜ | |
+| MaterialStateColor | Deprecated alias of WidgetStateColor | ⬜ | |
+| MaterialStateMouseCursor | Deprecated alias of WidgetStateMouseCursor | ✅ | services/cursor_test.dart |
+| MaterialStateOutlinedBorder | Deprecated alias of WidgetStateOutlinedBorder | ⬜ | |
+| MaterialStatePropertyAll | Deprecated alias of WidgetStatePropertyAll | ⬜ | |
+| MaterialStateTextStyle | Deprecated alias of WidgetStateTextStyle | ⬜ | |
+| MaterialStatesController | Deprecated alias of WidgetStatesController | ⬜ | |
+| Matrix4Tween | An interpolation between two Matrix4s | ✅ | animation/tween_test.dart, widgets/interactiveviewer_test.dart, widgets/matrix4_tween_test.dart |
+| MatrixTransition | Animates the Matrix4 of a transformed widget | ✅ | widgets/matrix_transition_test.dart |
+| MenuSerializableShortcut | A mixin allowing a ShortcutActivator to provide data for serialization of the shortcut... | ⬜ | |
+| MultiSelectableSelectionContainerDelegate | A delegate that handles events and updates for multiple Selectable children | ⬜ | |
+| NavigationMode | Describes the navigation mode to be set by a MediaQuery widget | ✅ | widgets/media_query_adv_test.dart, widgets/navigation_mode_test.dart |
+| NavigationNotification | A notification that a change in navigation has taken place | ✅ | widgets/navigation_notification_test.dart |
+| NestedScrollViewState | The State for a NestedScrollView | ✅ | widgets/nested_scroll_view_state_test.dart |
+| NestedScrollViewViewport | The Viewport variant used by NestedScrollView | ⬜ | |
+| NextFocusAction | An Action that moves the focus to the next focusable node in the focus order | ⬜ | |
+| NextFocusIntent | An Intent bound to NextFocusAction, which moves the focus to the next focusable node... | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, retest/widgets/next_focus_intent_test.dart, widgets/next_focus_intent_test.dart |
+| NotifiableElementMixin | Mixin this class to allow receiving Notification objects dispatched by child elements | ⬜ | |
+| OptionsViewOpenDirection | A direction in which to open the options-view overlay | ✅ | widgets/options_view_open_direction_test.dart |
+| OverflowBarAlignment | Defines the horizontal alignment of OverflowBar children when they're laid out in an... | ✅ | material/materialbanner_test.dart, material/scaffold_messenger_state_test.dart, rendering/render_objects_misc_test.dart, +4 |
+| OverlayChildLocation | The location of the Overlay that an OverlayPortal renders its overlay child on | ✅ | widgets/overlay_child_location_test.dart |
+| OverlayRoute | A route that displays widgets in the Navigator's Overlay | ⬜ | |
+| Page | Describes the configuration of a Route | ✅ | material/materialapp_test.dart, widgets/navigator_test.dart |
+| PageMetrics | Metrics for a PageView | ✅ | widgets/page_metrics_test.dart, widgets/scroll_metrics_test.dart |
+| PanAxis | This enum is used to specify the behavior of the InteractiveViewer when the user drags... | ✅ | widgets/interactive_viewer_test.dart, widgets/pan_axis_test.dart |
+| PasteTextIntent | An Intent to paste text from Clipboard to the field | ⬜ | |
+| PlatformMenuDelegate | An abstract delegate class that can be used to set WidgetsBinding.platformMenuDelegate... | ⬜ | |
+| PlatformProvidedMenuItemType | Platform provided menu item type | ✅ | services/restoration_platform_test.dart |
+| PlatformRouteInformationProvider | The route information provider that propagates the platform route information changes | ✅ | widgets/route_information_provider_test.dart |
+| PlatformViewCreationParams | The parameters used to create a PlatformViewController | ✅ | widgets/platform_view_link_surface_test.dart |
+| PopEntry | Allows listening to and preventing pops | ⬜ | |
+| PopNavigatorRouterDelegateMixin | A mixin that wires RouterDelegate.popRoute to the Navigator it builds | ✅ | material/materialapp_test.dart |
+| PredictiveBackRoute | An interface for a route that supports predictive back gestures | ⬜ | |
+| PreviousFocusAction | An Action that moves the focus to the previous focusable node in the focus order | ⬜ | |
+| PreviousFocusIntent | An Intent bound to PreviousFocusAction, which moves the focus to the previous... | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, widgets/next_focus_intent_test.dart |
+| PrioritizedAction | An Action that iterates through a list of Intents, invoking the first that is enabled | ✅ | widgets/prioritized_action_test.dart, widgets/prioritized_intents_test.dart |
+| PrioritizedIntents | An Intent that evaluates a series of specified orderedIntents for execution | ✅ | widgets/prioritized_action_test.dart, widgets/prioritized_intents_test.dart |
+| RadioClient | A client for a RadioGroupRegistry | ⬜ | |
+| RadioGroupRegistry | An abstract interface for registering a group of radios | ⬜ | |
+| RawDialogRoute | A general dialog route which allows for customization of the dialog popup | ✅ | retest/widgets/raw_dialog_route_test.dart, widgets/popup_local_history_route_test.dart, widgets/raw_dialog_route_test.dart |
+| RawGestureDetectorState | State for a RawGestureDetector | ⬜ | |
+| RawMenuAnchorGroup | Creates a menu anchor that is always visible and is not displayed in an OverlayPortal | ✅ | widgets/raw_menu_anchor_group_test.dart |
+| RawMenuOverlayInfo | Anchor and menu information passed to RawMenuAnchor | ✅ | retest/widgets/raw_menu_overlay_info_test.dart, widgets/raw_menu_anchor_group_test.dart, widgets/raw_menu_anchor_test.dart, +1 |
+| RawScrollbarState | The state for a RawScrollbar widget, also shared by the Scrollbar and... | ⬜ | |
+| RawTooltip | A widget that wraps a child to display an informative overlay in response to user... | ✅ | widgets/raw_tooltip_test.dart |
+| RawTooltipState | Contains the state for a RawTooltip | ⬜ | |
+| ReadingOrderTraversalPolicy | Traverses the focus order in "reading order" | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, widgets/focustraversal_test.dart, +3 |
+| RedoTextIntent | An Intent that represents a user interaction that attempts to go back to the previous... | ✅ | widgets/redo_text_intent_test.dart |
+| RelativePositionedTransition | Animated version of Positioned which transitions the child's position based on the... | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/relative_positioned_transition_test.dart |
+| RelativeRectTween | An interpolation between two relative rects | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/relative_rect_tween_test.dart |
+| RenderAbstractLayoutBuilderMixin | Generic mixin for RenderObjects created by an AbstractLayoutBuilder with the same... | ⬜ | |
+| RenderConstrainedLayoutBuilder | Generic mixin for RenderObjects created by an AbstractLayoutBuilder with the same... | ⬜ | |
+| RenderNestedScrollViewViewport | The RenderViewport variant used by NestedScrollView | ⬜ | |
+| RenderObjectToWidgetAdapter | A bridge from a RenderObject to an Element tree | ⬜ | |
+| RenderObjectToWidgetElement | The root of an element tree that is hosted by a RenderObject | ⬜ | |
+| RenderSliverOverlapAbsorber | A sliver that wraps another, forcing its layout extent to be treated as overlap | ⬜ | |
+| RenderSliverOverlapInjector | A sliver that has a sliver geometry based on the values stored in a... | ⬜ | |
+| RenderTapRegion | A render object that defines a region that can detect taps inside or outside of itself... | ⬜ | |
+| RenderTapRegionSurface | A render object that provides notification of a tap inside or outside of a set of... | ⬜ | |
+| RenderTreeRootElement | A RenderObjectElement used to manage the root of a render tree | ⬜ | |
+| RenderTwoDimensionalViewport | A base class for viewing render objects that scroll in two dimensions | ✅ | widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_list_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
+| ReorderableListState | The state for a list that allows the user to interactively reorder the list items | ⬜ | |
+| RepeatMode | Configures how RepeatingAnimationBuilder loops its animation | ⬜ | |
+| ReplaceTextIntent | An Intent that represents a user interaction that attempts to modify the current... | ✅ | retest/widgets/replace_text_intent_test.dart, widgets/replace_text_intent_test.dart |
+| RequestFocusAction | An Action that requests the focus on the node it is given in its RequestFocusIntent | ✅ | widgets/request_focus_action_test.dart |
+| RequestFocusIntent | An intent for use with the RequestFocusAction, which supplies the FocusNode that... | ✅ | retest/widgets/request_focus_action_test.dart, widgets/request_focus_action_test.dart, widgets/request_focus_intent_test.dart |
+| RestorableBoolN | A RestorableProperty that knows how to store and restore a bool that is nullable | ✅ | widgets/restorable_bool_n_test.dart, widgets/restorable_values_test.dart |
+| RestorableChangeNotifier | A base class for creating a RestorableProperty that stores and restores a ChangeNotifier | ⬜ | |
+| RestorableDateTimeN | A RestorableValue that knows how to save and restore DateTime that is nullable | ✅ | widgets/restorable_date_time_n_test.dart, widgets/restorable_values_test.dart, widgets/restoration_mixin_test.dart |
+| RestorableDoubleN | A RestorableProperty that knows how to store and restore a double that is nullable | ✅ | widgets/restorable_double_n_test.dart, widgets/restorable_num_n_test.dart, widgets/restorable_values_test.dart |
+| RestorableEnumN | A RestorableProperty that knows how to store and restore a nullable Enum type | ✅ | widgets/restorable_values_test.dart |
+| RestorableIntN | A RestorableProperty that knows how to store and restore an int that is nullable | ✅ | widgets/restorable_int_n_test.dart, widgets/restorable_num_n_test.dart, widgets/restorable_route_future_test.dart, +1 |
+| RestorableListenable | A base class for creating a RestorableProperty that stores and restores a Listenable | ⬜ | |
+| RestorableNum | A RestorableProperty that knows how to store and restore a num | ✅ | widgets/restorable_num_test.dart, widgets/restorable_values_test.dart, widgets/restoration_scope_test.dart |
+| RestorableNumN | A RestorableProperty that knows how to store and restore a num that is nullable | ✅ | widgets/restorable_num_n_test.dart, widgets/restorable_values_test.dart, widgets/restoration_scope_test.dart |
+| RestorableRouteFuture | Gives access to a Route object and its return value that was added to a navigator via... | ✅ | widgets/restorable_route_future_test.dart |
+| RestorableStringN | A RestorableProperty that knows how to store and restore a String that is nullable | ✅ | widgets/restorable_route_future_test.dart, widgets/restorable_string_n_test.dart, widgets/restorable_values_test.dart |
+| RootBackButtonDispatcher | The default implementation of back button dispatcher for the root router | ✅ | retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart, widgets/child_back_button_dispatcher_test.dart |
+| RootElementMixin | Mixin for the element at the root of the tree | ⬜ | |
+| RouteBarrierDetails | Configuration details for a custom modal barrier | ⬜ | |
+| RouteInformation | A piece of routing information | ✅ | material/materialapp_test.dart, widgets/route_information_provider_test.dart, widgets/router_test.dart, +1 |
+| RouteInformationReportingType | The Router's intention when it reports a new RouteInformation to the... | ✅ | widgets/route_information_provider_test.dart, widgets/route_information_reporting_type_test.dart |
+| RoutePopDisposition | Indicates whether the current route should be popped | ✅ | widgets/route_pop_disposition_test.dart, widgets/route_test.dart |
+| RouteTransitionRecord | A Route wrapper interface that can be staged for TransitionDelegate to decide how its... | ✅ | widgets/route_transition_record_test.dart, widgets/transition_delegate_test.dart |
+| ScrollActivity | Base class for scrolling activities like dragging and flinging | ✅ | widgets/scroll_position_with_single_context_test.dart |
+| ScrollActivityDelegate | A backend for a ScrollActivity | ⬜ | |
+| ScrollAwareImageProvider | An ImageProvider that makes use of Scrollable.recommendDeferredLoadingForContext to... | ⬜ | |
+| ScrollContext | An interface that Scrollable widgets implement in order to use ScrollPosition | ⬜ | |
+| ScrollDecelerationRate | The rate at which scroll momentum will be decelerated | ✅ | widgets/scroll_deceleration_rate_test.dart |
+| ScrollDragController | Scrolls a scroll view as the user drags their finger across the screen | ⬜ | |
+| ScrollHoldController | Interface for holding a Scrollable stationary | ✅ | widgets/scroll_hold_controller_test.dart, widgets/scroll_position_with_single_context_test.dart |
+| ScrollIncrementDetails | A details object that describes the type of scroll increment being requested of a... | ✅ | widgets/scroll_increment_details_test.dart, widgets/scroll_increment_type_test.dart |
+| ScrollIncrementType | Describes the type of scroll increment that will be performed by a ScrollAction on a... | ✅ | widgets/scroll_action_test.dart, widgets/scroll_increment_details_test.dart, widgets/scroll_increment_type_test.dart, +1 |
+| ScrollMetricsNotification | A notification that a scrollable widget's ScrollMetrics have changed | ✅ | widgets/scroll_metrics_notification_test.dart, widgets/scroll_notification_observer_test.dart |
+| ScrollNotificationObserver | Notifies its listeners when a descendant scrolls | ✅ | widgets/scroll_notification_observer_test.dart |
+| ScrollNotificationObserverState | The listener list state for a ScrollNotificationObserver returned by... | ✅ | widgets/scroll_notification_observer_test.dart |
+| ScrollPositionAlignmentPolicy | The policy to use when applying the alignment parameter of ScrollPosition.ensureVisible | ✅ | widgets/scroll_position_alignment_policy_test.dart |
+| ScrollPositionWithSingleContext | A scroll position that manages scroll activities for a single ScrollContext | ⬜ | |
+| ScrollToDocumentBoundaryIntent | Scrolls to the beginning or end of the document depending on the forward parameter | ✅ | widgets/scroll_to_document_boundary_intent_test.dart |
+| ScrollableDetails | Describes the aspects of a Scrollable widget to inform inherited widgets like... | ✅ | material/materialapp_test.dart, widgets/android_overscroll_indicator_test.dart, widgets/listview_test.dart, +4 |
+| ScrollbarOrientation | An orientation along either the horizontal or vertical Axis | ✅ | material/rawscrollbar_test.dart, material/scrollbar_test.dart, widgets/raw_widgets_test.dart, +3 |
+| ScrollbarPainter | Paints a scrollbar's track and thumb | ✅ | widgets/scrollbar_painter_test.dart |
+| SelectAction | An action that selects the currently focused control | ⬜ | |
+| SelectAllTextIntent | An Intent to select everything in the field | ✅ | widgets/select_all_text_intent_test.dart, widgets/static_selection_container_delegate_test.dart |
+| SelectIntent | An Intent that selects the currently focused control | ✅ | widgets/select_intent_test.dart |
+| SelectableRegionSelectionStatus | The status of the selection under a SelectableRegion | ✅ | widgets/selectable_region_selection_status_test.dart |
+| SelectableRegionSelectionStatusScope | Notifies its listeners when the selection under a SelectableRegion or SelectionArea is... | ⬜ | |
+| SelectableRegionState | State for a SelectableRegion | ✅ | material/selection_area_state_test.dart, material/selection_area_test.dart, widgets/selectable_region_state_test.dart, +1 |
+| SelectionContainerDelegate | A delegate to handle SelectionEvents for a SelectionContainer | ⬜ | |
+| SelectionDetails | A read-only interface for accessing the details of a selection under a SelectionListener | ✅ | widgets/selection_details_test.dart |
+| SelectionListenerNotifier | Notifies listeners when the selection under a SelectionListener has been changed | ✅ | widgets/selection_details_test.dart, widgets/selection_listener_test.dart |
+| SelectionRegistrarScope | An inherited widget to host a SelectionRegistrar for the subtree | ⬜ | |
+| SemanticsDebugger | A widget that visualizes the semantics for the child | ✅ | widgets/semantics_debugger_test.dart |
+| SemanticsGestureDelegate | A base class that describes what semantics notations a RawGestureDetector should add... | ✅ | widgets/semantics_gesture_delegate_test.dart |
+| SensitiveContent | Sensitive content | ✅ | widgets/sensitive_content_host_test.dart, widgets/sensitive_content_test.dart |
+| SensitiveContentHost | Sensitive content host | ⬜ | |
+| ShortcutActivator | An interface to define the keyboard key combination to trigger a shortcut | ✅ | material/materialapp_test.dart, retest/widgets/default_text_editing_shortcuts_test.dart, services/key_events_test.dart, +23 |
+| ShortcutManager | A manager of keyboard shortcut bindings used by Shortcuts to handle key events | ✅ | widgets/default_text_editing_shortcuts_test.dart, widgets/shortcut_manager_test.dart |
+| ShortcutMapProperty | A DiagnosticsProperty which handles formatting a `Map<LogicalKeySet, Intent>` (the same... | ✅ | widgets/shortcut_map_property_test.dart |
+| ShortcutRegistrar | A widget that holds a ShortcutRegistry which allows descendants to add, remove, or... | ⬜ | |
+| ShortcutRegistry | A class used by ShortcutRegistrar that allows adding or removing shortcut bindings by... | ⬜ | |
+| ShortcutRegistryEntry | A entry returned by ShortcutRegistry.addAll that allows the caller to identify the... | ⬜ | |
+| ShortcutSerialization | A class used by MenuSerializableShortcut to describe the shortcut for serialization to... | ⬜ | |
+| SizeChangedLayoutNotification | Indicates that the size of one of the descendants of the object receiving this... | ✅ | widgets/size_changed_layout_notification_test.dart, widgets/size_changed_layout_notifier_test.dart |
+| SizeChangedLayoutNotifier | A widget that automatically dispatches a SizeChangedLayoutNotification when the layout... | ✅ | widgets/size_changed_layout_notification_test.dart, widgets/size_changed_layout_notifier_test.dart |
+| SliverAnimatedGridState | The state for a SliverAnimatedGrid that animates items when they are inserted or removed | ✅ | widgets/sliver_animated_grid_state_test.dart, widgets/sliver_animated_grid_test.dart |
+| SliverAnimatedListState | The state for a SliverAnimatedList that animates items when they are inserted or removed | ✅ | widgets/sliver_animated_list_state_test.dart, widgets/sliver_animated_list_test.dart |
+| SliverEnsureSemantics | Sliver ensure semantics | ✅ | widgets/sliver_ensure_semantics_test.dart |
+| SliverMultiBoxAdaptorElement | An element that lazily builds children for a SliverMultiBoxAdaptorWidget | ⬜ | |
+| SliverMultiBoxAdaptorWidget | A base class for slivers that have multiple box children | ⬜ | |
+| SliverOverlapAbsorberHandle | Handle to provide to a SliverOverlapAbsorber, a SliverOverlapInjector, and an... | ✅ | widgets/render_sliver_overlap_injector_test.dart |
+| SliverReorderableListState | The state for a sliver list that allows the user to interactively reorder the list items | ✅ | widgets/sliver_reorderable_list_state_test.dart |
+| SliverWithKeepAliveWidget | A base class for slivers that have KeepAlive children | ⬜ | |
+| SlottedContainerRenderObjectMixin | Mixin for a RenderObject configured by a SlottedMultiChildRenderObjectWidget | ✅ | widgets/slotted_container_render_object_mixin_test.dart, widgets/slotted_multi_child_render_object_widget_mixin_test.dart, widgets/slotted_multi_child_render_object_widget_test.dart, +1 |
+| SlottedMultiChildRenderObjectWidget | A superclass for RenderObjectWidgets that configure RenderObject subclasses that... | ✅ | widgets/slotted_container_render_object_mixin_test.dart, widgets/slotted_multi_child_render_object_widget_mixin_test.dart, widgets/slotted_multi_child_render_object_widget_test.dart, +1 |
+| SlottedRenderObjectElement | Element used by the SlottedMultiChildRenderObjectWidget | ⬜ | |
+| SnapshotController | A controller for the SnapshotWidget that controls when the child image is displayed... | ✅ | widgets/snapshot_controller_test.dart, widgets/snapshot_mode_test.dart |
+| SnapshotMode | Controls how the SnapshotWidget paints its child | ✅ | widgets/snapshot_mode_test.dart |
+| SnapshotPainter | A painter used to paint either a snapshot or the child widgets that would be a snapshot | ⬜ | |
+| StandardComponentType | An enum identifying standard UI components | ✅ | widgets/standard_component_type_test.dart |
+| StaticSelectionContainerDelegate | A delegate that manages updating multiple Selectable children where the Selectables do... | ✅ | rendering/selection_registrar_content_test.dart, widgets/static_selection_container_delegate_test.dart |
+| StatusTransitionWidget | A widget that rebuilds when the given animation changes status | ⬜ | |
+| StreamBuilderBase | Base class for widgets that build themselves based on interaction with a specified Stream | ⬜ | |
+| SystemTextScaler | A TextScaler that reflects the user's font scale preferences from the platform's... | ⬜ | |
+| TapRegionRegistry | An interface for registering and unregistering a RenderTapRegion (typically created... | ⬜ | |
+| TextSelectionGestureDetectorBuilder | Builds a TextSelectionGestureDetector to wrap an EditableText | ✅ | widgets/text_selection_gesture_detector_builder_delegate_test.dart |
+| TextSelectionGestureDetectorBuilderDelegate | Delegate interface for the TextSelectionGestureDetectorBuilder | ✅ | widgets/text_selection_gesture_detector_builder_delegate_test.dart |
+| TextSelectionHandleControls | TextSelectionControls that specifically do not manage the toolbar in order to leave... | ⬜ | |
+| TextSelectionToolbarLayoutDelegate | A SingleChildLayoutDelegate for use with CustomSingleChildLayout that positions its... | ✅ | widgets/text_selection_toolbar_layout_delegate_test.dart |
+| TextStyleTween | An interpolation between two TextStyles | ✅ | animation/alwaysstoppedanimation_test.dart, animation/tween_test.dart, widgets/default_text_style_transition_test.dart, +1 |
+| TickerModeData | Immutable compound values that describe the effective ticker behavior for a subtree | ⬜ | |
+| ToggleablePainter | A base class for a CustomPainter that may be passed to... | ⬜ | |
+| ToggleableStateMixin | A mixin for StatefulWidgets that implement toggleable controls with toggle animations | ✅ | retest/widgets/raw_radio_test.dart, widgets/raw_radio_test.dart |
+| ToolbarItemsParentData | ParentData that determines whether or not to paint the corresponding child | ⬜ | |
+| TooltipPositionContext | Tooltip position context | ✅ | widgets/tooltip_position_context_test.dart |
+| TransitionDelegate | The delegate that decides how pages added and removed from Navigator.pages transition... | ✅ | widgets/transition_delegate_test.dart |
+| TransitionRoute | A route with entrance and exit transitions | ⬜ | |
+| TransposeCharactersIntent | An Intent that represents a user interaction that attempts to swap the characters... | ✅ | widgets/transpose_characters_intent_test.dart |
+| TraversalDirection | A direction along either the horizontal or vertical axes | ✅ | widgets/context_action_test.dart, widgets/traversal_direction_test.dart, widgets/widget_order_traversal_policy_test.dart |
+| TraversalEdgeBehavior | Controls the focus transfer at the edges of a FocusScopeNode | ⬜ | |
+| TreeSliverStateMixin | A mixin for classes implementing a tree structure as expected by a TreeSliverController | ⬜ | |
+| TwoDimensionalChildBuilderDelegate | A delegate that supplies children for a TwoDimensionalScrollView using a builder callback | ✅ | widgets/render_two_dimensional_viewport_test.dart, widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
+| TwoDimensionalChildDelegate | A delegate that supplies children for scrolling in two dimensions | ✅ | widgets/two_dimensional_child_delegate_test.dart |
+| TwoDimensionalChildListDelegate | A delegate that supplies children for a TwoDimensionalViewport using an explicit two... | ✅ | widgets/two_dimensional_child_list_delegate_test.dart |
+| TwoDimensionalChildManager | A delegate used by RenderTwoDimensionalViewport to manage its children | ✅ | widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_list_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
+| TwoDimensionalScrollable | A widget that manages scrolling in both the vertical and horizontal dimensions and... | ✅ | widgets/two_dimensional_scrollable_state_test.dart |
+| TwoDimensionalScrollableState | State object for a TwoDimensionalScrollable widget | ✅ | widgets/two_dimensional_scrollable_state_test.dart |
+| TwoDimensionalViewport | A widget through which a portion of larger content can be viewed, typically in... | ✅ | widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_list_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
+| TwoDimensionalViewportParentData | Parent data structure used by RenderTwoDimensionalViewport | ⬜ | |
+| UndoHistoryState | State for a UndoHistory | ⬜ | |
+| UndoHistoryValue | Represents whether the current undo stack can undo or redo | ✅ | widgets/undo_history_controller_test.dart, widgets/undo_history_state_test.dart, widgets/undo_history_value_test.dart |
+| UndoTextIntent | An Intent that represents a user interaction that attempts to go back to the previous... | ✅ | widgets/prioritized_intents_test.dart, widgets/redo_text_intent_test.dart, widgets/undo_text_intent_test.dart |
+| UnfocusDisposition | Describe what should happen after FocusNode.unfocus is called | ✅ | widgets/unfocus_disposition_test.dart |
+| UniqueWidget | Base class for stateful widgets that have exactly one inflated instance in the tree | ⬜ | |
+| UnmanagedRestorationScope | Inserts a provided RestorationBucket into the widget tree and makes it available to... | ✅ | widgets/restoration_adv_test.dart, widgets/restoration_scope_test.dart, widgets/unmanaged_restoration_scope_test.dart |
+| UpdateSelectionIntent | An Intent that represents a user interaction that attempts to change the selection in... | ✅ | widgets/update_selection_intent_test.dart |
+| ViewportElementMixin | A mixin that allows Elements containing Viewport like widgets to correctly modify the... | ⬜ | |
+| ViewportNotificationMixin | Mixin for Notifications that track how many RenderAbstractViewport they have bubbled... | ⬜ | |
+| VoidCallbackAction | An Action that invokes the VoidCallback given to it in the VoidCallbackIntent passed... | ✅ | widgets/void_callback_action_test.dart, widgets/void_callback_intent_test.dart |
+| VoidCallbackIntent | An Intent that keeps a VoidCallback to be invoked by a VoidCallbackAction when it... | ✅ | widgets/void_callback_action_test.dart, widgets/void_callback_intent_test.dart |
+| WeakMap | Does not hold keys from garbage collection | ✅ | widgets/weak_map_test.dart |
+| WidgetInspectorService | Service used by GUI tools to interact with the WidgetInspector | ✅ | widgets/widget_inspector_service_test.dart |
+| WidgetInspectorServiceExtensions | Service extension constants for the Widget Inspector | ✅ | widgets/widget_inspector_service_extensions_test.dart |
+| WidgetOrderTraversalPolicy | A FocusTraversalPolicy that traverses the focus order in widget hierarchy order | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, widgets/focustraversal_test.dart, +1 |
+| WidgetStateMapper | Uses a WidgetStateMap to resolve to a single value of type T based on the current set... | ✅ | widgets/widget_state_mapper_test.dart |
+| WidgetStateOutlinedBorder | Defines an OutlinedBorder whose value depends on a set of WidgetStates which represent... | ✅ | widgets/widget_state_outlined_border_test.dart |
+| WidgetStatesConstraint | This mixin allows WidgetState enum values to be combined using the &, /, and ~ operators | ✅ | material/widgetstate_test.dart, widgets/widget_state_border_side_test.dart, widgets/widget_state_color_test.dart, +7 |
+| WidgetToRenderBoxAdapter | An adapter for placing a specific RenderBox in the widget tree | ⬜ | |
+| WidgetsLocalizations | Interface for localized resource values for the lowest levels of the Flutter framework | ✅ | widgets/localizations_resolver_test.dart, widgets/widgets_localizations_delegate_test.dart, widgets/widgets_localizations_test.dart |
+| WidgetsServiceExtensions | Service extension constants for the widgets library | ⬜ | |

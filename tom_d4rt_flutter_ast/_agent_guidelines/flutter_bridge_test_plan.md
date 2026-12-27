@@ -35,10 +35,10 @@ By tier:
 
 | Tier | Bridged | Exercised | Coverage |
 | --- | --- | --- | --- |
-| [Essential](testplan_essential.md) | 227 | 227 | 100.0% |
-| [Important](testplan_important.md) | 440 | 438 | 99.5% |
-| [Secondary](testplan_secondary.md) | 559 | 558 | 99.8% |
-| [Hardly Relevant](testplan_hardly_relevant.md) | 1290 | 707 | 54.8% |
+| [Essential](testplan_essential.md) | 244 | 244 | 100.0% |
+| [Important](testplan_important.md) | 504 | 499 | 99.0% |
+| [Secondary](testplan_secondary.md) | 799 | 762 | 95.4% |
+| [Hardly Relevant](testplan_hardly_relevant.md) | 969 | 425 | 43.9% |
 
 <!-- testplan_report:end -->
 
