@@ -124,4 +124,43 @@ void main() {
       );
     });
   });
+
+  group('Material sliders and dates (addtest_extended25)', () {
+    // BaseSliderTrackShape, BaseRangeSliderTrackShape, SliderTickMarkShape,
+    // RangeSliderTickMarkShape, RangeSliderThumbShape
+    test('material/slider_shape_bases_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'material/slider_shape_bases_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'track rect: Rect.fromLTRB(20.0, 22.0, 180.0, 26.0)',
+          'range track rect: Rect.fromLTRB(20.0, 22.0, 180.0, 26.0)',
+          'tick size: Size(6.0, 6.0)',
+          'range tick size: Size(4.0, 4.0)',
+          'range thumb size: Size(20.0, 20.0)',
+        ]),
+      );
+    });
+    // CalendarDelegate, DateRangePickerDialog
+    test('material/calendar_delegate_range_dialog_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'material/calendar_delegate_range_dialog_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'days in February 2024: 29',
+          'November 2024 plus 3 months: 2025-2',
+          'same day: true',
+          'range: 6 days',
+          'entry mode: DatePickerEntryMode.input',
+          'delegate kept: true',
+        ]),
+      );
+    });
+  });
 }

@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 544 of 559 (97.3%)
+- **Exercised:** 551 of 559 (98.6%)
 
 ## animation (4)
 
@@ -128,12 +128,12 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | AdaptiveTextSelectionToolbar | Adaptive toolbar | ✅ | material/selection_area_state_test.dart, material/selection_area_test.dart, widgets/context_menu_test.dart, +3 |
 | AppBarThemeData | App bar data | ⬜ | |
 | BadgeThemeData | Badge data | ✅ | material/badge_test.dart, material/component_themes_navigation_test.dart, material/misc_themes_test.dart, +1 |
-| BaseRangeSliderTrackShape | Base range track | ⬜ | |
-| BaseSliderTrackShape | Base track | ⬜ | |
+| BaseRangeSliderTrackShape | Base range track | ✅ | material/slider_shape_bases_test.dart |
+| BaseSliderTrackShape | Base track | ✅ | material/slider_shape_bases_test.dart |
 | BottomAppBarThemeData | Bottom data | ✅ | material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, material/component_themes_navigation_test.dart, +1 |
 | BottomSheetThemeData | Sheet data | ✅ | material/component_themes_test.dart |
 | ButtonStyleButton | Style button base | ⬜ | |
-| CalendarDelegate | Calendar delegate | ⬜ | |
+| CalendarDelegate | Calendar delegate | ✅ | material/calendar_delegate_range_dialog_test.dart |
 | CardThemeData | Card data | ✅ | material/card_ink_splash_test.dart, material/card_theme_data_test.dart, material/component_themes_test.dart, +33 |
 | CheckboxListTile | Checkbox tile | ✅ | dart_ui/pointer_data_test.dart, material/checkbox_list_tile_test.dart, material/divider_listtile_test.dart, +11 |
 | CheckboxThemeData | Checkbox data | ✅ | material/component_themes_buttons_test.dart, material/component_themes_test.dart |
@@ -147,8 +147,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | DataTableTheme | Table theme | ✅ | material/datarow_test.dart |
 | DataTableThemeData | Table data | ✅ | material/data_table_test.dart, material/datarow_test.dart, widgets/gridview_test.dart |
 | DatePickerThemeData | Date data | ✅ | material/calendar_delegate_test.dart, material/datepicker_widgets_test.dart, material/picker_themes_test.dart |
-| DateRangePickerDialog | Range dialog | ⬜ | |
-| DateTimeRange | Date range | ✅ | material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
+| DateRangePickerDialog | Range dialog | ✅ | material/calendar_delegate_range_dialog_test.dart |
+| DateTimeRange | Date range | ✅ | material/calendar_delegate_range_dialog_test.dart, material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
 | DateUtils | Date utilities | ✅ | material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
 | DefaultMaterialLocalizations | Default locale | ✅ | material/material_localizations_test.dart |
 | DeletableChipAttributes | Deletable | ✅ | material/chip_attribute_interfaces_test.dart |
@@ -185,18 +185,18 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RadioListTile | Radio tile | ✅ | material/checkbox_list_tile_test.dart, material/divider_listtile_test.dart, material/formcontrols_test.dart, +7 |
 | RadioThemeData | Radio data | ✅ | material/component_themes_buttons_test.dart, material/component_themes_test.dart |
 | RangeLabels | Range labels | ✅ | material/base_range_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, +20 |
-| RangeSlider | Range slider | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +24 |
-| RangeSliderThumbShape | Range thumb | ⬜ | |
-| RangeSliderTickMarkShape | Range tick | ⬜ | |
+| RangeSlider | Range slider | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +25 |
+| RangeSliderThumbShape | Range thumb | ✅ | material/slider_shape_bases_test.dart |
+| RangeSliderTickMarkShape | Range tick | ✅ | material/slider_shape_bases_test.dart |
 | RangeSliderTrackShape | Range track | ✅ | material/range_slider_track_shape_test.dart |
 | RangeSliderValueIndicatorShape | Range indicator | ✅ | material/range_slider_value_indicator_shape_test.dart |
-| RangeValues | Range values | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +24 |
+| RangeValues | Range values | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +25 |
 | RawMaterialButton | Raw button | ✅ | material/raw_material_button_test.dart |
 | RectangularSliderTrackShape | Rect track | ✅ | material/rectangular_slider_track_shape_test.dart, material/rounded_rect_slider_track_shape_test.dart, material/slider_track_shape_test.dart, +1 |
-| RoundSliderOverlayShape | Round overlay | ✅ | material/rectangular_slider_track_shape_test.dart, material/round_slider_overlay_shape_test.dart, material/rounded_rect_range_slider_track_shape_test.dart, +4 |
-| RoundSliderThumbShape | Round thumb | ✅ | material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, material/gapped_slider_track_shape_test.dart, +13 |
-| RoundSliderTickMarkShape | Round tick | ✅ | material/round_slider_tick_mark_shape_test.dart, material/slider_tick_mark_shape_test.dart, material/thumb_test.dart |
-| RoundedRectSliderTrackShape | Rounded track | ✅ | material/base_slider_track_shape_test.dart, material/gapped_slider_track_shape_test.dart, material/rectangular_slider_track_shape_test.dart, +3 |
+| RoundSliderOverlayShape | Round overlay | ✅ | material/rectangular_slider_track_shape_test.dart, material/round_slider_overlay_shape_test.dart, material/rounded_rect_range_slider_track_shape_test.dart, +5 |
+| RoundSliderThumbShape | Round thumb | ✅ | material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, material/gapped_slider_track_shape_test.dart, +14 |
+| RoundSliderTickMarkShape | Round tick | ✅ | material/round_slider_tick_mark_shape_test.dart, material/slider_shape_bases_test.dart, material/slider_tick_mark_shape_test.dart, +1 |
+| RoundedRectSliderTrackShape | Rounded track | ✅ | material/base_slider_track_shape_test.dart, material/gapped_slider_track_shape_test.dart, material/rectangular_slider_track_shape_test.dart, +4 |
 | ScaffoldFeatureController | Feature controller | ✅ | material/fablocation_messenger_test.dart, material/scaffold_messenger_test.dart |
 | ScaffoldMessenger | Messenger | ✅ | material/material_banner_closed_reason_test.dart, material/scaffold_messenger_test.dart, material/snack_bar_action_test.dart, +7 |
 | ScaffoldMessengerState | Messenger state | ✅ | material/scaffold_messenger_test.dart |
@@ -206,8 +206,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SegmentedButtonThemeData | Segment data | ✅ | material/component_themes_test.dart, material/misc_themes_test.dart, material/segmented_button_state_test.dart, +1 |
 | SelectableChipAttributes | Selectable | ✅ | material/chip_attribute_interfaces_test.dart |
 | SliderComponentShape | Component shape | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/rounded_rect_slider_value_indicator_shape_test.dart, material/slider_component_shape_test.dart, +1 |
-| SliderThemeData | Slider data | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/component_themes_test.dart, +50 |
-| SliderTickMarkShape | Tick shape | ⬜ | |
+| SliderThemeData | Slider data | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/component_themes_test.dart, +51 |
+| SliderTickMarkShape | Tick shape | ✅ | material/slider_shape_bases_test.dart |
 | SliderTrackShape | Track shape | ✅ | material/base_slider_track_shape_test.dart, material/rounded_rect_slider_track_shape_test.dart, material/slider_track_shape_test.dart |
 | SnackBarAction | Snackbar action | ✅ | material/fablocation_messenger_test.dart, material/scaffold_messenger_test.dart, material/snack_bar_action_test.dart, +1 |
 | SnackBarBehavior | Behavior enum | ✅ | material/fablocation_messenger_test.dart, material/scaffold_messenger_state_test.dart, material/scaffold_messenger_test.dart, +5 |

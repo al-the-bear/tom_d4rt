@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Hardly Relevant, and every bridged name they do not classify. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 706 of 1290 (54.7%)
+- **Exercised:** 707 of 1290 (54.8%)
 
 ## animation (30)
 
@@ -404,7 +404,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | ContrastLevel | (not classified) | ⬜ | |
 | CornerRounding | (not classified) | ⬜ | |
 | CupertinoBasedMaterialThemeData | (not classified) | ⬜ | |
-| DatePickerEntryMode | (not classified) | ✅ | material/date_picker_entry_mode_test.dart, material/datepicker_widgets_test.dart, material/datetime_utils_test.dart |
+| DatePickerEntryMode | (not classified) | ✅ | material/calendar_delegate_range_dialog_test.dart, material/date_picker_entry_mode_test.dart, material/datepicker_widgets_test.dart, +1 |
 | DatePickerMode | (not classified) | ✅ | material/date_picker_mode_test.dart, material/datepicker_widgets_test.dart, material/datetime_utils_test.dart, +1 |
 | DayPeriod | (not classified) | ✅ | material/day_period_test.dart, material/restorable_time_of_day_test.dart, material/time_picker_entry_mode_test.dart, +3 |
 | DialogRoute | (not classified) | ⬜ | |
@@ -443,7 +443,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | GappedRangeSliderTrackShape | (not classified) | ✅ | material/gapped_range_slider_track_shape_test.dart, retest/material/gapped_range_slider_track_shape_test.dart |
 | GappedSliderTrackShape | (not classified) | ✅ | material/gapped_slider_track_shape_test.dart |
 | GlobalMaterialLocalizations | (not classified) | ⬜ | |
-| GregorianCalendarDelegate | (not classified) | ⬜ | |
+| GregorianCalendarDelegate | (not classified) | ✅ | material/calendar_delegate_range_dialog_test.dart |
 | GridTile | (not classified) | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
 | GridTileBar | (not classified) | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
 | HandleRangeSliderThumbShape | (not classified) | ⬜ | |
@@ -626,10 +626,10 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RefreshIndicatorTriggerMode | (not classified) | ✅ | material/refresh_indicator_trigger_mode_test.dart, material/refreshindicator_test.dart |
 | RefreshProgressIndicator | (not classified) | ✅ | material/progress_indicator_test.dart, material/progress_sheet_test.dart, material/progress_test.dart, +1 |
 | RestorableTimeOfDay | (not classified) | ⬜ | |
-| RoundRangeSliderThumbShape | (not classified) | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, +13 |
-| RoundRangeSliderTickMarkShape | (not classified) | ✅ | material/range_slider_tick_mark_shape_test.dart, material/round_range_slider_tick_mark_shape_test.dart |
+| RoundRangeSliderThumbShape | (not classified) | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, +14 |
+| RoundRangeSliderTickMarkShape | (not classified) | ✅ | material/range_slider_tick_mark_shape_test.dart, material/round_range_slider_tick_mark_shape_test.dart, material/slider_shape_bases_test.dart |
 | RoundedPolygon | (not classified) | ⬜ | |
-| RoundedRectRangeSliderTrackShape | (not classified) | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/gapped_range_slider_track_shape_test.dart, +8 |
+| RoundedRectRangeSliderTrackShape | (not classified) | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/gapped_range_slider_track_shape_test.dart, +9 |
 | RoundedRectRangeSliderValueIndicatorShape | (not classified) | ✅ | material/range_slider_value_indicator_shape_test.dart, material/rounded_rect_range_slider_value_indicator_shape_test.dart |
 | RoundedRectSliderValueIndicatorShape | (not classified) | ✅ | material/rounded_rect_slider_value_indicator_shape_test.dart |
 | ScaffoldGeometry | (not classified) | ⬜ | |
@@ -755,7 +755,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | ImageFilterContext | Filter context | ⬜ | |
 | ListWheelChildManager | Wheel manager | ⬜ | |
 | MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1038 |
-| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1034 |
+| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1035 |
 | MaxColumnWidth | Max column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MinColumnWidth | Min column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MultiChildLayoutParentData | (not classified) | ✅ | rendering/render_custom_layout_boxes_test.dart |

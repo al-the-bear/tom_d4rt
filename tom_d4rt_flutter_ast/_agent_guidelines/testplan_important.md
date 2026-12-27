@@ -176,7 +176,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | InteractiveInkFeature | Ink feature | ✅ | material/ink_features_test.dart |
 | LicensePage | License page | ✅ | material/licensepage_test.dart |
 | ListTileTheme | Tile theme | ✅ | material/divider_listtile_test.dart, material/list_tile_style_test.dart, material/list_tile_title_alignment_test.dart, +1 |
-| Material | Material widget | ✅ | cupertino/cupertino_themes_batch4_test.dart, cupertino/list_test.dart, dart_ui/pointer_data_test.dart, +157 |
+| Material | Material widget | ✅ | cupertino/cupertino_themes_batch4_test.dart, cupertino/list_test.dart, dart_ui/pointer_data_test.dart, +158 |
 | MaterialBannerTheme | Banner theme | ✅ | material/component_themes_navigation_test.dart |
 | MaterialBasedCupertinoThemeData | Material based | ✅ | cupertino/cupertino_themes_batch4_test.dart, material/cupertino_based_material_theme_data_test.dart |
 | MaterialGap | Material gap | ✅ | material/mergeable_material_item_test.dart, material/mergeable_test.dart |
@@ -213,7 +213,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | SegmentedButton | Segmented button | ✅ | material/component_themes_test.dart, material/list_tile_style_test.dart, material/misc_themes_test.dart, +37 |
 | SegmentedButtonTheme | Segment theme | ✅ | material/segmented_button_state_test.dart, material/segmentedbutton_test.dart |
 | SelectableText | Selectable text | ✅ | foundation/buffers_misc_test.dart, foundation/message_property_test.dart, foundation/summary_test.dart, +91 |
-| SliderTheme | Slider theme | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +59 |
+| SliderTheme | Slider theme | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +60 |
 | SliverAppBar | Sliver app bar | ✅ | material/collapse_mode_test.dart, material/material_scroll_behavior_test.dart, material/reorderable_material_test.dart, +50 |
 | SnackBarTheme | Snackbar theme | ✅ | material/component_themes_navigation_test.dart |
 | Step | Step item | ✅ | material/expansion_stepper_test.dart, material/step_style_test.dart, material/stepper_test.dart, +2 |

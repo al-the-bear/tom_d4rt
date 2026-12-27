@@ -4,9 +4,9 @@
 
 Every name the bridges register for `material_ui` (566), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 385 of 566 (68.0%)
+- **Exercised:** 393 of 566 (69.4%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 181
+- **Not used by any script:** 173
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -31,8 +31,8 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 19 | Badge | class | Important | ✅ | material/badge_test.dart, material/misc_themes_test.dart, material/nav_badge_advanced_test.dart, +3 |
 | 20 | BadgeTheme | class | Important | ✅ | material/component_themes_navigation_test.dart |
 | 21 | BadgeThemeData | class | Secondary | ✅ | material/badge_test.dart, material/component_themes_navigation_test.dart, material/misc_themes_test.dart, +1 |
-| 22 | BaseRangeSliderTrackShape | class | Secondary | ⬜ | |
-| 23 | BaseSliderTrackShape | class | Secondary | ⬜ | |
+| 22 | BaseRangeSliderTrackShape | class | Secondary | ✅ | material/slider_shape_bases_test.dart |
+| 23 | BaseSliderTrackShape | class | Secondary | ✅ | material/slider_shape_bases_test.dart |
 | 24 | BottomAppBar | class | Important | ✅ | material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, material/bottomappbar_test.dart, +5 |
 | 25 | BottomAppBarTheme | class | Important | ✅ | material/component_themes_navigation_test.dart |
 | 26 | BottomAppBarThemeData | class | Secondary | ✅ | material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, material/component_themes_navigation_test.dart, +1 |
@@ -56,7 +56,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 44 | CalendarDatePicker | class | Important | ✅ | material/datepicker_widgets_test.dart, material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
 | 45 | CalendarDatePickerDayDetails | class | Hardly Relevant | ⬜ | |
 | 46 | CalendarDatePickerWeekdayDetails | class | Hardly Relevant | ⬜ | |
-| 47 | CalendarDelegate | class | Secondary | ⬜ | |
+| 47 | CalendarDelegate | class | Secondary | ✅ | material/calendar_delegate_range_dialog_test.dart |
 | 48 | Card | class | Essential | ✅ | cupertino/cupertino_expansion_tile_test.dart, dart_ui/brightness_test.dart, dart_ui/checked_state_test.dart, +214 |
 | 49 | CardTheme | class | Important | ✅ | material/card_theme_data_test.dart |
 | 50 | CardThemeData | class | Secondary | ✅ | material/card_ink_splash_test.dart, material/card_theme_data_test.dart, material/component_themes_test.dart, +33 |
@@ -97,12 +97,12 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 85 | DataTableTheme | class | Secondary | ✅ | material/datarow_test.dart |
 | 86 | DataTableThemeData | class | Secondary | ✅ | material/data_table_test.dart, material/datarow_test.dart, widgets/gridview_test.dart |
 | 87 | DatePickerDialog | class | Important | ✅ | material/calendar_delegate_test.dart |
-| 88 | DatePickerEntryMode | enum | Hardly Relevant | ✅ | material/date_picker_entry_mode_test.dart, material/datepicker_widgets_test.dart, material/datetime_utils_test.dart |
+| 88 | DatePickerEntryMode | enum | Hardly Relevant | ✅ | material/calendar_delegate_range_dialog_test.dart, material/date_picker_entry_mode_test.dart, material/datepicker_widgets_test.dart, +1 |
 | 89 | DatePickerMode | enum | Hardly Relevant | ✅ | material/date_picker_mode_test.dart, material/datepicker_widgets_test.dart, material/datetime_utils_test.dart, +1 |
 | 90 | DatePickerTheme | class | Important | ✅ | material/picker_themes_test.dart |
 | 91 | DatePickerThemeData | class | Secondary | ✅ | material/calendar_delegate_test.dart, material/datepicker_widgets_test.dart, material/picker_themes_test.dart |
-| 92 | DateRangePickerDialog | class | Secondary | ⬜ | |
-| 93 | DateTimeRange | class | Secondary | ✅ | material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
+| 92 | DateRangePickerDialog | class | Secondary | ✅ | material/calendar_delegate_range_dialog_test.dart |
+| 93 | DateTimeRange | class | Secondary | ✅ | material/calendar_delegate_range_dialog_test.dart, material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
 | 94 | DateUtils | class | Secondary | ✅ | material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
 | 95 | DayPeriod | enum | Hardly Relevant | ✅ | material/day_period_test.dart, material/restorable_time_of_day_test.dart, material/time_picker_entry_mode_test.dart, +3 |
 | 96 | DefaultMaterialLocalizations | class | Secondary | ✅ | material/material_localizations_test.dart |
@@ -181,7 +181,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 169 | GappedRangeSliderTrackShape | class | Hardly Relevant | ✅ | material/gapped_range_slider_track_shape_test.dart, retest/material/gapped_range_slider_track_shape_test.dart |
 | 170 | GappedSliderTrackShape | class | Hardly Relevant | ✅ | material/gapped_slider_track_shape_test.dart |
 | 171 | GlobalMaterialLocalizations | class | Hardly Relevant | ⬜ | |
-| 172 | GregorianCalendarDelegate | class | Hardly Relevant | ⬜ | |
+| 172 | GregorianCalendarDelegate | class | Hardly Relevant | ✅ | material/calendar_delegate_range_dialog_test.dart |
 | 173 | GridTile | class | Hardly Relevant | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
 | 174 | GridTileBar | class | Hardly Relevant | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
 | 175 | HandleRangeSliderThumbShape | class | Hardly Relevant | ⬜ | |
@@ -223,7 +223,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 211 | LoadingIndicatorTheme | class | Hardly Relevant | ⬜ | |
 | 212 | LoadingIndicatorThemeData | class | Hardly Relevant | ⬜ | |
 | 213 | Magnifier | class | Hardly Relevant | ✅ | material/magnifier_test.dart |
-| 214 | Material | class | Important | ✅ | cupertino/cupertino_themes_batch4_test.dart, cupertino/list_test.dart, dart_ui/pointer_data_test.dart, +157 |
+| 214 | Material | class | Important | ✅ | cupertino/cupertino_themes_batch4_test.dart, cupertino/list_test.dart, dart_ui/pointer_data_test.dart, +158 |
 | 215 | MaterialAccentColor | class | Essential | ✅ | material/colors_test.dart, material/materialcolor_test.dart |
 | 216 | MaterialApp | class | Essential | ✅ | animation/animation_max_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +923 |
 | 217 | MaterialBanner | class | Essential | ✅ | material/fablocation_messenger_test.dart, material/material_banner_closed_reason_test.dart, material/materialbanner_test.dart, +3 |
@@ -431,12 +431,12 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 419 | RadioTheme | class | Important | ✅ | material/component_themes_buttons_test.dart |
 | 420 | RadioThemeData | class | Secondary | ✅ | material/component_themes_buttons_test.dart, material/component_themes_test.dart |
 | 421 | RangeLabels | class | Secondary | ✅ | material/base_range_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, +20 |
-| 422 | RangeSlider | class | Secondary | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +24 |
-| 423 | RangeSliderThumbShape | class | Secondary | ⬜ | |
-| 424 | RangeSliderTickMarkShape | class | Secondary | ⬜ | |
+| 422 | RangeSlider | class | Secondary | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +25 |
+| 423 | RangeSliderThumbShape | class | Secondary | ✅ | material/slider_shape_bases_test.dart |
+| 424 | RangeSliderTickMarkShape | class | Secondary | ✅ | material/slider_shape_bases_test.dart |
 | 425 | RangeSliderTrackShape | class | Secondary | ✅ | material/range_slider_track_shape_test.dart |
 | 426 | RangeSliderValueIndicatorShape | class | Secondary | ✅ | material/range_slider_value_indicator_shape_test.dart |
-| 427 | RangeValues | class | Secondary | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +24 |
+| 427 | RangeValues | class | Secondary | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +25 |
 | 428 | RawChip | class | Hardly Relevant | ✅ | material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, material/chip_variants_test.dart, +3 |
 | 429 | RawMaterialButton | class | Secondary | ✅ | material/raw_material_button_test.dart |
 | 430 | RectangularRangeSliderTrackShape | class | Hardly Relevant | ✅ | material/range_slider_track_shape_test.dart, material/rectangular_range_slider_track_shape_test.dart, material/rounded_rect_range_slider_track_shape_test.dart |
@@ -450,15 +450,15 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 438 | RefreshProgressIndicator | class | Hardly Relevant | ✅ | material/progress_indicator_test.dart, material/progress_sheet_test.dart, material/progress_test.dart, +1 |
 | 439 | ReorderableListView | class | Important | ✅ | material/reorderable_material_test.dart, painting/axis_test.dart, widgets/reorderable_list_state_test.dart, +1 |
 | 440 | RestorableTimeOfDay | class | Hardly Relevant | ⬜ | |
-| 441 | RoundRangeSliderThumbShape | class | Hardly Relevant | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, +13 |
-| 442 | RoundRangeSliderTickMarkShape | class | Hardly Relevant | ✅ | material/range_slider_tick_mark_shape_test.dart, material/round_range_slider_tick_mark_shape_test.dart |
-| 443 | RoundSliderOverlayShape | class | Secondary | ✅ | material/rectangular_slider_track_shape_test.dart, material/round_slider_overlay_shape_test.dart, material/rounded_rect_range_slider_track_shape_test.dart, +4 |
-| 444 | RoundSliderThumbShape | class | Secondary | ✅ | material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, material/gapped_slider_track_shape_test.dart, +13 |
-| 445 | RoundSliderTickMarkShape | class | Secondary | ✅ | material/round_slider_tick_mark_shape_test.dart, material/slider_tick_mark_shape_test.dart, material/thumb_test.dart |
+| 441 | RoundRangeSliderThumbShape | class | Hardly Relevant | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, +14 |
+| 442 | RoundRangeSliderTickMarkShape | class | Hardly Relevant | ✅ | material/range_slider_tick_mark_shape_test.dart, material/round_range_slider_tick_mark_shape_test.dart, material/slider_shape_bases_test.dart |
+| 443 | RoundSliderOverlayShape | class | Secondary | ✅ | material/rectangular_slider_track_shape_test.dart, material/round_slider_overlay_shape_test.dart, material/rounded_rect_range_slider_track_shape_test.dart, +5 |
+| 444 | RoundSliderThumbShape | class | Secondary | ✅ | material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, material/gapped_slider_track_shape_test.dart, +14 |
+| 445 | RoundSliderTickMarkShape | class | Secondary | ✅ | material/round_slider_tick_mark_shape_test.dart, material/slider_shape_bases_test.dart, material/slider_tick_mark_shape_test.dart, +1 |
 | 446 | RoundedPolygon | class | Hardly Relevant | ⬜ | |
-| 447 | RoundedRectRangeSliderTrackShape | class | Hardly Relevant | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/gapped_range_slider_track_shape_test.dart, +8 |
+| 447 | RoundedRectRangeSliderTrackShape | class | Hardly Relevant | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/gapped_range_slider_track_shape_test.dart, +9 |
 | 448 | RoundedRectRangeSliderValueIndicatorShape | class | Hardly Relevant | ✅ | material/range_slider_value_indicator_shape_test.dart, material/rounded_rect_range_slider_value_indicator_shape_test.dart |
-| 449 | RoundedRectSliderTrackShape | class | Secondary | ✅ | material/base_slider_track_shape_test.dart, material/gapped_slider_track_shape_test.dart, material/rectangular_slider_track_shape_test.dart, +3 |
+| 449 | RoundedRectSliderTrackShape | class | Secondary | ✅ | material/base_slider_track_shape_test.dart, material/gapped_slider_track_shape_test.dart, material/rectangular_slider_track_shape_test.dart, +4 |
 | 450 | RoundedRectSliderValueIndicatorShape | class | Hardly Relevant | ✅ | material/rounded_rect_slider_value_indicator_shape_test.dart |
 | 451 | Scaffold | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_max_test.dart, +1433 |
 | 452 | ScaffoldFeatureController | class | Secondary | ✅ | material/fablocation_messenger_test.dart, material/scaffold_messenger_test.dart |
@@ -492,12 +492,12 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 480 | ShowValueIndicator | enum | Hardly Relevant | ✅ | material/base_range_slider_track_shape_test.dart, material/component_themes_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +15 |
 | 481 | SimpleDialog | class | Essential | ✅ | material/dialog_advanced_test.dart, material/dialog_bottom_sheet_test.dart, material/dialog_test.dart, +2 |
 | 482 | SimpleDialogOption | class | Hardly Relevant | ✅ | material/dialog_advanced_test.dart, material/dialog_bottom_sheet_test.dart, material/dialog_test.dart, +3 |
-| 483 | Slider | class | Essential | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, dart_ui/image_descriptor_test.dart, +244 |
+| 483 | Slider | class | Essential | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, dart_ui/image_descriptor_test.dart, +245 |
 | 484 | SliderComponentShape | class | Secondary | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/rounded_rect_slider_value_indicator_shape_test.dart, material/slider_component_shape_test.dart, +1 |
 | 485 | SliderInteraction | enum | Hardly Relevant | ✅ | material/slider_interaction_test.dart |
-| 486 | SliderTheme | class | Important | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +59 |
-| 487 | SliderThemeData | class | Secondary | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/component_themes_test.dart, +50 |
-| 488 | SliderTickMarkShape | class | Secondary | ⬜ | |
+| 486 | SliderTheme | class | Important | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +60 |
+| 487 | SliderThemeData | class | Secondary | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/component_themes_test.dart, +51 |
+| 488 | SliderTickMarkShape | class | Secondary | ✅ | material/slider_shape_bases_test.dart |
 | 489 | SliderTrackShape | class | Secondary | ✅ | material/base_slider_track_shape_test.dart, material/rounded_rect_slider_track_shape_test.dart, material/slider_track_shape_test.dart |
 | 490 | SliverAppBar | class | Important | ✅ | material/collapse_mode_test.dart, material/material_scroll_behavior_test.dart, material/reorderable_material_test.dart, +50 |
 | 491 | SnackBar | class | Essential | ✅ | material/fablocation_messenger_test.dart, material/scaffold_messenger_test.dart, material/snack_bar_action_test.dart, +7 |
