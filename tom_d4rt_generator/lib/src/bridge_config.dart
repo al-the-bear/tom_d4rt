@@ -1215,6 +1215,23 @@ class BridgeConfig {
   /// ```
   final bool yieldVoidCallbacks;
 
+  /// GEN-136: whether every generated callback wrapper is handed out through
+  /// `D4.stableCallback(callbackRaw, <wrapper>)`, so one script function gets
+  /// one native wrapper per native function type and a bridged
+  /// `remove*(callback)` (`removeListener`, `PointerRouter.removeRoute`, ...)
+  /// finds the function `add*(callback)` registered.
+  ///
+  /// Default `false` ⇒ generated output is byte-identical to the fresh
+  /// closure per call. Turn it on where the bridges run on an interpreter
+  /// with `D4.stableCallback` (tom_d4rt 1.298.0, tom_d4rt_ast 0.279.0).
+  ///
+  /// Example in buildkit.yaml:
+  /// ```yaml
+  /// d4rtgen:
+  ///   stableCallbackWrappers: true
+  /// ```
+  final bool stableCallbackWrappers;
+
   /// GitHub #30: whether generated adapters refuse named
   /// arguments their declaration does not have.
   ///
@@ -1385,6 +1402,7 @@ class BridgeConfig {
     this.genericInterceptors = const [],
     this.genericConstructors = const [],
     this.yieldVoidCallbacks = false,
+    this.stableCallbackWrappers = false,
     this.strictNamedArgs = false,
     this.omitDeprecatedBefore,
     this.receiverProxies = true,
@@ -1455,6 +1473,8 @@ class BridgeConfig {
               .toList() ??
           const [],
       yieldVoidCallbacks: json['yieldVoidCallbacks'] as bool? ?? false,
+      stableCallbackWrappers:
+          json['stableCallbackWrappers'] as bool? ?? false,
       strictNamedArgs: json['strictNamedArgs'] as bool? ?? false,
       omitDeprecatedBefore: _omitDeprecatedBeforeFromJson(
         json['omitDeprecatedBefore'],
@@ -1566,6 +1586,8 @@ class BridgeConfig {
             .map((g) => g.toJson())
             .toList(),
       if (yieldVoidCallbacks) 'yieldVoidCallbacks': yieldVoidCallbacks,
+      if (stableCallbackWrappers)
+        'stableCallbackWrappers': stableCallbackWrappers,
       if (strictNamedArgs) 'strictNamedArgs': strictNamedArgs,
       if (omitDeprecatedBefore != null)
         'omitDeprecatedBefore': omitDeprecatedBefore,
@@ -1605,6 +1627,7 @@ class BridgeConfig {
     List<GenericInterceptorConfig>? genericInterceptors,
     List<GenericConstructorConfig>? genericConstructors,
     bool? yieldVoidCallbacks,
+    bool? stableCallbackWrappers,
     bool? strictNamedArgs,
     String? omitDeprecatedBefore,
     bool? receiverProxies,
@@ -1640,6 +1663,8 @@ class BridgeConfig {
       genericInterceptors: genericInterceptors ?? this.genericInterceptors,
       genericConstructors: genericConstructors ?? this.genericConstructors,
       yieldVoidCallbacks: yieldVoidCallbacks ?? this.yieldVoidCallbacks,
+      stableCallbackWrappers:
+          stableCallbackWrappers ?? this.stableCallbackWrappers,
       strictNamedArgs: strictNamedArgs ?? this.strictNamedArgs,
       omitDeprecatedBefore: omitDeprecatedBefore ?? this.omitDeprecatedBefore,
       receiverProxies: receiverProxies ?? this.receiverProxies,

@@ -2891,6 +2891,46 @@ class D4 {
     }
   }
 
+  /// The native wrappers handed out per script function, by the wrapper's
+  /// function type ([stableCallback]).
+  static final Expando<Map<Type, Function>> _stableCallbacks = Expando(
+    'D4.stableCallback',
+  );
+
+  /// One native wrapper per script function and native function type (GEN-136).
+  ///
+  /// A generated adapter hands a script function to native code by wrapping
+  /// it in a closure of the native parameter's type. A new closure per call
+  /// means `addListener(f)` and `removeListener(f)` give native code two
+  /// different functions, so a removal by identity finds nothing
+  /// (`ChangeNotifier.removeListener` silently, `PointerRouter.removeRoute`
+  /// by assertion). The generator therefore emits
+  /// `D4.stableCallback(callbackRaw, <wrapper>)` under
+  /// `stableCallbackWrappers`: the first [wrapper] built for [callback] is
+  /// kept, keyed by its runtime function type, and every later wrapper of
+  /// that type for the same [callback] is answered with it.
+  ///
+  /// The key is the wrapper's reified type, not the adapter's text, so a
+  /// generic adapter that builds `(int p0) {...}` in one call and
+  /// `(String p0) {...}` in another keeps both apart. The wrappers are held
+  /// in an Expando on [callback]: they live as long as the script function
+  /// does. A [callback] an Expando cannot key on (null, a number, a string,
+  /// a bool, a record) gets [wrapper] itself.
+  static T stableCallback<T extends Function>(Object? callback, T wrapper) {
+    if (callback == null ||
+        callback is num ||
+        callback is String ||
+        callback is bool ||
+        callback is Record) {
+      return wrapper;
+    }
+    final wrappers = _stableCallbacks[callback] ??= <Type, Function>{};
+    final known = wrappers[wrapper.runtimeType];
+    if (known is T) return known;
+    wrappers[wrapper.runtimeType] = wrapper;
+    return wrapper;
+  }
+
   /// Call an interpreter callback that may be either an InterpretedFunction
   /// or a NativeFunction.
   ///

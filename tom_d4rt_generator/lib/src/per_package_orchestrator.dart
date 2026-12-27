@@ -610,6 +610,7 @@ class PerPackageBridgeOrchestrator {
       // B.14: cooperative-yield switch for void bridged callbacks (global,
       // off by default — only the tom_d4rt_flutter* configs turn it on).
       generator.yieldVoidCallbacks = config.yieldVoidCallbacks;
+      generator.stableCallbackWrappers = config.stableCallbackWrappers;
       // Strict named arguments (off by default).
       generator.strictNamedArgs = pkgInfo.strictNamedArgs;
       // 02_flutterm4: leave out what was deprecated before the cutoff.

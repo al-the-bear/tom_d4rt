@@ -732,6 +732,13 @@ const Map<String, String> strictNamedArgsInterpreterFloors = {
   'tom_d4rt_ast': '0.265.0',
 };
 
+/// GEN-136: the first interpreter versions with `D4.stableCallback`, which
+/// `stableCallbackWrappers` emits around every callback wrapper.
+const Map<String, String> stableCallbackInterpreterFloors = {
+  'tom_d4rt': '1.298.0',
+  'tom_d4rt_ast': '0.279.0',
+};
+
 /// The first interpreter versions with
 /// `BridgedExtensionDefinition.onTypeNullable` and `Object? target` extension
 /// adapters. Below them an extension on a nullable on-type is written as

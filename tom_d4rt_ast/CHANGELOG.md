@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.279.0
+
+### Added — `D4.stableCallback`: one native wrapper per script function and callback type
+
+A generated adapter hands a script function to native code wrapped in a
+closure of the native parameter's type, a new one per call: `addListener(f)`
+and `removeListener(f)` passed two different native functions, so the removal
+found nothing (`ChangeNotifier.removeListener` silently, `PointerRouter.removeRoute`
+by assertion; GEN-136). `D4.stableCallback(callback, wrapper)` keeps the first
+wrapper built for a script function, keyed by the wrapper's runtime function
+type, and answers it for every later wrapper of that type; tom_d4rt_generator
+1.86.0 emits it around every callback wrapper under `stableCallbackWrappers`.
+Covered by `test/runtime/gen136_stable_callback_test.dart`.
+
 ## 0.278.1
 
 ### Fixed — a null operand of `==` / `!=` no longer reaches a script's `operator ==`

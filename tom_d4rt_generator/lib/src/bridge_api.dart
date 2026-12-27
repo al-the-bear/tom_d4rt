@@ -462,6 +462,7 @@ Future<GenerationResult> _generateBridges({
       generator.generateDeprecatedElements = module.generateDeprecatedElements;
       generator.deprecatedAllowlist = module.deprecatedAllowlist.toSet();
       generator.yieldVoidCallbacks = bridgeConfig.yieldVoidCallbacks;
+      generator.stableCallbackWrappers = bridgeConfig.stableCallbackWrappers;
       // 02_flutterm4: leave out what was deprecated before the cutoff.
       generator.omitDeprecatedBefore = bridgeConfig.omitDeprecatedBeforeVersion;
       lastGenerator = generator;

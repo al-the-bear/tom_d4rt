@@ -37,7 +37,10 @@ import 'generation_timings.dart';
 import 'imported_names.dart';
 import 'package_config_locator.dart';
 import 'proxy_generator.dart'
-    show interpreterAtLeast, nullableExtensionInterpreterFloors;
+    show
+        interpreterAtLeast,
+        nullableExtensionInterpreterFloors,
+        stableCallbackInterpreterFloors;
 import 'public_import_targets.dart';
 
 // =============================================================================
@@ -1540,6 +1543,46 @@ class BridgeGenerator {
   /// flip it on for the `tom_d4rt_flutter*` configs only — CLI/build scripting
   /// keeps its sync throughput.
   bool yieldVoidCallbacks = false;
+
+  /// GEN-136: when true, every callback wrapper is emitted as
+  /// `D4.stableCallback(<callback>, <wrapper>)` ([stableCallbackWrap]), so a
+  /// script function handed to native code twice arrives as the same native
+  /// function and a bridged `remove*(callback)` finds what `add*` registered.
+  /// Off by default ⇒ byte-identical output (a fresh closure per call).
+  bool stableCallbackWrappers = false;
+
+  /// Whether the project's interpreter has `D4.stableCallback`
+  /// ([stableCallbackInterpreterFloors]).
+  late final bool _stableCallbacksSupported = interpreterAtLeast(
+    workspacePath,
+    d4rtImport,
+    stableCallbackInterpreterFloors,
+  );
+
+  /// Set once the missing-interpreter warning for [stableCallbackWrappers]
+  /// has been printed.
+  bool _stableCallbackGateWarned = false;
+
+  /// [closure] as the native wrapper of the script callback in [callbackVar]:
+  /// through `D4.stableCallback` under [stableCallbackWrappers] when the
+  /// project resolves an interpreter that has it, else as it is (with one
+  /// warning), so the generated file never calls a helper its interpreter
+  /// lacks.
+  String stableCallbackWrap(String callbackVar, String closure) {
+    if (!stableCallbackWrappers) return closure;
+    if (!_stableCallbacksSupported) {
+      if (!_stableCallbackGateWarned) {
+        _stableCallbackGateWarned = true;
+        print(
+          '  Warning: stableCallbackWrappers is on, but the project does not '
+          'resolve an interpreter with D4.stableCallback (tom_d4rt >= 1.298.0 '
+          'or tom_d4rt_ast >= 0.279.0): callback wrappers stay fresh closures.',
+        );
+      }
+      return closure;
+    }
+    return 'D4.stableCallback($callbackVar, $closure)';
+  }
 
   /// GitHub #30: whether every adapter that takes named
   /// arguments refuses the ones its declaration does not have
@@ -10369,10 +10412,13 @@ class BridgeGenerator {
 
         // Generate wrapper function variable
         final (typedParams, callArgs) = _callbackClosureParts(funcInfo);
-        final closure = _voidCallbackClosure(
-          typedParams,
-          'D4.callInterpreterCallback(visitor, $rawVarName, $callArgs)',
-          isVoidCallback: funcInfo.isVoid,
+        final closure = stableCallbackWrap(
+          rawVarName,
+          _voidCallbackClosure(
+            typedParams,
+            'D4.callInterpreterCallback(visitor, $rawVarName, $callArgs)',
+            isVoidCallback: funcInfo.isVoid,
+          ),
         );
 
         if (isNullable) {
@@ -10436,7 +10482,7 @@ class BridgeGenerator {
           funcInfo,
         );
         buffer.writeln(
-          "              wrappedNamed[#${param.name}] = ${_voidCallbackClosure(typedParamsNamed, 'D4.callInterpreterCallback(visitor, $rawVarName, $callArgsNamed)', isVoidCallback: funcInfo.isVoid)};",
+          "              wrappedNamed[#${param.name}] = ${stableCallbackWrap(rawVarName, _voidCallbackClosure(typedParamsNamed, 'D4.callInterpreterCallback(visitor, $rawVarName, $callArgsNamed)', isVoidCallback: funcInfo.isVoid))};",
         );
         buffer.writeln("            }");
       } else {
@@ -16028,6 +16074,7 @@ class BridgeGenerator {
       }
     }
 
+    wrapper = stableCallbackWrap(callbackVarName, wrapper);
     if (isNullable) {
       return '$callbackVarName == null ? null : $wrapper';
     } else {

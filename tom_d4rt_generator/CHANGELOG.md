@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.86.0
+
+### Added — `stableCallbackWrappers`: a bridged `remove*(callback)` removes what `add*` registered
+
+Every generated adapter that hands a script function to native code built a
+new closure around it, so `addListener(f)` and `removeListener(f)` passed two
+different native functions: `ChangeNotifier.removeListener` removed nothing
+and `PointerRouter.removeRoute` asserted (GEN-136). With the new
+`stableCallbackWrappers` option each callback wrapper is emitted as
+`D4.stableCallback(<callback>, <wrapper>)`, which answers the wrapper
+registered before for the same script function and native function type.
+Default off (byte-identical output); emitted only for a project resolving
+tom_d4rt 1.298.0 / tom_d4rt_ast 0.279.0 or newer
+(`stableCallbackInterpreterFloors`), else the wrappers stay as they were, with
+a warning. `test/gen136_stable_callback_wrappers_test.dart` and GOPT-6 of
+`test/genopts1_cli_forwards_options_test.dart` hold it.
+
 ## 1.85.0
 
 ### Changed — a yielding void callback wrapper schedules no timer

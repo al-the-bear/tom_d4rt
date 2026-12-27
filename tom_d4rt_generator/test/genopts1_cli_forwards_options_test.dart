@@ -50,6 +50,7 @@ const _yieldWrapper = 'await Future<void>.value()';
 Future<String> _generate(
   Directory root, {
   bool yieldVoidCallbacks = false,
+  bool stableCallbackWrappers = false,
   bool generateDeprecatedElements = false,
   List<String> deprecatedAllowlist = const [],
 }) async {
@@ -72,6 +73,7 @@ Future<String> _generate(
       helpersImport: 'package:tom_d4rt/tom_d4rt.dart',
       d4rtImport: 'package:tom_d4rt/d4rt.dart',
       yieldVoidCallbacks: yieldVoidCallbacks,
+      stableCallbackWrappers: stableCallbackWrappers,
       modules: [
         ModuleConfig(
           name: 'all',
@@ -96,6 +98,7 @@ void main() {
     late String plain;
     late String withOptions;
     late String allowlisted;
+    late String stable;
 
     setUpAll(() async {
       Directory root(String prefix) {
@@ -113,6 +116,12 @@ void main() {
       allowlisted = await _generate(
         root('genopts1_allow_'),
         deprecatedAllowlist: const ['oldFn'],
+      );
+      // Not among the analyzed roots: its D4.stableCallback needs tom_d4rt
+      // 1.298.0, newer than the interpreter GOPT-5 analyzes against.
+      stable = await _generate(
+        root('genopts1_stable_'),
+        stableCallbackWrappers: true,
       );
     });
 
@@ -148,6 +157,14 @@ void main() {
       expect(allowlisted, contains("'oldFn'"));
       expect(allowlisted, isNot(contains("'OldThing'")));
       expect(allowlisted, isNot(contains(_yieldWrapper)));
+    });
+
+    test('GOPT-6: stableCallbackWrappers routes the callback wrappers of the '
+        'module bridge through D4.stableCallback (GEN-136), off by default '
+        '[2026-12-27]', () {
+      expect(stable, contains('D4.stableCallback('));
+      expect(plain, isNot(contains('D4.stableCallback(')));
+      expect(withOptions, isNot(contains('D4.stableCallback(')));
     });
 
     test('GOPT-5: the bridges with the options on analyze clean '
