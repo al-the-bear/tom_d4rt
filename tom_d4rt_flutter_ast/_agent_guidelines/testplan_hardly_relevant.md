@@ -451,7 +451,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | HourFormat | (not classified) | ✅ | material/hour_format_test.dart, retest/material/hour_format_test.dart |
 | IconAlignment | (not classified) | ✅ | material/buttons_test.dart, material/icon_alignment_test.dart, material/text_button_test.dart |
 | IconButtonWidthVariant | (not classified) | ⬜ | |
-| Icons | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1820 |
+| Icons | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1821 |
 | InkDecoration | (not classified) | ⬜ | |
 | InkSparkle | (not classified) | ✅ | material/ink_sparkle_test.dart |
 | InputDatePickerFormField | (not classified) | ✅ | material/datepicker_widgets_test.dart, material/datetime_utils_test.dart, material/input_date_picker_form_field_test.dart |

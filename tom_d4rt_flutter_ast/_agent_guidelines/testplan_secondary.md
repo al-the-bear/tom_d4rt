@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 537 of 559 (96.1%)
+- **Exercised:** 544 of 559 (97.3%)
 
 ## animation (4)
 
@@ -137,9 +137,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | CardThemeData | Card data | ✅ | material/card_ink_splash_test.dart, material/card_theme_data_test.dart, material/component_themes_test.dart, +33 |
 | CheckboxListTile | Checkbox tile | ✅ | dart_ui/pointer_data_test.dart, material/checkbox_list_tile_test.dart, material/divider_listtile_test.dart, +11 |
 | CheckboxThemeData | Checkbox data | ✅ | material/component_themes_buttons_test.dart, material/component_themes_test.dart |
-| CheckmarkableChipAttributes | Checkmarkable | ⬜ | |
-| ChipAnimationStyle | Chip animation | ⬜ | |
-| ChipAttributes | Chip attributes | ⬜ | |
+| CheckmarkableChipAttributes | Checkmarkable | ✅ | material/chip_attribute_interfaces_test.dart |
+| ChipAnimationStyle | Chip animation | ✅ | material/chip_attribute_interfaces_test.dart |
+| ChipAttributes | Chip attributes | ✅ | material/chip_attribute_interfaces_test.dart |
 | ChipThemeData | Chip data | ✅ | material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, material/chip_variants_test.dart, +7 |
 | Colors | Color constants | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1700 |
 | ControlsDetails | Controls details | ✅ | material/expansion_stepper_test.dart, material/step_style_test.dart, material/stepper_test.dart |
@@ -151,12 +151,12 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | DateTimeRange | Date range | ✅ | material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
 | DateUtils | Date utilities | ✅ | material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
 | DefaultMaterialLocalizations | Default locale | ✅ | material/material_localizations_test.dart |
-| DeletableChipAttributes | Deletable | ⬜ | |
+| DeletableChipAttributes | Deletable | ✅ | material/chip_attribute_interfaces_test.dart |
 | DesktopTextSelectionControls | Desktop controls | ✅ | material/selection_area_state_test.dart |
-| DesktopTextSelectionToolbar | Desktop toolbar | ⬜ | |
-| DesktopTextSelectionToolbarButton | Desktop button | ✅ | material/desktop_text_selection_toolbar_button_test.dart |
+| DesktopTextSelectionToolbar | Desktop toolbar | ✅ | material/desktop_toolbar_anchor_children_test.dart |
+| DesktopTextSelectionToolbarButton | Desktop button | ✅ | material/desktop_text_selection_toolbar_button_test.dart, material/desktop_toolbar_anchor_children_test.dart |
 | DialogThemeData | Dialog data | ✅ | material/component_themes_test.dart, material/dialog_test.dart, material/themadata_test.dart |
-| DisabledChipAttributes | Disabled | ⬜ | |
+| DisabledChipAttributes | Disabled | ✅ | material/chip_attribute_interfaces_test.dart |
 | DividerThemeData | Divider data | ✅ | material/component_themes_test.dart, material/divider_test.dart, material/themes_advanced_test.dart, +3 |
 | DrawerThemeData | Drawer data | ✅ | material/component_themes_navigation_test.dart, material/navigation_themes_test.dart |
 | DropdownMenuThemeData | Dropdown data | ✅ | material/component_themes_menus_test.dart, material/picker_themes_test.dart, widgets/tree_sliver_state_mixin_test.dart |
@@ -204,7 +204,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SearchBarThemeData | Search data | ✅ | material/component_themes_menus_test.dart, material/component_themes_test.dart, material/misc_themes_test.dart |
 | SearchViewThemeData | Search view data | ✅ | material/component_themes_menus_test.dart |
 | SegmentedButtonThemeData | Segment data | ✅ | material/component_themes_test.dart, material/misc_themes_test.dart, material/segmented_button_state_test.dart, +1 |
-| SelectableChipAttributes | Selectable | ⬜ | |
+| SelectableChipAttributes | Selectable | ✅ | material/chip_attribute_interfaces_test.dart |
 | SliderComponentShape | Component shape | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/rounded_rect_slider_value_indicator_shape_test.dart, material/slider_component_shape_test.dart, +1 |
 | SliderThemeData | Slider data | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/component_themes_test.dart, +50 |
 | SliderTickMarkShape | Tick shape | ⬜ | |

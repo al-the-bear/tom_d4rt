@@ -12,7 +12,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | --- | --- | --- | --- |
 | AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +163 |
 | Animatable | Base animatable | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
-| AnimationStyle | Animation styling | ✅ | animation/animationstyle_test.dart, rendering/viewports_keepalive_tree_test.dart, widgets/expansible_test.dart, +2 |
+| AnimationStyle | Animation styling | ✅ | animation/animationstyle_test.dart, material/chip_attribute_interfaces_test.dart, rendering/viewports_keepalive_tree_test.dart, +3 |
 | CompoundAnimation | Combined animations | ✅ | animation/compound_animation_test.dart |
 | FlippedTweenSequence | Reversed sequence | ✅ | animation/flipped_tween_sequence_test.dart |
 | ProxyAnimation | Animation proxy | ✅ | animation/animation_lazy_listener_mixin_test.dart, animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, +3 |
@@ -176,7 +176,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | InteractiveInkFeature | Ink feature | ✅ | material/ink_features_test.dart |
 | LicensePage | License page | ✅ | material/licensepage_test.dart |
 | ListTileTheme | Tile theme | ✅ | material/divider_listtile_test.dart, material/list_tile_style_test.dart, material/list_tile_title_alignment_test.dart, +1 |
-| Material | Material widget | ✅ | cupertino/cupertino_themes_batch4_test.dart, cupertino/list_test.dart, dart_ui/pointer_data_test.dart, +155 |
+| Material | Material widget | ✅ | cupertino/cupertino_themes_batch4_test.dart, cupertino/list_test.dart, dart_ui/pointer_data_test.dart, +157 |
 | MaterialBannerTheme | Banner theme | ✅ | material/component_themes_navigation_test.dart |
 | MaterialBasedCupertinoThemeData | Material based | ✅ | cupertino/cupertino_themes_batch4_test.dart, material/cupertino_based_material_theme_data_test.dart |
 | MaterialGap | Material gap | ✅ | material/mergeable_material_item_test.dart, material/mergeable_test.dart |

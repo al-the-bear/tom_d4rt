@@ -4,9 +4,9 @@
 
 Every name the bridges register for `material_ui` (566), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 378 of 566 (66.8%)
+- **Exercised:** 385 of 566 (68.0%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 188
+- **Not used by any script:** 181
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -71,10 +71,10 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 59 | CheckboxTheme | class | Important | ✅ | material/component_themes_buttons_test.dart |
 | 60 | CheckboxThemeData | class | Secondary | ✅ | material/component_themes_buttons_test.dart, material/component_themes_test.dart |
 | 61 | CheckedPopupMenuItem | class | Hardly Relevant | ✅ | material/buttonstyle_popup_test.dart, material/popup_menu_entry_test.dart, material/popup_menu_position_test.dart |
-| 62 | CheckmarkableChipAttributes | class | Secondary | ⬜ | |
+| 62 | CheckmarkableChipAttributes | class | Secondary | ✅ | material/chip_attribute_interfaces_test.dart |
 | 63 | Chip | class | Essential | ✅ | dart_ui/pointer_data_test.dart, dart_ui/text_direction_test.dart, dart_ui/vertex_mode_test.dart, +86 |
-| 64 | ChipAnimationStyle | class | Secondary | ⬜ | |
-| 65 | ChipAttributes | class | Secondary | ⬜ | |
+| 64 | ChipAnimationStyle | class | Secondary | ✅ | material/chip_attribute_interfaces_test.dart |
+| 65 | ChipAttributes | class | Secondary | ✅ | material/chip_attribute_interfaces_test.dart |
 | 66 | ChipTheme | class | Important | ✅ | material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, material/chip_variants_test.dart, +1 |
 | 67 | ChipThemeData | class | Secondary | ✅ | material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, material/chip_variants_test.dart, +7 |
 | 68 | ChoiceChip | class | Essential | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, dart_ui/image_descriptor_test.dart, +118 |
@@ -107,15 +107,15 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 95 | DayPeriod | enum | Hardly Relevant | ✅ | material/day_period_test.dart, material/restorable_time_of_day_test.dart, material/time_picker_entry_mode_test.dart, +3 |
 | 96 | DefaultMaterialLocalizations | class | Secondary | ✅ | material/material_localizations_test.dart |
 | 97 | DefaultTabController | class | Essential | ✅ | material/component_themes_test.dart, material/list_tile_style_test.dart, material/navigation_themes_test.dart, +154 |
-| 98 | DeletableChipAttributes | class | Secondary | ⬜ | |
+| 98 | DeletableChipAttributes | class | Secondary | ✅ | material/chip_attribute_interfaces_test.dart |
 | 99 | DesktopTextSelectionControls | class | Secondary | ✅ | material/selection_area_state_test.dart |
-| 100 | DesktopTextSelectionToolbar | class | Secondary | ⬜ | |
-| 101 | DesktopTextSelectionToolbarButton | class | Secondary | ✅ | material/desktop_text_selection_toolbar_button_test.dart |
+| 100 | DesktopTextSelectionToolbar | class | Secondary | ✅ | material/desktop_toolbar_anchor_children_test.dart |
+| 101 | DesktopTextSelectionToolbarButton | class | Secondary | ✅ | material/desktop_text_selection_toolbar_button_test.dart, material/desktop_toolbar_anchor_children_test.dart |
 | 102 | Dialog | class | Essential | ✅ | material/dialog_advanced_test.dart, material/dialog_test.dart, material/showdialog_test.dart, +1 |
 | 103 | DialogRoute | class | Hardly Relevant | ⬜ | |
 | 104 | DialogTheme | class | Important | ✅ | material/showdialog_test.dart |
 | 105 | DialogThemeData | class | Secondary | ✅ | material/component_themes_test.dart, material/dialog_test.dart, material/themadata_test.dart |
-| 106 | DisabledChipAttributes | class | Secondary | ⬜ | |
+| 106 | DisabledChipAttributes | class | Secondary | ✅ | material/chip_attribute_interfaces_test.dart |
 | 107 | Divider | class | Essential | ✅ | animation/curve2_d_test.dart, cupertino/cupertino_page_route_test.dart, cupertino/icons_test.dart, +401 |
 | 108 | DividerTheme | class | Important | ✅ | material/divider_test.dart |
 | 109 | DividerThemeData | class | Secondary | ✅ | material/component_themes_test.dart, material/divider_test.dart, material/themes_advanced_test.dart, +3 |
@@ -192,7 +192,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 180 | IconButtonTheme | class | Important | ✅ | material/end_drawer_button_test.dart, material/icon_button_theme_data_test.dart |
 | 181 | IconButtonThemeData | class | Secondary | ✅ | material/end_drawer_button_test.dart, material/icon_button_theme_data_test.dart |
 | 182 | IconButtonWidthVariant | enum | Hardly Relevant | ⬜ | |
-| 183 | Icons | class | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1820 |
+| 183 | Icons | class | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1821 |
 | 184 | Ink | class | Important | ✅ | material/ink_decoration_test.dart, material/raw_material_button_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | 185 | InkDecoration | class | Hardly Relevant | ⬜ | |
 | 186 | InkFeature | class | Important | ✅ | material/ink_features_test.dart |
@@ -203,7 +203,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 191 | InkSplash | class | Important | ✅ | material/card_ink_splash_test.dart, material/ink_sparkle_test.dart, material/interactive_ink_feature_factory_test.dart, +1 |
 | 192 | InkWell | class | Important | ✅ | foundation/bit_field_test.dart, foundation/object_created_test.dart, material/card_ink_splash_test.dart, +116 |
 | 193 | InputBorder | class | Essential | ✅ | dart_ui/text_direction_test.dart, material/floating_label_behavior_test.dart, material/input_borders_test.dart, +15 |
-| 194 | InputChip | class | Essential | ✅ | material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, material/chip_variants_test.dart, +8 |
+| 194 | InputChip | class | Essential | ✅ | material/autocomplete_chips_test.dart, material/chip_attribute_interfaces_test.dart, material/chip_attributes_test.dart, +9 |
 | 195 | InputDatePickerFormField | class | Hardly Relevant | ✅ | material/datepicker_widgets_test.dart, material/datetime_utils_test.dart, material/input_date_picker_form_field_test.dart |
 | 196 | InputDecoration | class | Essential | ✅ | dart_ui/key_data_test.dart, dart_ui/pointer_data_test.dart, dart_ui/semantics_update_test.dart, +136 |
 | 197 | InputDecorationTheme | class | Secondary | ✅ | material/dropdown_menu_form_field_test.dart, material/dropdown_menu_test.dart, material/input_borders_test.dart, +17 |
@@ -223,7 +223,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 211 | LoadingIndicatorTheme | class | Hardly Relevant | ⬜ | |
 | 212 | LoadingIndicatorThemeData | class | Hardly Relevant | ⬜ | |
 | 213 | Magnifier | class | Hardly Relevant | ✅ | material/magnifier_test.dart |
-| 214 | Material | class | Important | ✅ | cupertino/cupertino_themes_batch4_test.dart, cupertino/list_test.dart, dart_ui/pointer_data_test.dart, +155 |
+| 214 | Material | class | Important | ✅ | cupertino/cupertino_themes_batch4_test.dart, cupertino/list_test.dart, dart_ui/pointer_data_test.dart, +157 |
 | 215 | MaterialAccentColor | class | Essential | ✅ | material/colors_test.dart, material/materialcolor_test.dart |
 | 216 | MaterialApp | class | Essential | ✅ | animation/animation_max_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +923 |
 | 217 | MaterialBanner | class | Essential | ✅ | material/fablocation_messenger_test.dart, material/material_banner_closed_reason_test.dart, material/materialbanner_test.dart, +3 |
@@ -483,7 +483,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 471 | SegmentedButtonState | class | Hardly Relevant | ⬜ | |
 | 472 | SegmentedButtonTheme | class | Important | ✅ | material/segmented_button_state_test.dart, material/segmentedbutton_test.dart |
 | 473 | SegmentedButtonThemeData | class | Secondary | ✅ | material/component_themes_test.dart, material/misc_themes_test.dart, material/segmented_button_state_test.dart, +1 |
-| 474 | SelectableChipAttributes | class | Secondary | ⬜ | |
+| 474 | SelectableChipAttributes | class | Secondary | ✅ | material/chip_attribute_interfaces_test.dart |
 | 475 | SelectableText | class | Important | ✅ | foundation/buffers_misc_test.dart, foundation/message_property_test.dart, foundation/summary_test.dart, +91 |
 | 476 | SelectionArea | class | Hardly Relevant | ✅ | material/material_text_selection_controls_test.dart, material/material_text_selection_handle_controls_test.dart, material/selection_area_state_test.dart, +27 |
 | 477 | SelectionAreaState | class | Hardly Relevant | ⬜ | |

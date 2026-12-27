@@ -87,4 +87,41 @@ void main() {
       );
     });
   });
+
+  group('Material chip attributes and toolbar (addtest_extended24)', () {
+    // ChipAttributes, DeletableChipAttributes, SelectableChipAttributes,
+    // CheckmarkableChipAttributes, DisabledChipAttributes, ChipAnimationStyle
+    test('material/chip_attribute_interfaces_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'material/chip_attribute_interfaces_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'select duration: 0:00:00.150000',
+          'chipAnimationStyle kept: true',
+          'deletable: true, icon: true',
+          'selected: true',
+          'showCheckmark: false',
+          'isEnabled: true, disabled chip: false',
+        ]),
+      );
+    });
+    // DesktopTextSelectionToolbar
+    test('material/desktop_toolbar_anchor_children_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'material/desktop_toolbar_anchor_children_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'anchor: Offset(40.0, 20.0)',
+          'children: 2',
+          'children are buttons: true',
+        ]),
+      );
+    });
+  });
 }
