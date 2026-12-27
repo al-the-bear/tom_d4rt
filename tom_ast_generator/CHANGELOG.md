@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.22
+
+### Changed — accepts tom_d4rt_ast 0.279.0
+
+Accepts tom_d4rt_ast 0.278.0 to 0.279.x, so tom_d4rt_exec can move to
+tom_d4rt_ast 0.279.0 (`D4.stableCallback`) while this package's tests still
+resolve the published tom_d4rt_exec.
+
 ## 0.2.21
 
 ### Changed — on the Dart 3.14 releases
