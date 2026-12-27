@@ -17,6 +17,12 @@ tom_d4rt 1.298.0 / tom_d4rt_ast 0.279.0 or newer
 a warning. `test/gen136_stable_callback_wrappers_test.dart` and GOPT-6 of
 `test/genopts1_cli_forwards_options_test.dart` hold it.
 
+### Changed — requires tom_d4rt 1.298.0
+
+The package's own interpreter floor, so its tests generate against an
+interpreter with `D4.stableCallback`. The corpus relaxer allowlist is
+regenerated from the current corpus (2222 files, 2768 type arguments).
+
 ## 1.85.0
 
 ### Changed — a yielding void callback wrapper schedules no timer

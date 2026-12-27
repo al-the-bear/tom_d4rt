@@ -117,8 +117,8 @@ void main() {
         root('genopts1_allow_'),
         deprecatedAllowlist: const ['oldFn'],
       );
-      // Not among the analyzed roots: its D4.stableCallback needs tom_d4rt
-      // 1.298.0, newer than the interpreter GOPT-5 analyzes against.
+      // Its D4.stableCallback needs tom_d4rt 1.298.0, the floor this package
+      // resolves (the synthesised config points at it).
       stable = await _generate(
         root('genopts1_stable_'),
         stableCallbackWrappers: true,
@@ -167,10 +167,12 @@ void main() {
       expect(withOptions, isNot(contains('D4.stableCallback(')));
     });
 
-    test('GOPT-5: the bridges with the options on analyze clean '
-        '[2026-12-09]', () async {
-      final fatal = fatalDiagnostics(await analyzeDirectory(roots[1].path));
-      expect(fatal, isEmpty, reason: fatal.join('\n'));
-    }, timeout: const Timeout.factor(6));
+    test('GOPT-5: the bridges with the options on analyze clean, '
+        'stableCallbackWrappers included [2026-12-28]', () async {
+      for (final root in [roots[1], roots[3]]) {
+        final fatal = fatalDiagnostics(await analyzeDirectory(root.path));
+        expect(fatal, isEmpty, reason: '${root.path}\n${fatal.join('\n')}');
+      }
+    }, timeout: const Timeout.factor(8));
   });
 }

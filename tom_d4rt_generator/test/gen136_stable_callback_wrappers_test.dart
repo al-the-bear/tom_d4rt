@@ -48,7 +48,11 @@ void main() {
   }) async {
     final generator =
         BridgeGenerator(
-            workspacePath: testFixturesDir,
+            // The generator package itself: the switch is emitted only when
+            // the project resolves an interpreter with D4.stableCallback
+            // (G136-G6), and this package resolves the one it depends on;
+            // test/fixtures has no resolution of its own.
+            workspacePath: Directory.current.path,
             skipPrivate: true,
             helpersImport: 'package:tom_d4rt/tom_d4rt.dart',
             sourceImport: 'callback_test_source.dart',
