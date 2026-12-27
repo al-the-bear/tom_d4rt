@@ -44,8 +44,10 @@ the other twin. `lib/src/d4rt_user_bridges/` here is generated from
 here directly is silently overwritten on the next sync. The check is one of
 the pair guards in `tom_d4rt_flutter_ast`'s `guards` profile, which
 `testkit :test --profile guards` in `tom_ai/d4rt` runs together with this
-package's own guards (seconds, no companion app), and enforcement is `.githooks/pre-commit` at the repo root, which refuses a commit
-that drifts the twins apart. Run `git config core.hooksPath .githooks` once per
+package's own guards (seconds, no companion app), and enforcement is the
+repository rule `d4rt.user-bridges` (`buildkit :check`), which
+`.githooks/pre-commit` at the repo root runs to refuse a commit that drifts the
+twins apart. Run `git config core.hooksPath .githooks` once per
 machine to enable it.
 
 It is deliberately outside both corpus profiles (SCD108): a test matching
@@ -241,7 +243,7 @@ cover the three moments the mistake can be made:
 
 | Check | Fires when | Covers |
 | --- | --- | --- |
-| `.githooks/pre-commit` | you stage it | the staged paths, before anything is authored |
+| `.githooks/pre-commit` (buildkit's `docs.runner-output`) | you commit | the tracked files, the commit's included, before it is made |
 | `tom_d4rt/test/scd110_doc_holds_no_runner_output_test.dart` | you run the guards | the tracked tree, this machine's disk, the runner scripts, and `.gitignore` itself |
 
 Both match on the *shape* of a path — a `*log_*` run folder, a `.result.json`,

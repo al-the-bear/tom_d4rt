@@ -24,7 +24,7 @@
 //
 // The cases are tom_d4rt's `test/fixtures/ghissues91/cases.dart`, bundled
 // parse-only (as the issue does) by tom_ast_generator's
-// `tool/write_ghissues91_fixtures.dart`, which checks each expected answer
+// `write-bundle-fixtures`, which checks each expected answer
 // against the analyzer before writing the fixture. Before the fix 02, 04, 09,
 // 10, 11a, 12a, 13a and 14 failed here as in tom_d4rt.
 //

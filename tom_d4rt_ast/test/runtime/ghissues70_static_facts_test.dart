@@ -3,7 +3,7 @@
 //
 // The fixture `fixtures/ghissues70_map_cases.bundle.json` is GitHub #18's
 // map cases, bundled by tom_ast_generator in resolving mode with a stub for
-// the host library (`tool/write_resolved_bundle_fixture.dart` there). The
+// the host library (`write-bundle-fixtures` there). The
 // same code runs natively below, so the interpreted results are compared with
 // Dart's own:
 //

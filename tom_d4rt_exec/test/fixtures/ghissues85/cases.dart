@@ -2,7 +2,7 @@
 //
 // Run natively by tom_d4rt's ghissues85 test (the expected values), from
 // source by tom_d4rt, and bundled for tom_d4rt_ast by tom_ast_generator's
-// `tool/write_ghissues85_fixtures.dart`. Every case returns its value as a
+// `write-bundle-fixtures`. Every case returns its value as a
 // string, so the three runs compare as lists.
 
 /// [value], hidden from flow analysis, so a case tests the pattern rather

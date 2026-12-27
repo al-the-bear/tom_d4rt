@@ -3,7 +3,7 @@
 //
 // The fixture `fixtures/ghissues78_prefixed_annotation.bundle.json` is the
 // issue's repro bundled by tom_ast_generator
-// (`tool/write_ghissues78_fixtures.dart` there). tom_ast_model 0.3.3 types
+// (`write-bundle-fixtures` there). tom_ast_model 0.3.3 types
 // `SAnnotation.name` as `SIdentifier?`, so the name keeps its
 // SPrefixedIdentifier shape through JSON and the bytes; the interpreter
 // ignores annotations, as before.

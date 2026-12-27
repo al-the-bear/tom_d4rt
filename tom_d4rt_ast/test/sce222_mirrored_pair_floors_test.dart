@@ -27,6 +27,9 @@
 // formatted when it is first committed, with the formatter current then, and
 // later edits follow its existing layout.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';

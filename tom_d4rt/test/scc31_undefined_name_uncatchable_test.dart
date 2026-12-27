@@ -6,6 +6,9 @@
 // GUARD' */test` lists every one, and
 // `tom_d4rt/test/scd129_repo_wide_guard_index_test.dart` fails if a new one
 // arrives without this banner.
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:tom_d4rt/d4rt.dart';

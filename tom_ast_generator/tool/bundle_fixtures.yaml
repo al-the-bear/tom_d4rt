@@ -1,0 +1,163 @@
+# The AST bundle fixtures of tom_d4rt_ast's runtime tests, written by
+# tool/write_bundle_fixtures.dart (`buildkit :tool write-bundle-fixtures`;
+# `buildkit :regenerate --only bundle-fixtures`; `-- --check` writes nothing
+# and says which are stale). tom_d4rt_ast cannot bundle them itself: it does
+# not depend on the analyzer.
+#
+# A bundle: `entry` (its URI), `sources` (URI -> file, relative to this
+# package), `stubs` (bridged libraries: given to the analyzer as declaration
+# stubs and never carried by the bundle), and either `variants:
+# [parse_only, resolved]` (writes <name>_parse_only and <name>_resolved) or a
+# single bundle (`resolve: true` for the resolving mode). `requireFacts`: the
+# resolved bundle must carry a static facts table. `kind: gh91-cases` is
+# ghissues91's analyzer-agreement cases (tom_d4rt's
+# test/fixtures/ghissues91/cases.dart): each case checked against Dart's
+# analyzer, all written into <name>.bundles.json.
+output: ../tom_d4rt_ast/test/runtime/fixtures
+
+bundles:
+  cascextset1:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/cascextset1/cases.dart}
+    stubs: {package:p/gadget.dart: ../tom_d4rt/test/fixtures/cascextset1/gadget.dart}
+    variants: [parse_only, resolved]
+
+  constdecl1:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/constdecl1/cases.dart}
+    variants: [parse_only, resolved]
+
+  eqnull1:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/eqnull1/cases.dart}
+    variants: [parse_only, resolved]
+
+  ghissues71_deferred:
+    entry: package:p/main.dart
+    sources:
+      package:p/main.dart: tool/bundle_fixtures/ghissues71/deferred/main.dart
+      package:p/z.dart: tool/bundle_fixtures/ghissues71/deferred/z.dart
+      package:p/y.dart: tool/bundle_fixtures/ghissues71/deferred/y.dart
+
+  ghissues71_private:
+    entry: package:p/main.dart
+    sources:
+      package:p/main.dart: tool/bundle_fixtures/ghissues71/private/main.dart
+      package:p/i.dart: tool/bundle_fixtures/ghissues71/private/i.dart
+
+  ghissues71_private_same_library:
+    entry: package:p/main.dart
+    sources:
+      package:p/main.dart: tool/bundle_fixtures/ghissues71/private_same_library/main.dart
+
+  ghissues71_mapview:
+    entry: package:p/main.dart
+    sources:
+      package:p/main.dart: tool/bundle_fixtures/ghissues71/mapview/main.dart
+
+  ghissues72_runtime_type:
+    entry: package:p/main.dart
+    sources: {package:p/main.dart: tool/bundle_fixtures/ghissues72/main.dart}
+
+  ghissues73_writes:
+    entry: package:p/main.dart
+    sources: {package:p/main.dart: tool/bundle_fixtures/ghissues73/main.dart}
+
+  # The program is tom_d4rt's test/fixtures/ghissues77_program.dart, copied
+  # beside the fixture (GH77A-0 holds the copy to it).
+  ghissues77_program:
+    entry: package:ghissues77/program.dart
+    sources:
+      package:ghissues77/program.dart: ../tom_d4rt_ast/test/runtime/fixtures/ghissues77_program.dart
+
+  # package:meta is no bridged library here: the stub is a source the
+  # bundle carries.
+  ghissues78_prefixed_annotation:
+    entry: package:p/main.dart
+    sources:
+      package:p/main.dart: tool/bundle_fixtures/ghissues78/main.dart
+      package:meta/meta.dart: tool/bundle_fixtures/ghissues78/meta.dart
+
+  ghissues79:
+    entry: package:p/main.dart
+    sources:
+      package:p/main.dart: ../tom_d4rt/test/fixtures/ghissues79/main.dart
+      package:p/protocol.dart: ../tom_d4rt/test/fixtures/ghissues79/protocol.dart
+    variants: [parse_only, resolved]
+
+  ghissues80:
+    entry: package:ghissues80/program.dart
+    sources:
+      package:ghissues80/program.dart: ../tom_d4rt_ast/test/runtime/fixtures/ghissues80_program.dart
+    variants: [parse_only, resolved]
+
+  ghissues85:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/ghissues85/cases.dart}
+    variants: [parse_only, resolved]
+
+  ghissues90:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/ghissues90/cases.dart}
+    variants: [parse_only, resolved]
+
+  ghissues91_cases:
+    kind: gh91-cases
+
+  ghissues92:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/ghissues92/cases.dart}
+    stubs: {package:p/sentinel.dart: ../tom_d4rt/test/fixtures/ghissues92/sentinel.dart}
+    variants: [parse_only, resolved]
+
+  ghissues92_object_only:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: tool/bundle_fixtures/ghissues92/object_only.dart}
+
+  ghissues93:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/ghissues93/cases.dart}
+    stubs: {package:p/kind.dart: ../tom_d4rt/test/fixtures/ghissues93/kind.dart}
+    variants: [parse_only, resolved]
+    requireFacts: true
+
+  nsmset1:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/nsmset1/cases.dart}
+    stubs: {package:p/sentinel.dart: ../tom_d4rt/test/fixtures/nsmset1/sentinel.dart}
+    variants: [parse_only, resolved]
+
+  nullbrext1:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/nullbrext1/cases.dart}
+    stubs: {package:p/nullable_tags.dart: ../tom_d4rt/test/fixtures/nullbrext1/nullable_tags.dart}
+    variants: [parse_only, resolved]
+
+  objext1:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/objext1/cases.dart}
+    stubs: {package:p/tagging.dart: ../tom_d4rt/test/fixtures/objext1/tagging.dart}
+    variants: [parse_only, resolved]
+
+  setbrace1:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/setbrace1/cases.dart}
+    variants: [parse_only, resolved]
+
+  # The resolved bundles of ghissues70 and ghissues75 (their programs sit
+  # beside the fixtures as .dart.txt), with a static facts table.
+  ghissues70_map_cases:
+    entry: package:map_repro/entry.dart
+    sources:
+      package:map_repro/entry.dart: ../tom_d4rt_ast/test/runtime/fixtures/ghissues70_map_cases.dart.txt
+    stubs: {package:map_repro/native.dart: tool/bundle_fixtures/map_repro/native.dart}
+    resolve: true
+    requireFacts: true
+
+  ghissues75_operator_cases:
+    entry: package:map_repro/entry.dart
+    sources:
+      package:map_repro/entry.dart: ../tom_d4rt_ast/test/runtime/fixtures/ghissues75_operator_cases.dart.txt
+    stubs: {package:map_repro/native.dart: tool/bundle_fixtures/map_repro/native.dart}
+    resolve: true
+    requireFacts: true

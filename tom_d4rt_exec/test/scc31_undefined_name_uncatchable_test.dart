@@ -1,3 +1,6 @@
+@Tags(['repo-wide-guard'])
+library;
+
 import 'package:tom_d4rt_exec/d4rt.dart';
 import 'package:test/test.dart';
 import 'interpreter_test.dart' show execute;

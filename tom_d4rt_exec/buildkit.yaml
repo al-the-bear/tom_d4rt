@@ -7,3 +7,36 @@ description: >-
   D4rt Exec - Analyzer-free D4rt interpreter (migration target).
 license: MIT
 
+
+tools:
+  hosted-drift:
+    entry: tool/hosted_drift.dart
+    description: >-
+      Where a consumer's resolved (pub.dev-hosted) copy of a workspace package
+      differs from the working tree beside it (`--consumer <package>`,
+      `--files`, `--json`); `--check` exits 2 when one does. Checked by the
+      repository rule d4rt.hosted-drift.
+  remeasure-pins:
+    entry: tool/remeasure_pins.dart
+    description: >-
+      Re-measures the conformance guard's pinned interpreter floors against
+      the interpreter this package resolves (`--uncovered`: the uncovered
+      baseline; `--candidates <file>...`).
+  write-web-bundle-fixture:
+    entry: tool/write_web_bundle_fixture.dart
+    description: >-
+      Writes the bundle fixture tom_d4rt_ast's browser test decodes and runs
+      (test/web/support/bundle_fixture.dart there). A persisted artifact:
+      rewritten when its script or the bundle format version changes.
+    outputs: [../tom_d4rt_ast/test/web/support/bundle_fixture.dart]
+
+# tom_d4rt_ast's browser fixture: bundled here, where the analyzer front end
+# is. Not rewritten on a release (a bundle of an older build must still
+# load), so it has no freshness rule.
+regenerate:
+  web-bundle-fixture:
+    kind: fixtures
+    description: The bundle tom_d4rt_ast's browser test decodes and runs.
+    inputs: [tool/write_web_bundle_fixture.dart]
+    outputs: [../tom_d4rt_ast/test/web/support/bundle_fixture.dart]
+    tool: write-web-bundle-fixture

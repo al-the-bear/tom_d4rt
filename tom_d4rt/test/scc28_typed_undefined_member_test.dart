@@ -59,6 +59,9 @@
 // the branches had been deleted outright, so F-SCC28-3..8 pin that each receiver
 // kind still resolves its extension members through the typed signal.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';

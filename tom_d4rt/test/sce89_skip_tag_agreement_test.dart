@@ -74,6 +74,9 @@
 //   | the site rule removed (the two `if`-guarded skips)       | 1     |
 //   | the scan pointed at a directory with no test files       | 3     |
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:analyzer/dart/analysis/features.dart';

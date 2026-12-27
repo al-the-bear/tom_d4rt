@@ -35,6 +35,9 @@
 // positive while this guard was being written, and F-SCE45-4 pins that they
 // stay out — a rule this noisy is one that gets muted.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';

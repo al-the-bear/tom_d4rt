@@ -8,7 +8,7 @@
 // noSuchMethod saw). tom_d4rt's
 // `test/ghissues92_nosuchmethod_setter_forwarder_test.dart` imports this file
 // for native Dart's answers and runs it from source; tom_ast_generator's
-// `tool/write_ghissues92_fixtures.dart` bundles it for tom_d4rt_ast's
+// `write-bundle-fixtures` bundles it for tom_d4rt_ast's
 // `test/runtime/ghissues92_nosuchmethod_setter_forwarder_test.dart`.
 //
 // ignore_for_file: prefer_const_constructors, unnecessary_statements, avoid_single_cascade_in_expression_statements

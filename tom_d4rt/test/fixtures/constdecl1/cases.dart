@@ -11,7 +11,7 @@
 // Every case function answers a string. tom_d4rt's
 // `test/constdecl1_const_context_literals_test.dart` (and its port in
 // tom_d4rt_exec) imports this file for native Dart's answers and runs it from
-// source; tom_ast_generator's `tool/write_constdecl1_fixtures.dart` bundles it
+// source; tom_ast_generator's `write-bundle-fixtures` bundles it
 // for tom_d4rt_ast's `test/runtime/constdecl1_const_context_literals_test.dart`.
 //
 // ignore_for_file: prefer_const_declarations, prefer_const_constructors, prefer_const_literals_to_create_immutables

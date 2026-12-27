@@ -1,7 +1,7 @@
 // Extension operators, index operators and setters with a resolved bundle's
 // static facts (ghissues75, GitHub #18). The source of
 // ghissues75_operator_cases.bundle.json, written by
-// tom_ast_generator/tool/write_resolved_bundle_fixture.dart; the test
+// tom_ast_generator's write-bundle-fixtures; the test
 // ghissues75_static_facts_operators_test.dart runs the same code natively.
 //
 // `Map` declares `[]` and `[]=` itself, and an instance member always wins

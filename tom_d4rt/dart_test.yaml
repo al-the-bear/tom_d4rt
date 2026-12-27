@@ -1,0 +1,5 @@
+# The repo-wide guards (every test with a REPO-WIDE GUARD banner carries the
+# tag; scd129 holds the two together; the `guards` test profile of
+# buildkit.yaml runs them).
+tags:
+  repo-wide-guard:

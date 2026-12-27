@@ -5,7 +5,7 @@
 // Valid Dart: the tests import it to get native Dart's answers, and run its
 // text through the interpreter (tom_d4rt: test/ghissues77_collection_bases_test.dart;
 // tom_d4rt_ast: a bundle of the same file, fixtures/ghissues77_program.bundle.json,
-// written by tom_ast_generator/tool/write_ghissues77_fixtures.dart).
+// written by tom_ast_generator's write-bundle-fixtures).
 // tom_d4rt_ast keeps a copy (test/runtime/fixtures/ghissues77_program.dart);
 // the two must stay identical.
 // ignore_for_file: unnecessary_type_check, prefer_collection_literals, prefer_function_declarations_over_variables

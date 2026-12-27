@@ -6,3 +6,67 @@ natures: [tom-framework]
 description: >-
   D4rt interpreter.
 license: MIT
+
+# d4rt's own audits of the stdlib bridges, and the stdlib mirror
+# (`buildkit -p D4SRC :tool <name> -- <args>`). The audits print reports
+# and are run by hand; their tests run them in the suite.
+tools:
+  stdlib-member-diff:
+    entry: tool/stdlib_member_diff.dart
+    description: >-
+      The member-level gap audit of the dart:* stdlib bridges (`--json
+      <file>`, `--hierarchy`, `--only <classes>`); `--baseline` rewrites the
+      baseline its guard reads.
+  stdlib-surplus-census:
+    entry: tool/stdlib_surplus_census.dart
+    description: >-
+      Which stdlib adapters can reject a surplus positional argument, in
+      both trees (`-v`: every adapter).
+  bound-surplus-arity:
+    entry: tool/bound_surplus_arity.dart
+    description: >-
+      The stdlib adapters that drop a surplus positional argument;
+      `--write` inserts the guards (mirror-stdlib carries them to the twin).
+  stdlib-adapter-residue:
+    entry: tool/stdlib_adapter_residue.dart
+    description: >-
+      The stdlib adapters whose risk no guard covers (`-v`: every adapter).
+  scd95-sweep:
+    entry: tool/scd95_sweep.dart
+    description: >-
+      The names the Flutter corpus scripts use that are neither declared
+      nor bridged (`-- <folder>`; default the AST twin's corpus).
+  scd95-sweep-inline:
+    entry: tool/scd95_sweep_inline.dart
+    description: >-
+      The same sweep over the scripts tests hand to execute(...) (`--
+      <folder>`; default test/).
+  mirror-stdlib:
+    entry: tool/mirror_stdlib.dart
+    description: >-
+      Mirrors lib/src/stdlib/ into tom_d4rt_ast's runtime/stdlib/:
+      `--check` (the default) reports, `--write [<file>...]` writes the
+      files it can safely rewrite (never a pinned file, never one whose twin
+      has comments of its own).
+    inputs: ["lib/src/stdlib/**", test/scd49_stdlib_twin_sync_test.dart]
+    outputs: ["../tom_d4rt_ast/lib/src/runtime/stdlib/**"]
+    freshness: [--check]
+
+# The analyzer-free twin's stdlib, written from this tree's. Its freshness is
+# the repository rule d4rt.stdlib-mirror (buildkit_master.yaml, scope
+# tom_ai/d4rt).
+regenerate:
+  stdlib-mirror:
+    kind: sources
+    description: tom_d4rt_ast's lib/src/runtime/stdlib/, mirrored from lib/src/stdlib/.
+    inputs: ["lib/src/stdlib/**", test/scd49_stdlib_twin_sync_test.dart]
+    outputs: ["../tom_d4rt_ast/lib/src/runtime/stdlib/**"]
+    tool: mirror-stdlib
+    args: [--write]
+
+# `testkit :test --profile guards`: the repo-wide guards of this package (the
+# tests tagged repo-wide-guard, which every REPO-WIDE GUARD banner carries;
+# scd129 holds the two together).
+test-profiles:
+  guards:
+    tags: [repo-wide-guard]

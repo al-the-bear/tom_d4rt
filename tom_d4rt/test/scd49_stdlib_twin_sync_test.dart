@@ -67,6 +67,9 @@
 // to believe — it is ordered first for that reason, and nothing else in this
 // file means anything until it passes.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';

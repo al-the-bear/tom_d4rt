@@ -7,7 +7,7 @@
 // Every case function answers a string. tom_d4rt's
 // `test/cascextset1_cascade_extension_setter_test.dart` (and its port in
 // tom_d4rt_exec) imports this file for native Dart's answers and runs it from
-// source; tom_ast_generator's `tool/write_cascextset1_fixtures.dart` bundles
+// source; tom_ast_generator's `write-bundle-fixtures` bundles
 // it for tom_d4rt_ast's
 // `test/runtime/cascextset1_cascade_extension_setter_test.dart`.
 //

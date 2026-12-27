@@ -4,7 +4,7 @@
 // The twin of tom_d4rt's `test/ghissues93_extension_binding_source_test.dart`
 // (the request and the API are described there). The cases are tom_d4rt's
 // `test/fixtures/ghissues93/cases.dart`, bundled parse-only and resolved by
-// tom_ast_generator's `tool/write_ghissues93_fixtures.dart`; their
+// tom_ast_generator's `write-bundle-fixtures`; their
 // `kind.dart` is the bridged library registered below, whose `Kind` adapter
 // and `boxKind` function answer `bindExtensionTypeParametersWithSource`.
 // Without static facts (parse-only) the answers are tom_d4rt's; with them

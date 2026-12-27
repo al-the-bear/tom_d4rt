@@ -51,6 +51,7 @@
 // subscribing to the test process's stdin mutates global state that outlives the
 // test and the outcome depends on how the runner was invoked; the behavioural
 // file's header carries that argument.
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

@@ -114,6 +114,9 @@
 // covered. `_scratchPubspec` disarms the recipes that made the trap possible,
 // so the next person to have this idea meets the measurement rather than the
 // truncation.
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';

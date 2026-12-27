@@ -5,7 +5,7 @@
 // The twin of tom_d4rt's `test/ghissues92_nosuchmethod_setter_forwarder_test.dart`
 // (the cause and the fix are described there). The cases are tom_d4rt's
 // `test/fixtures/ghissues92/cases.dart`, bundled parse-only and resolved by
-// tom_ast_generator's `tool/write_ghissues92_fixtures.dart`; their
+// tom_ast_generator's `write-bundle-fixtures`; their
 // `sentinel.dart` is the bridged `Gh92Sentinel` below, registered under
 // `package:p/sentinel.dart`. The expected answers are native Dart's
 // (2026-12-07), the ones tom_d4rt's test takes from importing the fixture.

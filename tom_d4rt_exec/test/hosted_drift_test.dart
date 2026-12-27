@@ -284,6 +284,18 @@ void main() {
         equals('/w/repo'),
       );
     });
+
+    test('F-SCC66-13: compiled (buildkit runs it as a cached binary, in '
+        'tom_d4rt_exec), the repo root is the parent of the folder it runs in '
+        '[2026-12-27]', () {
+      expect(
+        repoRootFromScript(
+          Uri.file('/home/u/.dart_tool/tool-cache/hosted-drift/hosted-drift'),
+          currentDirectory: '/w/repo/tom_d4rt_exec',
+        ),
+        equals('/w/repo'),
+      );
+    });
   });
 }
 

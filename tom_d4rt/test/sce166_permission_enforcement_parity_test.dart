@@ -53,6 +53,7 @@
 /// `tom_d4rt_ast/test/runtime/sce166_module_permission_gate_test.dart` does —
 /// and it goes red on that row. Neither test is sufficient alone; the pair is
 /// why both exist.
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

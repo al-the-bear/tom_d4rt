@@ -2,3 +2,14 @@
 # buildkit configuration of d4rt_flutter_sample
 
 project_id: D4FSMP
+
+# The sample apps as assets (assets/samples/ and the generated asset block of
+# pubspec.yaml), which run_ios.sh, run_ipad.sh and the desktop launchers write
+# first.
+regenerate:
+  sample-assets:
+    kind: assets
+    description: The sample apps under example/, mirrored into assets.
+    inputs: ["example/**", tool/sync_samples_to_assets.dart]
+    outputs: ["assets/samples/**", pubspec.yaml]
+    command: [dart, run, tool/sync_samples_to_assets.dart]

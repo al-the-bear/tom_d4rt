@@ -288,6 +288,20 @@ checks:
       exclude: [doc/interpreter_issues.md]
     docs.no-ai-citations:
       exclude: [doc/interpreter_issues.md]
+  tools:
+    flutter-ast.testplans:
+      tool: testplan-report
+      args: [--check]
+      title: The Flutter bridge testplans are current
+      rationale: >-
+        The testplans are generated from the bridges, the corpus and the
+        testpriority tables; a stale one misstates which classes the corpus
+        exercises. Regenerate: buildkit -p D4AFLU :regenerate --only
+        testplans.
+      inputs:
+        - "lib/src/bridges/**"
+        - "test/**"
+        - "_agent_guidelines/*.md"
 
 tools:
   corpus-check:
@@ -297,6 +311,68 @@ tools:
       resolve-check, in the companion app's packages) and reports the errors
       Dart would report; `-- <path>...` checks some folders or files.
 
+  sync-shared-user-bridges:
+    entry: tool/sync_shared_user_bridges.dart
+    description: >-
+      Writes tom_d4rt_flutter's copies of the shared user bridges and the
+      runtime registrations from this package's (only the interpreter
+      imports differ); `-- --check` exits 1 when a copy differs.
+    inputs: ["lib/src/d4rt_user_bridges/**", lib/src/d4rt_runtime_registrations.dart]
+    outputs:
+      - "../tom_d4rt_flutter/lib/src/d4rt_user_bridges/**"
+      - ../tom_d4rt_flutter/lib/src/d4rt_runtime_registrations.dart
+    freshness: [--check]
+  testplan-report:
+    entry: tool/testplan_report.dart
+    description: >-
+      Writes the Flutter bridge testplans (_agent_guidelines/testplan_*.md
+      and the generated block of flutter_bridge_test_plan.md) from the
+      bridges, the corpus and the testpriority tables; `-- --check` exits 1
+      when one is stale.
+    inputs:
+      - "lib/src/bridges/**"
+      - "test/**"
+      - _agent_guidelines/testpriority_*.md
+    outputs:
+      - _agent_guidelines/testplan_*.md
+      - _agent_guidelines/flutter_bridge_test_plan.md
+    freshness: [--check]
+  framework-error-inventory:
+    entry: tool/framework_error_inventory.dart
+    description: >-
+      The framework errors of a corpus run, per script (`-- testlog/<run>`;
+      `--order run`, `--summary`: the trailer every corpus run appends).
+  verification-row:
+    entry: tool/verification_row.dart
+    description: >-
+      Prints the resolved-version rows of a `Verification runs` entry of
+      doc/interpreter_issues.md from the testlog folders of its runs (`--
+      <testlog folder>...`).
+
+# Generated from this package: the twin's shared user bridges and the
+# testplans. Their freshness: the repository rule d4rt.user-bridges
+# (buildkit_master.yaml, scope tom_ai/d4rt) and this package's rule
+# flutter-ast.testplans below.
+regenerate:
+  user-bridges:
+    kind: sources
+    description: tom_d4rt_flutter's shared user bridges and runtime registrations.
+    inputs: ["lib/src/d4rt_user_bridges/**", lib/src/d4rt_runtime_registrations.dart]
+    outputs:
+      - "../tom_d4rt_flutter/lib/src/d4rt_user_bridges/**"
+      - ../tom_d4rt_flutter/lib/src/d4rt_runtime_registrations.dart
+    tool: sync-shared-user-bridges
+  testplans:
+    kind: docs
+    description: The Flutter bridge testplans under _agent_guidelines/.
+    inputs:
+      - "lib/src/bridges/**"
+      - "test/**"
+      - _agent_guidelines/testpriority_*.md
+    outputs:
+      - _agent_guidelines/testplan_*.md
+      - _agent_guidelines/flutter_bridge_test_plan.md
+    tool: testplan-report
 test-profiles:
   # The corpus and harness runs (`testkit :test --profile <name>` in this
   # package; `--drive <file>` runs some of the files, `--run-id <id>` names

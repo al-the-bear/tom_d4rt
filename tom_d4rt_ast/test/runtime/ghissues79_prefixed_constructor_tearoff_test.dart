@@ -5,7 +5,7 @@
 // 'Protocol'` in both modes.
 //
 // The fixtures are tom_d4rt's `test/fixtures/ghissues79/` files, bundled by
-// tom_ast_generator (`tool/write_ghissues79_fixtures.dart` there). The
+// tom_ast_generator (`write-bundle-fixtures` there). The
 // expected values are native Dart's, which
 // `tom_d4rt/test/ghissues79_prefixed_constructor_tearoff_test.dart` checks by
 // importing the same files.

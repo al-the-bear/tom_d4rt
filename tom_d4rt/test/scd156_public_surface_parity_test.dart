@@ -57,6 +57,7 @@
 // name re-exported through a `dart:` or third-party library, which is why the
 // control below pins the sizes.
 @TestOn('vm')
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

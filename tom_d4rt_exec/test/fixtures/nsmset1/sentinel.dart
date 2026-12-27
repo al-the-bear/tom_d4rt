@@ -6,7 +6,7 @@
 // as a bridged class registered under `package:p/sentinel.dart` (tom_d4rt's
 // `test/nsmset1_dynamic_setter_miss_test.dart`, tom_d4rt_ast's
 // `test/runtime/nsmset1_dynamic_setter_miss_test.dart`), and
-// tom_ast_generator's `tool/write_nsmset1_fixtures.dart` resolves against it
+// tom_ast_generator's `write-bundle-fixtures` resolves against it
 // as a stub.
 
 abstract class Nsm1Sentinel {

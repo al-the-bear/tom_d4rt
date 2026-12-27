@@ -16,7 +16,7 @@ profiler useful.
 
 ## Layout
 
-```
+```text
 example/dart_overview/perf/
   scripts/                 # the benchmark inputs (interpreted, not compiled)
     bench_*.dart           #   focused micro-benchmarks (one facet each)
@@ -31,7 +31,6 @@ test/perf/                 # the harness + drivers (compiled Dart)
   bench_registry.dart      # the benchmark corpus (shared by test + profiler)
   d4rt_perf_test.dart      # `dart test` / `testkit` timing + regression test
   d4rt_cpu_profile.dart    # CPU-profiling driver (vm_service)
-  run_profile.sh           # launches the driver in profile mode
 ```
 
 ## Benchmark script shape
@@ -87,13 +86,13 @@ absolute timings (those are host-dependent and would be a flaky gate).
 
 ```sh
 cd tom_d4rt_generator
-test/perf/run_profile.sh                        # all benchmarks
-test/perf/run_profile.sh --budget-ms=3000       # longer windows
-test/perf/run_profile.sh --only=list_ops,recursion_fib
-test/perf/run_profile.sh --top=40
+buildkit :run --profile cpu-profile             # all benchmarks, 1500 ms each
+buildkit :run --profile cpu-profile --dry-run   # its command, to add options:
+#   --budget-ms=3000  --only=list_ops,recursion_fib  --top=40
 ```
 
-`run_profile.sh` launches the Dart VM with `--profiler --enable-vm-service`,
+The run profile `cpu-profile` (tom_d4rt_generator's `buildkit.yaml`) launches
+the Dart VM with `--profiler --enable-vm-service`,
 runs the corpus, then pulls aggregated CPU samples via `vm_service` and prints
 the hottest functions by **exclusive** (self) and **inclusive** (self+callees)
 ticks. Output is also written to `results/cpu_profile_latest.txt`.

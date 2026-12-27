@@ -50,6 +50,9 @@
 // command in its message is how a host finds out it is the one still holding
 // the residue.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';

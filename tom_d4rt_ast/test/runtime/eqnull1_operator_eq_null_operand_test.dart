@@ -8,7 +8,7 @@
 // without the override: `e1 == e2` is `identical(e1, e2)` then.
 //
 // The bundles are tom_d4rt's `test/fixtures/eqnull1/cases.dart`, written by
-// tom_ast_generator's `tool/write_eqnull1_fixtures.dart` parse-only and
+// tom_ast_generator's `write-bundle-fixtures` parse-only and
 // resolved; the expected answers are native Dart's, as tom_d4rt's
 // test/eqnull1_operator_eq_null_operand_test.dart measures them by importing
 // the fixture.

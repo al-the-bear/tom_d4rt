@@ -9,7 +9,7 @@
 ///
 /// It runs with the `BenchConfig.quick` budget so the whole suite finishes in
 /// a few seconds under `dart test` / `testkit`. For real profiling numbers run
-/// the full-budget driver via `test/perf/run_profile.sh` (see perf/README.md).
+/// the full-budget driver: `buildkit :run --profile cpu-profile` (see perf/README.md).
 ///
 /// We do NOT assert absolute timings: CI hosts vary wildly and a wall-clock
 /// threshold would be a flaky gate. The value here is (a) proof every
@@ -73,7 +73,8 @@ void main() {
       }
       buffer.writeln(
         'Note: quick budget — relative comparison only. '
-        'Use run_profile.sh for full-budget numbers and CPU samples.',
+        'Use buildkit :run --profile cpu-profile for full-budget numbers '
+        'and CPU samples.',
       );
       // Use printOnFailure-independent stdout: a plain print is fine here.
       // ignore: avoid_print

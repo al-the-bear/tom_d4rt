@@ -3,7 +3,7 @@
 // not. Every case function answers a string. tom_d4rt's
 // `test/nullbrext1_bridged_nullable_extension_test.dart` (and its port in
 // tom_d4rt_exec) imports this file for native Dart's answers and runs it from
-// source; tom_ast_generator's `tool/write_nullbrext1_fixtures.dart` bundles it
+// source; tom_ast_generator's `write-bundle-fixtures` bundles it
 // for tom_d4rt_ast's
 // `test/runtime/nullbrext1_bridged_nullable_extension_test.dart`.
 //

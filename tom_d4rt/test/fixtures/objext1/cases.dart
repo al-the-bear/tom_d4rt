@@ -8,7 +8,7 @@
 // by runtime type. Every case function answers a string. tom_d4rt's
 // `test/objext1_extension_on_object_test.dart` (and its port in
 // tom_d4rt_exec) imports this file for native Dart's answers and runs it from
-// source; tom_ast_generator's `tool/write_objext1_fixtures.dart` bundles it
+// source; tom_ast_generator's `write-bundle-fixtures` bundles it
 // for tom_d4rt_ast's `test/runtime/objext1_extension_on_object_test.dart`.
 
 import 'tagging.dart';

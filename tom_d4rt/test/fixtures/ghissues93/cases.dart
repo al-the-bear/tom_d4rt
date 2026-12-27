@@ -3,7 +3,7 @@
 //
 // Run natively (imported by tom_d4rt's test), by tom_d4rt from source and by
 // tom_d4rt_ast from the bundles tom_ast_generator's
-// `tool/write_ghissues93_fixtures.dart` writes. `kind.dart` is the bridged
+// `write-bundle-fixtures` writes. `kind.dart` is the bridged
 // library: in the interpreters `kind()` and `boxKind()` answer the binding
 // and where it came from, natively the bound types.
 

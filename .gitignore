@@ -128,7 +128,8 @@ reflectable.dart
 #
 # The invariant is now checked instead of ignored, by
 # `tom_d4rt/test/scd110_doc_holds_no_runner_output_test.dart` (tracked tree) and
-# `.githooks/pre-commit` (at the moment a commit is authored). Both work on the
+# buildkit's `docs.runner-output` (`.githooks/pre-commit` runs it when a commit
+# is made). Both work on the
 # SHAPE of the path, so a fourth folder name is caught on its first appearance
 # rather than after a month. Do not re-add a `doc/`-shaped ignore rule: a run
 # folder under `doc/` is a defect to move, not output to hide.

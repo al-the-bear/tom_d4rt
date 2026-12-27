@@ -1,7 +1,7 @@
 // The cases of GitHub #32 (ghissues91): which extension a library may apply
 // implicitly. Shared by tom_d4rt's
 // `test/ghissues91_extension_visibility_test.dart` (runs each case's sources)
-// and tom_ast_generator's `tool/write_ghissues91_fixtures.dart` (bundles them
+// and tom_ast_generator's `write-bundle-fixtures` (bundles them
 // for tom_d4rt_ast's `test/runtime/ghissues91_extension_visibility_test.dart`).
 // No imports: the tool imports this file by its relative path.
 //

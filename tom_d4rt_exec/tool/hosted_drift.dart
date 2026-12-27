@@ -689,12 +689,25 @@ Map<String, Object?> toJsonReport(List<ConsumerReport> reports) => {
 
 /// Repository root, derived from this script's own location.
 ///
-/// The script lives at `<repo>/tom_d4rt_exec/tool/hosted_drift.dart`, so it can
-/// find the repo without being told and without depending on the caller's CWD.
-String repoRootFromScript(Uri scriptUri) {
+/// Run from source, the script lives at
+/// `<repo>/tom_d4rt_exec/tool/hosted_drift.dart`, so it finds the repo without
+/// being told and without depending on the caller's CWD. Compiled (buildkit's
+/// `hosted-drift` tool runs a cached binary), the script is that binary, so the
+/// repo is the parent of [currentDirectory] — buildkit runs a tool in its
+/// project's folder.
+String repoRootFromScript(Uri scriptUri, {String? currentDirectory}) {
   final segments = scriptUri.toFilePath().replaceAll(r'\', '/').split('/');
-  // …/<repo>/<package>/tool/hosted_drift.dart -> drop three trailing segments.
-  return segments.sublist(0, segments.length - 3).join('/');
+  if (segments.length >= 3 &&
+      segments[segments.length - 2] == 'tool' &&
+      segments.last == 'hosted_drift.dart') {
+    // …/<repo>/<package>/tool/hosted_drift.dart -> drop three trailing segments.
+    return segments.sublist(0, segments.length - 3).join('/');
+  }
+  final cwd = (currentDirectory ?? Directory.current.path).replaceAll(
+    r'\',
+    '/',
+  );
+  return cwd.substring(0, cwd.lastIndexOf('/'));
 }
 
 void main(List<String> args) {

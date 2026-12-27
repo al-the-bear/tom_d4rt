@@ -47,7 +47,7 @@ const _entry = 'package:map_repro/entry.dart';
 const _native = 'package:map_repro/native.dart';
 
 /// The host library, registered at run time; the resolver checks against it
-/// (tom_ast_generator's `tool/write_resolved_bundle_fixture.dart`).
+/// (tom_ast_generator's `write-bundle-fixtures`).
 const _stub = """
 Map<String, int> sameMap() => throw UnimplementedError();
 Map<String, int> emptyMap() => throw UnimplementedError();

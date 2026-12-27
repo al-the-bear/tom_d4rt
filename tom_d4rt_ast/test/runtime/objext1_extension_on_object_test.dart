@@ -9,7 +9,7 @@
 //
 // The cases are tom_d4rt's `test/fixtures/objext1/cases.dart`, bundled
 // parse-only and resolved by tom_ast_generator's
-// `tool/write_objext1_fixtures.dart`. [_native] is what native Dart answers
+// `write-bundle-fixtures`. [_native] is what native Dart answers
 // for each case (tom_d4rt's test asserts the same by importing the fixture).
 // The bridged extensions are registered as the generator writes them, the
 // on-type by name: `Object` for the one on `Object?` too.

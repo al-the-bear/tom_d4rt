@@ -100,6 +100,9 @@
 // together say what a token diff alone could not: this is a deletion, not a
 // reordering.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:analyzer/dart/analysis/features.dart';

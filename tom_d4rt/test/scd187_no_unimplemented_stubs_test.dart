@@ -46,6 +46,9 @@
 // SEEN TO FAIL: restoring the deleted adapter fires F-SCD187-6 in both trees;
 // pointing the twin root at a path that does not exist fires F-SCD187-7.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';

@@ -25,6 +25,9 @@
 // publishes: an owed run stays owed, which is why an unpublished release is
 // deferred with a reason rather than silently exempt.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';

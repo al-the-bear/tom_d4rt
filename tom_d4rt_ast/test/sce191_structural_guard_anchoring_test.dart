@@ -20,6 +20,7 @@
 // subtracts anchored reference files from a missing-port census because exec
 // has a porting corpus to keep one of. Nothing here needs that derivation.
 @TestOn('vm')
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

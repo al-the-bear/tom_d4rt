@@ -29,14 +29,7 @@ astgen:
       preserve_structure: true
       include_sourcemap: true
 
-    # Test 3: Walker files with custom root
-    - entrypoints: bin/*.walker.dart
-      output: project:astgen_test_output/walkers
-      root: example/walkers
-      preserve_structure: false
-      include_sourcemap: false
-
-    # Test 4: Script files with relative output
+    # Test 3: Script files with relative output
     - entrypoints: scripts/*.dart
       output: ../astgen_test_output/scripts
       root: tools

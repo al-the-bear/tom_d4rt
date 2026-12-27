@@ -49,6 +49,7 @@
 // against the real files on 2026-09-29: removing `callable.dart` from SCD183's
 // `_structural` fired F-SCE252-4 and F-SCE252-5 — the file-level register and
 // the body census both still named it.
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

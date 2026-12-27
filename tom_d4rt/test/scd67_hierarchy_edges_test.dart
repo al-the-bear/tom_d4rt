@@ -42,6 +42,9 @@
 // would catch a divergence introduced while the file-identity allow-list was
 // being widened for some other reason.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:analyzer/dart/analysis/utilities.dart';

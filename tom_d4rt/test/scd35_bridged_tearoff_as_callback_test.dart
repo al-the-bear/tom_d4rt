@@ -77,6 +77,7 @@
 /// The third row is the anti-vacuity check doing its job: both cases are
 /// emptiness assertions over a walk, and a walk that found no generated
 /// bridges finds no narrowings either.
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

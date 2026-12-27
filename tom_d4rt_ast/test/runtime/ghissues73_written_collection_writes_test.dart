@@ -10,7 +10,7 @@
 //
 // Run from a bundle: the fixture `fixtures/ghissues73_writes.bundle.json` is
 // tom_d4rt's test program, bundled by tom_ast_generator
-// (`tool/write_ghissues73_fixtures.dart` there).
+// (`write-bundle-fixtures` there).
 
 import 'dart:convert';
 import 'dart:io';

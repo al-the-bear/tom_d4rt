@@ -31,6 +31,9 @@
 // the moment the next commit lands. The discriminator is the claim, not the
 // digits.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';

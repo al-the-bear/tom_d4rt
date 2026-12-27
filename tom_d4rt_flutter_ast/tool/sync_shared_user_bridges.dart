@@ -37,38 +37,33 @@
 ///
 /// Run from the `tom_d4rt_flutter_ast` project root:
 ///   dart run tool/sync_shared_user_bridges.dart          # write the non-AST copies
-///   dart run tool/sync_shared_user_bridges.dart --check   # verify in sync (CI)
+///   dart run tool/sync_shared_user_bridges.dart --check   # verify in sync
 ///
+/// Registered as the tool `sync-shared-user-bridges` (buildkit.yaml), which
+/// the `user-bridges` entry of `regenerate:` runs to write the copies.
 /// `--check` exits non-zero if any non-AST copy (the user bridges and the
 /// runtime registrations) has drifted from what the AST source would produce.
 ///
-/// **WHAT RUNS IT (SCD108).** Two things, and they are deliberately different
-/// in kind:
+/// **WHAT RUNS THE CHECK (SCD108).** Three things, different in kind:
 ///
-///  * `.githooks/pre-commit` at the REPO ROOT, which runs `--check` and refuses
-///    the commit on drift. This is the half that fires without anyone
-///    remembering, at the moment drift is authored. It needs one per-machine
-///    `git config core.hooksPath .githooks`; it exits immediately unless a
-///    staged path is a user bridge or this tool, so a commit elsewhere in the
-///    repo pays nothing; and it FAILS OPEN with a visible message when no Dart
-///    can be found, because an unprovisioned machine must not be unable to
-///    commit.
+///  * the repository rule `d4rt.user-bridges` (buildkit_master.yaml, scope
+///    tom_ai/d4rt), which runs `--check` in every `buildkit :check` of the
+///    repository;
+///  * `.githooks/pre-commit` at the REPO ROOT, which runs that rule (and
+///    `docs.runner-output`) and refuses the commit on drift: the half that
+///    fires without anyone remembering, at the moment drift is authored. It
+///    needs one per-machine `git config core.hooksPath .githooks`, and lets
+///    the commit through with a warning where buildkit is not on the PATH;
 ///  * tom_d4rt_flutter_ast's guards profile (`testkit :test --profile
 ///    guards`), which runs `test/sync_shared_user_bridges_test.dart`; its
-///    SYNC-UB-5 is the `--check`. This is the half a human invokes — on a fresh clone where nobody has run the `git config` yet, it
-///    is what a reviewer has.
+///    SYNC-UB-5 is the `--check`.
 ///
-/// Neither is the corpus, and that is the point. This check is pure file I/O —
+/// None is the corpus, and that is the point. This check is pure file I/O —
 /// no companion app, no HTTP transport, no `concurrency: 1` — while
 /// the `base` and `issue-analysis` profiles are serial-only because they drive
 /// one app over one server. Folding a one-second check into
 /// a sixteen-minute suite would make the cheap guard hostage to the expensive
-/// one and answer at the wrong cadence. Its independence is a feature; its
-/// former invisibility was the bug.
-///
-/// This paragraph previously claimed `--check` was wired into CI. It was not:
-/// there is no workflow in this repo, and `text_user_bridge.dart` sat
-/// duplicated and unguarded in both twins for months as a result.
+/// one and answer at the wrong cadence.
 library;
 
 import 'dart:io';

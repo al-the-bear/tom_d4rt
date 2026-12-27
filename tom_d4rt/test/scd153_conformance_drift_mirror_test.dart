@@ -57,6 +57,7 @@
 // recorded-versus-observed for all of them at once. Keep the two copies
 // textually identical so the diff is trivial.
 @TestOn('vm')
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:convert';

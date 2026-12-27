@@ -179,6 +179,9 @@
 // carries the campaign, and the script is how each repo's owner sees their
 // share without running anything of ours.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';

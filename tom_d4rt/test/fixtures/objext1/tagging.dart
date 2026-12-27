@@ -4,7 +4,7 @@
 // the on-type's name, so an extension on `Object?` is registered as one on
 // `Object` (tom_d4rt's `test/objext1_extension_on_object_test.dart`,
 // tom_d4rt_ast's `test/runtime/objext1_extension_on_object_test.dart`).
-// tom_ast_generator's `tool/write_objext1_fixtures.dart` resolves against it
+// tom_ast_generator's `write-bundle-fixtures` resolves against it
 // as a stub.
 
 extension Ob1Tagging on Object {

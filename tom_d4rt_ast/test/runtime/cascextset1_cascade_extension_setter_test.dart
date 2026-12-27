@@ -10,7 +10,7 @@
 //
 // The cases are tom_d4rt's `test/fixtures/cascextset1/cases.dart`, bundled
 // parse-only and resolved by tom_ast_generator's
-// `tool/write_cascextset1_fixtures.dart`. [_native] is what native Dart
+// `write-bundle-fixtures`. [_native] is what native Dart
 // answers for each case (tom_d4rt's test asserts the same by importing the
 // fixture).
 

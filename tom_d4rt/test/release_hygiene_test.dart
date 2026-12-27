@@ -43,6 +43,9 @@
 // the three commits SCC17 was filed for. If someone breaks the checker, that
 // case goes red even though the tree is clean.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:convert';
 import 'dart:io';
 

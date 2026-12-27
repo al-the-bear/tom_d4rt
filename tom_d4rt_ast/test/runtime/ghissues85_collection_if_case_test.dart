@@ -9,7 +9,7 @@
 // the else element, and hands an await up.
 //
 // The fixtures are tom_d4rt's `test/fixtures/ghissues85/cases.dart`, bundled
-// by tom_ast_generator (`tool/write_ghissues85_fixtures.dart` there),
+// by tom_ast_generator (`write-bundle-fixtures` there),
 // parse-only and resolved. The expected values are native Dart's, which
 // `tom_d4rt/test/ghissues85_collection_if_case_test.dart` checks by importing
 // the same file.

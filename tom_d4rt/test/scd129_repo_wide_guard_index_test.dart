@@ -73,6 +73,7 @@
 // right. The full reasoning is in the quest overview beside the standing gate.
 
 @TestOn('vm')
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';
@@ -128,6 +129,19 @@ final List<RegExp> _reachSignals = [
 /// The banner a reaching file must carry, capturing the package it claims.
 final RegExp _banner = RegExp(
   r'^// REPO-WIDE GUARD \((\w+)\)',
+  multiLine: true,
+);
+
+/// The packages whose guards also carry the test tag `repo-wide-guard`, which
+/// their `guards` test profile selects (`testkit :test --profile guards`).
+/// In them the tag and the banner go together: a bannered file without the
+/// tag is a guard the profile skips, a tagged file without the banner is one
+/// this index cannot see.
+const Set<String> _taggedPackages = {'tom_d4rt', 'tom_d4rt_ast'};
+
+/// The tag annotation a guard of [_taggedPackages] carries.
+final RegExp _guardTag = RegExp(
+  r"^@Tags\(\[[^\]]*'repo-wide-guard'",
   multiLine: true,
 );
 
@@ -251,12 +265,14 @@ void main() {
     late List<String> reachingViaTool;
     late List<String> unannounced;
     late Map<String, int> bannered;
+    late List<String> tagMismatch;
 
     setUp(() {
       reaching = <String>[];
       reachingViaTool = <String>[];
       unannounced = <String>[];
       bannered = <String, int>{};
+      tagMismatch = <String>[];
       for (final package in _packages()) {
         final packageName = _name(package);
         final tests = Directory('${package.path}/test');
@@ -271,10 +287,18 @@ void main() {
             continue;
           }
           final source = entity.readAsStringSync();
-          if (_banner.hasMatch(
+          final hasBanner = _banner.hasMatch(
             source.split('\n').take(_bannerWindow).join('\n'),
-          )) {
+          );
+          if (hasBanner) {
             bannered[packageName] = (bannered[packageName] ?? 0) + 1;
+          }
+          if (_taggedPackages.contains(packageName) &&
+              hasBanner != _guardTag.hasMatch(source)) {
+            tagMismatch.add(
+              '$packageName/test/${entity.path.split('/test/').last}: '
+              '${hasBanner ? 'banner without the tag' : 'tag without the banner'}',
+            );
           }
           final viaTool = _toolHelperCode(entity);
           final direct = _reachSignals.any((r) => r.hasMatch(source));
@@ -316,6 +340,20 @@ void main() {
             'about the file: narrow `_reachSignals` rather than adding a '
             'banner that claims something untrue.\n'
             '${unannounced.join('\n')}',
+      );
+    });
+
+    test('F-SCD129-3: in tom_d4rt and tom_d4rt_ast the banner and the '
+        "repo-wide-guard tag go together [2026-12-27]", () {
+      expect(
+        tagMismatch,
+        isEmpty,
+        reason:
+            'The guards profile (`testkit :test --profile guards`) runs the '
+            'tests tagged repo-wide-guard, so a bannered guard without the tag '
+            'is one it skips. Add `@Tags([\'repo-wide-guard\'])` before the '
+            "file's `library;` directive, or remove a tag the file has no "
+            'banner for:\n${tagMismatch.join('\n')}',
       );
     });
 

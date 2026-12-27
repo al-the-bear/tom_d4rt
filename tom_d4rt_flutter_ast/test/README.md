@@ -78,10 +78,10 @@ It is separate on purpose (SCD108). A test matching neither corpus glob is
 invoked by nothing, which is how `text_user_bridge.dart` stayed duplicated and
 unguarded in both twins for months — but folding a one-second file check into a
 sixteen-minute serial suite answers at the wrong cadence and makes the cheap
-guard hostage to the expensive one. Enforcement lives in
-`.githooks/pre-commit` at the repo root, which refuses a commit that drifts the
-twins apart; run `git config core.hooksPath .githooks` once per machine to
-enable it. This profile is what a human runs on a clone where nobody has.
+guard hostage to the expensive one. Enforcement is the repository rule
+`d4rt.user-bridges` (`buildkit :check`), which `.githooks/pre-commit` at the
+repo root runs to refuse a commit that drifts the twins apart; run `git config
+core.hooksPath .githooks` once per machine to enable it. This profile is what a human runs on a clone where nobody has.
 
 ## Usage
 
@@ -231,7 +231,7 @@ cover the three moments the mistake can be made:
 
 | Check | Fires when | Covers |
 | --- | --- | --- |
-| `.githooks/pre-commit` | you stage it | the staged paths, before anything is authored |
+| `.githooks/pre-commit` (buildkit's `docs.runner-output`) | you commit | the tracked files, the commit's included, before it is made |
 | `tom_d4rt/test/scd110_doc_holds_no_runner_output_test.dart` | you run the guards | the tracked tree, this machine's disk, the runner scripts, and `.gitignore` itself |
 
 Both match on the *shape* of a path — a `*log_*` run folder, a `.result.json`,

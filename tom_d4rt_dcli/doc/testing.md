@@ -41,18 +41,18 @@ When running in test mode:
 
 ### Running All Tests
 
-A script is provided to run all replay tests in the `test/replay` directory:
+`test/replay/replay_test.dart` runs every `*.dcli` file in `test/replay`, one
+test per file, with the package's compiled `dcli` (`-run-replay <file> -test`), and
+fails a file whose verifications fail, with its report as the reason. It runs
+with the package's suite (`testkit :test`), or alone:
 
 ```bash
 # From the project root
-./test/replay/run_tests.sh
+testkit :test --test-args="test/replay/replay_test.dart"
 ```
 
-This script will:
-1. Find all `*.dcli` files in `test/replay`
-2. Run each test using the local `bin/dcli.dart`
-3. Store results in `test/results`
-4. Report overall PASSED/FAILED status
+The reports go to a scratch folder under `.dart_tool/`. Files that fail today
+are listed in the test's `_knownFailing` and their tests end with `(FAIL)`.
 
 ## Verification Functions
 
@@ -147,7 +147,7 @@ testSummary();
 
 You can use `.start-execute` and `.end` for isolated test blocks:
 
-```
+```text
 // Main test file
 var counter = 0;
 
@@ -163,7 +163,7 @@ verify(counter == 0, 'counter should be unaffected');
 
 Use `.start-file` for blocks that run in the current environment:
 
-```
+```text
 // Main test file
 var sharedValue = 0;
 
@@ -180,7 +180,7 @@ verify(sharedValue == 42, 'sharedValue persists');
 
 When running in test mode, the output looks like:
 
-```
+```text
 Test Mode: /path/to/mytest.d4rt
 Started: 2026-02-02T15:30:00.000Z
 
@@ -192,7 +192,7 @@ Completed: 2026-02-02T15:30:01.234Z
 
 With failures:
 
-```
+```text
 Test Mode: /path/to/mytest.d4rt
 Started: 2026-02-02T15:30:00.000Z
 

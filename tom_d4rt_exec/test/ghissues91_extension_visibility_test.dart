@@ -23,7 +23,7 @@
 //
 // The cases are `fixtures/ghissues91/cases.dart`, shared with the AST tree;
 // their expected answers are native Dart's, checked against the analyzer by
-// tom_ast_generator's `tool/write_ghissues91_fixtures.dart`. Before the fix
+// tom_ast_generator's `write-bundle-fixtures`. Before the fix
 // 02, 04, 09, 10, 11a, 12a, 13a and 14 failed here.
 //
 // Name resolution: yes — which extension is visible.

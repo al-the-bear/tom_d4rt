@@ -6,6 +6,9 @@
 // interpreter's types, and here runs through exec's pipeline. Recorded as a
 // deliberate subtraction in `conformance_drift_test.dart`.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'package:test/test.dart';
 import 'package:tom_d4rt_exec/d4rt.dart';
 

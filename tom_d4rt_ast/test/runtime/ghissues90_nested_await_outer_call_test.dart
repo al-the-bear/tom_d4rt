@@ -12,7 +12,7 @@
 // after its first pass).
 //
 // The fixtures are tom_d4rt's `test/fixtures/ghissues90/cases.dart`, bundled
-// by tom_ast_generator (`tool/write_ghissues90_fixtures.dart` there),
+// by tom_ast_generator (`write-bundle-fixtures` there),
 // parse-only and resolved. The expected values are native Dart's, which
 // `tom_d4rt/test/ghissues90_nested_await_outer_call_test.dart` checks by
 // importing the same file.

@@ -48,6 +48,7 @@
 // routing through `errorHandlerArgs`, and when the two trees stop declaring the
 // same sites — none of which any behavioural case can observe.
 @TestOn('vm')
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

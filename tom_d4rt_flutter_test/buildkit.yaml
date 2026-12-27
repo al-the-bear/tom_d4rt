@@ -9,6 +9,17 @@ project_id: D4SFLTST
 # iOS simulator of that kind (a booted one, else the first on the newest iOS
 # runtime), boot it and show the Simulator app; `--device <udid>` runs on
 # another device.
+
+# The sample apps as assets (assets/samples/ and the generated asset block of
+# pubspec.yaml); the ipad and iphone run profiles write them first.
+regenerate:
+  sample-assets:
+    kind: assets
+    description: The sample apps under example/, mirrored into assets.
+    inputs: ["example/**", tool/sync_samples_to_assets.dart]
+    outputs: ["assets/samples/**", pubspec.yaml]
+    command: [dart, run, tool/sync_samples_to_assets.dart]
+
 run:
   ipad:
     device: ipad

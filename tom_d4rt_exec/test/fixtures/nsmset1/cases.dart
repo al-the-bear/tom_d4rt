@@ -8,7 +8,7 @@
 // `test/nsmset1_dynamic_setter_miss_test.dart` (and its port in tom_d4rt_exec)
 // imports this file for native
 // Dart's answers and runs it from source; tom_ast_generator's
-// `tool/write_nsmset1_fixtures.dart` bundles it for tom_d4rt_ast's
+// `write-bundle-fixtures` bundles it for tom_d4rt_ast's
 // `test/runtime/nsmset1_dynamic_setter_miss_test.dart`.
 //
 // ignore_for_file: avoid_dynamic_calls, prefer_const_constructors, avoid_single_cascade_in_expression_statements, unnecessary_null_comparison, invalid_null_aware_operator

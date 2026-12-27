@@ -5,10 +5,7 @@
 /// Stdin smart preprocessing integration tests.
 ///
 /// These tests exercise the `--stdin` flag end-to-end by spawning `dcli`
-/// as a subprocess and piping source code into it.  A companion shell script
-/// (`test/stdin/test_stdin.sh`) runs the full matrix; this Dart test both
-/// executes that script AND runs individual focused assertions directly
-/// via `Process.start`.
+/// as a subprocess (`Process.start`) and piping source code into it.
 library;
 
 import 'dart:convert';
@@ -69,36 +66,6 @@ void main() {
   // Give each spawned process plenty of time for JIT compile + bridges init.
   const processTimeout = Timeout(Duration(seconds: 120));
 
-  group('stdin shell script', () {
-    test(
-      'test_stdin.sh passes all checks',
-      () async {
-        final scriptPath = p.join(
-          _projectRoot,
-          'test',
-          'stdin',
-          'test_stdin.sh',
-        );
-        final result = await Process.run('bash', [
-          scriptPath,
-          _projectRoot,
-        ], workingDirectory: _projectRoot);
-
-        // Print full output so CI logs are useful on failure.
-        if (result.stdout.toString().isNotEmpty) {
-          // ignore: avoid_print
-          print(result.stdout);
-        }
-        if (result.stderr.toString().isNotEmpty) {
-          // ignore: avoid_print
-          print('STDERR:\n${result.stderr}');
-        }
-        expect(result.exitCode, 0, reason: 'test_stdin.sh reported failures');
-      },
-      timeout: const Timeout(Duration(minutes: 10)),
-    );
-  });
-
   group('stdin preprocessing — bare statements', () {
     test('should print output and exit 0', () async {
       final r = await runDcliStdin('print("hello stdin");');
@@ -109,6 +76,17 @@ void main() {
     test('should use int return as exit code', () async {
       final r = await runDcliStdin('return 42;');
       expect(r.exitCode, 42);
+    }, timeout: processTimeout);
+
+    test('should exit 0 on a bare return 0', () async {
+      final r = await runDcliStdin('return 0;');
+      expect(r.exitCode, 0);
+    }, timeout: processTimeout);
+
+    test('should run multi-line bare statements', () async {
+      final r = await runDcliStdin('var x = 10 + 32;\nprint(x);');
+      expect(r.exitCode, 0);
+      expect(r.stdout, contains('42'));
     }, timeout: processTimeout);
 
     test('should auto-import dart:math (stdlib bridge)', () async {
@@ -159,6 +137,15 @@ void main() {
       expect(r.exitCode, 0);
       expect(r.stdout.trim(), contains('200'));
     }, timeout: processTimeout);
+
+    test('should execute a complete script using dart:io', () async {
+      final r = await runDcliStdin(
+        "import 'dart:io';\n\nvoid main() {\n"
+        "  print('os: \${Platform.operatingSystem}');\n}",
+      );
+      expect(r.exitCode, 0);
+      expect(r.stdout, contains('os:'));
+    }, timeout: processTimeout);
   });
 
   group('stdin error handling', () {
@@ -174,6 +161,11 @@ void main() {
       final stderr = await process.stderr.transform(utf8.decoder).join();
       expect(exitCode, 1);
       expect(stderr, contains('No input'));
+    }, timeout: processTimeout);
+
+    test('should exit 2 on source that does not parse', () async {
+      final r = await runDcliStdin('void main() { print("unclosed }');
+      expect(r.exitCode, 2);
     }, timeout: processTimeout);
 
     test('should exit 2 on runtime error', () async {

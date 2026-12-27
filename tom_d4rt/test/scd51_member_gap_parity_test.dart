@@ -85,6 +85,7 @@
 // that cannot fire reads as protection and is not.
 
 @Timeout(Duration(minutes: 5))
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

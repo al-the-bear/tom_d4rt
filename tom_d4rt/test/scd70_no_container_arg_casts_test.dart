@@ -49,6 +49,9 @@
 // the third guard this quest has written where the anti-vacuity case caught a
 // real mistake during development rather than hypothetically.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:analyzer/dart/analysis/results.dart';

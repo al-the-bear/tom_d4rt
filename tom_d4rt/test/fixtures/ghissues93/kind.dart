@@ -5,7 +5,7 @@
 // answers the binding `bindExtensionTypeParametersWithSource` gives, and the
 // functions as native top-level functions (`boxKind` answers the binding of
 // `T` in `Box<T>` for its argument). tom_ast_generator's
-// `tool/write_ghissues93_fixtures.dart` gives it to the analyzer as the
+// `write-bundle-fixtures` gives it to the analyzer as the
 // declaration stub of that bridged library.
 
 /// The issue's extension: an adapter binds `K, V` from `on Map<K, V>`.

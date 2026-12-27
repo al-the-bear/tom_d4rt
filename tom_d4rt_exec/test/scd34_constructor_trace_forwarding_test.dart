@@ -43,6 +43,7 @@
 /// that no wrap site anywhere in `lib/` preserves a native exception without
 /// also preserving its trace. A behavioural test can drift onto a neighbouring
 /// path; a census cannot.
+@Tags(['repo-wide-guard'])
 library;
 
 import 'package:test/test.dart';

@@ -3,7 +3,7 @@
 //
 // The fixtures `fixtures/ghissues71_<name>.bundle.json` are the programs of
 // tom_d4rt's `test/ghissues71_slang_closure_test.dart`, bundled by
-// tom_ast_generator (`tool/write_ghissues71_fixtures.dart` there) and run
+// tom_ast_generator (`write-bundle-fixtures` there) and run
 // here through `toBytes` / `fromBytes`, the reporter's path. Every
 // expectation is what native Dart 3.13 answers.
 //

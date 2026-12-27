@@ -81,6 +81,7 @@
 // first for exactly that reason: nothing else here means anything until it
 // passes. (SCD49's header records the same hazard for the same reason.)
 @TestOn('vm')
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

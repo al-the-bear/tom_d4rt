@@ -99,6 +99,7 @@
 /// reference line parses source in process, so no reference consumer has
 /// anything to skip. A legitimate divergence, recorded here because the
 /// alternative is for it to stay an open question in a todo nobody re-reads.
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

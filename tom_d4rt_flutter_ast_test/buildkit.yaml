@@ -9,6 +9,17 @@ project_id: D4AFLTST
 # iOS simulator of that kind (a booted one, else the first on the newest iOS
 # runtime), boot it and show the Simulator app; `--device <udid>` runs on
 # another device.
+
+# The sample apps as AST bundles (assets/bundles/ and the generated asset
+# block of pubspec.yaml); every run profile below writes them first.
+regenerate:
+  sample-bundles:
+    kind: assets
+    description: The sample apps under example/, compiled to AST bundle assets.
+    inputs: ["example/**", tool/compile_samples_to_bundles.dart]
+    outputs: ["assets/bundles/**", pubspec.yaml]
+    command: [flutter, test, tool/compile_samples_to_bundles.dart]
+
 run:
   macos:
     device: macos

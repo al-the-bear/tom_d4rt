@@ -7,6 +7,11 @@
 # which needs Chrome (or CHROME_EXECUTABLE pointing at a Chromium).
 platforms: [vm]
 
+# The repo-wide guards (every test with a REPO-WIDE GUARD banner carries the
+# tag; the `guards` test profile of buildkit.yaml runs them).
+tags:
+  repo-wide-guard:
+
 presets:
   browser:
     platforms: [chrome]

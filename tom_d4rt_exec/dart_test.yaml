@@ -42,3 +42,7 @@ tags:
   # x10 here - and generation_tag_coverage_test.dart refuses the absolute form.
   generation:
     timeout: 10x
+  # The ports of tom_d4rt's repo-wide guards carry the reference's tag (a port
+  # is the reference file with its interpreter imports rewritten); declared so
+  # the tag is known. This package has no guards profile.
+  repo-wide-guard:

@@ -6,13 +6,15 @@
 ///   - the hottest interpreter functions by *exclusive* (self) ticks and by
 ///     *inclusive* (self + callees) ticks.
 ///
-/// It must run on a VM with the service + profiler enabled. Launch it via
-/// `test/perf/run_profile.sh`, which adds the right flags, or manually:
+/// It must run on a VM with the service + profiler enabled. Launch it with
+/// the run profile `cpu-profile` (`buildkit :run --profile cpu-profile`),
+/// which adds the right flags, or with other options as its command
+/// (`buildkit :run --profile cpu-profile --dry-run` prints it):
 ///
 /// ```sh
-/// dart --enable-vm-service --no-pause-isolates-on-exit \
-///   --profiler --sample-buffer-duration=120 \
-///   test/perf/d4rt_cpu_profile.dart [--budget-ms=1500] [--only=name,name]
+/// dart --enable-vm-service=0 --no-pause-isolates-on-exit \
+///   --profiler --sample-buffer-duration=180 \
+///   test/perf/d4rt_cpu_profile.dart [--budget-ms=1500] [--only=name,name] [--top=n]
 /// ```
 ///
 /// Output is written to stdout and to
@@ -56,8 +58,8 @@ Future<void> main(List<String> args) async {
   final wsUri = _toWebSocket(serviceInfo.serverUri);
   if (wsUri == null) {
     stderr.writeln(
-      'VM service is not enabled. Run via test/perf/run_profile.sh '
-      '(or add --enable-vm-service --profiler).',
+      'VM service is not enabled. Run via buildkit :run --profile '
+      'cpu-profile (or add --enable-vm-service --profiler).',
     );
     exitCode = 3;
     return;

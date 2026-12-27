@@ -2,7 +2,7 @@
 // type arguments, run from a bundle. The fixture
 // `fixtures/ghissues72_runtime_type.bundle.json` is tom_d4rt's
 // `test/ghissues72_generic_instance_runtime_type_test.dart` program, bundled
-// by tom_ast_generator (`tool/write_ghissues72_fixtures.dart` there) and run
+// by tom_ast_generator (`write-bundle-fixtures` there) and run
 // here through `toBytes` / `fromBytes`. Every expectation is native Dart
 // 3.13's, except the one noted.
 

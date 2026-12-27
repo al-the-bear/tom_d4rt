@@ -16,7 +16,7 @@ benchmark corpus; see [`README.md`](README.md) for how to reproduce.
 Four bottlenecks, in priority order:
 
 | # | Bottleneck | Evidence | Fix cost | Expected win |
-|---|------------|----------|----------|--------------|
+| --- | --- | --- | --- | --- |
 | 1 | **`ErrorReporter` O(n) exception tracking** | `_GrowableList.remove` **62.7%** + `LinkedHashMap.remove` **6.9%** exclusive | Low | Huge (exception/macro workloads) |
 | 2 | **`return` implemented as a thrown `ReturnException` unwinding through `finally`** | `StackTrace.current` **20.9%** on call-heavy code | Medium | Large (all function-call code) |
 | 3 | **Eager debug-string construction regardless of debug flag** | `_concatAll` + `_interpolate` + `_AbstractType.toString` + `_Smi.toString` ≈ **15–20%** combined | Low | Medium (all returns / hot logs) |
@@ -30,7 +30,7 @@ single, fixable design flaw, not a fundamental interpreter limitation.
 ns/op = nanoseconds per inner-loop operation (lower is better).
 
 | Benchmark | ns/op | Notes |
-|-----------|------:|-------|
+| --- | ---: | --- |
 | string_interp | 18 515 | |
 | arithmetic | 27 954 | |
 | closures | 53 281 | |
@@ -54,7 +54,7 @@ the workloads that construct the most internal `D4rtException`s (see Bottleneck
 
 ### Evidence
 
-```
+```text
    ticks     pct  function
   103561   62.7%  _GrowableList.remove
    11430    6.9%  __Map&...&_LinkedHashMapMixin.remove
@@ -105,12 +105,12 @@ parsing, etc. Each construction:
 2. **`_stackTraces[this] = StackTrace.current`** — materializes a full stack
    trace (the `StackTrace.current` 4.1% line, higher in shorter runs).
 
-When the exception is caught and handled, `revoke()` calls:
+When the exception is caught and handled, `revoke()` makes two more calls:
 
-3. **`_errors.remove(this)`** — a **linear scan** of the entire accumulated
+1. **`_errors.remove(this)`** — a **linear scan** of the entire accumulated
    list. As more exceptions are reported across a run, `n` grows and every
    revoke gets slower → **O(n²)** aggregate. This is the 62.7%.
-4. **`_stackTraces.remove(this)`** — `LinkedHashMap.remove` keyed by the
+2. **`_stackTraces.remove(this)`** — `LinkedHashMap.remove` keyed by the
    exception object's identity hash (6.9%).
 
 ### Recommendation
@@ -118,9 +118,11 @@ When the exception is caught and handled, `revoke()` calls:
 Two independent fixes, both low-risk:
 
 - **Use an identity `Set` for `_errors`** so `revokeError` is O(1):
+
   ```dart
   static final Set<D4rtException> _errors = Identity HashSet();
   ```
+
   `revokeError` becomes `_errors.remove(error)` on a set (O(1)) and the
   `_stackTraces` map can be dropped entirely if the stack trace is stored on the
   exception instance instead. This alone removes ~70% of profiled CPU on
@@ -144,7 +146,7 @@ Two independent fixes, both low-risk:
 
 ### Evidence (call-heavy subset: `recursion_fib` + `method_dispatch`)
 
-```
+```text
    ticks     pct  function
     3061   23.5%  Environment.get
     2719   20.9%  StackTrace.current
@@ -191,7 +193,7 @@ arithmetic-in-functions, method dispatch).
 
 ### Evidence
 
-```
+```text
     4912    3.0%  _OneByteString._concatAll
     4453    2.7%  _StringBase._interpolate
     3919    2.4%  _AbstractType.toString
@@ -214,11 +216,13 @@ unconditionally on every return, then discarded when debug logging is off
 - Guard the string construction behind the debug check, or pass a closure /
   use lazy logging so the interpolation only runs when the log will actually be
   emitted:
+
   ```dart
   if (Logger.isDebug) {
     Logger.debug('[visitReturnStatement] Declared Type: ${_describe(declaredType)}');
   }
   ```
+
 - Audit other hot visitors (`visitMethodInvocation`, `visitBinaryExpression`)
   for the same pattern. `Logger.log` itself only shows 0.3–0.9%, so the cost is
   almost entirely the *argument* construction, not the logging call.
@@ -268,6 +272,6 @@ compounding this.
    resolver) — larger structural changes, each its own task with full
    regression coverage and tom_d4rt ↔ tom_d4rt_ast mirroring.
 
-After each fix, re-run `test/perf/run_profile.sh` and diff the exclusive table
+After each fix, re-run `buildkit :run --profile cpu-profile` and diff the exclusive table
 against `results/cpu_profile_latest.txt` to confirm the targeted line dropped
 and no new hot spot emerged.

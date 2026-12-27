@@ -54,6 +54,7 @@
 // sibling, and matches nothing. It calls `requirePackage` anyway, because the
 // judgement for THIS one is clear.
 @TestOn('vm')
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

@@ -40,6 +40,23 @@ compiler:
       platforms: [macos, linux]
 
 tools:
+  write-bundle-fixtures:
+    entry: tool/write_bundle_fixtures.dart
+    description: >-
+      Writes the AST bundle fixtures of tom_d4rt_ast's runtime tests from
+      tool/bundle_fixtures.yaml; `-- --check` says which are stale, writing
+      nothing.
+    inputs: [tool/bundle_fixtures.yaml, "tool/bundle_fixtures/**"]
+    outputs:
+      - "../tom_d4rt_ast/test/runtime/fixtures/*.bundle.json"
+      - "../tom_d4rt_ast/test/runtime/fixtures/*.bundles.json"
+    freshness: [--check]
+  census-copier:
+    entry: tool/census_copier.dart
+    description: >-
+      The AST copier's census: the _convert* methods no test ran (with
+      `-- --coverage <dir>`) and the analyzer node types that fall back to
+      the Unknown placeholder (`-- --probe`).
   resolve-check:
     entry: tool/resolve_check.dart
     description: >-
@@ -47,3 +64,21 @@ tools:
       analyzer in a project (--project <root>) and prints each error Dart
       would report; exit 1 when one is left. The D4rt Flutter twins' corpus
       check (tom_d4rt_flutter_ast's corpus-check) runs it.
+
+# tom_d4rt_ast's bundle fixtures: bundled here because tom_d4rt_ast does not
+# depend on the analyzer. Its freshness is the repository rule
+# d4rt.bundle-fixtures (buildkit_master.yaml, scope tom_ai/d4rt).
+regenerate:
+  bundle-fixtures:
+    kind: fixtures
+    description: The AST bundles tom_d4rt_ast's runtime tests run.
+    inputs:
+      - tool/bundle_fixtures.yaml
+      - "tool/bundle_fixtures/**"
+      - "../tom_d4rt/test/fixtures/**"
+      - "../tom_d4rt_ast/test/runtime/fixtures/*.dart"
+      - "../tom_d4rt_ast/test/runtime/fixtures/*.dart.txt"
+    outputs:
+      - "../tom_d4rt_ast/test/runtime/fixtures/*.bundle.json"
+      - "../tom_d4rt_ast/test/runtime/fixtures/*.bundles.json"
+    tool: write-bundle-fixtures

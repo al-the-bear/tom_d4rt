@@ -25,6 +25,9 @@
 //   | one copy's comment edited                        | 1     |
 //   | one consumer's copy of the test file deleted     | 1     |
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';

@@ -8,7 +8,7 @@
 // (tom_d4rt's `test/ghissues92_nosuchmethod_setter_forwarder_test.dart`,
 // tom_d4rt_ast's `test/runtime/ghissues92_nosuchmethod_setter_forwarder_test.dart`,
 // which declares the same class), and tom_ast_generator's
-// `tool/write_ghissues92_fixtures.dart` resolves against it as a stub.
+// `write-bundle-fixtures` resolves against it as a stub.
 
 abstract class Gh92Sentinel {
   const Gh92Sentinel();

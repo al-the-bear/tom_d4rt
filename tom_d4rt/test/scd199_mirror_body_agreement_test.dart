@@ -163,6 +163,9 @@
 // one-line change to one tree, inside a member both trees were already known
 // not to match, with both suites staying green.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:analyzer/dart/analysis/features.dart';

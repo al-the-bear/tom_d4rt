@@ -6,7 +6,7 @@
 // Every case function answers a string. tom_d4rt's
 // `test/setbrace1_set_from_braces_test.dart` (and its port in tom_d4rt_exec)
 // imports this file for native Dart's answers and runs it from source;
-// tom_ast_generator's `tool/write_setbrace1_fixtures.dart` bundles it for
+// tom_ast_generator's `write-bundle-fixtures` bundles it for
 // tom_d4rt_ast's `test/runtime/setbrace1_set_from_braces_test.dart`.
 //
 // ignore_for_file: prefer_final_fields, prefer_const_declarations, unnecessary_type_check, prefer_collection_literals, unnecessary_late

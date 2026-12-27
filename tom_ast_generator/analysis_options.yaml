@@ -33,6 +33,10 @@ analyzer:
     # analyzer ^8.4.1) and are deferred to the build_tom-quest generator
     # migration. They cannot resolve against this package's analyzer ^10.
     - test/generator_tests/**
+    # The programs write-bundle-fixtures bundles (tool/bundle_fixtures.yaml):
+    # inputs written against package URIs (package:p/...) that resolve only
+    # inside the bundler.
+    - tool/bundle_fixtures/**
 
 # Uncomment the following section to specify additional rules.
 

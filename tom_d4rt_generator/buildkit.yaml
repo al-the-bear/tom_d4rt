@@ -41,3 +41,18 @@ compiler:
     - pipeline:
         - shell chmod -R +x $TOM_BINARY_PATH/%{current-platform-vs}/
       platforms: [macos, linux]
+
+# The CPU profile of the interpreter's benchmark corpus (`buildkit :run
+# --profile cpu-profile`): test/perf/d4rt_cpu_profile.dart with the VM's
+# sampling profiler on, every benchmark for 1500 ms, the hottest frames
+# printed. The driver's options (--budget-ms=<n>, --only=<a,b>, --top=<n>) go
+# on the command `buildkit :run --profile cpu-profile --dry-run` prints.
+run:
+  cpu-profile:
+    command:
+      - dart
+      - --enable-vm-service=0
+      - --no-pause-isolates-on-exit
+      - --profiler
+      - --sample-buffer-duration=180
+      - test/perf/d4rt_cpu_profile.dart

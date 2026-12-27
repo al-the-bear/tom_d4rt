@@ -8,8 +8,11 @@
 // for native Dart's answers; its bundles, parse-only and resolved
 // (`fixtures/ghissues80_parse_only.bundle.json`,
 // `fixtures/ghissues80_resolved.bundle.json`, tom_ast_generator's
-// `tool/write_ghissues80_fixtures.dart`), are run by the interpreter through
+// `write-bundle-fixtures`), are run by the interpreter through
 // toBytes / fromBytes. Each test compares the two.
+
+@Tags(['repo-wide-guard'])
+library;
 
 import 'dart:convert';
 import 'dart:io';
@@ -49,7 +52,7 @@ void main() {
       ).readAsStringSync(),
       reason:
           'copy tom_d4rt\'s program here and run '
-          'tom_ast_generator/tool/write_ghissues80_fixtures.dart',
+          'buildkit -p D4ASTGEN :regenerate --only bundle-fixtures',
     );
   });
 

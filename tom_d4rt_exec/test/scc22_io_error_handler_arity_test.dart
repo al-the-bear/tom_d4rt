@@ -98,6 +98,9 @@
 // F-SCC22-13..17 pin it. It is a silent-data-loss bug on a completely ordinary
 // idiom, and this corpus writes `catch (e) {}` itself.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'package:test/test.dart';
 
 import 'interpreter_test.dart' show executeAsync;

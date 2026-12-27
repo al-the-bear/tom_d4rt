@@ -80,10 +80,9 @@ void _package(
 /// for `dart.exe`/`dart.bat` on the WINDOWS PATH, and the Flutter SDK reaches a
 /// Git Bash session through a shell profile that the Windows process
 /// environment does not carry. So the guard was not failing; it could not
-/// start, which is the shape this repo's pre-commit hook was already written
-/// against (see `.githooks/pre-commit`, "a git hook runs with a minimal PATH").
+/// start: a process does not get the interactive shell's PATH.
 ///
-/// The answer is the hook's: read `flutterRoot` out of the package's OWN
+/// The answer: read `flutterRoot` out of the package's OWN
 /// resolved `package_config.json`. It is machine-local and repo-derived, so it
 /// is correct per host with nothing hardcoded, and it is written by the same
 /// `pub get` that makes this package testable at all. Falls back to the bare

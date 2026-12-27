@@ -15,6 +15,9 @@
 // comments, a missing tree, and a path outside stdlib/. The scenarios run on
 // scratch copies of both trees under `.dart_tool/`, never on the real twin.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';

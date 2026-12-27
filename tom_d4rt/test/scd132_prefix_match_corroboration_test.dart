@@ -42,6 +42,9 @@
 // outright would pass the first three cases here. The fourth fails, because
 // PASS A's exact and suffix rules are untouched and must stay that way.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'package:test/test.dart';
 import 'package:tom_d4rt/d4rt.dart';
 

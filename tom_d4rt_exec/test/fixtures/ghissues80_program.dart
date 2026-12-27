@@ -5,7 +5,7 @@
 // text through the interpreter (tom_d4rt: test/ghissues80_applied_type_equality_test.dart;
 // tom_d4rt_ast: bundles of the same file, parse-only and resolved,
 // fixtures/ghissues80_parse_only.bundle.json and ghissues80_resolved.bundle.json,
-// written by tom_ast_generator/tool/write_ghissues80_fixtures.dart).
+// written by tom_ast_generator's write-bundle-fixtures).
 // tom_d4rt_ast keeps a copy (test/runtime/fixtures/ghissues80_program.dart);
 // the two must stay identical.
 

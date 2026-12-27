@@ -10,7 +10,7 @@
 // extension's type parameters and pick the extension.
 //
 // The fixture `fixtures/ghissues75_operator_cases.bundle.json` is bundled by
-// tom_ast_generator in resolving mode (`tool/write_resolved_bundle_fixture.dart`
+// tom_ast_generator in resolving mode (`write-bundle-fixtures`
 // there). The same code runs natively below:
 //
 // * with the facts the interpreter answers as native Dart;

@@ -31,6 +31,7 @@
 // renaming a model class fails -3.
 
 @TestOn('vm')
+@Tags(['repo-wide-guard'])
 library;
 
 import 'dart:io';

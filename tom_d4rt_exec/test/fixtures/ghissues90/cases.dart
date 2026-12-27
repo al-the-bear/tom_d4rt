@@ -5,7 +5,7 @@
 // call shows as a missing event. tom_d4rt's
 // `test/ghissues90_nested_await_outer_call_test.dart` imports this file for
 // native Dart's answers and runs it from source; tom_ast_generator's
-// `tool/write_ghissues90_fixtures.dart` bundles it for tom_d4rt_ast's
+// `write-bundle-fixtures` bundles it for tom_d4rt_ast's
 // `test/runtime/ghissues90_nested_await_outer_call_test.dart`.
 //
 // ignore_for_file: await_only_futures

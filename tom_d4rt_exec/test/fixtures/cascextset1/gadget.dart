@@ -5,7 +5,7 @@
 // extension registered under `package:p/gadget.dart` (tom_d4rt's
 // `test/cascextset1_cascade_extension_setter_test.dart`, tom_d4rt_ast's
 // `test/runtime/cascextset1_cascade_extension_setter_test.dart`), and
-// tom_ast_generator's `tool/write_cascextset1_fixtures.dart` resolves
+// tom_ast_generator's `write-bundle-fixtures` resolves
 // against it as a stub.
 
 class Cx1Gadget {

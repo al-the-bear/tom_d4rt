@@ -6,3 +6,24 @@ natures: [tom-framework]
 description: >-
   D4rt AST definitions.
 license: MIT
+
+tools:
+  stdlib-member-audit:
+    entry: tool/stdlib_member_audit.dart
+    description: >-
+      Which stdlib members no script of the analyzer-free tree can reach;
+      `--baseline` rewrites the baseline its guard reads.
+  check-mirrored-sources:
+    entry: tool/check_mirrored_sources.dart
+    description: >-
+      The tom_d4rt <-> tom_d4rt_ast mirror rule: the mirrored pairs agree in
+      code (`--verbose`: with the diffs; `--show <path>`: one pair in full).
+      Exit 1 names a pair that differs unexpectedly or an allowance that is
+      stale. Checked by the repository rule d4rt.mirrored-sources.
+
+# `testkit :test --profile guards`: the repo-wide guards of this package (the
+# tests tagged repo-wide-guard, which every REPO-WIDE GUARD banner carries;
+# tom_d4rt's scd129 holds the two together).
+test-profiles:
+  guards:
+    tags: [repo-wide-guard]

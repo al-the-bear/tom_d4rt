@@ -6,7 +6,7 @@
 // The mirror of `tom_d4rt/test/ghissues77_collection_bases_test.dart`.
 // `fixtures/ghissues77_program.dart` (a copy of tom_d4rt's) is imported here
 // for native Dart's answers; its bundle `fixtures/ghissues77_program.bundle.json`
-// (tom_ast_generator's `tool/write_ghissues77_fixtures.dart`) is run by the
+// (tom_ast_generator's `write-bundle-fixtures`) is run by the
 // interpreter, through toBytes / fromBytes. Each test compares the two:
 // ListBase, SetBase, MapBase, UnmodifiableMapBase and the Iterable bridge
 // with their typedef aliases (IterableBase, IterableMixin, ListMixin,
@@ -14,6 +14,9 @@
 // provides; statics not reachable through an instance; a Set field from
 // `{}`; an extension type parameter in a local function; async, async* and
 // sync* extension methods; an extension on Comparator<T>.
+
+@Tags(['repo-wide-guard'])
+library;
 
 import 'dart:convert';
 import 'dart:io';
@@ -55,7 +58,7 @@ void main() {
       ).readAsStringSync(),
       reason:
           'copy tom_d4rt\'s program here and run '
-          'tom_ast_generator/tool/write_ghissues77_fixtures.dart',
+          'buildkit -p D4ASTGEN :regenerate --only bundle-fixtures',
     );
   });
 

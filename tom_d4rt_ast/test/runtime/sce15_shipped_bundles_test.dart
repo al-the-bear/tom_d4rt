@@ -20,6 +20,9 @@
 // It skips rather than fails when the sibling package is absent (a partial
 // checkout), because its absence says nothing about the reader.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:convert';
 import 'dart:io';
 

@@ -83,6 +83,9 @@
 // tree and missing in the other is the mirror rule broken; SCD49 reports the
 // same thing as a token divergence, which is harder to read back to a cause.
 
+@Tags(['repo-wide-guard'])
+library;
+
 import 'dart:io';
 
 import 'package:test/test.dart';
