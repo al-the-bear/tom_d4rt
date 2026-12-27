@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.65.3
+
+### Added — `D4.stableCallback`: one native wrapper per script callback
+
+Requires tom_d4rt_ast 0.279.0, whose `D4.stableCallback` hands generated
+bridges the same native wrapper for the same script function and callback
+type, so a bridged `remove*(callback)` removes what `add*(callback)`
+registered, and tom_ast_generator 0.2.22, which accepts it.
+`test/gen136_stable_callback_test.dart` runs the cases.
+
 ## 1.65.2
 
 ### Fixed — a null operand of `==` / `!=` no longer reaches a script's `operator ==`
