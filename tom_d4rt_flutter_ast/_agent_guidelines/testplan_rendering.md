@@ -70,7 +70,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 58 | ListWheelChildManager | class | Hardly Relevant | ⬜ | |
 | 59 | ListWheelParentData | class | Secondary | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
 | 60 | MainAxisAlignment | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1038 |
-| 61 | MainAxisSize | enum | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1035 |
+| 61 | MainAxisSize | enum | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1036 |
 | 62 | MaxColumnWidth | class | Hardly Relevant | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | 63 | MinColumnWidth | class | Hardly Relevant | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | 64 | MouseTracker | class | Secondary | ✅ | rendering/sliver_hit_entry_binding_test.dart |
@@ -269,7 +269,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 257 | TableColumnWidth | class | Important | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/route_test.dart, cupertino/tab_test.dart, +81 |
 | 258 | TextGranularity | enum | Hardly Relevant | ✅ | rendering/granularly_extend_selection_event_test.dart, rendering/text_granularity_test.dart, widgets/selection_types_test.dart |
 | 259 | TextParentData | class | Secondary | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
-| 260 | TextSelectionHandleType | enum | Hardly Relevant | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, widgets/selection_types_test.dart, +3 |
+| 260 | TextSelectionHandleType | enum | Hardly Relevant | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, cupertino/text_selection_controls_handles_test.dart, +4 |
 | 261 | TextSelectionPoint | class | Secondary | ✅ | widgets/text_selection_controls_test.dart, widgets/text_selection_toolbar_anchors_test.dart |
 | 262 | TextureBox | class | Hardly Relevant | ⬜ | |
 | 263 | TextureLayer | class | Secondary | ✅ | rendering/layer_kinds_test.dart |

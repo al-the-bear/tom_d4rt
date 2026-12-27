@@ -755,7 +755,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | ImageFilterContext | Filter context | ⬜ | |
 | ListWheelChildManager | Wheel manager | ⬜ | |
 | MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1038 |
-| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1035 |
+| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1036 |
 | MaxColumnWidth | Max column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MinColumnWidth | Min column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MultiChildLayoutParentData | (not classified) | ✅ | rendering/render_custom_layout_boxes_test.dart |
@@ -818,7 +818,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | TableBorder | Table border | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/tab_test.dart, dart_ui/image_byte_format_test.dart, +136 |
 | TableCellVerticalAlignment | (not classified) | ✅ | foundation/aggregated_timed_block_test.dart, foundation/foundation_service_extensions_test.dart, material/hour_format_test.dart, +25 |
 | TextGranularity | (not classified) | ✅ | rendering/granularly_extend_selection_event_test.dart, rendering/text_granularity_test.dart, widgets/selection_types_test.dart |
-| TextSelectionHandleType | (not classified) | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, widgets/selection_types_test.dart, +3 |
+| TextSelectionHandleType | (not classified) | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, cupertino/text_selection_controls_handles_test.dart, +4 |
 | TextureBox | Texture box | ⬜ | |
 | TreeSliverIndentationType | Tree indent | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | TreeSliverNodeParentData | Tree node data | ⬜ | |
@@ -1177,7 +1177,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | PopNavigatorRouterDelegateMixin | (not classified) | ✅ | material/materialapp_test.dart |
 | PredictiveBackRoute | (not classified) | ⬜ | |
 | PreferredSize | (not classified) | ✅ | cupertino/obstructing_preferred_size_widget_test.dart, dart_ui/text_test.dart, foundation/class_test.dart, +39 |
-| PreferredSizeWidget | (not classified) | ✅ | cupertino/obstructing_preferred_size_widget_test.dart, foundation/license_test.dart, material/scaffold_advanced_test.dart, +16 |
+| PreferredSizeWidget | (not classified) | ✅ | cupertino/nav_bar_full_obstruction_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, foundation/license_test.dart, +17 |
 | PreviousFocusAction | (not classified) | ⬜ | |
 | PreviousFocusIntent | (not classified) | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, widgets/next_focus_intent_test.dart |
 | PrioritizedAction | (not classified) | ✅ | widgets/prioritized_action_test.dart, widgets/prioritized_intents_test.dart |

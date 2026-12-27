@@ -4,9 +4,9 @@
 
 Every name the bridges register for `cupertino_ui` (212), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 89 of 212 (42.0%)
+- **Exercised:** 91 of 212 (42.9%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 123
+- **Not used by any script:** 121
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -167,11 +167,11 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 155 | CupertinoMenuEntry | class | Hardly Relevant | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | 156 | CupertinoMenuItem | class | Important | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | 157 | CupertinoModalPopupRoute | class | Important | ✅ | cupertino/cupertino_routes_test.dart |
-| 158 | CupertinoNavigationBar | class | Essential | ✅ | cupertino/contextmenu_test.dart, cupertino/controls_test.dart, cupertino/cupertino_colors_system_test.dart, +33 |
+| 158 | CupertinoNavigationBar | class | Essential | ✅ | cupertino/contextmenu_test.dart, cupertino/controls_test.dart, cupertino/cupertino_colors_system_test.dart, +34 |
 | 159 | CupertinoNavigationBarBackButton | class | Important | ✅ | cupertino/cupertino_secondary_test.dart |
 | 160 | CupertinoPage | class | Secondary | ✅ | cupertino/cupertino_page_test.dart, cupertino/route_test.dart, widgets/navigator_test.dart |
 | 161 | CupertinoPageRoute | class | Essential | ✅ | cupertino/cupertino_page_route_test.dart, cupertino/cupertino_page_test.dart, cupertino/cupertino_routes_test.dart, +4 |
-| 162 | CupertinoPageScaffold | class | Essential | ✅ | cupertino/contextmenu_test.dart, cupertino/controls_test.dart, cupertino/cupertino_colors_system_test.dart, +37 |
+| 162 | CupertinoPageScaffold | class | Essential | ✅ | cupertino/contextmenu_test.dart, cupertino/controls_test.dart, cupertino/cupertino_colors_system_test.dart, +38 |
 | 163 | CupertinoPageScaffoldBackgroundColor | class | Important | ✅ | cupertino/cupertino_page_scaffold_background_color_test.dart |
 | 164 | CupertinoPageTransition | class | Essential | ✅ | cupertino/cupertino_page_test.dart, cupertino/cupertino_refresh_mag_test.dart |
 | 165 | CupertinoPageTransitionsBuilder | class | Important | ✅ | material/predictive_back_fullscreen_page_transitions_builder_test.dart |
@@ -196,10 +196,10 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 184 | CupertinoTabController | class | Important | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, cupertino/tab_test.dart |
 | 185 | CupertinoTabScaffold | class | Essential | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/scaffold_test.dart, cupertino/tab_test.dart |
 | 186 | CupertinoTabView | class | Essential | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/tab_test.dart |
-| 187 | CupertinoTextField | class | Essential | ✅ | cupertino/class_test.dart, cupertino/controls_test.dart, cupertino/cupertino_desktop_text_selection_controls_test.dart, +8 |
+| 187 | CupertinoTextField | class | Essential | ✅ | cupertino/class_test.dart, cupertino/controls_test.dart, cupertino/cupertino_desktop_text_selection_controls_test.dart, +9 |
 | 188 | CupertinoTextFormFieldRow | class | Essential | ✅ | cupertino/cupertino_form_scroll_test.dart, cupertino/form_test.dart, cupertino/list_test.dart |
 | 189 | CupertinoTextMagnifier | class | Secondary | ✅ | cupertino/text_magnifier_info_test.dart |
-| 190 | CupertinoTextSelectionControls | class | Secondary | ⬜ | |
+| 190 | CupertinoTextSelectionControls | class | Secondary | ✅ | cupertino/text_selection_controls_handles_test.dart |
 | 191 | CupertinoTextSelectionToolbar | class | Important | ✅ | cupertino/cupertino_text_selection_controls_test.dart, cupertino/toolbar_test.dart |
 | 192 | CupertinoTextSelectionToolbarButton | class | Important | ✅ | cupertino/cupertino_text_selection_controls_test.dart, cupertino/toolbar_test.dart |
 | 193 | CupertinoTextThemeData | class | Essential | ✅ | cupertino/cupertino_themes_batch1_test.dart, cupertino/cupertino_themes_batch3_test.dart, cupertino/cupertino_themes_batch4_test.dart, +3 |
@@ -218,7 +218,7 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 206 | InheritedCupertinoTheme | class | Hardly Relevant | ⬜ | |
 | 207 | NavigationBarBottomMode | enum | Hardly Relevant | ✅ | cupertino/navigation_bar_bottom_mode_test.dart |
 | 208 | NoDefaultCupertinoThemeData | class | Important | ✅ | cupertino/cupertino_themes_batch2_test.dart, cupertino/cupertino_themes_batch4_test.dart |
-| 209 | ObstructingPreferredSizeWidget | class | Secondary | ⬜ | |
+| 209 | ObstructingPreferredSizeWidget | class | Secondary | ✅ | cupertino/nav_bar_full_obstruction_test.dart |
 | 210 | OverlayVisibilityMode | enum | Hardly Relevant | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/form_test.dart, cupertino/overlay_visibility_mode_test.dart, +1 |
 | 211 | RefreshIndicatorMode | enum | Important | ✅ | cupertino/refresh_indicator_mode_test.dart |
 | 212 | RestorableCupertinoTabController | class | Hardly Relevant | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart |

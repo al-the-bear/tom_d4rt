@@ -507,7 +507,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | StatefulBuilder | Stateful building | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, dart_ui/pointer_data_test.dart, dart_ui/vertices_test.dart, +81 |
 | StreamBuilder | Stream building | ✅ | widgets/streambuilder_test.dart |
 | Table | Table layout | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +195 |
-| TextEditingController | Text controller | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_focus_halo_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +80 |
+| TextEditingController | Text controller | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_focus_halo_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +81 |
 | Transform | Transformations | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/tween_test.dart, +129 |
 | UnconstrainedBox | No constraints | ✅ | rendering/boxconstraints_test.dart, rendering/render_constraints_transform_box_test.dart, rendering/render_object_with_child_mixin_test.dart, +4 |
 | ValueListenableBuilder | Value listenable | ✅ | cupertino/tab_test.dart, foundation/notifier_test.dart, material/list_tile_style_test.dart, +92 |

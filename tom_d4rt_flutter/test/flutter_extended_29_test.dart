@@ -216,4 +216,40 @@ void main() {
       );
     });
   });
+
+  group('Cupertino text selection (addtest_extended27)', () {
+    // CupertinoTextSelectionControls
+    test('cupertino/text_selection_controls_handles_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'cupertino/text_selection_controls_handles_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'handle size for 20: Size(12.0, 30.5)',
+          'left anchor: Offset(6.0, 30.5)',
+          'right anchor: Offset(6.0, 20.0)',
+          'collapsed anchor: Offset(6.0, 25.3)',
+          'left handle is SizedBox: true, collapsed handle is SizedBox: true',
+        ]),
+      );
+    });
+    // ObstructingPreferredSizeWidget
+    test('cupertino/nav_bar_full_obstruction_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'cupertino/nav_bar_full_obstruction_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'is PreferredSizeWidget: true',
+          'preferred height: 44.0',
+          'opaque fully obstructs: true',
+          'translucent fully obstructs: false',
+        ]),
+      );
+    });
+  });
 }

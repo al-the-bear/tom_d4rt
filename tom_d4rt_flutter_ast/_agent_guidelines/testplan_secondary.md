@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 556 of 559 (99.5%)
+- **Exercised:** 558 of 559 (99.8%)
 
 ## animation (4)
 
@@ -26,8 +26,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | CupertinoSheetTransition | Sheet transition | ✅ | cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart |
 | CupertinoSpellCheckSuggestionsToolbar | Spell toolbar | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart |
 | CupertinoTextMagnifier | Text magnifier | ✅ | cupertino/text_magnifier_info_test.dart |
-| CupertinoTextSelectionControls | iOS controls | ⬜ | |
-| ObstructingPreferredSizeWidget | Obstructing widget | ⬜ | |
+| CupertinoTextSelectionControls | iOS controls | ✅ | cupertino/text_selection_controls_handles_test.dart |
+| ObstructingPreferredSizeWidget | Obstructing widget | ✅ | cupertino/nav_bar_full_obstruction_test.dart |
 
 ## dart_ui (35)
 
@@ -611,7 +611,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | TapRegionSurface | Tap surface | ✅ | retest/widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_test.dart |
 | TextFieldTapRegion | Text tap region | ✅ | widgets/text_selection_overlays_test.dart |
 | TextMagnifierConfiguration | Text magnifier | ✅ | material/selection_area_state_test.dart, widgets/text_editing_adv_test.dart, widgets/text_magnifier_configuration_test.dart |
-| TextSelectionControls | Selection controls | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, widgets/text_selection_controls_test.dart, +1 |
+| TextSelectionControls | Selection controls | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, cupertino/text_selection_controls_handles_test.dart, +2 |
 | TextSelectionGestureDetector | Selection gestures | ✅ | widgets/text_selection_overlays_test.dart |
 | TextSelectionOverlay | Selection overlay | ✅ | widgets/text_selection_overlays_test.dart |
 | TextSelectionToolbarAnchors | Toolbar anchors | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, cupertino/toolbar_test.dart, widgets/context_menu_test.dart, +1 |
