@@ -19,3 +19,8 @@ example/**/bin/*
 **/last_testrun.json
 **/all_tests.*
 doc/baseline_*.csv
+
+# Sources of the bundle fixtures `write-bundle-fixtures` writes in the
+# repository: script inputs (they import packages this package does not
+# depend on), never consumed from the published package.
+tool/bundle_fixtures/
