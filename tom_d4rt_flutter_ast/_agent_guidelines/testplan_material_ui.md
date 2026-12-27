@@ -4,9 +4,9 @@
 
 Every name the bridges register for `material_ui` (566), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 395 of 566 (69.8%)
+- **Exercised:** 402 of 566 (71.0%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 171
+- **Not used by any script:** 164
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -106,13 +106,13 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 94 | DateUtils | class | Secondary | ✅ | material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
 | 95 | DayPeriod | enum | Hardly Relevant | ✅ | material/day_period_test.dart, material/restorable_time_of_day_test.dart, material/time_picker_entry_mode_test.dart, +3 |
 | 96 | DefaultMaterialLocalizations | class | Secondary | ✅ | material/material_localizations_test.dart |
-| 97 | DefaultTabController | class | Essential | ✅ | material/component_themes_test.dart, material/list_tile_style_test.dart, material/navigation_themes_test.dart, +154 |
+| 97 | DefaultTabController | class | Essential | ✅ | material/component_themes_test.dart, material/expand_icon_page_selector_progress_test.dart, material/list_tile_style_test.dart, +155 |
 | 98 | DeletableChipAttributes | class | Secondary | ✅ | material/chip_attribute_interfaces_test.dart |
 | 99 | DesktopTextSelectionControls | class | Secondary | ✅ | material/selection_area_state_test.dart |
 | 100 | DesktopTextSelectionToolbar | class | Secondary | ✅ | material/desktop_toolbar_anchor_children_test.dart |
 | 101 | DesktopTextSelectionToolbarButton | class | Secondary | ✅ | material/desktop_text_selection_toolbar_button_test.dart, material/desktop_toolbar_anchor_children_test.dart |
 | 102 | Dialog | class | Essential | ✅ | material/dialog_advanced_test.dart, material/dialog_test.dart, material/showdialog_test.dart, +1 |
-| 103 | DialogRoute | class | Secondary | ⬜ | |
+| 103 | DialogRoute | class | Secondary | ✅ | material/dialog_and_sheet_routes_test.dart |
 | 104 | DialogTheme | class | Important | ✅ | material/showdialog_test.dart |
 | 105 | DialogThemeData | class | Secondary | ✅ | material/component_themes_test.dart, material/dialog_test.dart, material/themadata_test.dart |
 | 106 | DisabledChipAttributes | class | Secondary | ✅ | material/chip_attribute_interfaces_test.dart |
@@ -149,7 +149,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 137 | ElevationOverlay | class | Hardly Relevant | ✅ | material/elevation_overlay_test.dart |
 | 138 | EndDrawerButton | class | Secondary | ✅ | material/drawer_button_test.dart, material/end_drawer_button_test.dart |
 | 139 | EndDrawerButtonIcon | class | Hardly Relevant | ✅ | material/drawer_button_test.dart, material/end_drawer_button_icon_test.dart |
-| 140 | ExpandIcon | class | Secondary | ⬜ | |
+| 140 | ExpandIcon | class | Secondary | ✅ | material/expand_icon_page_selector_progress_test.dart |
 | 141 | ExpansionPanel | class | Important | ✅ | material/expansion_stepper_test.dart, material/expansion_test.dart, material/expansionpanel_test.dart, +1 |
 | 142 | ExpansionPanelList | class | Important | ✅ | material/expansion_stepper_test.dart, material/expansionpanel_test.dart, material/expansiontile_test.dart |
 | 143 | ExpansionPanelRadio | class | Secondary | ✅ | material/expansion_test.dart, material/expansionpanel_test.dart, material/expansiontile_test.dart |
@@ -212,7 +212,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 200 | InteractiveInkFeature | class | Important | ✅ | material/ink_features_test.dart |
 | 201 | InteractiveInkFeatureFactory | class | Hardly Relevant | ✅ | material/card_ink_splash_test.dart, material/ink_sparkle_test.dart, material/interactive_ink_feature_factory_test.dart, +1 |
 | 202 | LicensePage | class | Important | ✅ | material/licensepage_test.dart |
-| 203 | LinearProgressIndicator | class | Essential | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, dart_ui/locale_string_attribute_test.dart, gestures/class_test.dart, +50 |
+| 203 | LinearProgressIndicator | class | Essential | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, dart_ui/locale_string_attribute_test.dart, gestures/class_test.dart, +51 |
 | 204 | ListTile | class | Essential | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/list_test.dart, dart_ui/hit_test_request_response_test.dart, +121 |
 | 205 | ListTileControlAffinity | enum | Important | ✅ | material/checkbox_list_tile_test.dart, material/divider_listtile_test.dart, material/expansion_test.dart, +9 |
 | 206 | ListTileStyle | enum | Secondary | ✅ | material/list_tile_style_test.dart, material/listtile_test.dart |
@@ -383,7 +383,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 371 | MenuThemeData | class | Secondary | ✅ | material/buttonstyle_popup_test.dart, material/component_themes_menus_test.dart, material/menu_themes_test.dart, +1 |
 | 372 | MergeableMaterial | class | Important | ✅ | material/mergeable_material_item_test.dart, material/mergeable_test.dart |
 | 373 | MergeableMaterialItem | class | Hardly Relevant | ✅ | material/mergeable_test.dart |
-| 374 | ModalBottomSheetRoute | class | Secondary | ⬜ | |
+| 374 | ModalBottomSheetRoute | class | Secondary | ✅ | material/dialog_and_sheet_routes_test.dart |
 | 375 | NavigationBar | class | Essential | ✅ | material/badge_test.dart, material/component_themes_navigation_test.dart, material/component_themes_test.dart, +9 |
 | 376 | NavigationBarTheme | class | Important | ✅ | material/component_themes_navigation_test.dart |
 | 377 | NavigationBarThemeData | class | Secondary | ✅ | material/component_themes_navigation_test.dart, material/component_themes_test.dart, material/navigation_destination_label_behavior_test.dart, +2 |
@@ -409,7 +409,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 397 | PageTransitionsTheme | class | Important | ✅ | material/bottom_sheet_routes_test.dart, material/predictive_back_fullscreen_page_transitions_builder_test.dart |
 | 398 | PaginatedDataTable | class | Important | ✅ | material/data_table_test.dart, material/paginated_data_table_state_test.dart |
 | 399 | PaginatedDataTableState | class | Hardly Relevant | ✅ | material/paginated_data_table_state_test.dart |
-| 400 | PersistentBottomSheetController | class | Secondary | ⬜ | |
+| 400 | PersistentBottomSheetController | class | Secondary | ✅ | material/dialog_and_sheet_routes_test.dart |
 | 401 | PlatformAdaptiveIcons | class | Hardly Relevant | ⬜ | |
 | 402 | PopupMenuButton | class | Essential | ✅ | material/buttonstyle_popup_test.dart, material/menu_themes_test.dart, material/popup_menu_button_state_test.dart, +8 |
 | 403 | PopupMenuButtonState | class | Hardly Relevant | ✅ | material/popup_menu_button_state_test.dart |
@@ -422,7 +422,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 410 | PopupMenuThemeData | class | Secondary | ✅ | material/buttonstyle_popup_test.dart, material/component_themes_menus_test.dart, material/menu_themes_test.dart, +4 |
 | 411 | PredictiveBackFullscreenPageTransitionsBuilder | class | Hardly Relevant | ✅ | material/predictive_back_fullscreen_page_transitions_builder_test.dart |
 | 412 | PredictiveBackPageTransitionsBuilder | class | Important | ✅ | material/bottom_sheet_routes_test.dart |
-| 413 | ProgressIndicator | class | Secondary | ⬜ | |
+| 413 | ProgressIndicator | class | Secondary | ✅ | material/expand_icon_page_selector_progress_test.dart |
 | 414 | ProgressIndicatorTheme | class | Important | ✅ | material/progress_indicator_test.dart |
 | 415 | ProgressIndicatorThemeData | class | Secondary | ✅ | material/component_themes_test.dart, material/misc_themes_test.dart, material/progress_indicator_test.dart, +3 |
 | 416 | Radio | class | Essential | ✅ | material/animated_theme_test.dart, material/component_themes_test.dart, material/formcontrols_test.dart, +7 |
@@ -449,7 +449,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 437 | RefreshIndicatorTriggerMode | enum | Secondary | ✅ | material/refresh_indicator_trigger_mode_test.dart, material/refreshindicator_test.dart |
 | 438 | RefreshProgressIndicator | class | Secondary | ✅ | material/progress_indicator_test.dart, material/progress_sheet_test.dart, material/progress_test.dart, +1 |
 | 439 | ReorderableListView | class | Important | ✅ | material/reorderable_material_test.dart, painting/axis_test.dart, widgets/reorderable_list_state_test.dart, +1 |
-| 440 | RestorableTimeOfDay | class | Secondary | ⬜ | |
+| 440 | RestorableTimeOfDay | class | Secondary | ✅ | material/expand_icon_page_selector_progress_test.dart |
 | 441 | RoundRangeSliderThumbShape | class | Hardly Relevant | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, +14 |
 | 442 | RoundRangeSliderTickMarkShape | class | Hardly Relevant | ✅ | material/range_slider_tick_mark_shape_test.dart, material/round_range_slider_tick_mark_shape_test.dart, material/slider_shape_bases_test.dart |
 | 443 | RoundSliderOverlayShape | class | Secondary | ✅ | material/rectangular_slider_track_shape_test.dart, material/round_slider_overlay_shape_test.dart, material/rounded_rect_range_slider_track_shape_test.dart, +5 |
@@ -460,7 +460,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 448 | RoundedRectRangeSliderValueIndicatorShape | class | Hardly Relevant | ✅ | material/range_slider_value_indicator_shape_test.dart, material/rounded_rect_range_slider_value_indicator_shape_test.dart |
 | 449 | RoundedRectSliderTrackShape | class | Secondary | ✅ | material/base_slider_track_shape_test.dart, material/gapped_slider_track_shape_test.dart, material/rectangular_slider_track_shape_test.dart, +4 |
 | 450 | RoundedRectSliderValueIndicatorShape | class | Hardly Relevant | ✅ | material/rounded_rect_slider_value_indicator_shape_test.dart |
-| 451 | Scaffold | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_max_test.dart, +1433 |
+| 451 | Scaffold | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_max_test.dart, +1434 |
 | 452 | ScaffoldFeatureController | class | Secondary | ✅ | material/fablocation_messenger_test.dart, material/scaffold_messenger_test.dart |
 | 453 | ScaffoldGeometry | class | Hardly Relevant | ⬜ | |
 | 454 | ScaffoldMessenger | class | Secondary | ✅ | material/material_banner_closed_reason_test.dart, material/scaffold_messenger_test.dart, material/snack_bar_action_test.dart, +7 |
@@ -532,7 +532,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 520 | TabBarView | class | Essential | ✅ | material/list_tile_style_test.dart, material/navigation_themes_test.dart, material/refreshindicator_test.dart, +185 |
 | 521 | TabController | class | Important | ✅ | material/tab_bar_theme_data_test.dart, material/tabs_test.dart, retest/widgets/redo_text_intent_test.dart, +38 |
 | 522 | TabIndicatorAnimation | enum | Hardly Relevant | ✅ | material/tab_indicator_animation_test.dart |
-| 523 | TabPageSelector | class | Secondary | ⬜ | |
+| 523 | TabPageSelector | class | Secondary | ✅ | material/expand_icon_page_selector_progress_test.dart |
 | 524 | TabPageSelectorIndicator | class | Hardly Relevant | ✅ | material/tab_page_selector_indicator_test.dart |
 | 525 | TableRowInkWell | class | Hardly Relevant | ✅ | material/table_row_ink_well_test.dart |
 | 526 | TappableChipAttributes | class | Hardly Relevant | ⬜ | |
@@ -553,7 +553,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 541 | ThemeExtension | class | Secondary | ✅ | material/themadata_test.dart, material/theme_extension_test.dart, retest/material/theme_extension_test.dart |
 | 542 | ThemeMode | enum | Essential | ✅ | material/materialapp_test.dart, material/theme_mode_test.dart |
 | 543 | Thumb | enum | Hardly Relevant | ⬜ | |
-| 544 | TimeOfDay | class | Important | ✅ | material/day_period_test.dart, material/hour_format_test.dart, material/material_localizations_test.dart, +14 |
+| 544 | TimeOfDay | class | Important | ✅ | material/day_period_test.dart, material/expand_icon_page_selector_progress_test.dart, material/hour_format_test.dart, +15 |
 | 545 | TimeOfDayFormat | enum | Hardly Relevant | ✅ | material/material_localizations_test.dart, material/time_of_day_format_test.dart, retest/material/hour_format_test.dart |
 | 546 | TimePickerDialog | class | Important | ✅ | material/timepicker_widget_test.dart |
 | 547 | TimePickerEntryMode | enum | Secondary | ✅ | material/time_picker_entry_mode_test.dart, material/timepicker_widget_test.dart |

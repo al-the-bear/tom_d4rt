@@ -27,7 +27,7 @@ Every name the bridges register for `painting` (100), with its tier and the corp
 | 15 | BorderRadiusDirectional | class | Essential | ✅ | painting/border_radius_test.dart, rendering/shape_border_clipper_test.dart |
 | 16 | BorderRadiusGeometry | class | Essential | ✅ | material/widgetstate_test.dart, painting/border_radius_test.dart, painting/rounded_superellipse_border_test.dart |
 | 17 | BorderSide | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_max_test.dart, +1086 |
-| 18 | BorderStyle | enum | Important | ✅ | dart_ui/offset_engine_layer_test.dart, dart_ui/opacity_engine_layer_test.dart, foundation/class_test.dart, +92 |
+| 18 | BorderStyle | enum | Important | ✅ | dart_ui/offset_engine_layer_test.dart, dart_ui/opacity_engine_layer_test.dart, foundation/class_test.dart, +93 |
 | 19 | BoxBorder | class | Secondary | ✅ | material/divider_listtile_test.dart, painting/advanced_decorations_test.dart, painting/border_test.dart, +1 |
 | 20 | BoxDecoration | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2032 |
 | 21 | BoxFit | enum | Essential | ✅ | dart_ui/image_descriptor_test.dart, painting/advanced_decorations_test.dart, painting/box_fit_test.dart, +20 |

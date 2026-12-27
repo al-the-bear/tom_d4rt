@@ -252,4 +252,40 @@ void main() {
       );
     });
   });
+
+  group('Material routes, sheets and indicators (addtest_extended29)', () {
+    // DialogRoute, ModalBottomSheetRoute, PersistentBottomSheetController
+    test('material/dialog_and_sheet_routes_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'material/dialog_and_sheet_routes_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'dialog opaque: false, barrierDismissible: false',
+          'dialog transitionDuration: 0:00:00.150000',
+          'sheet barrierDismissible: false, enableDrag: true',
+          '=== PersistentBottomSheetController ===',
+        ]),
+      );
+    });
+    // ExpandIcon, TabPageSelector, ProgressIndicator, RestorableTimeOfDay
+    test('material/expand_icon_page_selector_progress_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'material/expand_icon_page_selector_progress_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'isExpanded: true, size: 32.0',
+          'indicatorSize: 10.0, borderStyle: BorderStyle.none',
+          'value: 0.4, semanticsLabel: Upload',
+          'default: 7:15',
+          'from [45, 18]: 18:45',
+        ]),
+      );
+    });
+  });
 }

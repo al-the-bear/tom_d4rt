@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 762 of 799 (95.4%)
+- **Exercised:** 769 of 799 (96.2%)
 
 ## animation (19)
 
@@ -231,7 +231,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | DesktopTextSelectionControls | Desktop controls | ✅ | material/selection_area_state_test.dart |
 | DesktopTextSelectionToolbar | Desktop toolbar | ✅ | material/desktop_toolbar_anchor_children_test.dart |
 | DesktopTextSelectionToolbarButton | Desktop button | ✅ | material/desktop_text_selection_toolbar_button_test.dart, material/desktop_toolbar_anchor_children_test.dart |
-| DialogRoute | A dialog route with Material entrance and exit animations, modal barrier color, and... | ⬜ | |
+| DialogRoute | A dialog route with Material entrance and exit animations, modal barrier color, and... | ✅ | material/dialog_and_sheet_routes_test.dart |
 | DialogThemeData | Dialog data | ✅ | material/component_themes_test.dart, material/dialog_test.dart, material/themadata_test.dart |
 | DisabledChipAttributes | Disabled | ✅ | material/chip_attribute_interfaces_test.dart |
 | DividerThemeData | Divider data | ✅ | material/component_themes_test.dart, material/divider_test.dart, material/themes_advanced_test.dart, +3 |
@@ -243,7 +243,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Durations | The set of durations in the Material specification | ✅ | material/durations_test.dart |
 | Easing | The set of easing curves in the Material specification | ✅ | material/easing_test.dart |
 | EndDrawerButton | A Material Design end drawer icon button | ✅ | material/drawer_button_test.dart, material/end_drawer_button_test.dart |
-| ExpandIcon | A widget representing a rotating expand/collapse button | ⬜ | |
+| ExpandIcon | A widget representing a rotating expand/collapse button | ✅ | material/expand_icon_page_selector_progress_test.dart |
 | ExpansionPanelRadio | An expansion panel that allows for radio-like functionality | ✅ | material/expansion_test.dart, material/expansionpanel_test.dart, material/expansiontile_test.dart |
 | ExpansionTileThemeData | Expansion data | ✅ | material/component_themes_test.dart, material/expansiontile_test.dart |
 | FilledButtonThemeData | Filled data | ✅ | material/buttonstyle_popup_test.dart, material/filled_button_theme_data_test.dart, widgets/restorable_route_future_test.dart |
@@ -276,7 +276,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | MenuButtonThemeData | A ButtonStyle theme that overrides the default appearance of SubmenuButtons and... | ✅ | material/buttonstyle_popup_test.dart, material/menu_button_theme_data_test.dart, material/menu_button_theme_test.dart, +2 |
 | MenuStyle | Menu style | ✅ | material/buttonstyle_popup_test.dart, material/component_themes_menus_test.dart, material/menu_advanced_test.dart, +6 |
 | MenuThemeData | Menu data | ✅ | material/buttonstyle_popup_test.dart, material/component_themes_menus_test.dart, material/menu_themes_test.dart, +1 |
-| ModalBottomSheetRoute | A route that represents a Material Design modal bottom sheet | ⬜ | |
+| ModalBottomSheetRoute | A route that represents a Material Design modal bottom sheet | ✅ | material/dialog_and_sheet_routes_test.dart |
 | NavigationBarThemeData | Nav data | ✅ | material/component_themes_navigation_test.dart, material/component_themes_test.dart, material/navigation_destination_label_behavior_test.dart, +2 |
 | NavigationDestinationLabelBehavior | Specifies when each NavigationDestination's label should appear | ✅ | material/nav_badge_advanced_test.dart, material/nav_destinations_test.dart, material/navigation_destination_label_behavior_test.dart, +4 |
 | NavigationDrawerThemeData | Nav drawer data | ✅ | material/component_themes_test.dart, material/navigation_drawer_theme_test.dart |
@@ -284,10 +284,10 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | NavigationRailThemeData | Rail data | ✅ | material/component_themes_navigation_test.dart, material/component_themes_test.dart, material/navigation_rail_label_type_test.dart, +3 |
 | NoSplash | An InteractiveInkFeature that doesn't paint a splash | ✅ | material/card_ink_splash_test.dart, material/interactive_ink_feature_factory_test.dart, material/navigation_themes_test.dart, +2 |
 | OutlinedButtonThemeData | Outlined data | ✅ | material/buttonstyle_popup_test.dart, material/outlined_button_theme_data_test.dart |
-| PersistentBottomSheetController | A ScaffoldFeatureController for standard bottom sheets | ⬜ | |
+| PersistentBottomSheetController | A ScaffoldFeatureController for standard bottom sheets | ✅ | material/dialog_and_sheet_routes_test.dart |
 | PopupMenuPosition | Used to configure how the PopupMenuButton positions its popup menu | ✅ | material/menu_themes_test.dart, material/picker_themes_test.dart, material/popup_menu_position_test.dart, +1 |
 | PopupMenuThemeData | Popup data | ✅ | material/buttonstyle_popup_test.dart, material/component_themes_menus_test.dart, material/menu_themes_test.dart, +4 |
-| ProgressIndicator | A base class for Material Design progress indicators | ⬜ | |
+| ProgressIndicator | A base class for Material Design progress indicators | ✅ | material/expand_icon_page_selector_progress_test.dart |
 | ProgressIndicatorThemeData | Progress data | ✅ | material/component_themes_test.dart, material/misc_themes_test.dart, material/progress_indicator_test.dart, +3 |
 | RadioListTile | Radio tile | ✅ | material/checkbox_list_tile_test.dart, material/divider_listtile_test.dart, material/formcontrols_test.dart, +7 |
 | RadioThemeData | Radio data | ✅ | material/component_themes_buttons_test.dart, material/component_themes_test.dart |
@@ -303,7 +303,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RectangularSliderTrackShape | Rect track | ✅ | material/rectangular_slider_track_shape_test.dart, material/rounded_rect_slider_track_shape_test.dart, material/slider_track_shape_test.dart, +1 |
 | RefreshIndicatorTriggerMode | Used to configure how RefreshIndicator can be triggered | ✅ | material/refresh_indicator_trigger_mode_test.dart, material/refreshindicator_test.dart |
 | RefreshProgressIndicator | An indicator for the progress of refreshing the contents of a widget | ✅ | material/progress_indicator_test.dart, material/progress_sheet_test.dart, material/progress_test.dart, +1 |
-| RestorableTimeOfDay | A RestorableValue that knows how to save and restore TimeOfDay | ⬜ | |
+| RestorableTimeOfDay | A RestorableValue that knows how to save and restore TimeOfDay | ✅ | material/expand_icon_page_selector_progress_test.dart |
 | RoundSliderOverlayShape | Round overlay | ✅ | material/rectangular_slider_track_shape_test.dart, material/round_slider_overlay_shape_test.dart, material/rounded_rect_range_slider_track_shape_test.dart, +5 |
 | RoundSliderThumbShape | Round thumb | ✅ | material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, material/gapped_slider_track_shape_test.dart, +14 |
 | RoundSliderTickMarkShape | Round tick | ✅ | material/round_slider_tick_mark_shape_test.dart, material/slider_shape_bases_test.dart, material/slider_tick_mark_shape_test.dart, +1 |
@@ -338,7 +338,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | TabAlignment | Defines how tabs are aligned horizontally in a TabBar | ✅ | material/list_tile_style_test.dart, material/tab_alignment_test.dart, material/tab_bar_theme_data_test.dart, +24 |
 | TabBarIndicatorSize | Indicator size | ✅ | material/navigation_themes_test.dart, material/tab_bar_indicator_size_test.dart, material/tab_bar_theme_data_test.dart, +4 |
 | TabBarThemeData | Tab data | ✅ | material/component_themes_navigation_test.dart, material/component_themes_test.dart, material/navigation_themes_test.dart, +4 |
-| TabPageSelector | Uses TabPageSelectorIndicator to display a row of small circular indicators, one per tab | ⬜ | |
+| TabPageSelector | Uses TabPageSelectorIndicator to display a row of small circular indicators, one per tab | ✅ | material/expand_icon_page_selector_progress_test.dart |
 | TextButtonThemeData | Text data | ✅ | material/buttonstyle_popup_test.dart, material/component_themes_buttons_test.dart, material/text_button_theme_data_test.dart |
 | TextSelectionThemeData | Selection data | ✅ | material/material_text_selection_handle_controls_test.dart, material/selectabletext_test.dart, material/text_field_theme_test.dart, +8 |
 | TextSelectionToolbar | Selection toolbar | ✅ | material/text_selection_toolbar_test.dart |
@@ -863,7 +863,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ✅ | widgets/views_anchor_collection_test.dart |
 | ViewCollection | View collection | ✅ | widgets/views_anchor_collection_test.dart |
 | Viewport | Viewport widget | ✅ | widgets/viewports_semantics_metrics_test.dart |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2043 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2044 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/decoration_painter_placeholder_word_test.dart, painting/inline_span_semantics_information_test.dart, +16 |
 | WidgetStateBorderSide | Defines a BorderSide whose value depends on a set of WidgetStates which represent the... | ✅ | material/widgetstate_test.dart, widgets/widget_state_border_side_test.dart |
@@ -871,6 +871,6 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | WidgetStateMouseCursor | Defines a MouseCursor whose value depends on a set of WidgetStates which represent the... | ✅ | material/widgetstate_test.dart, services/cursor_test.dart, services/mouse_tracker_annotation_test.dart, +1 |
 | WidgetStateTextStyle | Defines a TextStyle that is also a WidgetStateProperty | ✅ | material/widgetstate_test.dart, widgets/widget_state_text_style_test.dart |
 | WidgetsApp | Widgets app | ✅ | widgets/widgets_app_title_shared_data_test.dart |
-| WidgetsBinding | Widgets binding | ✅ | material/dropdown_menu_close_behavior_test.dart, material/progress_indicator_test.dart, proxies/custompaint_proxy_test.dart, +53 |
+| WidgetsBinding | Widgets binding | ✅ | material/dialog_and_sheet_routes_test.dart, material/dropdown_menu_close_behavior_test.dart, material/progress_indicator_test.dart, +54 |
 | WidgetsBindingObserver | Binding observer | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_observer_test.dart, widgets/widgets_binding_test.dart |
 | WidgetsFlutterBinding | Flutter binding | ✅ | dart_ui/dart_ui_advanced_test.dart, widgets/widgets_flutter_binding_test.dart, widgets/widgets_service_extensions_test.dart, +2 |

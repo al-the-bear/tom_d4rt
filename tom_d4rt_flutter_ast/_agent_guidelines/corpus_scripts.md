@@ -90,8 +90,11 @@ it.
   naming the wrong value, and the run reports it, so `expectSuccess` fails.
   Models: the nested `Builder` of `material/material_ink_controller_test.dart`,
   and `LineProbe` in `services/text_boundary_test.dart`, which reads a laid-out
-  `RenderEditable` in the build after the first frame. Prove such a check runs
-  once with a deliberately wrong expected value.
+  `RenderEditable` in the build after the first frame. Throw from a build, not
+  from the post-frame callback itself: an error thrown in the callback reaches
+  no driver, so the callback only calls `setState` and the next build checks
+  (`material/dialog_and_sheet_routes_test.dart` opens a bottom sheet that way).
+  Prove such a check runs once with a deliberately wrong expected value.
 - It **returns a widget that uses the object**, so the framework consumes it: a
   border in an `InputDecoration`, a cache extent in a `ListView`, a render
   object under a script `RenderObjectWidget`.

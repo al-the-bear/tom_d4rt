@@ -261,7 +261,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | TabController | Tab control | ✅ | material/tab_bar_theme_data_test.dart, material/tabs_test.dart, retest/widgets/redo_text_intent_test.dart, +38 |
 | TextButtonTheme | Text button theme | ✅ | material/component_themes_buttons_test.dart |
 | TextSelectionTheme | Selection theme | ✅ | rendering/render_editable_test.dart, widgets/text_editing_adv_test.dart, widgets/text_selection_widgets_test.dart |
-| TimeOfDay | Time of day | ✅ | material/day_period_test.dart, material/hour_format_test.dart, material/material_localizations_test.dart, +14 |
+| TimeOfDay | Time of day | ✅ | material/day_period_test.dart, material/expand_icon_page_selector_progress_test.dart, material/hour_format_test.dart, +15 |
 | TimePickerDialog | Time dialog | ✅ | material/timepicker_widget_test.dart |
 | TimePickerTheme | Time picker theme | ✅ | material/picker_themes_test.dart |
 | ToggleButtons | Toggle buttons | ✅ | material/toggle_buttons_theme_data_test.dart, material/toggle_buttons_theme_test.dart, material/toggle_segmented_test.dart, +7 |
@@ -277,7 +277,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | --- | --- | --- | --- |
 | AxisDirection | A direction along either the horizontal or vertical Axis in which the origin, or zero... | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +31 |
 | BeveledRectangleBorder | Beveled corners | ✅ | material/button_style_button_test.dart, material/button_styles_misc_test.dart, material/buttonstyle_test.dart, +36 |
-| BorderStyle | The style of line to draw for a BorderSide in a Border | ✅ | dart_ui/offset_engine_layer_test.dart, dart_ui/opacity_engine_layer_test.dart, foundation/class_test.dart, +92 |
+| BorderStyle | The style of line to draw for a BorderSide in a Border | ✅ | dart_ui/offset_engine_layer_test.dart, dart_ui/opacity_engine_layer_test.dart, foundation/class_test.dart, +93 |
 | BoxShape | The shape to use when rendering a Border or BoxDecoration | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1383 |
 | CircleBorder | Circular shape | ✅ | material/button_styles_misc_test.dart, material/buttons_test.dart, material/buttonstyle_test.dart, +36 |
 | ColorSwatch | Color palette | ✅ | painting/color_swatch_test.dart |
