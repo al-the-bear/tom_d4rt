@@ -40,7 +40,7 @@ There are exactly two homes for hand-written bridge code, both consumed by
 the runner's `_registerBridges()` (see user-guide §4):
 
 | Location | Purpose |
-|----------|---------|
+| --- | --- |
 | [`lib/src/d4rt_user_bridges/*.dart`](../lib/src/d4rt_user_bridges/) | **Preferred.** Per-class overrides annotated with `@D4rtUserBridge(libraryPath, className)`. The generator's pre-scan finds them and folds each override into the generated registration, *replacing* the generated adapter. This package ships **four**: `state_user_bridge.dart`, `basic_message_channel_user_bridge.dart`, `strut_style_user_bridge.dart`, `text_user_bridge.dart`. |
 | [`lib/src/d4rt_runtime_registrations.dart`](../lib/src/d4rt_runtime_registrations.dart) | Imperative `D4.register*` registrations that run after the generated bridges are installed — interface proxies, type coercions, the `_Interpreted*` proxy/State classes, and cross-cutting interceptors. Use this only for registrations that are not a single-class override. |
 
@@ -216,14 +216,16 @@ This pattern — mirror the generated adapter exactly, change one input — is t
 template for any "the generated bridge is correct except for one edge case"
 fix.
 
-> **AST-only sibling — `SceneBuilder.pushOpacity`.** A few `dart:ui` methods
+> **The web patch — `SceneBuilder.pushOpacity`.** A few `dart:ui` methods
 > have a parameter that is non-null on the web but nullable on the VM (e.g.
-> `pushOpacity(..., Offset offset)`). The VM-vs-web signature-skew coercion is
-> handled as a user bridge **only in the analyzer-free twin**
-> (`tom_d4rt_flutter_ast/lib/src/d4rt_user_bridges/scene_builder_user_bridge.dart`),
-> because this package targets the VM where the parameter is already nullable.
-> It is on the path to full generator automation (behind the
-> `enableVmWebSkewCoercion` gate); see the canonical guide §4.5.
+> `pushOpacity(..., Offset offset)`). Both twins patch it with the shared user
+> bridge `lib/src/d4rt_user_bridges/scene_builder_user_bridge.dart` (derived
+> from the AST twin's copy), so the bridges compile with dart2js; the
+> `SemanticsFlags` class, whose `none` has no setter on the web, is excluded in
+> `buildkit.yaml`. `test/web_build_test.dart` (`testkit :test --profile
+> web-build`) holds an app importing the package to `flutter build web`. Full
+> generator automation is behind the `enableVmWebSkewCoercion` gate; see the
+> canonical guide §4.5.
 
 ---
 

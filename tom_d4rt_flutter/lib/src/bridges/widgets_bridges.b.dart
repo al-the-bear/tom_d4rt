@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 175 files
-// Generated: 2026-12-25T19:04:09.287768 by tom_d4rt_generator 1.85.0
+// Generated: 2026-12-27T21:05:13.932437 by tom_d4rt_generator 1.85.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -305,9 +305,10 @@ import 'package:flutter/widgets.dart' as $flutter_286;
 import 'package:flutter/widgets.dart' as $flutter_287;
 import 'package:listen/listen.dart' as $listen_1;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/basic_message_channel_user_bridge.dart' as $tom_d4rt_flutter_1;
-import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/state_user_bridge.dart' as $tom_d4rt_flutter_2;
-import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/strut_style_user_bridge.dart' as $tom_d4rt_flutter_3;
-import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/text_user_bridge.dart' as $tom_d4rt_flutter_4;
+import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/scene_builder_user_bridge.dart' as $tom_d4rt_flutter_2;
+import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/state_user_bridge.dart' as $tom_d4rt_flutter_3;
+import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/strut_style_user_bridge.dart' as $tom_d4rt_flutter_4;
+import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/text_user_bridge.dart' as $tom_d4rt_flutter_5;
 import 'package:vector_math/vector_math_64.dart' as $vector_math_1;
 import 'package:flutter/animation.dart' as $aux_flutter_2;
 import 'package:flutter/rendering.dart' as $aux_flutter;
@@ -35357,7 +35358,7 @@ BridgedClass _createStateBridge() {
         t.reassemble();
         return null;
       },
-      'setState': $tom_d4rt_flutter_2.StateUserBridge.overrideMethodSetState,
+      'setState': $tom_d4rt_flutter_3.StateUserBridge.overrideMethodSetState,
       'deactivate': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_165.State>(target, 'State');
         t.deactivate();
@@ -94313,7 +94314,7 @@ BridgedClass _createTextBridge() {
     isAssignable: (v) => v is $flutter_267.Text,
     hierarchyDepth: 4,
     constructors: {
-      '': $tom_d4rt_flutter_4.TextUserBridge.overrideConstructor,
+      '': $tom_d4rt_flutter_5.TextUserBridge.overrideConstructor,
       'rich': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'Text');
         final textSpan = D4.getRequiredArg<$flutter_45.InlineSpan>(positional, 0, 'textSpan', 'Text');

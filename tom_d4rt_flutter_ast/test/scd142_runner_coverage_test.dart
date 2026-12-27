@@ -61,6 +61,9 @@ const _corpusProfiles = ['issue-analysis', 'base'];
 const _harnessProfile = 'harness';
 const _guardsProfile = 'guards';
 
+/// The profile that builds the web probe app with dart2js (minutes).
+const _webBuildProfile = 'web-build';
+
 const _exempt = <String, String>{
   'interpreter_generator_open_issues_test.dart':
       'EXPECTED TO FAIL. It drives a reproduction script per open A.x/B.x/C.x '
@@ -95,7 +98,7 @@ Set<String> matching(String twin, List<String> globs) {
 }
 
 /// The bucket a profile reaches [file] by in [twin]: corpus, guard, harness,
-/// or exempt.
+/// web-build, or exempt.
 String measuredBucket(String twin, String file) {
   if (matching(twin, [
     for (final p in _corpusProfiles) ...driveGlobs(twin, p),
@@ -106,6 +109,7 @@ String measuredBucket(String twin, String file) {
   if (matching(twin, driveGlobs(twin, _harnessProfile)).contains(file)) {
     return 'harness';
   }
+  if (profileFiles(twin, _webBuildProfile).contains(file)) return 'web-build';
   return 'exempt';
 }
 
@@ -252,6 +256,8 @@ void main() {
             'A non-corpus test file says which profile runs it, on one of its '
             'first $_bucketWindow lines:\n\n'
             '    // RUNNER BUCKET: guard — the guards profile (buildkit.yaml)\n'
+            '    // RUNNER BUCKET: web-build — the web-build profile '
+            '(buildkit.yaml)\n'
             '    // RUNNER BUCKET: harness — the harness profile, by its '
             '*_isolation_test.dart glob\n'
             '    // RUNNER BUCKET: exempt — <why nothing runs it>\n\n'

@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.3
+
+### Fixed — the bridges compile for the web
+
+An app importing the package failed `flutter build web` in
+`dart_ui_bridges.b.dart`: the web engine's `dart:ui` has no setter for
+`SemanticsFlags.none`, and its `SceneBuilder.pushOpacity` takes a non-nullable
+`offset`. As in tom_d4rt_flutter_ast, `SemanticsFlags` is no longer bridged (no
+script uses it), and `pushOpacity` goes through `SceneBuilderUserBridge`, now
+shared by both twins, which passes `Offset.zero` for an omitted or null
+`offset`. `test/web_build_test.dart` (`testkit :test --profile web-build`)
+builds an app importing the package with `flutter build web`.
+
 ## 3.0.2
 
 ### Fixed — a script RouterDelegate's route reaches the Router

@@ -31,7 +31,7 @@ Set<String> _names(String dir, bool Function(String) keep) => {
     if (e is File && keep(e.uri.pathSegments.last)) e.uri.pathSegments.last,
 };
 
-const _words = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5};
+const _words = {'no': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5};
 
 int _number(String token) => _words[token.toLowerCase()] ?? int.parse(token);
 
@@ -105,7 +105,7 @@ void main() {
       "the source twin's user bridges",
     );
     claim(
-      r'plus (\w+) AST-only user bridge',
+      r'(\w+) AST-only user bridge',
       astUser.difference(srcUser).length,
       'user bridges only the AST twin has',
     );

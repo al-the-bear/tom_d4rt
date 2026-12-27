@@ -5285,10 +5285,51 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-25 — base corpus, both twins, at tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1 / tom_d4rt_generator 1.85.0, on Flutter 3.50.3: void callbacks end with a microtask (3.0.1, in the tree)
+### 2026-12-27 — base corpus, both twins, at tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1 / tom_d4rt_generator 1.85.0, on Flutter 3.50.3: the source twin's bridges compile for the web (tom_d4rt_flutter 3.0.3, in the tree)
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** tom_d4rt_flutter's bridges are regenerated with
+`SemanticsFlags` excluded and `SceneBuilder.pushOpacity` routed through
+`SceneBuilderUserBridge`, now shared by both twins (d4rt
+05d_wst4rtwebui1): the source twin's `dart_ui_bridges.b.dart` did not compile
+with dart2js. The AST twin's bridges are unchanged and measured alongside. The
+twins resolve themselves by path, the interpreters and the generator hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.297.1** | — | **1.85.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.297.1** | — | — |
+| `tom_d4rt_flutter_ast` | **1.297.1** | **0.278.1** | **1.85.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.278.1** | — |
+
+**Result.** `testkit :test --profile base` in each twin, on Flutter 3.50.3,
+one twin at a time, the source twin first:
+
+| Twin | Run | files | base (17) |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | `basetestlog_20261227-2204-base` | 17 | **930 / 1 / 0** |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261227-2227-base` | 17 | **930 / 1 / 0** |
+
+**Against the baselines.** Against the entry below: no file fails in either
+twin and the one skip is `flutter_base_15`'s platform skip, unchanged: no
+rising skip. The three more passes are the corpus's own growth since
+2026-12-25, equal in both twins. The full corpus was not run; its baseline
+stays on the 2026-12-25 BOTH-corpora entry.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-25 — base corpus, both twins, at tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1 / tom_d4rt_generator 1.85.0, on Flutter 3.50.3: void callbacks end with a microtask (3.0.1, in the tree)
+
+**Superseded as the base-corpus baseline** by the 2026-12-27 base run above
+(the source twin's bridges compile for the web).
 
 **Why this run exists.** Two changes since the entry below. eqnull1 published
 tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1 (a null operand of `==` / `!=` is

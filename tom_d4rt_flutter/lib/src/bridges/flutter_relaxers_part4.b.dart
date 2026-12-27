@@ -1,4 +1,4 @@
-// Generated: 2026-12-25T19:04:47.355603 by tom_d4rt_generator 1.85.0
+// Generated: 2026-12-27T21:06:14.354243 by tom_d4rt_generator 1.85.0
 /// D4rt generic constructor factories for flutter_material_bridges, part 4 of 4 of `flutter_relaxers.b.dart`.
 ///
 /// The relaxer output is split into part files when it is too large for one file.
@@ -99,25 +99,25 @@ Object? _rc2TreeSliver(
     }
     return _rc2TreeSliver$leaf21(typeName, visitor, key, tree, treeNodeBuilder, treeRowExtentBuilder, controller, onNodeToggle, toggleAnimationStyle, indentation, addAutomaticKeepAlives, addRepaintBoundaries, addSemanticIndexes, semanticIndexCallback, semanticIndexOffset, findChildIndexCallback);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2TreeSliver$leaf22(typeName, visitor, key, tree, treeNodeBuilder, treeRowExtentBuilder, controller, onNodeToggle, toggleAnimationStyle, indentation, addAutomaticKeepAlives, addRepaintBoundaries, addSemanticIndexes, semanticIndexCallback, semanticIndexOffset, findChildIndexCallback);
       }
       return _rc2TreeSliver$leaf23(typeName, visitor, key, tree, treeNodeBuilder, treeRowExtentBuilder, controller, onNodeToggle, toggleAnimationStyle, indentation, addAutomaticKeepAlives, addRepaintBoundaries, addSemanticIndexes, semanticIndexCallback, semanticIndexOffset, findChildIndexCallback);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2TreeSliver$leaf24(typeName, visitor, key, tree, treeNodeBuilder, treeRowExtentBuilder, controller, onNodeToggle, toggleAnimationStyle, indentation, addAutomaticKeepAlives, addRepaintBoundaries, addSemanticIndexes, semanticIndexCallback, semanticIndexOffset, findChildIndexCallback);
     }
     return _rc2TreeSliver$leaf25(typeName, visitor, key, tree, treeNodeBuilder, treeRowExtentBuilder, controller, onNodeToggle, toggleAnimationStyle, indentation, addAutomaticKeepAlives, addRepaintBoundaries, addSemanticIndexes, semanticIndexCallback, semanticIndexOffset, findChildIndexCallback);
   }
-  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverNode') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2TreeSliver$leaf26(typeName, visitor, key, tree, treeNodeBuilder, treeRowExtentBuilder, controller, onNodeToggle, toggleAnimationStyle, indentation, addAutomaticKeepAlives, addRepaintBoundaries, addSemanticIndexes, semanticIndexCallback, semanticIndexOffset, findChildIndexCallback);
     }
     return _rc2TreeSliver$leaf27(typeName, visitor, key, tree, treeNodeBuilder, treeRowExtentBuilder, controller, onNodeToggle, toggleAnimationStyle, indentation, addAutomaticKeepAlives, addRepaintBoundaries, addSemanticIndexes, semanticIndexCallback, semanticIndexOffset, findChildIndexCallback);
   }
-  if (typeName.compareTo('WidgetStateMapper') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2TreeSliver$leaf28(typeName, visitor, key, tree, treeNodeBuilder, treeRowExtentBuilder, controller, onNodeToggle, toggleAnimationStyle, indentation, addAutomaticKeepAlives, addRepaintBoundaries, addSemanticIndexes, semanticIndexCallback, semanticIndexOffset, findChildIndexCallback);
   }
   return _rc2TreeSliver$leaf29(typeName, visitor, key, tree, treeNodeBuilder, treeRowExtentBuilder, controller, onNodeToggle, toggleAnimationStyle, indentation, addAutomaticKeepAlives, addRepaintBoundaries, addSemanticIndexes, semanticIndexCallback, semanticIndexOffset, findChildIndexCallback);
@@ -1755,7 +1755,7 @@ Object? _rc2TreeSliver$leaf22(String typeName, dynamic visitor, Key? key, Object
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliver$leaf23(String typeName, dynamic visitor, Key? key, Object? tree, Object? treeNodeBuilder, Object? treeRowExtentBuilder, TreeSliverController? controller, Object? onNodeToggle, AnimationStyle? toggleAnimationStyle, TreeSliverIndentationType? indentation, bool? addAutomaticKeepAlives, bool? addRepaintBoundaries, bool? addSemanticIndexes, Object? semanticIndexCallback, int? semanticIndexOffset, Object? findChildIndexCallback) {
   return switch (typeName) {
     'ScrollbarTheme' => TreeSliver<ScrollbarTheme>(key: key, tree: D4.coerceList<TreeSliverNode<ScrollbarTheme>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
@@ -1800,7 +1800,6 @@ Object? _rc2TreeSliver$leaf23(String typeName, dynamic visitor, Key? key, Object
     'SemanticsData' => TreeSliver<SemanticsData>(key: key, tree: D4.coerceList<TreeSliverNode<SemanticsData>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SemanticsDebugger' => TreeSliver<SemanticsDebugger>(key: key, tree: D4.coerceList<TreeSliverNode<SemanticsDebugger>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SemanticsFlag' => TreeSliver<SemanticsFlag>(key: key, tree: D4.coerceList<TreeSliverNode<SemanticsFlag>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
-    'SemanticsFlags' => TreeSliver<SemanticsFlags>(key: key, tree: D4.coerceList<TreeSliverNode<SemanticsFlags>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SemanticsHandle' => TreeSliver<SemanticsHandle>(key: key, tree: D4.coerceList<TreeSliverNode<SemanticsHandle>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SemanticsHintOverrides' => TreeSliver<SemanticsHintOverrides>(key: key, tree: D4.coerceList<TreeSliverNode<SemanticsHintOverrides>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SemanticsLabelBuilder' => TreeSliver<SemanticsLabelBuilder>(key: key, tree: D4.coerceList<TreeSliverNode<SemanticsLabelBuilder>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
@@ -1822,14 +1821,14 @@ Object? _rc2TreeSliver$leaf23(String typeName, dynamic visitor, Key? key, Object
     'Shadow' => TreeSliver<Shadow>(key: key, tree: D4.coerceList<TreeSliverNode<Shadow>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'ShapeBorderClipper' => TreeSliver<ShapeBorderClipper>(key: key, tree: D4.coerceList<TreeSliverNode<ShapeBorderClipper>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'ShapeBorderTween' => TreeSliver<ShapeBorderTween>(key: key, tree: D4.coerceList<TreeSliverNode<ShapeBorderTween>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
+    'ShapeDecoration' => TreeSliver<ShapeDecoration>(key: key, tree: D4.coerceList<TreeSliverNode<ShapeDecoration>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliver$leaf24(String typeName, dynamic visitor, Key? key, Object? tree, Object? treeNodeBuilder, Object? treeRowExtentBuilder, TreeSliverController? controller, Object? onNodeToggle, AnimationStyle? toggleAnimationStyle, TreeSliverIndentationType? indentation, bool? addAutomaticKeepAlives, bool? addRepaintBoundaries, bool? addSemanticIndexes, Object? semanticIndexCallback, int? semanticIndexOffset, Object? findChildIndexCallback) {
   return switch (typeName) {
-    'ShapeDecoration' => TreeSliver<ShapeDecoration>(key: key, tree: D4.coerceList<TreeSliverNode<ShapeDecoration>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'ShapedInputBorder' => TreeSliver<ShapedInputBorder>(key: key, tree: D4.coerceList<TreeSliverNode<ShapedInputBorder>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SharedAppData' => TreeSliver<SharedAppData>(key: key, tree: D4.coerceList<TreeSliverNode<SharedAppData>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'ShortcutManager' => TreeSliver<ShortcutManager>(key: key, tree: D4.coerceList<TreeSliverNode<ShortcutManager>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
@@ -1893,16 +1892,16 @@ Object? _rc2TreeSliver$leaf24(String typeName, dynamic visitor, Key? key, Object
     'SliverLogicalParentData' => TreeSliver<SliverLogicalParentData>(key: key, tree: D4.coerceList<TreeSliverNode<SliverLogicalParentData>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SliverMainAxisGroup' => TreeSliver<SliverMainAxisGroup>(key: key, tree: D4.coerceList<TreeSliverNode<SliverMainAxisGroup>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SliverMultiBoxAdaptorElement' => TreeSliver<SliverMultiBoxAdaptorElement>(key: key, tree: D4.coerceList<TreeSliverNode<SliverMultiBoxAdaptorElement>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
+    'SliverMultiBoxAdaptorParentData' => TreeSliver<SliverMultiBoxAdaptorParentData>(key: key, tree: D4.coerceList<TreeSliverNode<SliverMultiBoxAdaptorParentData>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliver$leaf25(String typeName, dynamic visitor, Key? key, Object? tree, Object? treeNodeBuilder, Object? treeRowExtentBuilder, TreeSliverController? controller, Object? onNodeToggle, AnimationStyle? toggleAnimationStyle, TreeSliverIndentationType? indentation, bool? addAutomaticKeepAlives, bool? addRepaintBoundaries, bool? addSemanticIndexes, Object? semanticIndexCallback, int? semanticIndexOffset, Object? findChildIndexCallback) {
   return switch (typeName) {
     'String' => TreeSliver<String>(key: key, tree: D4.coerceList<TreeSliverNode<String>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'String?' => TreeSliver<String?>(key: key, tree: D4.coerceList<TreeSliverNode<String?>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
-    'SliverMultiBoxAdaptorParentData' => TreeSliver<SliverMultiBoxAdaptorParentData>(key: key, tree: D4.coerceList<TreeSliverNode<SliverMultiBoxAdaptorParentData>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SliverOffstage' => TreeSliver<SliverOffstage>(key: key, tree: D4.coerceList<TreeSliverNode<SliverOffstage>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SliverOpacity' => TreeSliver<SliverOpacity>(key: key, tree: D4.coerceList<TreeSliverNode<SliverOpacity>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SliverOverlapAbsorber' => TreeSliver<SliverOverlapAbsorber>(key: key, tree: D4.coerceList<TreeSliverNode<SliverOverlapAbsorber>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
@@ -1964,14 +1963,14 @@ Object? _rc2TreeSliver$leaf25(String typeName, dynamic visitor, Key? key, Object
     'SurfaceAndroidViewController' => TreeSliver<SurfaceAndroidViewController>(key: key, tree: D4.coerceList<TreeSliverNode<SurfaceAndroidViewController>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SweepGradient' => TreeSliver<SweepGradient>(key: key, tree: D4.coerceList<TreeSliverNode<SweepGradient>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'Switch' => TreeSliver<Switch>(key: key, tree: D4.coerceList<TreeSliverNode<Switch>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
+    'SwitchListTile' => TreeSliver<SwitchListTile>(key: key, tree: D4.coerceList<TreeSliverNode<SwitchListTile>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliver$leaf26(String typeName, dynamic visitor, Key? key, Object? tree, Object? treeNodeBuilder, Object? treeRowExtentBuilder, TreeSliverController? controller, Object? onNodeToggle, AnimationStyle? toggleAnimationStyle, TreeSliverIndentationType? indentation, bool? addAutomaticKeepAlives, bool? addRepaintBoundaries, bool? addSemanticIndexes, Object? semanticIndexCallback, int? semanticIndexOffset, Object? findChildIndexCallback) {
   return switch (typeName) {
-    'SwitchListTile' => TreeSliver<SwitchListTile>(key: key, tree: D4.coerceList<TreeSliverNode<SwitchListTile>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SwitchTheme' => TreeSliver<SwitchTheme>(key: key, tree: D4.coerceList<TreeSliverNode<SwitchTheme>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SwitchThemeData' => TreeSliver<SwitchThemeData>(key: key, tree: D4.coerceList<TreeSliverNode<SwitchThemeData>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'SynchronousFuture' => TreeSliver<SynchronousFuture>(key: key, tree: D4.coerceList<TreeSliverNode<SynchronousFuture>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
@@ -2035,14 +2034,14 @@ Object? _rc2TreeSliver$leaf26(String typeName, dynamic visitor, Key? key, Object
     'TextInputConnection' => TreeSliver<TextInputConnection>(key: key, tree: D4.coerceList<TreeSliverNode<TextInputConnection>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'TextInputStyle' => TreeSliver<TextInputStyle>(key: key, tree: D4.coerceList<TreeSliverNode<TextInputStyle>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'TextInputType' => TreeSliver<TextInputType>(key: key, tree: D4.coerceList<TreeSliverNode<TextInputType>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
+    'TextMagnifier' => TreeSliver<TextMagnifier>(key: key, tree: D4.coerceList<TreeSliverNode<TextMagnifier>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliverController' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverIndentationType' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliver$leaf27(String typeName, dynamic visitor, Key? key, Object? tree, Object? treeNodeBuilder, Object? treeRowExtentBuilder, TreeSliverController? controller, Object? onNodeToggle, AnimationStyle? toggleAnimationStyle, TreeSliverIndentationType? indentation, bool? addAutomaticKeepAlives, bool? addRepaintBoundaries, bool? addSemanticIndexes, Object? semanticIndexCallback, int? semanticIndexOffset, Object? findChildIndexCallback) {
   return switch (typeName) {
-    'TextMagnifier' => TreeSliver<TextMagnifier>(key: key, tree: D4.coerceList<TreeSliverNode<TextMagnifier>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'TextMagnifierConfiguration' => TreeSliver<TextMagnifierConfiguration>(key: key, tree: D4.coerceList<TreeSliverNode<TextMagnifierConfiguration>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'TextPainter' => TreeSliver<TextPainter>(key: key, tree: D4.coerceList<TreeSliverNode<TextPainter>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'TextParentData' => TreeSliver<TextParentData>(key: key, tree: D4.coerceList<TreeSliverNode<TextParentData>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
@@ -2106,14 +2105,14 @@ Object? _rc2TreeSliver$leaf27(String typeName, dynamic visitor, Key? key, Object
     'TransformationController' => TreeSliver<TransformationController>(key: key, tree: D4.coerceList<TreeSliverNode<TransformationController>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'TransposeCharactersIntent' => TreeSliver<TransposeCharactersIntent>(key: key, tree: D4.coerceList<TreeSliverNode<TransposeCharactersIntent>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'TreeSliverController' => TreeSliver<TreeSliverController>(key: key, tree: D4.coerceList<TreeSliverNode<TreeSliverController>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
+    'TreeSliverIndentationType' => TreeSliver<TreeSliverIndentationType>(key: key, tree: D4.coerceList<TreeSliverNode<TreeSliverIndentationType>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverIndentationType' to 'WidgetSpan' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverNode' to 'WidgetStateMapper' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliver$leaf28(String typeName, dynamic visitor, Key? key, Object? tree, Object? treeNodeBuilder, Object? treeRowExtentBuilder, TreeSliverController? controller, Object? onNodeToggle, AnimationStyle? toggleAnimationStyle, TreeSliverIndentationType? indentation, bool? addAutomaticKeepAlives, bool? addRepaintBoundaries, bool? addSemanticIndexes, Object? semanticIndexCallback, int? semanticIndexOffset, Object? findChildIndexCallback) {
   return switch (typeName) {
-    'TreeSliverIndentationType' => TreeSliver<TreeSliverIndentationType>(key: key, tree: D4.coerceList<TreeSliverNode<TreeSliverIndentationType>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'TreeSliverNode' => TreeSliver<TreeSliverNode>(key: key, tree: D4.coerceList<TreeSliverNode<TreeSliverNode>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'TreeSliverNodeParentData' => TreeSliver<TreeSliverNodeParentData>(key: key, tree: D4.coerceList<TreeSliverNode<TreeSliverNodeParentData>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'Tween' => TreeSliver<Tween>(key: key, tree: D4.coerceList<TreeSliverNode<Tween>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
@@ -2177,11 +2176,12 @@ Object? _rc2TreeSliver$leaf28(String typeName, dynamic visitor, Key? key, Object
     'WidgetInspector' => TreeSliver<WidgetInspector>(key: key, tree: D4.coerceList<TreeSliverNode<WidgetInspector>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'WidgetOrderTraversalPolicy' => TreeSliver<WidgetOrderTraversalPolicy>(key: key, tree: D4.coerceList<TreeSliverNode<WidgetOrderTraversalPolicy>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'WidgetSpan' => TreeSliver<WidgetSpan>(key: key, tree: D4.coerceList<TreeSliverNode<WidgetSpan>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
+    'WidgetStateMapper' => TreeSliver<WidgetStateMapper>(key: key, tree: D4.coerceList<TreeSliverNode<WidgetStateMapper>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2TreeSliver` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliver$leaf29(String typeName, dynamic visitor, Key? key, Object? tree, Object? treeNodeBuilder, Object? treeRowExtentBuilder, TreeSliverController? controller, Object? onNodeToggle, AnimationStyle? toggleAnimationStyle, TreeSliverIndentationType? indentation, bool? addAutomaticKeepAlives, bool? addRepaintBoundaries, bool? addSemanticIndexes, Object? semanticIndexCallback, int? semanticIndexOffset, Object? findChildIndexCallback) {
   return switch (typeName) {
     'dynamic' => TreeSliver<dynamic>(key: key, tree: D4.coerceList<TreeSliverNode<dynamic>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
@@ -2193,7 +2193,6 @@ Object? _rc2TreeSliver$leaf29(String typeName, dynamic visitor, Key? key, Object
     'double?' => TreeSliver<double?>(key: key, tree: D4.coerceList<TreeSliverNode<double?>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'bool?' => TreeSliver<bool?>(key: key, tree: D4.coerceList<TreeSliverNode<bool?>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'num?' => TreeSliver<num?>(key: key, tree: D4.coerceList<TreeSliverNode<num?>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
-    'WidgetStateMapper' => TreeSliver<WidgetStateMapper>(key: key, tree: D4.coerceList<TreeSliverNode<WidgetStateMapper>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'WidgetStatePropertyAll' => TreeSliver<WidgetStatePropertyAll>(key: key, tree: D4.coerceList<TreeSliverNode<WidgetStatePropertyAll>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'WidgetStatesController' => TreeSliver<WidgetStatesController>(key: key, tree: D4.coerceList<TreeSliverNode<WidgetStatesController>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
     'WidgetToRenderBoxAdapter' => TreeSliver<WidgetToRenderBoxAdapter>(key: key, tree: D4.coerceList<TreeSliverNode<WidgetToRenderBoxAdapter>>(tree, 'tree'), treeNodeBuilder: (BuildContext p0, TreeSliverNode<Object?> p1, AnimationStyle p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, treeNodeBuilder, [p0, p1, p2]), 'callback', visitor); }, treeRowExtentBuilder: (TreeSliverNode<Object?> p0, SliverLayoutDimensions p1) { return D4.extractBridgedArg<double>(D4.callInterpreterCallback(visitor, treeRowExtentBuilder, [p0, p1]), 'callback', visitor); }, controller: controller, onNodeToggle: onNodeToggle == null ? null : (TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor, onNodeToggle, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation ?? TreeSliverIndentationType.standard, addAutomaticKeepAlives: addAutomaticKeepAlives ?? true, addRepaintBoundaries: addRepaintBoundaries ?? true, addSemanticIndexes: addSemanticIndexes ?? true, semanticIndexCallback: (Widget p0, int p1) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, semanticIndexCallback, [p0, p1]), 'callback', visitor); }, semanticIndexOffset: semanticIndexOffset ?? 0, findChildIndexCallback: findChildIndexCallback == null ? null : (Key p0) { return D4.extractBridgedArg<int>(D4.callInterpreterCallback(visitor, findChildIndexCallback, [p0]), 'callback', visitor); }),
@@ -2291,25 +2290,25 @@ Object? _rc2TreeSliverNode(
     }
     return _rc2TreeSliverNode$leaf21(typeName, visitor, content, children, expanded);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2TreeSliverNode$leaf22(typeName, visitor, content, children, expanded);
       }
       return _rc2TreeSliverNode$leaf23(typeName, visitor, content, children, expanded);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2TreeSliverNode$leaf24(typeName, visitor, content, children, expanded);
     }
     return _rc2TreeSliverNode$leaf25(typeName, visitor, content, children, expanded);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2TreeSliverNode$leaf26(typeName, visitor, content, children, expanded);
     }
     return _rc2TreeSliverNode$leaf27(typeName, visitor, content, children, expanded);
   }
-  if (typeName.compareTo('WidgetStateMapper') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2TreeSliverNode$leaf28(typeName, visitor, content, children, expanded);
   }
   return _rc2TreeSliverNode$leaf29(typeName, visitor, content, children, expanded);
@@ -3947,7 +3946,7 @@ Object? _rc2TreeSliverNode$leaf22(String typeName, dynamic visitor, Object? cont
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliverNode$leaf23(String typeName, dynamic visitor, Object? content, Object? children, bool? expanded) {
   return switch (typeName) {
     'ScrollbarTheme' => TreeSliverNode<ScrollbarTheme>(content as ScrollbarTheme, children: D4.coerceListOrNull<TreeSliverNode<ScrollbarTheme>>(children, 'children'), expanded: expanded ?? false),
@@ -3992,7 +3991,6 @@ Object? _rc2TreeSliverNode$leaf23(String typeName, dynamic visitor, Object? cont
     'SemanticsData' => TreeSliverNode<SemanticsData>(content as SemanticsData, children: D4.coerceListOrNull<TreeSliverNode<SemanticsData>>(children, 'children'), expanded: expanded ?? false),
     'SemanticsDebugger' => TreeSliverNode<SemanticsDebugger>(content as SemanticsDebugger, children: D4.coerceListOrNull<TreeSliverNode<SemanticsDebugger>>(children, 'children'), expanded: expanded ?? false),
     'SemanticsFlag' => TreeSliverNode<SemanticsFlag>(content as SemanticsFlag, children: D4.coerceListOrNull<TreeSliverNode<SemanticsFlag>>(children, 'children'), expanded: expanded ?? false),
-    'SemanticsFlags' => TreeSliverNode<SemanticsFlags>(content as SemanticsFlags, children: D4.coerceListOrNull<TreeSliverNode<SemanticsFlags>>(children, 'children'), expanded: expanded ?? false),
     'SemanticsHandle' => TreeSliverNode<SemanticsHandle>(content as SemanticsHandle, children: D4.coerceListOrNull<TreeSliverNode<SemanticsHandle>>(children, 'children'), expanded: expanded ?? false),
     'SemanticsHintOverrides' => TreeSliverNode<SemanticsHintOverrides>(content as SemanticsHintOverrides, children: D4.coerceListOrNull<TreeSliverNode<SemanticsHintOverrides>>(children, 'children'), expanded: expanded ?? false),
     'SemanticsLabelBuilder' => TreeSliverNode<SemanticsLabelBuilder>(content as SemanticsLabelBuilder, children: D4.coerceListOrNull<TreeSliverNode<SemanticsLabelBuilder>>(children, 'children'), expanded: expanded ?? false),
@@ -4014,14 +4012,14 @@ Object? _rc2TreeSliverNode$leaf23(String typeName, dynamic visitor, Object? cont
     'Shadow' => TreeSliverNode<Shadow>(content as Shadow, children: D4.coerceListOrNull<TreeSliverNode<Shadow>>(children, 'children'), expanded: expanded ?? false),
     'ShapeBorderClipper' => TreeSliverNode<ShapeBorderClipper>(content as ShapeBorderClipper, children: D4.coerceListOrNull<TreeSliverNode<ShapeBorderClipper>>(children, 'children'), expanded: expanded ?? false),
     'ShapeBorderTween' => TreeSliverNode<ShapeBorderTween>(content as ShapeBorderTween, children: D4.coerceListOrNull<TreeSliverNode<ShapeBorderTween>>(children, 'children'), expanded: expanded ?? false),
+    'ShapeDecoration' => TreeSliverNode<ShapeDecoration>(content as ShapeDecoration, children: D4.coerceListOrNull<TreeSliverNode<ShapeDecoration>>(children, 'children'), expanded: expanded ?? false),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliverNode$leaf24(String typeName, dynamic visitor, Object? content, Object? children, bool? expanded) {
   return switch (typeName) {
-    'ShapeDecoration' => TreeSliverNode<ShapeDecoration>(content as ShapeDecoration, children: D4.coerceListOrNull<TreeSliverNode<ShapeDecoration>>(children, 'children'), expanded: expanded ?? false),
     'ShapedInputBorder' => TreeSliverNode<ShapedInputBorder>(content as ShapedInputBorder, children: D4.coerceListOrNull<TreeSliverNode<ShapedInputBorder>>(children, 'children'), expanded: expanded ?? false),
     'SharedAppData' => TreeSliverNode<SharedAppData>(content as SharedAppData, children: D4.coerceListOrNull<TreeSliverNode<SharedAppData>>(children, 'children'), expanded: expanded ?? false),
     'ShortcutManager' => TreeSliverNode<ShortcutManager>(content as ShortcutManager, children: D4.coerceListOrNull<TreeSliverNode<ShortcutManager>>(children, 'children'), expanded: expanded ?? false),
@@ -4085,16 +4083,16 @@ Object? _rc2TreeSliverNode$leaf24(String typeName, dynamic visitor, Object? cont
     'SliverLogicalParentData' => TreeSliverNode<SliverLogicalParentData>(content as SliverLogicalParentData, children: D4.coerceListOrNull<TreeSliverNode<SliverLogicalParentData>>(children, 'children'), expanded: expanded ?? false),
     'SliverMainAxisGroup' => TreeSliverNode<SliverMainAxisGroup>(content as SliverMainAxisGroup, children: D4.coerceListOrNull<TreeSliverNode<SliverMainAxisGroup>>(children, 'children'), expanded: expanded ?? false),
     'SliverMultiBoxAdaptorElement' => TreeSliverNode<SliverMultiBoxAdaptorElement>(content as SliverMultiBoxAdaptorElement, children: D4.coerceListOrNull<TreeSliverNode<SliverMultiBoxAdaptorElement>>(children, 'children'), expanded: expanded ?? false),
+    'SliverMultiBoxAdaptorParentData' => TreeSliverNode<SliverMultiBoxAdaptorParentData>(content as SliverMultiBoxAdaptorParentData, children: D4.coerceListOrNull<TreeSliverNode<SliverMultiBoxAdaptorParentData>>(children, 'children'), expanded: expanded ?? false),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliverNode$leaf25(String typeName, dynamic visitor, Object? content, Object? children, bool? expanded) {
   return switch (typeName) {
     'String' => TreeSliverNode<String>(content as String, children: D4.coerceListOrNull<TreeSliverNode<String>>(children, 'children'), expanded: expanded ?? false),
     'String?' => TreeSliverNode<String?>(content as String?, children: D4.coerceListOrNull<TreeSliverNode<String?>>(children, 'children'), expanded: expanded ?? false),
-    'SliverMultiBoxAdaptorParentData' => TreeSliverNode<SliverMultiBoxAdaptorParentData>(content as SliverMultiBoxAdaptorParentData, children: D4.coerceListOrNull<TreeSliverNode<SliverMultiBoxAdaptorParentData>>(children, 'children'), expanded: expanded ?? false),
     'SliverOffstage' => TreeSliverNode<SliverOffstage>(content as SliverOffstage, children: D4.coerceListOrNull<TreeSliverNode<SliverOffstage>>(children, 'children'), expanded: expanded ?? false),
     'SliverOpacity' => TreeSliverNode<SliverOpacity>(content as SliverOpacity, children: D4.coerceListOrNull<TreeSliverNode<SliverOpacity>>(children, 'children'), expanded: expanded ?? false),
     'SliverOverlapAbsorber' => TreeSliverNode<SliverOverlapAbsorber>(content as SliverOverlapAbsorber, children: D4.coerceListOrNull<TreeSliverNode<SliverOverlapAbsorber>>(children, 'children'), expanded: expanded ?? false),
@@ -4156,14 +4154,14 @@ Object? _rc2TreeSliverNode$leaf25(String typeName, dynamic visitor, Object? cont
     'SurfaceAndroidViewController' => TreeSliverNode<SurfaceAndroidViewController>(content as SurfaceAndroidViewController, children: D4.coerceListOrNull<TreeSliverNode<SurfaceAndroidViewController>>(children, 'children'), expanded: expanded ?? false),
     'SweepGradient' => TreeSliverNode<SweepGradient>(content as SweepGradient, children: D4.coerceListOrNull<TreeSliverNode<SweepGradient>>(children, 'children'), expanded: expanded ?? false),
     'Switch' => TreeSliverNode<Switch>(content as Switch, children: D4.coerceListOrNull<TreeSliverNode<Switch>>(children, 'children'), expanded: expanded ?? false),
+    'SwitchListTile' => TreeSliverNode<SwitchListTile>(content as SwitchListTile, children: D4.coerceListOrNull<TreeSliverNode<SwitchListTile>>(children, 'children'), expanded: expanded ?? false),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliverNode$leaf26(String typeName, dynamic visitor, Object? content, Object? children, bool? expanded) {
   return switch (typeName) {
-    'SwitchListTile' => TreeSliverNode<SwitchListTile>(content as SwitchListTile, children: D4.coerceListOrNull<TreeSliverNode<SwitchListTile>>(children, 'children'), expanded: expanded ?? false),
     'SwitchTheme' => TreeSliverNode<SwitchTheme>(content as SwitchTheme, children: D4.coerceListOrNull<TreeSliverNode<SwitchTheme>>(children, 'children'), expanded: expanded ?? false),
     'SwitchThemeData' => TreeSliverNode<SwitchThemeData>(content as SwitchThemeData, children: D4.coerceListOrNull<TreeSliverNode<SwitchThemeData>>(children, 'children'), expanded: expanded ?? false),
     'SynchronousFuture' => TreeSliverNode<SynchronousFuture>(content as SynchronousFuture, children: D4.coerceListOrNull<TreeSliverNode<SynchronousFuture>>(children, 'children'), expanded: expanded ?? false),
@@ -4227,14 +4225,14 @@ Object? _rc2TreeSliverNode$leaf26(String typeName, dynamic visitor, Object? cont
     'TextInputConnection' => TreeSliverNode<TextInputConnection>(content as TextInputConnection, children: D4.coerceListOrNull<TreeSliverNode<TextInputConnection>>(children, 'children'), expanded: expanded ?? false),
     'TextInputStyle' => TreeSliverNode<TextInputStyle>(content as TextInputStyle, children: D4.coerceListOrNull<TreeSliverNode<TextInputStyle>>(children, 'children'), expanded: expanded ?? false),
     'TextInputType' => TreeSliverNode<TextInputType>(content as TextInputType, children: D4.coerceListOrNull<TreeSliverNode<TextInputType>>(children, 'children'), expanded: expanded ?? false),
+    'TextMagnifier' => TreeSliverNode<TextMagnifier>(content as TextMagnifier, children: D4.coerceListOrNull<TreeSliverNode<TextMagnifier>>(children, 'children'), expanded: expanded ?? false),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliverNode$leaf27(String typeName, dynamic visitor, Object? content, Object? children, bool? expanded) {
   return switch (typeName) {
-    'TextMagnifier' => TreeSliverNode<TextMagnifier>(content as TextMagnifier, children: D4.coerceListOrNull<TreeSliverNode<TextMagnifier>>(children, 'children'), expanded: expanded ?? false),
     'TextMagnifierConfiguration' => TreeSliverNode<TextMagnifierConfiguration>(content as TextMagnifierConfiguration, children: D4.coerceListOrNull<TreeSliverNode<TextMagnifierConfiguration>>(children, 'children'), expanded: expanded ?? false),
     'TextPainter' => TreeSliverNode<TextPainter>(content as TextPainter, children: D4.coerceListOrNull<TreeSliverNode<TextPainter>>(children, 'children'), expanded: expanded ?? false),
     'TextParentData' => TreeSliverNode<TextParentData>(content as TextParentData, children: D4.coerceListOrNull<TreeSliverNode<TextParentData>>(children, 'children'), expanded: expanded ?? false),
@@ -4298,14 +4296,14 @@ Object? _rc2TreeSliverNode$leaf27(String typeName, dynamic visitor, Object? cont
     'TransformationController' => TreeSliverNode<TransformationController>(content as TransformationController, children: D4.coerceListOrNull<TreeSliverNode<TransformationController>>(children, 'children'), expanded: expanded ?? false),
     'TransposeCharactersIntent' => TreeSliverNode<TransposeCharactersIntent>(content as TransposeCharactersIntent, children: D4.coerceListOrNull<TreeSliverNode<TransposeCharactersIntent>>(children, 'children'), expanded: expanded ?? false),
     'TreeSliver' => TreeSliverNode<TreeSliver>(content as TreeSliver, children: D4.coerceListOrNull<TreeSliverNode<TreeSliver>>(children, 'children'), expanded: expanded ?? false),
+    'TreeSliverController' => TreeSliverNode<TreeSliverController>(content as TreeSliverController, children: D4.coerceListOrNull<TreeSliverNode<TreeSliverController>>(children, 'children'), expanded: expanded ?? false),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetSpan' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetStateMapper' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliverNode$leaf28(String typeName, dynamic visitor, Object? content, Object? children, bool? expanded) {
   return switch (typeName) {
-    'TreeSliverController' => TreeSliverNode<TreeSliverController>(content as TreeSliverController, children: D4.coerceListOrNull<TreeSliverNode<TreeSliverController>>(children, 'children'), expanded: expanded ?? false),
     'TreeSliverIndentationType' => TreeSliverNode<TreeSliverIndentationType>(content as TreeSliverIndentationType, children: D4.coerceListOrNull<TreeSliverNode<TreeSliverIndentationType>>(children, 'children'), expanded: expanded ?? false),
     'TreeSliverNodeParentData' => TreeSliverNode<TreeSliverNodeParentData>(content as TreeSliverNodeParentData, children: D4.coerceListOrNull<TreeSliverNode<TreeSliverNodeParentData>>(children, 'children'), expanded: expanded ?? false),
     'Tween' => TreeSliverNode<Tween>(content as Tween, children: D4.coerceListOrNull<TreeSliverNode<Tween>>(children, 'children'), expanded: expanded ?? false),
@@ -4369,11 +4367,12 @@ Object? _rc2TreeSliverNode$leaf28(String typeName, dynamic visitor, Object? cont
     'WidgetInspector' => TreeSliverNode<WidgetInspector>(content as WidgetInspector, children: D4.coerceListOrNull<TreeSliverNode<WidgetInspector>>(children, 'children'), expanded: expanded ?? false),
     'WidgetOrderTraversalPolicy' => TreeSliverNode<WidgetOrderTraversalPolicy>(content as WidgetOrderTraversalPolicy, children: D4.coerceListOrNull<TreeSliverNode<WidgetOrderTraversalPolicy>>(children, 'children'), expanded: expanded ?? false),
     'WidgetSpan' => TreeSliverNode<WidgetSpan>(content as WidgetSpan, children: D4.coerceListOrNull<TreeSliverNode<WidgetSpan>>(children, 'children'), expanded: expanded ?? false),
+    'WidgetStateMapper' => TreeSliverNode<WidgetStateMapper>(content as WidgetStateMapper, children: D4.coerceListOrNull<TreeSliverNode<WidgetStateMapper>>(children, 'children'), expanded: expanded ?? false),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2TreeSliverNode` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TreeSliverNode$leaf29(String typeName, dynamic visitor, Object? content, Object? children, bool? expanded) {
   return switch (typeName) {
     'dynamic' => TreeSliverNode<dynamic>(content, children: D4.coerceListOrNull<TreeSliverNode<dynamic>>(children, 'children'), expanded: expanded ?? false),
@@ -4385,7 +4384,6 @@ Object? _rc2TreeSliverNode$leaf29(String typeName, dynamic visitor, Object? cont
     'double?' => TreeSliverNode<double?>((content as num?)?.toDouble(), children: D4.coerceListOrNull<TreeSliverNode<double?>>(children, 'children'), expanded: expanded ?? false),
     'bool?' => TreeSliverNode<bool?>(content as bool?, children: D4.coerceListOrNull<TreeSliverNode<bool?>>(children, 'children'), expanded: expanded ?? false),
     'num?' => TreeSliverNode<num?>(content as num?, children: D4.coerceListOrNull<TreeSliverNode<num?>>(children, 'children'), expanded: expanded ?? false),
-    'WidgetStateMapper' => TreeSliverNode<WidgetStateMapper>(content as WidgetStateMapper, children: D4.coerceListOrNull<TreeSliverNode<WidgetStateMapper>>(children, 'children'), expanded: expanded ?? false),
     'WidgetStatePropertyAll' => TreeSliverNode<WidgetStatePropertyAll>(content as WidgetStatePropertyAll, children: D4.coerceListOrNull<TreeSliverNode<WidgetStatePropertyAll>>(children, 'children'), expanded: expanded ?? false),
     'WidgetStatesController' => TreeSliverNode<WidgetStatesController>(content as WidgetStatesController, children: D4.coerceListOrNull<TreeSliverNode<WidgetStatesController>>(children, 'children'), expanded: expanded ?? false),
     'WidgetToRenderBoxAdapter' => TreeSliverNode<WidgetToRenderBoxAdapter>(content as WidgetToRenderBoxAdapter, children: D4.coerceListOrNull<TreeSliverNode<WidgetToRenderBoxAdapter>>(children, 'children'), expanded: expanded ?? false),
@@ -4479,25 +4477,25 @@ Object? _rc2Tween(
     }
     return _rc2Tween$leaf21(typeName, visitor, begin, end);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2Tween$leaf22(typeName, visitor, begin, end);
       }
       return _rc2Tween$leaf23(typeName, visitor, begin, end);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2Tween$leaf24(typeName, visitor, begin, end);
     }
     return _rc2Tween$leaf25(typeName, visitor, begin, end);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2Tween$leaf26(typeName, visitor, begin, end);
     }
     return _rc2Tween$leaf27(typeName, visitor, begin, end);
   }
-  if (typeName.compareTo('WidgetStateMapper') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2Tween$leaf28(typeName, visitor, begin, end);
   }
   return _rc2Tween$leaf29(typeName, visitor, begin, end);
@@ -6135,7 +6133,7 @@ Object? _rc2Tween$leaf22(String typeName, dynamic visitor, Object? begin, Object
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2Tween$leaf23(String typeName, dynamic visitor, Object? begin, Object? end) {
   return switch (typeName) {
     'ScrollbarTheme' => Tween<ScrollbarTheme>(begin: begin as ScrollbarTheme?, end: end as ScrollbarTheme?),
@@ -6180,7 +6178,6 @@ Object? _rc2Tween$leaf23(String typeName, dynamic visitor, Object? begin, Object
     'SemanticsData' => Tween<SemanticsData>(begin: begin as SemanticsData?, end: end as SemanticsData?),
     'SemanticsDebugger' => Tween<SemanticsDebugger>(begin: begin as SemanticsDebugger?, end: end as SemanticsDebugger?),
     'SemanticsFlag' => Tween<SemanticsFlag>(begin: begin as SemanticsFlag?, end: end as SemanticsFlag?),
-    'SemanticsFlags' => Tween<SemanticsFlags>(begin: begin as SemanticsFlags?, end: end as SemanticsFlags?),
     'SemanticsHandle' => Tween<SemanticsHandle>(begin: begin as SemanticsHandle?, end: end as SemanticsHandle?),
     'SemanticsHintOverrides' => Tween<SemanticsHintOverrides>(begin: begin as SemanticsHintOverrides?, end: end as SemanticsHintOverrides?),
     'SemanticsLabelBuilder' => Tween<SemanticsLabelBuilder>(begin: begin as SemanticsLabelBuilder?, end: end as SemanticsLabelBuilder?),
@@ -6202,14 +6199,14 @@ Object? _rc2Tween$leaf23(String typeName, dynamic visitor, Object? begin, Object
     'Shadow' => Tween<Shadow>(begin: begin as Shadow?, end: end as Shadow?),
     'ShapeBorderClipper' => Tween<ShapeBorderClipper>(begin: begin as ShapeBorderClipper?, end: end as ShapeBorderClipper?),
     'ShapeBorderTween' => Tween<ShapeBorderTween>(begin: begin as ShapeBorderTween?, end: end as ShapeBorderTween?),
+    'ShapeDecoration' => Tween<ShapeDecoration>(begin: begin as ShapeDecoration?, end: end as ShapeDecoration?),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2Tween$leaf24(String typeName, dynamic visitor, Object? begin, Object? end) {
   return switch (typeName) {
-    'ShapeDecoration' => Tween<ShapeDecoration>(begin: begin as ShapeDecoration?, end: end as ShapeDecoration?),
     'ShapedInputBorder' => Tween<ShapedInputBorder>(begin: begin as ShapedInputBorder?, end: end as ShapedInputBorder?),
     'SharedAppData' => Tween<SharedAppData>(begin: begin as SharedAppData?, end: end as SharedAppData?),
     'ShortcutManager' => Tween<ShortcutManager>(begin: begin as ShortcutManager?, end: end as ShortcutManager?),
@@ -6273,16 +6270,16 @@ Object? _rc2Tween$leaf24(String typeName, dynamic visitor, Object? begin, Object
     'SliverLogicalParentData' => Tween<SliverLogicalParentData>(begin: begin as SliverLogicalParentData?, end: end as SliverLogicalParentData?),
     'SliverMainAxisGroup' => Tween<SliverMainAxisGroup>(begin: begin as SliverMainAxisGroup?, end: end as SliverMainAxisGroup?),
     'SliverMultiBoxAdaptorElement' => Tween<SliverMultiBoxAdaptorElement>(begin: begin as SliverMultiBoxAdaptorElement?, end: end as SliverMultiBoxAdaptorElement?),
+    'SliverMultiBoxAdaptorParentData' => Tween<SliverMultiBoxAdaptorParentData>(begin: begin as SliverMultiBoxAdaptorParentData?, end: end as SliverMultiBoxAdaptorParentData?),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2Tween$leaf25(String typeName, dynamic visitor, Object? begin, Object? end) {
   return switch (typeName) {
     'String' => Tween<String>(begin: begin as String?, end: end as String?),
     'String?' => Tween<String?>(begin: begin as String?, end: end as String?),
-    'SliverMultiBoxAdaptorParentData' => Tween<SliverMultiBoxAdaptorParentData>(begin: begin as SliverMultiBoxAdaptorParentData?, end: end as SliverMultiBoxAdaptorParentData?),
     'SliverOffstage' => Tween<SliverOffstage>(begin: begin as SliverOffstage?, end: end as SliverOffstage?),
     'SliverOpacity' => Tween<SliverOpacity>(begin: begin as SliverOpacity?, end: end as SliverOpacity?),
     'SliverOverlapAbsorber' => Tween<SliverOverlapAbsorber>(begin: begin as SliverOverlapAbsorber?, end: end as SliverOverlapAbsorber?),
@@ -6344,14 +6341,14 @@ Object? _rc2Tween$leaf25(String typeName, dynamic visitor, Object? begin, Object
     'SurfaceAndroidViewController' => Tween<SurfaceAndroidViewController>(begin: begin as SurfaceAndroidViewController?, end: end as SurfaceAndroidViewController?),
     'SweepGradient' => Tween<SweepGradient>(begin: begin as SweepGradient?, end: end as SweepGradient?),
     'Switch' => Tween<Switch>(begin: begin as Switch?, end: end as Switch?),
+    'SwitchListTile' => Tween<SwitchListTile>(begin: begin as SwitchListTile?, end: end as SwitchListTile?),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2Tween$leaf26(String typeName, dynamic visitor, Object? begin, Object? end) {
   return switch (typeName) {
-    'SwitchListTile' => Tween<SwitchListTile>(begin: begin as SwitchListTile?, end: end as SwitchListTile?),
     'SwitchTheme' => Tween<SwitchTheme>(begin: begin as SwitchTheme?, end: end as SwitchTheme?),
     'SwitchThemeData' => Tween<SwitchThemeData>(begin: begin as SwitchThemeData?, end: end as SwitchThemeData?),
     'SynchronousFuture' => Tween<SynchronousFuture>(begin: begin as SynchronousFuture?, end: end as SynchronousFuture?),
@@ -6415,14 +6412,14 @@ Object? _rc2Tween$leaf26(String typeName, dynamic visitor, Object? begin, Object
     'TextInputConnection' => Tween<TextInputConnection>(begin: begin as TextInputConnection?, end: end as TextInputConnection?),
     'TextInputStyle' => Tween<TextInputStyle>(begin: begin as TextInputStyle?, end: end as TextInputStyle?),
     'TextInputType' => Tween<TextInputType>(begin: begin as TextInputType?, end: end as TextInputType?),
+    'TextMagnifier' => Tween<TextMagnifier>(begin: begin as TextMagnifier?, end: end as TextMagnifier?),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2Tween$leaf27(String typeName, dynamic visitor, Object? begin, Object? end) {
   return switch (typeName) {
-    'TextMagnifier' => Tween<TextMagnifier>(begin: begin as TextMagnifier?, end: end as TextMagnifier?),
     'TextMagnifierConfiguration' => Tween<TextMagnifierConfiguration>(begin: begin as TextMagnifierConfiguration?, end: end as TextMagnifierConfiguration?),
     'TextPainter' => Tween<TextPainter>(begin: begin as TextPainter?, end: end as TextPainter?),
     'TextParentData' => Tween<TextParentData>(begin: begin as TextParentData?, end: end as TextParentData?),
@@ -6486,14 +6483,14 @@ Object? _rc2Tween$leaf27(String typeName, dynamic visitor, Object? begin, Object
     'TransformationController' => Tween<TransformationController>(begin: begin as TransformationController?, end: end as TransformationController?),
     'TransposeCharactersIntent' => Tween<TransposeCharactersIntent>(begin: begin as TransposeCharactersIntent?, end: end as TransposeCharactersIntent?),
     'TreeSliver' => Tween<TreeSliver>(begin: begin as TreeSliver?, end: end as TreeSliver?),
+    'TreeSliverController' => Tween<TreeSliverController>(begin: begin as TreeSliverController?, end: end as TreeSliverController?),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetSpan' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetStateMapper' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2Tween$leaf28(String typeName, dynamic visitor, Object? begin, Object? end) {
   return switch (typeName) {
-    'TreeSliverController' => Tween<TreeSliverController>(begin: begin as TreeSliverController?, end: end as TreeSliverController?),
     'TreeSliverIndentationType' => Tween<TreeSliverIndentationType>(begin: begin as TreeSliverIndentationType?, end: end as TreeSliverIndentationType?),
     'TreeSliverNode' => Tween<TreeSliverNode>(begin: begin as TreeSliverNode?, end: end as TreeSliverNode?),
     'TreeSliverNodeParentData' => Tween<TreeSliverNodeParentData>(begin: begin as TreeSliverNodeParentData?, end: end as TreeSliverNodeParentData?),
@@ -6557,11 +6554,12 @@ Object? _rc2Tween$leaf28(String typeName, dynamic visitor, Object? begin, Object
     'WidgetInspector' => Tween<WidgetInspector>(begin: begin as WidgetInspector?, end: end as WidgetInspector?),
     'WidgetOrderTraversalPolicy' => Tween<WidgetOrderTraversalPolicy>(begin: begin as WidgetOrderTraversalPolicy?, end: end as WidgetOrderTraversalPolicy?),
     'WidgetSpan' => Tween<WidgetSpan>(begin: begin as WidgetSpan?, end: end as WidgetSpan?),
+    'WidgetStateMapper' => Tween<WidgetStateMapper>(begin: begin as WidgetStateMapper?, end: end as WidgetStateMapper?),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2Tween` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2Tween$leaf29(String typeName, dynamic visitor, Object? begin, Object? end) {
   return switch (typeName) {
     'dynamic' => Tween<dynamic>(begin: begin, end: end),
@@ -6573,7 +6571,6 @@ Object? _rc2Tween$leaf29(String typeName, dynamic visitor, Object? begin, Object
     'double?' => Tween<double?>(begin: (begin as num?)?.toDouble(), end: (end as num?)?.toDouble()),
     'bool?' => Tween<bool?>(begin: begin as bool?, end: end as bool?),
     'num?' => Tween<num?>(begin: begin as num?, end: end as num?),
-    'WidgetStateMapper' => Tween<WidgetStateMapper>(begin: begin as WidgetStateMapper?, end: end as WidgetStateMapper?),
     'WidgetStatePropertyAll' => Tween<WidgetStatePropertyAll>(begin: begin as WidgetStatePropertyAll?, end: end as WidgetStatePropertyAll?),
     'WidgetStatesController' => Tween<WidgetStatesController>(begin: begin as WidgetStatesController?, end: end as WidgetStatesController?),
     'WidgetToRenderBoxAdapter' => Tween<WidgetToRenderBoxAdapter>(begin: begin as WidgetToRenderBoxAdapter?, end: end as WidgetToRenderBoxAdapter?),
@@ -6672,25 +6669,25 @@ Object? _rc2TweenAnimationBuilder(
     }
     return _rc2TweenAnimationBuilder$leaf21(typeName, visitor, key, tween, duration, curve, builder, onEnd, child);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2TweenAnimationBuilder$leaf22(typeName, visitor, key, tween, duration, curve, builder, onEnd, child);
       }
       return _rc2TweenAnimationBuilder$leaf23(typeName, visitor, key, tween, duration, curve, builder, onEnd, child);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2TweenAnimationBuilder$leaf24(typeName, visitor, key, tween, duration, curve, builder, onEnd, child);
     }
     return _rc2TweenAnimationBuilder$leaf25(typeName, visitor, key, tween, duration, curve, builder, onEnd, child);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2TweenAnimationBuilder$leaf26(typeName, visitor, key, tween, duration, curve, builder, onEnd, child);
     }
     return _rc2TweenAnimationBuilder$leaf27(typeName, visitor, key, tween, duration, curve, builder, onEnd, child);
   }
-  if (typeName.compareTo('WidgetStateMapper') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2TweenAnimationBuilder$leaf28(typeName, visitor, key, tween, duration, curve, builder, onEnd, child);
   }
   return _rc2TweenAnimationBuilder$leaf29(typeName, visitor, key, tween, duration, curve, builder, onEnd, child);
@@ -8328,7 +8325,7 @@ Object? _rc2TweenAnimationBuilder$leaf22(String typeName, dynamic visitor, Key? 
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenAnimationBuilder$leaf23(String typeName, dynamic visitor, Key? key, Object? tween, Duration? duration, Curve? curve, Object? builder, Object? onEnd, Widget? child) {
   return switch (typeName) {
     'ScrollbarTheme' => TweenAnimationBuilder<ScrollbarTheme>(key: key, tween: D4.extractBridgedArg<Tween<ScrollbarTheme>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, ScrollbarTheme p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
@@ -8373,7 +8370,6 @@ Object? _rc2TweenAnimationBuilder$leaf23(String typeName, dynamic visitor, Key? 
     'SemanticsData' => TweenAnimationBuilder<SemanticsData>(key: key, tween: D4.extractBridgedArg<Tween<SemanticsData>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SemanticsData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SemanticsDebugger' => TweenAnimationBuilder<SemanticsDebugger>(key: key, tween: D4.extractBridgedArg<Tween<SemanticsDebugger>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SemanticsDebugger p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SemanticsFlag' => TweenAnimationBuilder<SemanticsFlag>(key: key, tween: D4.extractBridgedArg<Tween<SemanticsFlag>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SemanticsFlag p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
-    'SemanticsFlags' => TweenAnimationBuilder<SemanticsFlags>(key: key, tween: D4.extractBridgedArg<Tween<SemanticsFlags>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SemanticsFlags p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SemanticsHandle' => TweenAnimationBuilder<SemanticsHandle>(key: key, tween: D4.extractBridgedArg<Tween<SemanticsHandle>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SemanticsHandle p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SemanticsHintOverrides' => TweenAnimationBuilder<SemanticsHintOverrides>(key: key, tween: D4.extractBridgedArg<Tween<SemanticsHintOverrides>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SemanticsHintOverrides p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SemanticsLabelBuilder' => TweenAnimationBuilder<SemanticsLabelBuilder>(key: key, tween: D4.extractBridgedArg<Tween<SemanticsLabelBuilder>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SemanticsLabelBuilder p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
@@ -8395,14 +8391,14 @@ Object? _rc2TweenAnimationBuilder$leaf23(String typeName, dynamic visitor, Key? 
     'Shadow' => TweenAnimationBuilder<Shadow>(key: key, tween: D4.extractBridgedArg<Tween<Shadow>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, Shadow p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'ShapeBorderClipper' => TweenAnimationBuilder<ShapeBorderClipper>(key: key, tween: D4.extractBridgedArg<Tween<ShapeBorderClipper>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, ShapeBorderClipper p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'ShapeBorderTween' => TweenAnimationBuilder<ShapeBorderTween>(key: key, tween: D4.extractBridgedArg<Tween<ShapeBorderTween>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, ShapeBorderTween p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
+    'ShapeDecoration' => TweenAnimationBuilder<ShapeDecoration>(key: key, tween: D4.extractBridgedArg<Tween<ShapeDecoration>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, ShapeDecoration p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenAnimationBuilder$leaf24(String typeName, dynamic visitor, Key? key, Object? tween, Duration? duration, Curve? curve, Object? builder, Object? onEnd, Widget? child) {
   return switch (typeName) {
-    'ShapeDecoration' => TweenAnimationBuilder<ShapeDecoration>(key: key, tween: D4.extractBridgedArg<Tween<ShapeDecoration>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, ShapeDecoration p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'ShapedInputBorder' => TweenAnimationBuilder<ShapedInputBorder>(key: key, tween: D4.extractBridgedArg<Tween<ShapedInputBorder>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, ShapedInputBorder p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SharedAppData' => TweenAnimationBuilder<SharedAppData>(key: key, tween: D4.extractBridgedArg<Tween<SharedAppData>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SharedAppData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'ShortcutManager' => TweenAnimationBuilder<ShortcutManager>(key: key, tween: D4.extractBridgedArg<Tween<ShortcutManager>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, ShortcutManager p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
@@ -8466,16 +8462,16 @@ Object? _rc2TweenAnimationBuilder$leaf24(String typeName, dynamic visitor, Key? 
     'SliverLogicalParentData' => TweenAnimationBuilder<SliverLogicalParentData>(key: key, tween: D4.extractBridgedArg<Tween<SliverLogicalParentData>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SliverLogicalParentData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SliverMainAxisGroup' => TweenAnimationBuilder<SliverMainAxisGroup>(key: key, tween: D4.extractBridgedArg<Tween<SliverMainAxisGroup>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SliverMainAxisGroup p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SliverMultiBoxAdaptorElement' => TweenAnimationBuilder<SliverMultiBoxAdaptorElement>(key: key, tween: D4.extractBridgedArg<Tween<SliverMultiBoxAdaptorElement>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SliverMultiBoxAdaptorElement p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
+    'SliverMultiBoxAdaptorParentData' => TweenAnimationBuilder<SliverMultiBoxAdaptorParentData>(key: key, tween: D4.extractBridgedArg<Tween<SliverMultiBoxAdaptorParentData>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SliverMultiBoxAdaptorParentData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenAnimationBuilder$leaf25(String typeName, dynamic visitor, Key? key, Object? tween, Duration? duration, Curve? curve, Object? builder, Object? onEnd, Widget? child) {
   return switch (typeName) {
     'String' => TweenAnimationBuilder<String>(key: key, tween: D4.extractBridgedArg<Tween<String>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, String p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'String?' => TweenAnimationBuilder<String?>(key: key, tween: D4.extractBridgedArg<Tween<String?>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, String? p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
-    'SliverMultiBoxAdaptorParentData' => TweenAnimationBuilder<SliverMultiBoxAdaptorParentData>(key: key, tween: D4.extractBridgedArg<Tween<SliverMultiBoxAdaptorParentData>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SliverMultiBoxAdaptorParentData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SliverOffstage' => TweenAnimationBuilder<SliverOffstage>(key: key, tween: D4.extractBridgedArg<Tween<SliverOffstage>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SliverOffstage p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SliverOpacity' => TweenAnimationBuilder<SliverOpacity>(key: key, tween: D4.extractBridgedArg<Tween<SliverOpacity>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SliverOpacity p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SliverOverlapAbsorber' => TweenAnimationBuilder<SliverOverlapAbsorber>(key: key, tween: D4.extractBridgedArg<Tween<SliverOverlapAbsorber>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SliverOverlapAbsorber p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
@@ -8537,14 +8533,14 @@ Object? _rc2TweenAnimationBuilder$leaf25(String typeName, dynamic visitor, Key? 
     'SurfaceAndroidViewController' => TweenAnimationBuilder<SurfaceAndroidViewController>(key: key, tween: D4.extractBridgedArg<Tween<SurfaceAndroidViewController>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SurfaceAndroidViewController p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SweepGradient' => TweenAnimationBuilder<SweepGradient>(key: key, tween: D4.extractBridgedArg<Tween<SweepGradient>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SweepGradient p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'Switch' => TweenAnimationBuilder<Switch>(key: key, tween: D4.extractBridgedArg<Tween<Switch>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, Switch p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
+    'SwitchListTile' => TweenAnimationBuilder<SwitchListTile>(key: key, tween: D4.extractBridgedArg<Tween<SwitchListTile>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SwitchListTile p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenAnimationBuilder$leaf26(String typeName, dynamic visitor, Key? key, Object? tween, Duration? duration, Curve? curve, Object? builder, Object? onEnd, Widget? child) {
   return switch (typeName) {
-    'SwitchListTile' => TweenAnimationBuilder<SwitchListTile>(key: key, tween: D4.extractBridgedArg<Tween<SwitchListTile>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SwitchListTile p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SwitchTheme' => TweenAnimationBuilder<SwitchTheme>(key: key, tween: D4.extractBridgedArg<Tween<SwitchTheme>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SwitchTheme p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SwitchThemeData' => TweenAnimationBuilder<SwitchThemeData>(key: key, tween: D4.extractBridgedArg<Tween<SwitchThemeData>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SwitchThemeData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'SynchronousFuture' => TweenAnimationBuilder<SynchronousFuture>(key: key, tween: D4.extractBridgedArg<Tween<SynchronousFuture>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, SynchronousFuture p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
@@ -8608,14 +8604,14 @@ Object? _rc2TweenAnimationBuilder$leaf26(String typeName, dynamic visitor, Key? 
     'TextInputConnection' => TweenAnimationBuilder<TextInputConnection>(key: key, tween: D4.extractBridgedArg<Tween<TextInputConnection>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TextInputConnection p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'TextInputStyle' => TweenAnimationBuilder<TextInputStyle>(key: key, tween: D4.extractBridgedArg<Tween<TextInputStyle>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TextInputStyle p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'TextInputType' => TweenAnimationBuilder<TextInputType>(key: key, tween: D4.extractBridgedArg<Tween<TextInputType>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TextInputType p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
+    'TextMagnifier' => TweenAnimationBuilder<TextMagnifier>(key: key, tween: D4.extractBridgedArg<Tween<TextMagnifier>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TextMagnifier p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenAnimationBuilder$leaf27(String typeName, dynamic visitor, Key? key, Object? tween, Duration? duration, Curve? curve, Object? builder, Object? onEnd, Widget? child) {
   return switch (typeName) {
-    'TextMagnifier' => TweenAnimationBuilder<TextMagnifier>(key: key, tween: D4.extractBridgedArg<Tween<TextMagnifier>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TextMagnifier p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'TextMagnifierConfiguration' => TweenAnimationBuilder<TextMagnifierConfiguration>(key: key, tween: D4.extractBridgedArg<Tween<TextMagnifierConfiguration>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TextMagnifierConfiguration p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'TextPainter' => TweenAnimationBuilder<TextPainter>(key: key, tween: D4.extractBridgedArg<Tween<TextPainter>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TextPainter p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'TextParentData' => TweenAnimationBuilder<TextParentData>(key: key, tween: D4.extractBridgedArg<Tween<TextParentData>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TextParentData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
@@ -8679,14 +8675,14 @@ Object? _rc2TweenAnimationBuilder$leaf27(String typeName, dynamic visitor, Key? 
     'TransformationController' => TweenAnimationBuilder<TransformationController>(key: key, tween: D4.extractBridgedArg<Tween<TransformationController>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TransformationController p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'TransposeCharactersIntent' => TweenAnimationBuilder<TransposeCharactersIntent>(key: key, tween: D4.extractBridgedArg<Tween<TransposeCharactersIntent>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TransposeCharactersIntent p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'TreeSliver' => TweenAnimationBuilder<TreeSliver>(key: key, tween: D4.extractBridgedArg<Tween<TreeSliver>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TreeSliver p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
+    'TreeSliverController' => TweenAnimationBuilder<TreeSliverController>(key: key, tween: D4.extractBridgedArg<Tween<TreeSliverController>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TreeSliverController p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetSpan' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetStateMapper' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenAnimationBuilder$leaf28(String typeName, dynamic visitor, Key? key, Object? tween, Duration? duration, Curve? curve, Object? builder, Object? onEnd, Widget? child) {
   return switch (typeName) {
-    'TreeSliverController' => TweenAnimationBuilder<TreeSliverController>(key: key, tween: D4.extractBridgedArg<Tween<TreeSliverController>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TreeSliverController p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'TreeSliverIndentationType' => TweenAnimationBuilder<TreeSliverIndentationType>(key: key, tween: D4.extractBridgedArg<Tween<TreeSliverIndentationType>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TreeSliverIndentationType p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'TreeSliverNode' => TweenAnimationBuilder<TreeSliverNode>(key: key, tween: D4.extractBridgedArg<Tween<TreeSliverNode>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TreeSliverNode p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'TreeSliverNodeParentData' => TweenAnimationBuilder<TreeSliverNodeParentData>(key: key, tween: D4.extractBridgedArg<Tween<TreeSliverNodeParentData>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, TreeSliverNodeParentData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
@@ -8750,11 +8746,12 @@ Object? _rc2TweenAnimationBuilder$leaf28(String typeName, dynamic visitor, Key? 
     'WidgetInspector' => TweenAnimationBuilder<WidgetInspector>(key: key, tween: D4.extractBridgedArg<Tween<WidgetInspector>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, WidgetInspector p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'WidgetOrderTraversalPolicy' => TweenAnimationBuilder<WidgetOrderTraversalPolicy>(key: key, tween: D4.extractBridgedArg<Tween<WidgetOrderTraversalPolicy>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, WidgetOrderTraversalPolicy p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'WidgetSpan' => TweenAnimationBuilder<WidgetSpan>(key: key, tween: D4.extractBridgedArg<Tween<WidgetSpan>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, WidgetSpan p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
+    'WidgetStateMapper' => TweenAnimationBuilder<WidgetStateMapper>(key: key, tween: D4.extractBridgedArg<Tween<WidgetStateMapper>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, WidgetStateMapper p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2TweenAnimationBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenAnimationBuilder$leaf29(String typeName, dynamic visitor, Key? key, Object? tween, Duration? duration, Curve? curve, Object? builder, Object? onEnd, Widget? child) {
   return switch (typeName) {
     'dynamic' => TweenAnimationBuilder<dynamic>(key: key, tween: D4.extractBridgedArg<Tween<dynamic>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, dynamic p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
@@ -8766,7 +8763,6 @@ Object? _rc2TweenAnimationBuilder$leaf29(String typeName, dynamic visitor, Key? 
     'double?' => TweenAnimationBuilder<double?>(key: key, tween: D4.extractBridgedArg<Tween<double?>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, double? p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'bool?' => TweenAnimationBuilder<bool?>(key: key, tween: D4.extractBridgedArg<Tween<bool?>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, bool? p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'num?' => TweenAnimationBuilder<num?>(key: key, tween: D4.extractBridgedArg<Tween<num?>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, num? p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
-    'WidgetStateMapper' => TweenAnimationBuilder<WidgetStateMapper>(key: key, tween: D4.extractBridgedArg<Tween<WidgetStateMapper>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, WidgetStateMapper p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'WidgetStatePropertyAll' => TweenAnimationBuilder<WidgetStatePropertyAll>(key: key, tween: D4.extractBridgedArg<Tween<WidgetStatePropertyAll>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, WidgetStatePropertyAll p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'WidgetStatesController' => TweenAnimationBuilder<WidgetStatesController>(key: key, tween: D4.extractBridgedArg<Tween<WidgetStatesController>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, WidgetStatesController p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
     'WidgetToRenderBoxAdapter' => TweenAnimationBuilder<WidgetToRenderBoxAdapter>(key: key, tween: D4.extractBridgedArg<Tween<WidgetToRenderBoxAdapter>>(tween, 'tween'), duration: duration!, curve: curve ?? Curves.linear, builder: (BuildContext p0, WidgetToRenderBoxAdapter p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, onEnd: onEnd == null ? null : () async { D4.callInterpreterCallback(visitor, onEnd, []); await Future<void>.value(); }, child: child),
@@ -8859,25 +8855,25 @@ Object? _rc2TweenSequence(
     }
     return _rc2TweenSequence$leaf21(typeName, visitor, items);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2TweenSequence$leaf22(typeName, visitor, items);
       }
       return _rc2TweenSequence$leaf23(typeName, visitor, items);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2TweenSequence$leaf24(typeName, visitor, items);
     }
     return _rc2TweenSequence$leaf25(typeName, visitor, items);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2TweenSequence$leaf26(typeName, visitor, items);
     }
     return _rc2TweenSequence$leaf27(typeName, visitor, items);
   }
-  if (typeName.compareTo('WidgetStateMapper') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2TweenSequence$leaf28(typeName, visitor, items);
   }
   return _rc2TweenSequence$leaf29(typeName, visitor, items);
@@ -10515,7 +10511,7 @@ Object? _rc2TweenSequence$leaf22(String typeName, dynamic visitor, Object? items
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequence$leaf23(String typeName, dynamic visitor, Object? items) {
   return switch (typeName) {
     'ScrollbarTheme' => TweenSequence<ScrollbarTheme>(D4.coerceList<TweenSequenceItem<ScrollbarTheme>>(items, 'items')),
@@ -10560,7 +10556,6 @@ Object? _rc2TweenSequence$leaf23(String typeName, dynamic visitor, Object? items
     'SemanticsData' => TweenSequence<SemanticsData>(D4.coerceList<TweenSequenceItem<SemanticsData>>(items, 'items')),
     'SemanticsDebugger' => TweenSequence<SemanticsDebugger>(D4.coerceList<TweenSequenceItem<SemanticsDebugger>>(items, 'items')),
     'SemanticsFlag' => TweenSequence<SemanticsFlag>(D4.coerceList<TweenSequenceItem<SemanticsFlag>>(items, 'items')),
-    'SemanticsFlags' => TweenSequence<SemanticsFlags>(D4.coerceList<TweenSequenceItem<SemanticsFlags>>(items, 'items')),
     'SemanticsHandle' => TweenSequence<SemanticsHandle>(D4.coerceList<TweenSequenceItem<SemanticsHandle>>(items, 'items')),
     'SemanticsHintOverrides' => TweenSequence<SemanticsHintOverrides>(D4.coerceList<TweenSequenceItem<SemanticsHintOverrides>>(items, 'items')),
     'SemanticsLabelBuilder' => TweenSequence<SemanticsLabelBuilder>(D4.coerceList<TweenSequenceItem<SemanticsLabelBuilder>>(items, 'items')),
@@ -10582,14 +10577,14 @@ Object? _rc2TweenSequence$leaf23(String typeName, dynamic visitor, Object? items
     'Shadow' => TweenSequence<Shadow>(D4.coerceList<TweenSequenceItem<Shadow>>(items, 'items')),
     'ShapeBorderClipper' => TweenSequence<ShapeBorderClipper>(D4.coerceList<TweenSequenceItem<ShapeBorderClipper>>(items, 'items')),
     'ShapeBorderTween' => TweenSequence<ShapeBorderTween>(D4.coerceList<TweenSequenceItem<ShapeBorderTween>>(items, 'items')),
+    'ShapeDecoration' => TweenSequence<ShapeDecoration>(D4.coerceList<TweenSequenceItem<ShapeDecoration>>(items, 'items')),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequence$leaf24(String typeName, dynamic visitor, Object? items) {
   return switch (typeName) {
-    'ShapeDecoration' => TweenSequence<ShapeDecoration>(D4.coerceList<TweenSequenceItem<ShapeDecoration>>(items, 'items')),
     'ShapedInputBorder' => TweenSequence<ShapedInputBorder>(D4.coerceList<TweenSequenceItem<ShapedInputBorder>>(items, 'items')),
     'SharedAppData' => TweenSequence<SharedAppData>(D4.coerceList<TweenSequenceItem<SharedAppData>>(items, 'items')),
     'ShortcutManager' => TweenSequence<ShortcutManager>(D4.coerceList<TweenSequenceItem<ShortcutManager>>(items, 'items')),
@@ -10653,16 +10648,16 @@ Object? _rc2TweenSequence$leaf24(String typeName, dynamic visitor, Object? items
     'SliverLogicalParentData' => TweenSequence<SliverLogicalParentData>(D4.coerceList<TweenSequenceItem<SliverLogicalParentData>>(items, 'items')),
     'SliverMainAxisGroup' => TweenSequence<SliverMainAxisGroup>(D4.coerceList<TweenSequenceItem<SliverMainAxisGroup>>(items, 'items')),
     'SliverMultiBoxAdaptorElement' => TweenSequence<SliverMultiBoxAdaptorElement>(D4.coerceList<TweenSequenceItem<SliverMultiBoxAdaptorElement>>(items, 'items')),
+    'SliverMultiBoxAdaptorParentData' => TweenSequence<SliverMultiBoxAdaptorParentData>(D4.coerceList<TweenSequenceItem<SliverMultiBoxAdaptorParentData>>(items, 'items')),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequence$leaf25(String typeName, dynamic visitor, Object? items) {
   return switch (typeName) {
     'String' => TweenSequence<String>(D4.coerceList<TweenSequenceItem<String>>(items, 'items')),
     'String?' => TweenSequence<String?>(D4.coerceList<TweenSequenceItem<String?>>(items, 'items')),
-    'SliverMultiBoxAdaptorParentData' => TweenSequence<SliverMultiBoxAdaptorParentData>(D4.coerceList<TweenSequenceItem<SliverMultiBoxAdaptorParentData>>(items, 'items')),
     'SliverOffstage' => TweenSequence<SliverOffstage>(D4.coerceList<TweenSequenceItem<SliverOffstage>>(items, 'items')),
     'SliverOpacity' => TweenSequence<SliverOpacity>(D4.coerceList<TweenSequenceItem<SliverOpacity>>(items, 'items')),
     'SliverOverlapAbsorber' => TweenSequence<SliverOverlapAbsorber>(D4.coerceList<TweenSequenceItem<SliverOverlapAbsorber>>(items, 'items')),
@@ -10724,14 +10719,14 @@ Object? _rc2TweenSequence$leaf25(String typeName, dynamic visitor, Object? items
     'SurfaceAndroidViewController' => TweenSequence<SurfaceAndroidViewController>(D4.coerceList<TweenSequenceItem<SurfaceAndroidViewController>>(items, 'items')),
     'SweepGradient' => TweenSequence<SweepGradient>(D4.coerceList<TweenSequenceItem<SweepGradient>>(items, 'items')),
     'Switch' => TweenSequence<Switch>(D4.coerceList<TweenSequenceItem<Switch>>(items, 'items')),
+    'SwitchListTile' => TweenSequence<SwitchListTile>(D4.coerceList<TweenSequenceItem<SwitchListTile>>(items, 'items')),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequence$leaf26(String typeName, dynamic visitor, Object? items) {
   return switch (typeName) {
-    'SwitchListTile' => TweenSequence<SwitchListTile>(D4.coerceList<TweenSequenceItem<SwitchListTile>>(items, 'items')),
     'SwitchTheme' => TweenSequence<SwitchTheme>(D4.coerceList<TweenSequenceItem<SwitchTheme>>(items, 'items')),
     'SwitchThemeData' => TweenSequence<SwitchThemeData>(D4.coerceList<TweenSequenceItem<SwitchThemeData>>(items, 'items')),
     'SynchronousFuture' => TweenSequence<SynchronousFuture>(D4.coerceList<TweenSequenceItem<SynchronousFuture>>(items, 'items')),
@@ -10795,14 +10790,14 @@ Object? _rc2TweenSequence$leaf26(String typeName, dynamic visitor, Object? items
     'TextInputConnection' => TweenSequence<TextInputConnection>(D4.coerceList<TweenSequenceItem<TextInputConnection>>(items, 'items')),
     'TextInputStyle' => TweenSequence<TextInputStyle>(D4.coerceList<TweenSequenceItem<TextInputStyle>>(items, 'items')),
     'TextInputType' => TweenSequence<TextInputType>(D4.coerceList<TweenSequenceItem<TextInputType>>(items, 'items')),
+    'TextMagnifier' => TweenSequence<TextMagnifier>(D4.coerceList<TweenSequenceItem<TextMagnifier>>(items, 'items')),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequence$leaf27(String typeName, dynamic visitor, Object? items) {
   return switch (typeName) {
-    'TextMagnifier' => TweenSequence<TextMagnifier>(D4.coerceList<TweenSequenceItem<TextMagnifier>>(items, 'items')),
     'TextMagnifierConfiguration' => TweenSequence<TextMagnifierConfiguration>(D4.coerceList<TweenSequenceItem<TextMagnifierConfiguration>>(items, 'items')),
     'TextPainter' => TweenSequence<TextPainter>(D4.coerceList<TweenSequenceItem<TextPainter>>(items, 'items')),
     'TextParentData' => TweenSequence<TextParentData>(D4.coerceList<TweenSequenceItem<TextParentData>>(items, 'items')),
@@ -10866,14 +10861,14 @@ Object? _rc2TweenSequence$leaf27(String typeName, dynamic visitor, Object? items
     'TransformationController' => TweenSequence<TransformationController>(D4.coerceList<TweenSequenceItem<TransformationController>>(items, 'items')),
     'TransposeCharactersIntent' => TweenSequence<TransposeCharactersIntent>(D4.coerceList<TweenSequenceItem<TransposeCharactersIntent>>(items, 'items')),
     'TreeSliver' => TweenSequence<TreeSliver>(D4.coerceList<TweenSequenceItem<TreeSliver>>(items, 'items')),
+    'TreeSliverController' => TweenSequence<TreeSliverController>(D4.coerceList<TweenSequenceItem<TreeSliverController>>(items, 'items')),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetSpan' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetStateMapper' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequence$leaf28(String typeName, dynamic visitor, Object? items) {
   return switch (typeName) {
-    'TreeSliverController' => TweenSequence<TreeSliverController>(D4.coerceList<TweenSequenceItem<TreeSliverController>>(items, 'items')),
     'TreeSliverIndentationType' => TweenSequence<TreeSliverIndentationType>(D4.coerceList<TweenSequenceItem<TreeSliverIndentationType>>(items, 'items')),
     'TreeSliverNode' => TweenSequence<TreeSliverNode>(D4.coerceList<TweenSequenceItem<TreeSliverNode>>(items, 'items')),
     'TreeSliverNodeParentData' => TweenSequence<TreeSliverNodeParentData>(D4.coerceList<TweenSequenceItem<TreeSliverNodeParentData>>(items, 'items')),
@@ -10937,11 +10932,12 @@ Object? _rc2TweenSequence$leaf28(String typeName, dynamic visitor, Object? items
     'WidgetInspector' => TweenSequence<WidgetInspector>(D4.coerceList<TweenSequenceItem<WidgetInspector>>(items, 'items')),
     'WidgetOrderTraversalPolicy' => TweenSequence<WidgetOrderTraversalPolicy>(D4.coerceList<TweenSequenceItem<WidgetOrderTraversalPolicy>>(items, 'items')),
     'WidgetSpan' => TweenSequence<WidgetSpan>(D4.coerceList<TweenSequenceItem<WidgetSpan>>(items, 'items')),
+    'WidgetStateMapper' => TweenSequence<WidgetStateMapper>(D4.coerceList<TweenSequenceItem<WidgetStateMapper>>(items, 'items')),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2TweenSequence` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequence$leaf29(String typeName, dynamic visitor, Object? items) {
   return switch (typeName) {
     'dynamic' => TweenSequence<dynamic>(D4.coerceList<TweenSequenceItem<dynamic>>(items, 'items')),
@@ -10953,7 +10949,6 @@ Object? _rc2TweenSequence$leaf29(String typeName, dynamic visitor, Object? items
     'double?' => TweenSequence<double?>(D4.coerceList<TweenSequenceItem<double?>>(items, 'items')),
     'bool?' => TweenSequence<bool?>(D4.coerceList<TweenSequenceItem<bool?>>(items, 'items')),
     'num?' => TweenSequence<num?>(D4.coerceList<TweenSequenceItem<num?>>(items, 'items')),
-    'WidgetStateMapper' => TweenSequence<WidgetStateMapper>(D4.coerceList<TweenSequenceItem<WidgetStateMapper>>(items, 'items')),
     'WidgetStatePropertyAll' => TweenSequence<WidgetStatePropertyAll>(D4.coerceList<TweenSequenceItem<WidgetStatePropertyAll>>(items, 'items')),
     'WidgetStatesController' => TweenSequence<WidgetStatesController>(D4.coerceList<TweenSequenceItem<WidgetStatesController>>(items, 'items')),
     'WidgetToRenderBoxAdapter' => TweenSequence<WidgetToRenderBoxAdapter>(D4.coerceList<TweenSequenceItem<WidgetToRenderBoxAdapter>>(items, 'items')),
@@ -11047,25 +11042,25 @@ Object? _rc2TweenSequenceItem(
     }
     return _rc2TweenSequenceItem$leaf21(typeName, visitor, tween, weight);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2TweenSequenceItem$leaf22(typeName, visitor, tween, weight);
       }
       return _rc2TweenSequenceItem$leaf23(typeName, visitor, tween, weight);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2TweenSequenceItem$leaf24(typeName, visitor, tween, weight);
     }
     return _rc2TweenSequenceItem$leaf25(typeName, visitor, tween, weight);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2TweenSequenceItem$leaf26(typeName, visitor, tween, weight);
     }
     return _rc2TweenSequenceItem$leaf27(typeName, visitor, tween, weight);
   }
-  if (typeName.compareTo('WidgetStateMapper') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2TweenSequenceItem$leaf28(typeName, visitor, tween, weight);
   }
   return _rc2TweenSequenceItem$leaf29(typeName, visitor, tween, weight);
@@ -12703,7 +12698,7 @@ Object? _rc2TweenSequenceItem$leaf22(String typeName, dynamic visitor, Object? t
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequenceItem$leaf23(String typeName, dynamic visitor, Object? tween, double? weight) {
   return switch (typeName) {
     'ScrollbarTheme' => TweenSequenceItem<ScrollbarTheme>(tween: D4.extractBridgedArg<Animatable<ScrollbarTheme>>(tween, 'tween'), weight: (weight as num).toDouble()),
@@ -12748,7 +12743,6 @@ Object? _rc2TweenSequenceItem$leaf23(String typeName, dynamic visitor, Object? t
     'SemanticsData' => TweenSequenceItem<SemanticsData>(tween: D4.extractBridgedArg<Animatable<SemanticsData>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SemanticsDebugger' => TweenSequenceItem<SemanticsDebugger>(tween: D4.extractBridgedArg<Animatable<SemanticsDebugger>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SemanticsFlag' => TweenSequenceItem<SemanticsFlag>(tween: D4.extractBridgedArg<Animatable<SemanticsFlag>>(tween, 'tween'), weight: (weight as num).toDouble()),
-    'SemanticsFlags' => TweenSequenceItem<SemanticsFlags>(tween: D4.extractBridgedArg<Animatable<SemanticsFlags>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SemanticsHandle' => TweenSequenceItem<SemanticsHandle>(tween: D4.extractBridgedArg<Animatable<SemanticsHandle>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SemanticsHintOverrides' => TweenSequenceItem<SemanticsHintOverrides>(tween: D4.extractBridgedArg<Animatable<SemanticsHintOverrides>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SemanticsLabelBuilder' => TweenSequenceItem<SemanticsLabelBuilder>(tween: D4.extractBridgedArg<Animatable<SemanticsLabelBuilder>>(tween, 'tween'), weight: (weight as num).toDouble()),
@@ -12770,14 +12764,14 @@ Object? _rc2TweenSequenceItem$leaf23(String typeName, dynamic visitor, Object? t
     'Shadow' => TweenSequenceItem<Shadow>(tween: D4.extractBridgedArg<Animatable<Shadow>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'ShapeBorderClipper' => TweenSequenceItem<ShapeBorderClipper>(tween: D4.extractBridgedArg<Animatable<ShapeBorderClipper>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'ShapeBorderTween' => TweenSequenceItem<ShapeBorderTween>(tween: D4.extractBridgedArg<Animatable<ShapeBorderTween>>(tween, 'tween'), weight: (weight as num).toDouble()),
+    'ShapeDecoration' => TweenSequenceItem<ShapeDecoration>(tween: D4.extractBridgedArg<Animatable<ShapeDecoration>>(tween, 'tween'), weight: (weight as num).toDouble()),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequenceItem$leaf24(String typeName, dynamic visitor, Object? tween, double? weight) {
   return switch (typeName) {
-    'ShapeDecoration' => TweenSequenceItem<ShapeDecoration>(tween: D4.extractBridgedArg<Animatable<ShapeDecoration>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'ShapedInputBorder' => TweenSequenceItem<ShapedInputBorder>(tween: D4.extractBridgedArg<Animatable<ShapedInputBorder>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SharedAppData' => TweenSequenceItem<SharedAppData>(tween: D4.extractBridgedArg<Animatable<SharedAppData>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'ShortcutManager' => TweenSequenceItem<ShortcutManager>(tween: D4.extractBridgedArg<Animatable<ShortcutManager>>(tween, 'tween'), weight: (weight as num).toDouble()),
@@ -12841,16 +12835,16 @@ Object? _rc2TweenSequenceItem$leaf24(String typeName, dynamic visitor, Object? t
     'SliverLogicalParentData' => TweenSequenceItem<SliverLogicalParentData>(tween: D4.extractBridgedArg<Animatable<SliverLogicalParentData>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SliverMainAxisGroup' => TweenSequenceItem<SliverMainAxisGroup>(tween: D4.extractBridgedArg<Animatable<SliverMainAxisGroup>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SliverMultiBoxAdaptorElement' => TweenSequenceItem<SliverMultiBoxAdaptorElement>(tween: D4.extractBridgedArg<Animatable<SliverMultiBoxAdaptorElement>>(tween, 'tween'), weight: (weight as num).toDouble()),
+    'SliverMultiBoxAdaptorParentData' => TweenSequenceItem<SliverMultiBoxAdaptorParentData>(tween: D4.extractBridgedArg<Animatable<SliverMultiBoxAdaptorParentData>>(tween, 'tween'), weight: (weight as num).toDouble()),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequenceItem$leaf25(String typeName, dynamic visitor, Object? tween, double? weight) {
   return switch (typeName) {
     'String' => TweenSequenceItem<String>(tween: D4.extractBridgedArg<Animatable<String>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'String?' => TweenSequenceItem<String?>(tween: D4.extractBridgedArg<Animatable<String?>>(tween, 'tween'), weight: (weight as num).toDouble()),
-    'SliverMultiBoxAdaptorParentData' => TweenSequenceItem<SliverMultiBoxAdaptorParentData>(tween: D4.extractBridgedArg<Animatable<SliverMultiBoxAdaptorParentData>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SliverOffstage' => TweenSequenceItem<SliverOffstage>(tween: D4.extractBridgedArg<Animatable<SliverOffstage>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SliverOpacity' => TweenSequenceItem<SliverOpacity>(tween: D4.extractBridgedArg<Animatable<SliverOpacity>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SliverOverlapAbsorber' => TweenSequenceItem<SliverOverlapAbsorber>(tween: D4.extractBridgedArg<Animatable<SliverOverlapAbsorber>>(tween, 'tween'), weight: (weight as num).toDouble()),
@@ -12912,14 +12906,14 @@ Object? _rc2TweenSequenceItem$leaf25(String typeName, dynamic visitor, Object? t
     'SurfaceAndroidViewController' => TweenSequenceItem<SurfaceAndroidViewController>(tween: D4.extractBridgedArg<Animatable<SurfaceAndroidViewController>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SweepGradient' => TweenSequenceItem<SweepGradient>(tween: D4.extractBridgedArg<Animatable<SweepGradient>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'Switch' => TweenSequenceItem<Switch>(tween: D4.extractBridgedArg<Animatable<Switch>>(tween, 'tween'), weight: (weight as num).toDouble()),
+    'SwitchListTile' => TweenSequenceItem<SwitchListTile>(tween: D4.extractBridgedArg<Animatable<SwitchListTile>>(tween, 'tween'), weight: (weight as num).toDouble()),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequenceItem$leaf26(String typeName, dynamic visitor, Object? tween, double? weight) {
   return switch (typeName) {
-    'SwitchListTile' => TweenSequenceItem<SwitchListTile>(tween: D4.extractBridgedArg<Animatable<SwitchListTile>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SwitchTheme' => TweenSequenceItem<SwitchTheme>(tween: D4.extractBridgedArg<Animatable<SwitchTheme>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SwitchThemeData' => TweenSequenceItem<SwitchThemeData>(tween: D4.extractBridgedArg<Animatable<SwitchThemeData>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'SynchronousFuture' => TweenSequenceItem<SynchronousFuture>(tween: D4.extractBridgedArg<Animatable<SynchronousFuture>>(tween, 'tween'), weight: (weight as num).toDouble()),
@@ -12983,14 +12977,14 @@ Object? _rc2TweenSequenceItem$leaf26(String typeName, dynamic visitor, Object? t
     'TextInputConnection' => TweenSequenceItem<TextInputConnection>(tween: D4.extractBridgedArg<Animatable<TextInputConnection>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'TextInputStyle' => TweenSequenceItem<TextInputStyle>(tween: D4.extractBridgedArg<Animatable<TextInputStyle>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'TextInputType' => TweenSequenceItem<TextInputType>(tween: D4.extractBridgedArg<Animatable<TextInputType>>(tween, 'tween'), weight: (weight as num).toDouble()),
+    'TextMagnifier' => TweenSequenceItem<TextMagnifier>(tween: D4.extractBridgedArg<Animatable<TextMagnifier>>(tween, 'tween'), weight: (weight as num).toDouble()),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequenceItem$leaf27(String typeName, dynamic visitor, Object? tween, double? weight) {
   return switch (typeName) {
-    'TextMagnifier' => TweenSequenceItem<TextMagnifier>(tween: D4.extractBridgedArg<Animatable<TextMagnifier>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'TextMagnifierConfiguration' => TweenSequenceItem<TextMagnifierConfiguration>(tween: D4.extractBridgedArg<Animatable<TextMagnifierConfiguration>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'TextPainter' => TweenSequenceItem<TextPainter>(tween: D4.extractBridgedArg<Animatable<TextPainter>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'TextParentData' => TweenSequenceItem<TextParentData>(tween: D4.extractBridgedArg<Animatable<TextParentData>>(tween, 'tween'), weight: (weight as num).toDouble()),
@@ -13054,14 +13048,14 @@ Object? _rc2TweenSequenceItem$leaf27(String typeName, dynamic visitor, Object? t
     'TransformationController' => TweenSequenceItem<TransformationController>(tween: D4.extractBridgedArg<Animatable<TransformationController>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'TransposeCharactersIntent' => TweenSequenceItem<TransposeCharactersIntent>(tween: D4.extractBridgedArg<Animatable<TransposeCharactersIntent>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'TreeSliver' => TweenSequenceItem<TreeSliver>(tween: D4.extractBridgedArg<Animatable<TreeSliver>>(tween, 'tween'), weight: (weight as num).toDouble()),
+    'TreeSliverController' => TweenSequenceItem<TreeSliverController>(tween: D4.extractBridgedArg<Animatable<TreeSliverController>>(tween, 'tween'), weight: (weight as num).toDouble()),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetSpan' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetStateMapper' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequenceItem$leaf28(String typeName, dynamic visitor, Object? tween, double? weight) {
   return switch (typeName) {
-    'TreeSliverController' => TweenSequenceItem<TreeSliverController>(tween: D4.extractBridgedArg<Animatable<TreeSliverController>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'TreeSliverIndentationType' => TweenSequenceItem<TreeSliverIndentationType>(tween: D4.extractBridgedArg<Animatable<TreeSliverIndentationType>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'TreeSliverNode' => TweenSequenceItem<TreeSliverNode>(tween: D4.extractBridgedArg<Animatable<TreeSliverNode>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'TreeSliverNodeParentData' => TweenSequenceItem<TreeSliverNodeParentData>(tween: D4.extractBridgedArg<Animatable<TreeSliverNodeParentData>>(tween, 'tween'), weight: (weight as num).toDouble()),
@@ -13125,11 +13119,12 @@ Object? _rc2TweenSequenceItem$leaf28(String typeName, dynamic visitor, Object? t
     'WidgetInspector' => TweenSequenceItem<WidgetInspector>(tween: D4.extractBridgedArg<Animatable<WidgetInspector>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'WidgetOrderTraversalPolicy' => TweenSequenceItem<WidgetOrderTraversalPolicy>(tween: D4.extractBridgedArg<Animatable<WidgetOrderTraversalPolicy>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'WidgetSpan' => TweenSequenceItem<WidgetSpan>(tween: D4.extractBridgedArg<Animatable<WidgetSpan>>(tween, 'tween'), weight: (weight as num).toDouble()),
+    'WidgetStateMapper' => TweenSequenceItem<WidgetStateMapper>(tween: D4.extractBridgedArg<Animatable<WidgetStateMapper>>(tween, 'tween'), weight: (weight as num).toDouble()),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2TweenSequenceItem` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2TweenSequenceItem$leaf29(String typeName, dynamic visitor, Object? tween, double? weight) {
   return switch (typeName) {
     'dynamic' => TweenSequenceItem<dynamic>(tween: D4.extractBridgedArg<Animatable<dynamic>>(tween, 'tween'), weight: (weight as num).toDouble()),
@@ -13141,7 +13136,6 @@ Object? _rc2TweenSequenceItem$leaf29(String typeName, dynamic visitor, Object? t
     'double?' => TweenSequenceItem<double?>(tween: D4.extractBridgedArg<Animatable<double?>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'bool?' => TweenSequenceItem<bool?>(tween: D4.extractBridgedArg<Animatable<bool?>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'num?' => TweenSequenceItem<num?>(tween: D4.extractBridgedArg<Animatable<num?>>(tween, 'tween'), weight: (weight as num).toDouble()),
-    'WidgetStateMapper' => TweenSequenceItem<WidgetStateMapper>(tween: D4.extractBridgedArg<Animatable<WidgetStateMapper>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'WidgetStatePropertyAll' => TweenSequenceItem<WidgetStatePropertyAll>(tween: D4.extractBridgedArg<Animatable<WidgetStatePropertyAll>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'WidgetStatesController' => TweenSequenceItem<WidgetStatesController>(tween: D4.extractBridgedArg<Animatable<WidgetStatesController>>(tween, 'tween'), weight: (weight as num).toDouble()),
     'WidgetToRenderBoxAdapter' => TweenSequenceItem<WidgetToRenderBoxAdapter>(tween: D4.extractBridgedArg<Animatable<WidgetToRenderBoxAdapter>>(tween, 'tween'), weight: (weight as num).toDouble()),
@@ -13241,25 +13235,25 @@ Object? _rc2UndoHistory(
     }
     return _rc2UndoHistory$leaf21(typeName, visitor, key, shouldChangeUndoStack, value, onTriggered, focusNode, undoStackModifier, controller, child);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2UndoHistory$leaf22(typeName, visitor, key, shouldChangeUndoStack, value, onTriggered, focusNode, undoStackModifier, controller, child);
       }
       return _rc2UndoHistory$leaf23(typeName, visitor, key, shouldChangeUndoStack, value, onTriggered, focusNode, undoStackModifier, controller, child);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2UndoHistory$leaf24(typeName, visitor, key, shouldChangeUndoStack, value, onTriggered, focusNode, undoStackModifier, controller, child);
     }
     return _rc2UndoHistory$leaf25(typeName, visitor, key, shouldChangeUndoStack, value, onTriggered, focusNode, undoStackModifier, controller, child);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2UndoHistory$leaf26(typeName, visitor, key, shouldChangeUndoStack, value, onTriggered, focusNode, undoStackModifier, controller, child);
     }
     return _rc2UndoHistory$leaf27(typeName, visitor, key, shouldChangeUndoStack, value, onTriggered, focusNode, undoStackModifier, controller, child);
   }
-  if (typeName.compareTo('WidgetStateMapper') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2UndoHistory$leaf28(typeName, visitor, key, shouldChangeUndoStack, value, onTriggered, focusNode, undoStackModifier, controller, child);
   }
   return _rc2UndoHistory$leaf29(typeName, visitor, key, shouldChangeUndoStack, value, onTriggered, focusNode, undoStackModifier, controller, child);
@@ -14897,7 +14891,7 @@ Object? _rc2UndoHistory$leaf22(String typeName, dynamic visitor, Key? key, Objec
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistory$leaf23(String typeName, dynamic visitor, Key? key, Object? shouldChangeUndoStack, Object? value, Object? onTriggered, FocusNode? focusNode, Object? undoStackModifier, UndoHistoryController? controller, Widget? child) {
   return switch (typeName) {
     'ScrollbarTheme' => UndoHistory<ScrollbarTheme>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (ScrollbarTheme? p0, ScrollbarTheme p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<ScrollbarTheme>>(value, 'value'), onTriggered: (ScrollbarTheme p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (ScrollbarTheme p0) { return D4.extractBridgedArg<ScrollbarTheme>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
@@ -14942,7 +14936,6 @@ Object? _rc2UndoHistory$leaf23(String typeName, dynamic visitor, Key? key, Objec
     'SemanticsData' => UndoHistory<SemanticsData>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SemanticsData? p0, SemanticsData p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SemanticsData>>(value, 'value'), onTriggered: (SemanticsData p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SemanticsData p0) { return D4.extractBridgedArg<SemanticsData>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SemanticsDebugger' => UndoHistory<SemanticsDebugger>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SemanticsDebugger? p0, SemanticsDebugger p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SemanticsDebugger>>(value, 'value'), onTriggered: (SemanticsDebugger p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SemanticsDebugger p0) { return D4.extractBridgedArg<SemanticsDebugger>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SemanticsFlag' => UndoHistory<SemanticsFlag>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SemanticsFlag? p0, SemanticsFlag p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SemanticsFlag>>(value, 'value'), onTriggered: (SemanticsFlag p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SemanticsFlag p0) { return D4.extractBridgedArg<SemanticsFlag>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
-    'SemanticsFlags' => UndoHistory<SemanticsFlags>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SemanticsFlags? p0, SemanticsFlags p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SemanticsFlags>>(value, 'value'), onTriggered: (SemanticsFlags p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SemanticsFlags p0) { return D4.extractBridgedArg<SemanticsFlags>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SemanticsHandle' => UndoHistory<SemanticsHandle>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SemanticsHandle? p0, SemanticsHandle p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SemanticsHandle>>(value, 'value'), onTriggered: (SemanticsHandle p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SemanticsHandle p0) { return D4.extractBridgedArg<SemanticsHandle>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SemanticsHintOverrides' => UndoHistory<SemanticsHintOverrides>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SemanticsHintOverrides? p0, SemanticsHintOverrides p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SemanticsHintOverrides>>(value, 'value'), onTriggered: (SemanticsHintOverrides p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SemanticsHintOverrides p0) { return D4.extractBridgedArg<SemanticsHintOverrides>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SemanticsLabelBuilder' => UndoHistory<SemanticsLabelBuilder>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SemanticsLabelBuilder? p0, SemanticsLabelBuilder p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SemanticsLabelBuilder>>(value, 'value'), onTriggered: (SemanticsLabelBuilder p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SemanticsLabelBuilder p0) { return D4.extractBridgedArg<SemanticsLabelBuilder>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
@@ -14964,14 +14957,14 @@ Object? _rc2UndoHistory$leaf23(String typeName, dynamic visitor, Key? key, Objec
     'Shadow' => UndoHistory<Shadow>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (Shadow? p0, Shadow p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<Shadow>>(value, 'value'), onTriggered: (Shadow p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (Shadow p0) { return D4.extractBridgedArg<Shadow>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'ShapeBorderClipper' => UndoHistory<ShapeBorderClipper>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (ShapeBorderClipper? p0, ShapeBorderClipper p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<ShapeBorderClipper>>(value, 'value'), onTriggered: (ShapeBorderClipper p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (ShapeBorderClipper p0) { return D4.extractBridgedArg<ShapeBorderClipper>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'ShapeBorderTween' => UndoHistory<ShapeBorderTween>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (ShapeBorderTween? p0, ShapeBorderTween p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<ShapeBorderTween>>(value, 'value'), onTriggered: (ShapeBorderTween p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (ShapeBorderTween p0) { return D4.extractBridgedArg<ShapeBorderTween>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
+    'ShapeDecoration' => UndoHistory<ShapeDecoration>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (ShapeDecoration? p0, ShapeDecoration p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<ShapeDecoration>>(value, 'value'), onTriggered: (ShapeDecoration p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (ShapeDecoration p0) { return D4.extractBridgedArg<ShapeDecoration>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistory$leaf24(String typeName, dynamic visitor, Key? key, Object? shouldChangeUndoStack, Object? value, Object? onTriggered, FocusNode? focusNode, Object? undoStackModifier, UndoHistoryController? controller, Widget? child) {
   return switch (typeName) {
-    'ShapeDecoration' => UndoHistory<ShapeDecoration>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (ShapeDecoration? p0, ShapeDecoration p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<ShapeDecoration>>(value, 'value'), onTriggered: (ShapeDecoration p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (ShapeDecoration p0) { return D4.extractBridgedArg<ShapeDecoration>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'ShapedInputBorder' => UndoHistory<ShapedInputBorder>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (ShapedInputBorder? p0, ShapedInputBorder p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<ShapedInputBorder>>(value, 'value'), onTriggered: (ShapedInputBorder p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (ShapedInputBorder p0) { return D4.extractBridgedArg<ShapedInputBorder>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SharedAppData' => UndoHistory<SharedAppData>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SharedAppData? p0, SharedAppData p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SharedAppData>>(value, 'value'), onTriggered: (SharedAppData p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SharedAppData p0) { return D4.extractBridgedArg<SharedAppData>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'ShortcutManager' => UndoHistory<ShortcutManager>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (ShortcutManager? p0, ShortcutManager p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<ShortcutManager>>(value, 'value'), onTriggered: (ShortcutManager p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (ShortcutManager p0) { return D4.extractBridgedArg<ShortcutManager>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
@@ -15035,16 +15028,16 @@ Object? _rc2UndoHistory$leaf24(String typeName, dynamic visitor, Key? key, Objec
     'SliverLogicalParentData' => UndoHistory<SliverLogicalParentData>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SliverLogicalParentData? p0, SliverLogicalParentData p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SliverLogicalParentData>>(value, 'value'), onTriggered: (SliverLogicalParentData p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SliverLogicalParentData p0) { return D4.extractBridgedArg<SliverLogicalParentData>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SliverMainAxisGroup' => UndoHistory<SliverMainAxisGroup>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SliverMainAxisGroup? p0, SliverMainAxisGroup p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SliverMainAxisGroup>>(value, 'value'), onTriggered: (SliverMainAxisGroup p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SliverMainAxisGroup p0) { return D4.extractBridgedArg<SliverMainAxisGroup>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SliverMultiBoxAdaptorElement' => UndoHistory<SliverMultiBoxAdaptorElement>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SliverMultiBoxAdaptorElement? p0, SliverMultiBoxAdaptorElement p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SliverMultiBoxAdaptorElement>>(value, 'value'), onTriggered: (SliverMultiBoxAdaptorElement p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SliverMultiBoxAdaptorElement p0) { return D4.extractBridgedArg<SliverMultiBoxAdaptorElement>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
+    'SliverMultiBoxAdaptorParentData' => UndoHistory<SliverMultiBoxAdaptorParentData>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SliverMultiBoxAdaptorParentData? p0, SliverMultiBoxAdaptorParentData p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SliverMultiBoxAdaptorParentData>>(value, 'value'), onTriggered: (SliverMultiBoxAdaptorParentData p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SliverMultiBoxAdaptorParentData p0) { return D4.extractBridgedArg<SliverMultiBoxAdaptorParentData>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistory$leaf25(String typeName, dynamic visitor, Key? key, Object? shouldChangeUndoStack, Object? value, Object? onTriggered, FocusNode? focusNode, Object? undoStackModifier, UndoHistoryController? controller, Widget? child) {
   return switch (typeName) {
     'String' => UndoHistory<String>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (String? p0, String p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<String>>(value, 'value'), onTriggered: (String p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (String p0) { return D4.extractBridgedArg<String>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'String?' => UndoHistory<String?>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (String? p0, String? p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<String?>>(value, 'value'), onTriggered: (String? p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (String? p0) { return D4.extractBridgedArg<String?>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
-    'SliverMultiBoxAdaptorParentData' => UndoHistory<SliverMultiBoxAdaptorParentData>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SliverMultiBoxAdaptorParentData? p0, SliverMultiBoxAdaptorParentData p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SliverMultiBoxAdaptorParentData>>(value, 'value'), onTriggered: (SliverMultiBoxAdaptorParentData p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SliverMultiBoxAdaptorParentData p0) { return D4.extractBridgedArg<SliverMultiBoxAdaptorParentData>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SliverOffstage' => UndoHistory<SliverOffstage>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SliverOffstage? p0, SliverOffstage p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SliverOffstage>>(value, 'value'), onTriggered: (SliverOffstage p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SliverOffstage p0) { return D4.extractBridgedArg<SliverOffstage>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SliverOpacity' => UndoHistory<SliverOpacity>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SliverOpacity? p0, SliverOpacity p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SliverOpacity>>(value, 'value'), onTriggered: (SliverOpacity p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SliverOpacity p0) { return D4.extractBridgedArg<SliverOpacity>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SliverOverlapAbsorber' => UndoHistory<SliverOverlapAbsorber>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SliverOverlapAbsorber? p0, SliverOverlapAbsorber p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SliverOverlapAbsorber>>(value, 'value'), onTriggered: (SliverOverlapAbsorber p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SliverOverlapAbsorber p0) { return D4.extractBridgedArg<SliverOverlapAbsorber>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
@@ -15106,14 +15099,14 @@ Object? _rc2UndoHistory$leaf25(String typeName, dynamic visitor, Key? key, Objec
     'SurfaceAndroidViewController' => UndoHistory<SurfaceAndroidViewController>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SurfaceAndroidViewController? p0, SurfaceAndroidViewController p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SurfaceAndroidViewController>>(value, 'value'), onTriggered: (SurfaceAndroidViewController p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SurfaceAndroidViewController p0) { return D4.extractBridgedArg<SurfaceAndroidViewController>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SweepGradient' => UndoHistory<SweepGradient>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SweepGradient? p0, SweepGradient p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SweepGradient>>(value, 'value'), onTriggered: (SweepGradient p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SweepGradient p0) { return D4.extractBridgedArg<SweepGradient>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'Switch' => UndoHistory<Switch>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (Switch? p0, Switch p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<Switch>>(value, 'value'), onTriggered: (Switch p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (Switch p0) { return D4.extractBridgedArg<Switch>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
+    'SwitchListTile' => UndoHistory<SwitchListTile>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SwitchListTile? p0, SwitchListTile p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SwitchListTile>>(value, 'value'), onTriggered: (SwitchListTile p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SwitchListTile p0) { return D4.extractBridgedArg<SwitchListTile>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistory$leaf26(String typeName, dynamic visitor, Key? key, Object? shouldChangeUndoStack, Object? value, Object? onTriggered, FocusNode? focusNode, Object? undoStackModifier, UndoHistoryController? controller, Widget? child) {
   return switch (typeName) {
-    'SwitchListTile' => UndoHistory<SwitchListTile>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SwitchListTile? p0, SwitchListTile p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SwitchListTile>>(value, 'value'), onTriggered: (SwitchListTile p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SwitchListTile p0) { return D4.extractBridgedArg<SwitchListTile>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SwitchTheme' => UndoHistory<SwitchTheme>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SwitchTheme? p0, SwitchTheme p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SwitchTheme>>(value, 'value'), onTriggered: (SwitchTheme p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SwitchTheme p0) { return D4.extractBridgedArg<SwitchTheme>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SwitchThemeData' => UndoHistory<SwitchThemeData>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SwitchThemeData? p0, SwitchThemeData p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SwitchThemeData>>(value, 'value'), onTriggered: (SwitchThemeData p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SwitchThemeData p0) { return D4.extractBridgedArg<SwitchThemeData>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'SynchronousFuture' => UndoHistory<SynchronousFuture>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (SynchronousFuture? p0, SynchronousFuture p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<SynchronousFuture>>(value, 'value'), onTriggered: (SynchronousFuture p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (SynchronousFuture p0) { return D4.extractBridgedArg<SynchronousFuture>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
@@ -15177,14 +15170,14 @@ Object? _rc2UndoHistory$leaf26(String typeName, dynamic visitor, Key? key, Objec
     'TextInputConnection' => UndoHistory<TextInputConnection>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TextInputConnection? p0, TextInputConnection p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TextInputConnection>>(value, 'value'), onTriggered: (TextInputConnection p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TextInputConnection p0) { return D4.extractBridgedArg<TextInputConnection>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'TextInputStyle' => UndoHistory<TextInputStyle>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TextInputStyle? p0, TextInputStyle p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TextInputStyle>>(value, 'value'), onTriggered: (TextInputStyle p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TextInputStyle p0) { return D4.extractBridgedArg<TextInputStyle>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'TextInputType' => UndoHistory<TextInputType>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TextInputType? p0, TextInputType p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TextInputType>>(value, 'value'), onTriggered: (TextInputType p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TextInputType p0) { return D4.extractBridgedArg<TextInputType>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
+    'TextMagnifier' => UndoHistory<TextMagnifier>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TextMagnifier? p0, TextMagnifier p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TextMagnifier>>(value, 'value'), onTriggered: (TextMagnifier p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TextMagnifier p0) { return D4.extractBridgedArg<TextMagnifier>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistory$leaf27(String typeName, dynamic visitor, Key? key, Object? shouldChangeUndoStack, Object? value, Object? onTriggered, FocusNode? focusNode, Object? undoStackModifier, UndoHistoryController? controller, Widget? child) {
   return switch (typeName) {
-    'TextMagnifier' => UndoHistory<TextMagnifier>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TextMagnifier? p0, TextMagnifier p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TextMagnifier>>(value, 'value'), onTriggered: (TextMagnifier p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TextMagnifier p0) { return D4.extractBridgedArg<TextMagnifier>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'TextMagnifierConfiguration' => UndoHistory<TextMagnifierConfiguration>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TextMagnifierConfiguration? p0, TextMagnifierConfiguration p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TextMagnifierConfiguration>>(value, 'value'), onTriggered: (TextMagnifierConfiguration p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TextMagnifierConfiguration p0) { return D4.extractBridgedArg<TextMagnifierConfiguration>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'TextPainter' => UndoHistory<TextPainter>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TextPainter? p0, TextPainter p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TextPainter>>(value, 'value'), onTriggered: (TextPainter p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TextPainter p0) { return D4.extractBridgedArg<TextPainter>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'TextParentData' => UndoHistory<TextParentData>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TextParentData? p0, TextParentData p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TextParentData>>(value, 'value'), onTriggered: (TextParentData p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TextParentData p0) { return D4.extractBridgedArg<TextParentData>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
@@ -15248,14 +15241,14 @@ Object? _rc2UndoHistory$leaf27(String typeName, dynamic visitor, Key? key, Objec
     'TransformationController' => UndoHistory<TransformationController>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TransformationController? p0, TransformationController p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TransformationController>>(value, 'value'), onTriggered: (TransformationController p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TransformationController p0) { return D4.extractBridgedArg<TransformationController>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'TransposeCharactersIntent' => UndoHistory<TransposeCharactersIntent>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TransposeCharactersIntent? p0, TransposeCharactersIntent p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TransposeCharactersIntent>>(value, 'value'), onTriggered: (TransposeCharactersIntent p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TransposeCharactersIntent p0) { return D4.extractBridgedArg<TransposeCharactersIntent>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'TreeSliver' => UndoHistory<TreeSliver>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TreeSliver? p0, TreeSliver p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TreeSliver>>(value, 'value'), onTriggered: (TreeSliver p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TreeSliver p0) { return D4.extractBridgedArg<TreeSliver>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
+    'TreeSliverController' => UndoHistory<TreeSliverController>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TreeSliverController? p0, TreeSliverController p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TreeSliverController>>(value, 'value'), onTriggered: (TreeSliverController p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TreeSliverController p0) { return D4.extractBridgedArg<TreeSliverController>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetSpan' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetStateMapper' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistory$leaf28(String typeName, dynamic visitor, Key? key, Object? shouldChangeUndoStack, Object? value, Object? onTriggered, FocusNode? focusNode, Object? undoStackModifier, UndoHistoryController? controller, Widget? child) {
   return switch (typeName) {
-    'TreeSliverController' => UndoHistory<TreeSliverController>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TreeSliverController? p0, TreeSliverController p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TreeSliverController>>(value, 'value'), onTriggered: (TreeSliverController p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TreeSliverController p0) { return D4.extractBridgedArg<TreeSliverController>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'TreeSliverIndentationType' => UndoHistory<TreeSliverIndentationType>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TreeSliverIndentationType? p0, TreeSliverIndentationType p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TreeSliverIndentationType>>(value, 'value'), onTriggered: (TreeSliverIndentationType p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TreeSliverIndentationType p0) { return D4.extractBridgedArg<TreeSliverIndentationType>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'TreeSliverNode' => UndoHistory<TreeSliverNode>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TreeSliverNode? p0, TreeSliverNode p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TreeSliverNode>>(value, 'value'), onTriggered: (TreeSliverNode p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TreeSliverNode p0) { return D4.extractBridgedArg<TreeSliverNode>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'TreeSliverNodeParentData' => UndoHistory<TreeSliverNodeParentData>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (TreeSliverNodeParentData? p0, TreeSliverNodeParentData p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<TreeSliverNodeParentData>>(value, 'value'), onTriggered: (TreeSliverNodeParentData p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (TreeSliverNodeParentData p0) { return D4.extractBridgedArg<TreeSliverNodeParentData>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
@@ -15319,11 +15312,12 @@ Object? _rc2UndoHistory$leaf28(String typeName, dynamic visitor, Key? key, Objec
     'WidgetInspector' => UndoHistory<WidgetInspector>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (WidgetInspector? p0, WidgetInspector p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<WidgetInspector>>(value, 'value'), onTriggered: (WidgetInspector p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (WidgetInspector p0) { return D4.extractBridgedArg<WidgetInspector>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'WidgetOrderTraversalPolicy' => UndoHistory<WidgetOrderTraversalPolicy>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (WidgetOrderTraversalPolicy? p0, WidgetOrderTraversalPolicy p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<WidgetOrderTraversalPolicy>>(value, 'value'), onTriggered: (WidgetOrderTraversalPolicy p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (WidgetOrderTraversalPolicy p0) { return D4.extractBridgedArg<WidgetOrderTraversalPolicy>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'WidgetSpan' => UndoHistory<WidgetSpan>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (WidgetSpan? p0, WidgetSpan p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<WidgetSpan>>(value, 'value'), onTriggered: (WidgetSpan p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (WidgetSpan p0) { return D4.extractBridgedArg<WidgetSpan>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
+    'WidgetStateMapper' => UndoHistory<WidgetStateMapper>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (WidgetStateMapper? p0, WidgetStateMapper p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<WidgetStateMapper>>(value, 'value'), onTriggered: (WidgetStateMapper p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (WidgetStateMapper p0) { return D4.extractBridgedArg<WidgetStateMapper>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2UndoHistory` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistory$leaf29(String typeName, dynamic visitor, Key? key, Object? shouldChangeUndoStack, Object? value, Object? onTriggered, FocusNode? focusNode, Object? undoStackModifier, UndoHistoryController? controller, Widget? child) {
   return switch (typeName) {
     'dynamic' => UndoHistory<dynamic>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (dynamic? p0, dynamic p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<dynamic>>(value, 'value'), onTriggered: (dynamic p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (dynamic p0) { return D4.extractBridgedArg<dynamic>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
@@ -15335,7 +15329,6 @@ Object? _rc2UndoHistory$leaf29(String typeName, dynamic visitor, Key? key, Objec
     'double?' => UndoHistory<double?>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (double? p0, double? p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<double?>>(value, 'value'), onTriggered: (double? p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (double? p0) { return D4.extractBridgedArg<double?>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'bool?' => UndoHistory<bool?>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (bool? p0, bool? p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<bool?>>(value, 'value'), onTriggered: (bool? p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (bool? p0) { return D4.extractBridgedArg<bool?>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'num?' => UndoHistory<num?>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (num? p0, num? p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<num?>>(value, 'value'), onTriggered: (num? p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (num? p0) { return D4.extractBridgedArg<num?>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
-    'WidgetStateMapper' => UndoHistory<WidgetStateMapper>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (WidgetStateMapper? p0, WidgetStateMapper p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<WidgetStateMapper>>(value, 'value'), onTriggered: (WidgetStateMapper p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (WidgetStateMapper p0) { return D4.extractBridgedArg<WidgetStateMapper>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'WidgetStatePropertyAll' => UndoHistory<WidgetStatePropertyAll>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (WidgetStatePropertyAll? p0, WidgetStatePropertyAll p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<WidgetStatePropertyAll>>(value, 'value'), onTriggered: (WidgetStatePropertyAll p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (WidgetStatePropertyAll p0) { return D4.extractBridgedArg<WidgetStatePropertyAll>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'WidgetStatesController' => UndoHistory<WidgetStatesController>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (WidgetStatesController? p0, WidgetStatesController p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<WidgetStatesController>>(value, 'value'), onTriggered: (WidgetStatesController p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (WidgetStatesController p0) { return D4.extractBridgedArg<WidgetStatesController>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
     'WidgetToRenderBoxAdapter' => UndoHistory<WidgetToRenderBoxAdapter>(key: key, shouldChangeUndoStack: shouldChangeUndoStack == null ? null : (WidgetToRenderBoxAdapter? p0, WidgetToRenderBoxAdapter p1) { return D4.extractBridgedArg<bool>(D4.callInterpreterCallback(visitor, shouldChangeUndoStack, [p0, p1]), 'callback', visitor); }, value: D4.extractBridgedArg<ValueNotifier<WidgetToRenderBoxAdapter>>(value, 'value'), onTriggered: (WidgetToRenderBoxAdapter p0) async { D4.callInterpreterCallback(visitor, onTriggered, [p0]); await Future<void>.value(); }, focusNode: focusNode!, undoStackModifier: undoStackModifier == null ? null : (WidgetToRenderBoxAdapter p0) { return D4.extractBridgedArg<WidgetToRenderBoxAdapter>(D4.callInterpreterCallback(visitor, undoStackModifier, [p0]), 'callback', visitor); }, controller: controller, child: child!),
@@ -15427,25 +15420,25 @@ Object? _rc2UndoHistoryState(
     }
     return _rc2UndoHistoryState$leaf21(typeName, visitor);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2UndoHistoryState$leaf22(typeName, visitor);
       }
       return _rc2UndoHistoryState$leaf23(typeName, visitor);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2UndoHistoryState$leaf24(typeName, visitor);
     }
     return _rc2UndoHistoryState$leaf25(typeName, visitor);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2UndoHistoryState$leaf26(typeName, visitor);
     }
     return _rc2UndoHistoryState$leaf27(typeName, visitor);
   }
-  if (typeName.compareTo('WidgetStateMapper') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2UndoHistoryState$leaf28(typeName, visitor);
   }
   return _rc2UndoHistoryState$leaf29(typeName, visitor);
@@ -17083,7 +17076,7 @@ Object? _rc2UndoHistoryState$leaf22(String typeName, dynamic visitor) {
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistoryState$leaf23(String typeName, dynamic visitor) {
   return switch (typeName) {
     'ScrollbarTheme' => UndoHistoryState<ScrollbarTheme>(),
@@ -17128,7 +17121,6 @@ Object? _rc2UndoHistoryState$leaf23(String typeName, dynamic visitor) {
     'SemanticsData' => UndoHistoryState<SemanticsData>(),
     'SemanticsDebugger' => UndoHistoryState<SemanticsDebugger>(),
     'SemanticsFlag' => UndoHistoryState<SemanticsFlag>(),
-    'SemanticsFlags' => UndoHistoryState<SemanticsFlags>(),
     'SemanticsHandle' => UndoHistoryState<SemanticsHandle>(),
     'SemanticsHintOverrides' => UndoHistoryState<SemanticsHintOverrides>(),
     'SemanticsLabelBuilder' => UndoHistoryState<SemanticsLabelBuilder>(),
@@ -17150,14 +17142,14 @@ Object? _rc2UndoHistoryState$leaf23(String typeName, dynamic visitor) {
     'Shadow' => UndoHistoryState<Shadow>(),
     'ShapeBorderClipper' => UndoHistoryState<ShapeBorderClipper>(),
     'ShapeBorderTween' => UndoHistoryState<ShapeBorderTween>(),
+    'ShapeDecoration' => UndoHistoryState<ShapeDecoration>(),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistoryState$leaf24(String typeName, dynamic visitor) {
   return switch (typeName) {
-    'ShapeDecoration' => UndoHistoryState<ShapeDecoration>(),
     'ShapedInputBorder' => UndoHistoryState<ShapedInputBorder>(),
     'SharedAppData' => UndoHistoryState<SharedAppData>(),
     'ShortcutManager' => UndoHistoryState<ShortcutManager>(),
@@ -17221,16 +17213,16 @@ Object? _rc2UndoHistoryState$leaf24(String typeName, dynamic visitor) {
     'SliverLogicalParentData' => UndoHistoryState<SliverLogicalParentData>(),
     'SliverMainAxisGroup' => UndoHistoryState<SliverMainAxisGroup>(),
     'SliverMultiBoxAdaptorElement' => UndoHistoryState<SliverMultiBoxAdaptorElement>(),
+    'SliverMultiBoxAdaptorParentData' => UndoHistoryState<SliverMultiBoxAdaptorParentData>(),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistoryState$leaf25(String typeName, dynamic visitor) {
   return switch (typeName) {
     'String' => UndoHistoryState<String>(),
     'String?' => UndoHistoryState<String?>(),
-    'SliverMultiBoxAdaptorParentData' => UndoHistoryState<SliverMultiBoxAdaptorParentData>(),
     'SliverOffstage' => UndoHistoryState<SliverOffstage>(),
     'SliverOpacity' => UndoHistoryState<SliverOpacity>(),
     'SliverOverlapAbsorber' => UndoHistoryState<SliverOverlapAbsorber>(),
@@ -17292,14 +17284,14 @@ Object? _rc2UndoHistoryState$leaf25(String typeName, dynamic visitor) {
     'SurfaceAndroidViewController' => UndoHistoryState<SurfaceAndroidViewController>(),
     'SweepGradient' => UndoHistoryState<SweepGradient>(),
     'Switch' => UndoHistoryState<Switch>(),
+    'SwitchListTile' => UndoHistoryState<SwitchListTile>(),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistoryState$leaf26(String typeName, dynamic visitor) {
   return switch (typeName) {
-    'SwitchListTile' => UndoHistoryState<SwitchListTile>(),
     'SwitchTheme' => UndoHistoryState<SwitchTheme>(),
     'SwitchThemeData' => UndoHistoryState<SwitchThemeData>(),
     'SynchronousFuture' => UndoHistoryState<SynchronousFuture>(),
@@ -17363,14 +17355,14 @@ Object? _rc2UndoHistoryState$leaf26(String typeName, dynamic visitor) {
     'TextInputConnection' => UndoHistoryState<TextInputConnection>(),
     'TextInputStyle' => UndoHistoryState<TextInputStyle>(),
     'TextInputType' => UndoHistoryState<TextInputType>(),
+    'TextMagnifier' => UndoHistoryState<TextMagnifier>(),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistoryState$leaf27(String typeName, dynamic visitor) {
   return switch (typeName) {
-    'TextMagnifier' => UndoHistoryState<TextMagnifier>(),
     'TextMagnifierConfiguration' => UndoHistoryState<TextMagnifierConfiguration>(),
     'TextPainter' => UndoHistoryState<TextPainter>(),
     'TextParentData' => UndoHistoryState<TextParentData>(),
@@ -17434,14 +17426,14 @@ Object? _rc2UndoHistoryState$leaf27(String typeName, dynamic visitor) {
     'TransformationController' => UndoHistoryState<TransformationController>(),
     'TransposeCharactersIntent' => UndoHistoryState<TransposeCharactersIntent>(),
     'TreeSliver' => UndoHistoryState<TreeSliver>(),
+    'TreeSliverController' => UndoHistoryState<TreeSliverController>(),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetSpan' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetStateMapper' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistoryState$leaf28(String typeName, dynamic visitor) {
   return switch (typeName) {
-    'TreeSliverController' => UndoHistoryState<TreeSliverController>(),
     'TreeSliverIndentationType' => UndoHistoryState<TreeSliverIndentationType>(),
     'TreeSliverNode' => UndoHistoryState<TreeSliverNode>(),
     'TreeSliverNodeParentData' => UndoHistoryState<TreeSliverNodeParentData>(),
@@ -17505,11 +17497,12 @@ Object? _rc2UndoHistoryState$leaf28(String typeName, dynamic visitor) {
     'WidgetInspector' => UndoHistoryState<WidgetInspector>(),
     'WidgetOrderTraversalPolicy' => UndoHistoryState<WidgetOrderTraversalPolicy>(),
     'WidgetSpan' => UndoHistoryState<WidgetSpan>(),
+    'WidgetStateMapper' => UndoHistoryState<WidgetStateMapper>(),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2UndoHistoryState` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2UndoHistoryState$leaf29(String typeName, dynamic visitor) {
   return switch (typeName) {
     'dynamic' => UndoHistoryState<dynamic>(),
@@ -17521,7 +17514,6 @@ Object? _rc2UndoHistoryState$leaf29(String typeName, dynamic visitor) {
     'double?' => UndoHistoryState<double?>(),
     'bool?' => UndoHistoryState<bool?>(),
     'num?' => UndoHistoryState<num?>(),
-    'WidgetStateMapper' => UndoHistoryState<WidgetStateMapper>(),
     'WidgetStatePropertyAll' => UndoHistoryState<WidgetStatePropertyAll>(),
     'WidgetStatesController' => UndoHistoryState<WidgetStatesController>(),
     'WidgetToRenderBoxAdapter' => UndoHistoryState<WidgetToRenderBoxAdapter>(),
@@ -17617,25 +17609,25 @@ Object? _rc2ValueKey(
     }
     return _rc2ValueKey$leaf21(typeName, visitor, value);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2ValueKey$leaf22(typeName, visitor, value);
       }
       return _rc2ValueKey$leaf23(typeName, visitor, value);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2ValueKey$leaf24(typeName, visitor, value);
     }
     return _rc2ValueKey$leaf25(typeName, visitor, value);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2ValueKey$leaf26(typeName, visitor, value);
     }
     return _rc2ValueKey$leaf27(typeName, visitor, value);
   }
-  if (typeName.compareTo('WidgetStateMapper') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2ValueKey$leaf28(typeName, visitor, value);
   }
   return _rc2ValueKey$leaf29(typeName, visitor, value);
@@ -19273,7 +19265,7 @@ Object? _rc2ValueKey$leaf22(String typeName, dynamic visitor, Object? value) {
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueKey$leaf23(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
     'ScrollbarTheme' => ValueKey<ScrollbarTheme>(value as ScrollbarTheme),
@@ -19318,7 +19310,6 @@ Object? _rc2ValueKey$leaf23(String typeName, dynamic visitor, Object? value) {
     'SemanticsData' => ValueKey<SemanticsData>(value as SemanticsData),
     'SemanticsDebugger' => ValueKey<SemanticsDebugger>(value as SemanticsDebugger),
     'SemanticsFlag' => ValueKey<SemanticsFlag>(value as SemanticsFlag),
-    'SemanticsFlags' => ValueKey<SemanticsFlags>(value as SemanticsFlags),
     'SemanticsHandle' => ValueKey<SemanticsHandle>(value as SemanticsHandle),
     'SemanticsHintOverrides' => ValueKey<SemanticsHintOverrides>(value as SemanticsHintOverrides),
     'SemanticsLabelBuilder' => ValueKey<SemanticsLabelBuilder>(value as SemanticsLabelBuilder),
@@ -19340,14 +19331,14 @@ Object? _rc2ValueKey$leaf23(String typeName, dynamic visitor, Object? value) {
     'Shadow' => ValueKey<Shadow>(value as Shadow),
     'ShapeBorderClipper' => ValueKey<ShapeBorderClipper>(value as ShapeBorderClipper),
     'ShapeBorderTween' => ValueKey<ShapeBorderTween>(value as ShapeBorderTween),
+    'ShapeDecoration' => ValueKey<ShapeDecoration>(value as ShapeDecoration),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueKey$leaf24(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
-    'ShapeDecoration' => ValueKey<ShapeDecoration>(value as ShapeDecoration),
     'ShapedInputBorder' => ValueKey<ShapedInputBorder>(value as ShapedInputBorder),
     'SharedAppData' => ValueKey<SharedAppData>(value as SharedAppData),
     'ShortcutManager' => ValueKey<ShortcutManager>(value as ShortcutManager),
@@ -19411,16 +19402,16 @@ Object? _rc2ValueKey$leaf24(String typeName, dynamic visitor, Object? value) {
     'SliverLogicalParentData' => ValueKey<SliverLogicalParentData>(value as SliverLogicalParentData),
     'SliverMainAxisGroup' => ValueKey<SliverMainAxisGroup>(value as SliverMainAxisGroup),
     'SliverMultiBoxAdaptorElement' => ValueKey<SliverMultiBoxAdaptorElement>(value as SliverMultiBoxAdaptorElement),
+    'SliverMultiBoxAdaptorParentData' => ValueKey<SliverMultiBoxAdaptorParentData>(value as SliverMultiBoxAdaptorParentData),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueKey$leaf25(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
     'String' => ValueKey<String>(value as String),
     'String?' => ValueKey<String?>(value as String?),
-    'SliverMultiBoxAdaptorParentData' => ValueKey<SliverMultiBoxAdaptorParentData>(value as SliverMultiBoxAdaptorParentData),
     'SliverOffstage' => ValueKey<SliverOffstage>(value as SliverOffstage),
     'SliverOpacity' => ValueKey<SliverOpacity>(value as SliverOpacity),
     'SliverOverlapAbsorber' => ValueKey<SliverOverlapAbsorber>(value as SliverOverlapAbsorber),
@@ -19482,14 +19473,14 @@ Object? _rc2ValueKey$leaf25(String typeName, dynamic visitor, Object? value) {
     'SurfaceAndroidViewController' => ValueKey<SurfaceAndroidViewController>(value as SurfaceAndroidViewController),
     'SweepGradient' => ValueKey<SweepGradient>(value as SweepGradient),
     'Switch' => ValueKey<Switch>(value as Switch),
+    'SwitchListTile' => ValueKey<SwitchListTile>(value as SwitchListTile),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueKey$leaf26(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
-    'SwitchListTile' => ValueKey<SwitchListTile>(value as SwitchListTile),
     'SwitchTheme' => ValueKey<SwitchTheme>(value as SwitchTheme),
     'SwitchThemeData' => ValueKey<SwitchThemeData>(value as SwitchThemeData),
     'SynchronousFuture' => ValueKey<SynchronousFuture>(value as SynchronousFuture),
@@ -19553,14 +19544,14 @@ Object? _rc2ValueKey$leaf26(String typeName, dynamic visitor, Object? value) {
     'TextInputConnection' => ValueKey<TextInputConnection>(value as TextInputConnection),
     'TextInputStyle' => ValueKey<TextInputStyle>(value as TextInputStyle),
     'TextInputType' => ValueKey<TextInputType>(value as TextInputType),
+    'TextMagnifier' => ValueKey<TextMagnifier>(value as TextMagnifier),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueKey$leaf27(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
-    'TextMagnifier' => ValueKey<TextMagnifier>(value as TextMagnifier),
     'TextMagnifierConfiguration' => ValueKey<TextMagnifierConfiguration>(value as TextMagnifierConfiguration),
     'TextPainter' => ValueKey<TextPainter>(value as TextPainter),
     'TextParentData' => ValueKey<TextParentData>(value as TextParentData),
@@ -19624,14 +19615,14 @@ Object? _rc2ValueKey$leaf27(String typeName, dynamic visitor, Object? value) {
     'TransformationController' => ValueKey<TransformationController>(value as TransformationController),
     'TransposeCharactersIntent' => ValueKey<TransposeCharactersIntent>(value as TransposeCharactersIntent),
     'TreeSliver' => ValueKey<TreeSliver>(value as TreeSliver),
+    'TreeSliverController' => ValueKey<TreeSliverController>(value as TreeSliverController),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetSpan' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetStateMapper' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueKey$leaf28(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
-    'TreeSliverController' => ValueKey<TreeSliverController>(value as TreeSliverController),
     'TreeSliverIndentationType' => ValueKey<TreeSliverIndentationType>(value as TreeSliverIndentationType),
     'TreeSliverNode' => ValueKey<TreeSliverNode>(value as TreeSliverNode),
     'TreeSliverNodeParentData' => ValueKey<TreeSliverNodeParentData>(value as TreeSliverNodeParentData),
@@ -19695,11 +19686,12 @@ Object? _rc2ValueKey$leaf28(String typeName, dynamic visitor, Object? value) {
     'WidgetInspector' => ValueKey<WidgetInspector>(value as WidgetInspector),
     'WidgetOrderTraversalPolicy' => ValueKey<WidgetOrderTraversalPolicy>(value as WidgetOrderTraversalPolicy),
     'WidgetSpan' => ValueKey<WidgetSpan>(value as WidgetSpan),
+    'WidgetStateMapper' => ValueKey<WidgetStateMapper>(value as WidgetStateMapper),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2ValueKey` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueKey$leaf29(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
     'dynamic' => ValueKey<dynamic>(value),
@@ -19711,7 +19703,6 @@ Object? _rc2ValueKey$leaf29(String typeName, dynamic visitor, Object? value) {
     'double?' => ValueKey<double?>((value as num?)?.toDouble()),
     'bool?' => ValueKey<bool?>(value as bool?),
     'num?' => ValueKey<num?>(value as num?),
-    'WidgetStateMapper' => ValueKey<WidgetStateMapper>(value as WidgetStateMapper),
     'WidgetStatePropertyAll' => ValueKey<WidgetStatePropertyAll>(value as WidgetStatePropertyAll),
     'WidgetStatesController' => ValueKey<WidgetStatesController>(value as WidgetStatesController),
     'WidgetToRenderBoxAdapter' => ValueKey<WidgetToRenderBoxAdapter>(value as WidgetToRenderBoxAdapter),
@@ -19807,25 +19798,25 @@ Object? _rc2ValueListenableBuilder(
     }
     return _rc2ValueListenableBuilder$leaf21(typeName, visitor, key, valueListenable, builder, child);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2ValueListenableBuilder$leaf22(typeName, visitor, key, valueListenable, builder, child);
       }
       return _rc2ValueListenableBuilder$leaf23(typeName, visitor, key, valueListenable, builder, child);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2ValueListenableBuilder$leaf24(typeName, visitor, key, valueListenable, builder, child);
     }
     return _rc2ValueListenableBuilder$leaf25(typeName, visitor, key, valueListenable, builder, child);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2ValueListenableBuilder$leaf26(typeName, visitor, key, valueListenable, builder, child);
     }
     return _rc2ValueListenableBuilder$leaf27(typeName, visitor, key, valueListenable, builder, child);
   }
-  if (typeName.compareTo('WidgetStateMapper') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2ValueListenableBuilder$leaf28(typeName, visitor, key, valueListenable, builder, child);
   }
   return _rc2ValueListenableBuilder$leaf29(typeName, visitor, key, valueListenable, builder, child);
@@ -21463,7 +21454,7 @@ Object? _rc2ValueListenableBuilder$leaf22(String typeName, dynamic visitor, Key?
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueListenableBuilder$leaf23(String typeName, dynamic visitor, Key? key, Object? valueListenable, Object? builder, Widget? child) {
   return switch (typeName) {
     'ScrollbarTheme' => ValueListenableBuilder<ScrollbarTheme>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<ScrollbarTheme>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, ScrollbarTheme p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
@@ -21508,7 +21499,6 @@ Object? _rc2ValueListenableBuilder$leaf23(String typeName, dynamic visitor, Key?
     'SemanticsData' => ValueListenableBuilder<SemanticsData>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SemanticsData>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SemanticsData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SemanticsDebugger' => ValueListenableBuilder<SemanticsDebugger>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SemanticsDebugger>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SemanticsDebugger p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SemanticsFlag' => ValueListenableBuilder<SemanticsFlag>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SemanticsFlag>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SemanticsFlag p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
-    'SemanticsFlags' => ValueListenableBuilder<SemanticsFlags>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SemanticsFlags>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SemanticsFlags p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SemanticsHandle' => ValueListenableBuilder<SemanticsHandle>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SemanticsHandle>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SemanticsHandle p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SemanticsHintOverrides' => ValueListenableBuilder<SemanticsHintOverrides>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SemanticsHintOverrides>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SemanticsHintOverrides p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SemanticsLabelBuilder' => ValueListenableBuilder<SemanticsLabelBuilder>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SemanticsLabelBuilder>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SemanticsLabelBuilder p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
@@ -21530,14 +21520,14 @@ Object? _rc2ValueListenableBuilder$leaf23(String typeName, dynamic visitor, Key?
     'Shadow' => ValueListenableBuilder<Shadow>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<Shadow>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, Shadow p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'ShapeBorderClipper' => ValueListenableBuilder<ShapeBorderClipper>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<ShapeBorderClipper>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, ShapeBorderClipper p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'ShapeBorderTween' => ValueListenableBuilder<ShapeBorderTween>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<ShapeBorderTween>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, ShapeBorderTween p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
+    'ShapeDecoration' => ValueListenableBuilder<ShapeDecoration>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<ShapeDecoration>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, ShapeDecoration p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueListenableBuilder$leaf24(String typeName, dynamic visitor, Key? key, Object? valueListenable, Object? builder, Widget? child) {
   return switch (typeName) {
-    'ShapeDecoration' => ValueListenableBuilder<ShapeDecoration>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<ShapeDecoration>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, ShapeDecoration p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'ShapedInputBorder' => ValueListenableBuilder<ShapedInputBorder>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<ShapedInputBorder>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, ShapedInputBorder p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SharedAppData' => ValueListenableBuilder<SharedAppData>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SharedAppData>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SharedAppData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'ShortcutManager' => ValueListenableBuilder<ShortcutManager>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<ShortcutManager>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, ShortcutManager p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
@@ -21601,16 +21591,16 @@ Object? _rc2ValueListenableBuilder$leaf24(String typeName, dynamic visitor, Key?
     'SliverLogicalParentData' => ValueListenableBuilder<SliverLogicalParentData>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SliverLogicalParentData>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SliverLogicalParentData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SliverMainAxisGroup' => ValueListenableBuilder<SliverMainAxisGroup>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SliverMainAxisGroup>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SliverMainAxisGroup p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SliverMultiBoxAdaptorElement' => ValueListenableBuilder<SliverMultiBoxAdaptorElement>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SliverMultiBoxAdaptorElement>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SliverMultiBoxAdaptorElement p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
+    'SliverMultiBoxAdaptorParentData' => ValueListenableBuilder<SliverMultiBoxAdaptorParentData>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SliverMultiBoxAdaptorParentData>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SliverMultiBoxAdaptorParentData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueListenableBuilder$leaf25(String typeName, dynamic visitor, Key? key, Object? valueListenable, Object? builder, Widget? child) {
   return switch (typeName) {
     'String' => ValueListenableBuilder<String>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<String>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, String p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'String?' => ValueListenableBuilder<String?>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<String?>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, String? p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
-    'SliverMultiBoxAdaptorParentData' => ValueListenableBuilder<SliverMultiBoxAdaptorParentData>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SliverMultiBoxAdaptorParentData>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SliverMultiBoxAdaptorParentData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SliverOffstage' => ValueListenableBuilder<SliverOffstage>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SliverOffstage>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SliverOffstage p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SliverOpacity' => ValueListenableBuilder<SliverOpacity>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SliverOpacity>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SliverOpacity p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SliverOverlapAbsorber' => ValueListenableBuilder<SliverOverlapAbsorber>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SliverOverlapAbsorber>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SliverOverlapAbsorber p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
@@ -21672,14 +21662,14 @@ Object? _rc2ValueListenableBuilder$leaf25(String typeName, dynamic visitor, Key?
     'SurfaceAndroidViewController' => ValueListenableBuilder<SurfaceAndroidViewController>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SurfaceAndroidViewController>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SurfaceAndroidViewController p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SweepGradient' => ValueListenableBuilder<SweepGradient>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SweepGradient>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SweepGradient p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'Switch' => ValueListenableBuilder<Switch>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<Switch>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, Switch p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
+    'SwitchListTile' => ValueListenableBuilder<SwitchListTile>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SwitchListTile>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SwitchListTile p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueListenableBuilder$leaf26(String typeName, dynamic visitor, Key? key, Object? valueListenable, Object? builder, Widget? child) {
   return switch (typeName) {
-    'SwitchListTile' => ValueListenableBuilder<SwitchListTile>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SwitchListTile>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SwitchListTile p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SwitchTheme' => ValueListenableBuilder<SwitchTheme>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SwitchTheme>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SwitchTheme p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SwitchThemeData' => ValueListenableBuilder<SwitchThemeData>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SwitchThemeData>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SwitchThemeData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'SynchronousFuture' => ValueListenableBuilder<SynchronousFuture>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<SynchronousFuture>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, SynchronousFuture p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
@@ -21743,14 +21733,14 @@ Object? _rc2ValueListenableBuilder$leaf26(String typeName, dynamic visitor, Key?
     'TextInputConnection' => ValueListenableBuilder<TextInputConnection>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TextInputConnection>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TextInputConnection p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'TextInputStyle' => ValueListenableBuilder<TextInputStyle>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TextInputStyle>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TextInputStyle p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'TextInputType' => ValueListenableBuilder<TextInputType>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TextInputType>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TextInputType p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
+    'TextMagnifier' => ValueListenableBuilder<TextMagnifier>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TextMagnifier>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TextMagnifier p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueListenableBuilder$leaf27(String typeName, dynamic visitor, Key? key, Object? valueListenable, Object? builder, Widget? child) {
   return switch (typeName) {
-    'TextMagnifier' => ValueListenableBuilder<TextMagnifier>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TextMagnifier>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TextMagnifier p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'TextMagnifierConfiguration' => ValueListenableBuilder<TextMagnifierConfiguration>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TextMagnifierConfiguration>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TextMagnifierConfiguration p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'TextPainter' => ValueListenableBuilder<TextPainter>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TextPainter>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TextPainter p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'TextParentData' => ValueListenableBuilder<TextParentData>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TextParentData>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TextParentData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
@@ -21814,14 +21804,14 @@ Object? _rc2ValueListenableBuilder$leaf27(String typeName, dynamic visitor, Key?
     'TransformationController' => ValueListenableBuilder<TransformationController>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TransformationController>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TransformationController p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'TransposeCharactersIntent' => ValueListenableBuilder<TransposeCharactersIntent>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TransposeCharactersIntent>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TransposeCharactersIntent p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'TreeSliver' => ValueListenableBuilder<TreeSliver>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TreeSliver>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TreeSliver p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
+    'TreeSliverController' => ValueListenableBuilder<TreeSliverController>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TreeSliverController>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TreeSliverController p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetSpan' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetStateMapper' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueListenableBuilder$leaf28(String typeName, dynamic visitor, Key? key, Object? valueListenable, Object? builder, Widget? child) {
   return switch (typeName) {
-    'TreeSliverController' => ValueListenableBuilder<TreeSliverController>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TreeSliverController>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TreeSliverController p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'TreeSliverIndentationType' => ValueListenableBuilder<TreeSliverIndentationType>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TreeSliverIndentationType>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TreeSliverIndentationType p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'TreeSliverNode' => ValueListenableBuilder<TreeSliverNode>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TreeSliverNode>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TreeSliverNode p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'TreeSliverNodeParentData' => ValueListenableBuilder<TreeSliverNodeParentData>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<TreeSliverNodeParentData>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, TreeSliverNodeParentData p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
@@ -21885,11 +21875,12 @@ Object? _rc2ValueListenableBuilder$leaf28(String typeName, dynamic visitor, Key?
     'WidgetInspector' => ValueListenableBuilder<WidgetInspector>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<WidgetInspector>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, WidgetInspector p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'WidgetOrderTraversalPolicy' => ValueListenableBuilder<WidgetOrderTraversalPolicy>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<WidgetOrderTraversalPolicy>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, WidgetOrderTraversalPolicy p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'WidgetSpan' => ValueListenableBuilder<WidgetSpan>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<WidgetSpan>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, WidgetSpan p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
+    'WidgetStateMapper' => ValueListenableBuilder<WidgetStateMapper>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<WidgetStateMapper>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, WidgetStateMapper p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2ValueListenableBuilder` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueListenableBuilder$leaf29(String typeName, dynamic visitor, Key? key, Object? valueListenable, Object? builder, Widget? child) {
   return switch (typeName) {
     'dynamic' => ValueListenableBuilder<dynamic>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<dynamic>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, dynamic p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
@@ -21901,7 +21892,6 @@ Object? _rc2ValueListenableBuilder$leaf29(String typeName, dynamic visitor, Key?
     'double?' => ValueListenableBuilder<double?>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<double?>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, double? p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'bool?' => ValueListenableBuilder<bool?>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<bool?>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, bool? p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'num?' => ValueListenableBuilder<num?>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<num?>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, num? p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
-    'WidgetStateMapper' => ValueListenableBuilder<WidgetStateMapper>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<WidgetStateMapper>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, WidgetStateMapper p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'WidgetStatePropertyAll' => ValueListenableBuilder<WidgetStatePropertyAll>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<WidgetStatePropertyAll>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, WidgetStatePropertyAll p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'WidgetStatesController' => ValueListenableBuilder<WidgetStatesController>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<WidgetStatesController>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, WidgetStatesController p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
     'WidgetToRenderBoxAdapter' => ValueListenableBuilder<WidgetToRenderBoxAdapter>(key: key, valueListenable: D4.extractBridgedArg<ValueListenable<WidgetToRenderBoxAdapter>>(valueListenable, 'valueListenable'), builder: (BuildContext p0, WidgetToRenderBoxAdapter p1, Widget? p2) { return D4.extractBridgedArg<Widget>(D4.callInterpreterCallback(visitor, builder, [p0, p1, p2]), 'callback', visitor); }, child: child),
@@ -21997,25 +21987,25 @@ Object? _rc2ValueNotifier(
     }
     return _rc2ValueNotifier$leaf21(typeName, visitor, _value);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2ValueNotifier$leaf22(typeName, visitor, _value);
       }
       return _rc2ValueNotifier$leaf23(typeName, visitor, _value);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2ValueNotifier$leaf24(typeName, visitor, _value);
     }
     return _rc2ValueNotifier$leaf25(typeName, visitor, _value);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2ValueNotifier$leaf26(typeName, visitor, _value);
     }
     return _rc2ValueNotifier$leaf27(typeName, visitor, _value);
   }
-  if (typeName.compareTo('WidgetStateMapper') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2ValueNotifier$leaf28(typeName, visitor, _value);
   }
   return _rc2ValueNotifier$leaf29(typeName, visitor, _value);
@@ -23653,7 +23643,7 @@ Object? _rc2ValueNotifier$leaf22(String typeName, dynamic visitor, Object? _valu
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueNotifier$leaf23(String typeName, dynamic visitor, Object? _value) {
   return switch (typeName) {
     'ScrollbarTheme' => ValueNotifier<ScrollbarTheme>(_value as ScrollbarTheme),
@@ -23698,7 +23688,6 @@ Object? _rc2ValueNotifier$leaf23(String typeName, dynamic visitor, Object? _valu
     'SemanticsData' => ValueNotifier<SemanticsData>(_value as SemanticsData),
     'SemanticsDebugger' => ValueNotifier<SemanticsDebugger>(_value as SemanticsDebugger),
     'SemanticsFlag' => ValueNotifier<SemanticsFlag>(_value as SemanticsFlag),
-    'SemanticsFlags' => ValueNotifier<SemanticsFlags>(_value as SemanticsFlags),
     'SemanticsHandle' => ValueNotifier<SemanticsHandle>(_value as SemanticsHandle),
     'SemanticsHintOverrides' => ValueNotifier<SemanticsHintOverrides>(_value as SemanticsHintOverrides),
     'SemanticsLabelBuilder' => ValueNotifier<SemanticsLabelBuilder>(_value as SemanticsLabelBuilder),
@@ -23720,14 +23709,14 @@ Object? _rc2ValueNotifier$leaf23(String typeName, dynamic visitor, Object? _valu
     'Shadow' => ValueNotifier<Shadow>(_value as Shadow),
     'ShapeBorderClipper' => ValueNotifier<ShapeBorderClipper>(_value as ShapeBorderClipper),
     'ShapeBorderTween' => ValueNotifier<ShapeBorderTween>(_value as ShapeBorderTween),
+    'ShapeDecoration' => ValueNotifier<ShapeDecoration>(_value as ShapeDecoration),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueNotifier$leaf24(String typeName, dynamic visitor, Object? _value) {
   return switch (typeName) {
-    'ShapeDecoration' => ValueNotifier<ShapeDecoration>(_value as ShapeDecoration),
     'ShapedInputBorder' => ValueNotifier<ShapedInputBorder>(_value as ShapedInputBorder),
     'SharedAppData' => ValueNotifier<SharedAppData>(_value as SharedAppData),
     'ShortcutManager' => ValueNotifier<ShortcutManager>(_value as ShortcutManager),
@@ -23791,16 +23780,16 @@ Object? _rc2ValueNotifier$leaf24(String typeName, dynamic visitor, Object? _valu
     'SliverLogicalParentData' => ValueNotifier<SliverLogicalParentData>(_value as SliverLogicalParentData),
     'SliverMainAxisGroup' => ValueNotifier<SliverMainAxisGroup>(_value as SliverMainAxisGroup),
     'SliverMultiBoxAdaptorElement' => ValueNotifier<SliverMultiBoxAdaptorElement>(_value as SliverMultiBoxAdaptorElement),
+    'SliverMultiBoxAdaptorParentData' => ValueNotifier<SliverMultiBoxAdaptorParentData>(_value as SliverMultiBoxAdaptorParentData),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueNotifier$leaf25(String typeName, dynamic visitor, Object? _value) {
   return switch (typeName) {
     'String' => ValueNotifier<String>(_value as String),
     'String?' => ValueNotifier<String?>(_value as String?),
-    'SliverMultiBoxAdaptorParentData' => ValueNotifier<SliverMultiBoxAdaptorParentData>(_value as SliverMultiBoxAdaptorParentData),
     'SliverOffstage' => ValueNotifier<SliverOffstage>(_value as SliverOffstage),
     'SliverOpacity' => ValueNotifier<SliverOpacity>(_value as SliverOpacity),
     'SliverOverlapAbsorber' => ValueNotifier<SliverOverlapAbsorber>(_value as SliverOverlapAbsorber),
@@ -23862,14 +23851,14 @@ Object? _rc2ValueNotifier$leaf25(String typeName, dynamic visitor, Object? _valu
     'SurfaceAndroidViewController' => ValueNotifier<SurfaceAndroidViewController>(_value as SurfaceAndroidViewController),
     'SweepGradient' => ValueNotifier<SweepGradient>(_value as SweepGradient),
     'Switch' => ValueNotifier<Switch>(_value as Switch),
+    'SwitchListTile' => ValueNotifier<SwitchListTile>(_value as SwitchListTile),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueNotifier$leaf26(String typeName, dynamic visitor, Object? _value) {
   return switch (typeName) {
-    'SwitchListTile' => ValueNotifier<SwitchListTile>(_value as SwitchListTile),
     'SwitchTheme' => ValueNotifier<SwitchTheme>(_value as SwitchTheme),
     'SwitchThemeData' => ValueNotifier<SwitchThemeData>(_value as SwitchThemeData),
     'SynchronousFuture' => ValueNotifier<SynchronousFuture>(_value as SynchronousFuture),
@@ -23933,14 +23922,14 @@ Object? _rc2ValueNotifier$leaf26(String typeName, dynamic visitor, Object? _valu
     'TextInputConnection' => ValueNotifier<TextInputConnection>(_value as TextInputConnection),
     'TextInputStyle' => ValueNotifier<TextInputStyle>(_value as TextInputStyle),
     'TextInputType' => ValueNotifier<TextInputType>(_value as TextInputType),
+    'TextMagnifier' => ValueNotifier<TextMagnifier>(_value as TextMagnifier),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueNotifier$leaf27(String typeName, dynamic visitor, Object? _value) {
   return switch (typeName) {
-    'TextMagnifier' => ValueNotifier<TextMagnifier>(_value as TextMagnifier),
     'TextMagnifierConfiguration' => ValueNotifier<TextMagnifierConfiguration>(_value as TextMagnifierConfiguration),
     'TextPainter' => ValueNotifier<TextPainter>(_value as TextPainter),
     'TextParentData' => ValueNotifier<TextParentData>(_value as TextParentData),
@@ -24004,14 +23993,14 @@ Object? _rc2ValueNotifier$leaf27(String typeName, dynamic visitor, Object? _valu
     'TransformationController' => ValueNotifier<TransformationController>(_value as TransformationController),
     'TransposeCharactersIntent' => ValueNotifier<TransposeCharactersIntent>(_value as TransposeCharactersIntent),
     'TreeSliver' => ValueNotifier<TreeSliver>(_value as TreeSliver),
+    'TreeSliverController' => ValueNotifier<TreeSliverController>(_value as TreeSliverController),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetSpan' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetStateMapper' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueNotifier$leaf28(String typeName, dynamic visitor, Object? _value) {
   return switch (typeName) {
-    'TreeSliverController' => ValueNotifier<TreeSliverController>(_value as TreeSliverController),
     'TreeSliverIndentationType' => ValueNotifier<TreeSliverIndentationType>(_value as TreeSliverIndentationType),
     'TreeSliverNode' => ValueNotifier<TreeSliverNode>(_value as TreeSliverNode),
     'TreeSliverNodeParentData' => ValueNotifier<TreeSliverNodeParentData>(_value as TreeSliverNodeParentData),
@@ -24075,11 +24064,12 @@ Object? _rc2ValueNotifier$leaf28(String typeName, dynamic visitor, Object? _valu
     'WidgetInspector' => ValueNotifier<WidgetInspector>(_value as WidgetInspector),
     'WidgetOrderTraversalPolicy' => ValueNotifier<WidgetOrderTraversalPolicy>(_value as WidgetOrderTraversalPolicy),
     'WidgetSpan' => ValueNotifier<WidgetSpan>(_value as WidgetSpan),
+    'WidgetStateMapper' => ValueNotifier<WidgetStateMapper>(_value as WidgetStateMapper),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2ValueNotifier` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2ValueNotifier$leaf29(String typeName, dynamic visitor, Object? _value) {
   return switch (typeName) {
     'dynamic' => ValueNotifier<dynamic>(_value),
@@ -24091,7 +24081,6 @@ Object? _rc2ValueNotifier$leaf29(String typeName, dynamic visitor, Object? _valu
     'double?' => ValueNotifier<double?>((_value as num?)?.toDouble()),
     'bool?' => ValueNotifier<bool?>(_value as bool?),
     'num?' => ValueNotifier<num?>(_value as num?),
-    'WidgetStateMapper' => ValueNotifier<WidgetStateMapper>(_value as WidgetStateMapper),
     'WidgetStatePropertyAll' => ValueNotifier<WidgetStatePropertyAll>(_value as WidgetStatePropertyAll),
     'WidgetStatesController' => ValueNotifier<WidgetStatesController>(_value as WidgetStatesController),
     'WidgetToRenderBoxAdapter' => ValueNotifier<WidgetToRenderBoxAdapter>(_value as WidgetToRenderBoxAdapter),
@@ -24184,25 +24173,25 @@ Object? _rc2WidgetStateMapper(
     }
     return _rc2WidgetStateMapper$leaf21(typeName, visitor, map);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2WidgetStateMapper$leaf22(typeName, visitor, map);
       }
       return _rc2WidgetStateMapper$leaf23(typeName, visitor, map);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2WidgetStateMapper$leaf24(typeName, visitor, map);
     }
     return _rc2WidgetStateMapper$leaf25(typeName, visitor, map);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2WidgetStateMapper$leaf26(typeName, visitor, map);
     }
     return _rc2WidgetStateMapper$leaf27(typeName, visitor, map);
   }
-  if (typeName.compareTo('WidgetSpan') < 0) {
+  if (typeName.compareTo('WidgetStatePropertyAll') < 0) {
     return _rc2WidgetStateMapper$leaf28(typeName, visitor, map);
   }
   return _rc2WidgetStateMapper$leaf29(typeName, visitor, map);
@@ -25840,7 +25829,7 @@ Object? _rc2WidgetStateMapper$leaf22(String typeName, dynamic visitor, Object? m
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStateMapper$leaf23(String typeName, dynamic visitor, Object? map) {
   return switch (typeName) {
     'ScrollbarTheme' => WidgetStateMapper<ScrollbarTheme>(D4.coerceMap<WidgetStatesConstraint, ScrollbarTheme>(map, 'map')),
@@ -25885,7 +25874,6 @@ Object? _rc2WidgetStateMapper$leaf23(String typeName, dynamic visitor, Object? m
     'SemanticsData' => WidgetStateMapper<SemanticsData>(D4.coerceMap<WidgetStatesConstraint, SemanticsData>(map, 'map')),
     'SemanticsDebugger' => WidgetStateMapper<SemanticsDebugger>(D4.coerceMap<WidgetStatesConstraint, SemanticsDebugger>(map, 'map')),
     'SemanticsFlag' => WidgetStateMapper<SemanticsFlag>(D4.coerceMap<WidgetStatesConstraint, SemanticsFlag>(map, 'map')),
-    'SemanticsFlags' => WidgetStateMapper<SemanticsFlags>(D4.coerceMap<WidgetStatesConstraint, SemanticsFlags>(map, 'map')),
     'SemanticsHandle' => WidgetStateMapper<SemanticsHandle>(D4.coerceMap<WidgetStatesConstraint, SemanticsHandle>(map, 'map')),
     'SemanticsHintOverrides' => WidgetStateMapper<SemanticsHintOverrides>(D4.coerceMap<WidgetStatesConstraint, SemanticsHintOverrides>(map, 'map')),
     'SemanticsLabelBuilder' => WidgetStateMapper<SemanticsLabelBuilder>(D4.coerceMap<WidgetStatesConstraint, SemanticsLabelBuilder>(map, 'map')),
@@ -25907,14 +25895,14 @@ Object? _rc2WidgetStateMapper$leaf23(String typeName, dynamic visitor, Object? m
     'Shadow' => WidgetStateMapper<Shadow>(D4.coerceMap<WidgetStatesConstraint, Shadow>(map, 'map')),
     'ShapeBorderClipper' => WidgetStateMapper<ShapeBorderClipper>(D4.coerceMap<WidgetStatesConstraint, ShapeBorderClipper>(map, 'map')),
     'ShapeBorderTween' => WidgetStateMapper<ShapeBorderTween>(D4.coerceMap<WidgetStatesConstraint, ShapeBorderTween>(map, 'map')),
+    'ShapeDecoration' => WidgetStateMapper<ShapeDecoration>(D4.coerceMap<WidgetStatesConstraint, ShapeDecoration>(map, 'map')),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStateMapper$leaf24(String typeName, dynamic visitor, Object? map) {
   return switch (typeName) {
-    'ShapeDecoration' => WidgetStateMapper<ShapeDecoration>(D4.coerceMap<WidgetStatesConstraint, ShapeDecoration>(map, 'map')),
     'ShapedInputBorder' => WidgetStateMapper<ShapedInputBorder>(D4.coerceMap<WidgetStatesConstraint, ShapedInputBorder>(map, 'map')),
     'SharedAppData' => WidgetStateMapper<SharedAppData>(D4.coerceMap<WidgetStatesConstraint, SharedAppData>(map, 'map')),
     'ShortcutManager' => WidgetStateMapper<ShortcutManager>(D4.coerceMap<WidgetStatesConstraint, ShortcutManager>(map, 'map')),
@@ -25978,16 +25966,16 @@ Object? _rc2WidgetStateMapper$leaf24(String typeName, dynamic visitor, Object? m
     'SliverLogicalParentData' => WidgetStateMapper<SliverLogicalParentData>(D4.coerceMap<WidgetStatesConstraint, SliverLogicalParentData>(map, 'map')),
     'SliverMainAxisGroup' => WidgetStateMapper<SliverMainAxisGroup>(D4.coerceMap<WidgetStatesConstraint, SliverMainAxisGroup>(map, 'map')),
     'SliverMultiBoxAdaptorElement' => WidgetStateMapper<SliverMultiBoxAdaptorElement>(D4.coerceMap<WidgetStatesConstraint, SliverMultiBoxAdaptorElement>(map, 'map')),
+    'SliverMultiBoxAdaptorParentData' => WidgetStateMapper<SliverMultiBoxAdaptorParentData>(D4.coerceMap<WidgetStatesConstraint, SliverMultiBoxAdaptorParentData>(map, 'map')),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStateMapper$leaf25(String typeName, dynamic visitor, Object? map) {
   return switch (typeName) {
     'String' => WidgetStateMapper<String>(D4.coerceMap<WidgetStatesConstraint, String>(map, 'map')),
     'String?' => WidgetStateMapper<String?>(D4.coerceMap<WidgetStatesConstraint, String?>(map, 'map')),
-    'SliverMultiBoxAdaptorParentData' => WidgetStateMapper<SliverMultiBoxAdaptorParentData>(D4.coerceMap<WidgetStatesConstraint, SliverMultiBoxAdaptorParentData>(map, 'map')),
     'SliverOffstage' => WidgetStateMapper<SliverOffstage>(D4.coerceMap<WidgetStatesConstraint, SliverOffstage>(map, 'map')),
     'SliverOpacity' => WidgetStateMapper<SliverOpacity>(D4.coerceMap<WidgetStatesConstraint, SliverOpacity>(map, 'map')),
     'SliverOverlapAbsorber' => WidgetStateMapper<SliverOverlapAbsorber>(D4.coerceMap<WidgetStatesConstraint, SliverOverlapAbsorber>(map, 'map')),
@@ -26049,14 +26037,14 @@ Object? _rc2WidgetStateMapper$leaf25(String typeName, dynamic visitor, Object? m
     'SurfaceAndroidViewController' => WidgetStateMapper<SurfaceAndroidViewController>(D4.coerceMap<WidgetStatesConstraint, SurfaceAndroidViewController>(map, 'map')),
     'SweepGradient' => WidgetStateMapper<SweepGradient>(D4.coerceMap<WidgetStatesConstraint, SweepGradient>(map, 'map')),
     'Switch' => WidgetStateMapper<Switch>(D4.coerceMap<WidgetStatesConstraint, Switch>(map, 'map')),
+    'SwitchListTile' => WidgetStateMapper<SwitchListTile>(D4.coerceMap<WidgetStatesConstraint, SwitchListTile>(map, 'map')),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStateMapper$leaf26(String typeName, dynamic visitor, Object? map) {
   return switch (typeName) {
-    'SwitchListTile' => WidgetStateMapper<SwitchListTile>(D4.coerceMap<WidgetStatesConstraint, SwitchListTile>(map, 'map')),
     'SwitchTheme' => WidgetStateMapper<SwitchTheme>(D4.coerceMap<WidgetStatesConstraint, SwitchTheme>(map, 'map')),
     'SwitchThemeData' => WidgetStateMapper<SwitchThemeData>(D4.coerceMap<WidgetStatesConstraint, SwitchThemeData>(map, 'map')),
     'SynchronousFuture' => WidgetStateMapper<SynchronousFuture>(D4.coerceMap<WidgetStatesConstraint, SynchronousFuture>(map, 'map')),
@@ -26120,14 +26108,14 @@ Object? _rc2WidgetStateMapper$leaf26(String typeName, dynamic visitor, Object? m
     'TextInputConnection' => WidgetStateMapper<TextInputConnection>(D4.coerceMap<WidgetStatesConstraint, TextInputConnection>(map, 'map')),
     'TextInputStyle' => WidgetStateMapper<TextInputStyle>(D4.coerceMap<WidgetStatesConstraint, TextInputStyle>(map, 'map')),
     'TextInputType' => WidgetStateMapper<TextInputType>(D4.coerceMap<WidgetStatesConstraint, TextInputType>(map, 'map')),
+    'TextMagnifier' => WidgetStateMapper<TextMagnifier>(D4.coerceMap<WidgetStatesConstraint, TextMagnifier>(map, 'map')),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStateMapper$leaf27(String typeName, dynamic visitor, Object? map) {
   return switch (typeName) {
-    'TextMagnifier' => WidgetStateMapper<TextMagnifier>(D4.coerceMap<WidgetStatesConstraint, TextMagnifier>(map, 'map')),
     'TextMagnifierConfiguration' => WidgetStateMapper<TextMagnifierConfiguration>(D4.coerceMap<WidgetStatesConstraint, TextMagnifierConfiguration>(map, 'map')),
     'TextPainter' => WidgetStateMapper<TextPainter>(D4.coerceMap<WidgetStatesConstraint, TextPainter>(map, 'map')),
     'TextParentData' => WidgetStateMapper<TextParentData>(D4.coerceMap<WidgetStatesConstraint, TextParentData>(map, 'map')),
@@ -26191,14 +26179,14 @@ Object? _rc2WidgetStateMapper$leaf27(String typeName, dynamic visitor, Object? m
     'TransformationController' => WidgetStateMapper<TransformationController>(D4.coerceMap<WidgetStatesConstraint, TransformationController>(map, 'map')),
     'TransposeCharactersIntent' => WidgetStateMapper<TransposeCharactersIntent>(D4.coerceMap<WidgetStatesConstraint, TransposeCharactersIntent>(map, 'map')),
     'TreeSliver' => WidgetStateMapper<TreeSliver>(D4.coerceMap<WidgetStatesConstraint, TreeSliver>(map, 'map')),
+    'TreeSliverController' => WidgetStateMapper<TreeSliverController>(D4.coerceMap<WidgetStatesConstraint, TreeSliverController>(map, 'map')),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetOrderTraversalPolicy' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetSpan' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStateMapper$leaf28(String typeName, dynamic visitor, Object? map) {
   return switch (typeName) {
-    'TreeSliverController' => WidgetStateMapper<TreeSliverController>(D4.coerceMap<WidgetStatesConstraint, TreeSliverController>(map, 'map')),
     'TreeSliverIndentationType' => WidgetStateMapper<TreeSliverIndentationType>(D4.coerceMap<WidgetStatesConstraint, TreeSliverIndentationType>(map, 'map')),
     'TreeSliverNode' => WidgetStateMapper<TreeSliverNode>(D4.coerceMap<WidgetStatesConstraint, TreeSliverNode>(map, 'map')),
     'TreeSliverNodeParentData' => WidgetStateMapper<TreeSliverNodeParentData>(D4.coerceMap<WidgetStatesConstraint, TreeSliverNodeParentData>(map, 'map')),
@@ -26262,11 +26250,12 @@ Object? _rc2WidgetStateMapper$leaf28(String typeName, dynamic visitor, Object? m
     'WeakMap' => WidgetStateMapper<WeakMap>(D4.coerceMap<WidgetStatesConstraint, WeakMap>(map, 'map')),
     'WidgetInspector' => WidgetStateMapper<WidgetInspector>(D4.coerceMap<WidgetStatesConstraint, WidgetInspector>(map, 'map')),
     'WidgetOrderTraversalPolicy' => WidgetStateMapper<WidgetOrderTraversalPolicy>(D4.coerceMap<WidgetStatesConstraint, WidgetOrderTraversalPolicy>(map, 'map')),
+    'WidgetSpan' => WidgetStateMapper<WidgetSpan>(D4.coerceMap<WidgetStatesConstraint, WidgetSpan>(map, 'map')),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetSpan' to 'num?' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStatePropertyAll' to 'num?' of `_rc2WidgetStateMapper` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStateMapper$leaf29(String typeName, dynamic visitor, Object? map) {
   return switch (typeName) {
     'dynamic' => WidgetStateMapper<dynamic>(D4.coerceMap<WidgetStatesConstraint, dynamic>(map, 'map')),
@@ -26278,7 +26267,6 @@ Object? _rc2WidgetStateMapper$leaf29(String typeName, dynamic visitor, Object? m
     'double?' => WidgetStateMapper<double?>(D4.coerceMap<WidgetStatesConstraint, double?>(map, 'map')),
     'bool?' => WidgetStateMapper<bool?>(D4.coerceMap<WidgetStatesConstraint, bool?>(map, 'map')),
     'num?' => WidgetStateMapper<num?>(D4.coerceMap<WidgetStatesConstraint, num?>(map, 'map')),
-    'WidgetSpan' => WidgetStateMapper<WidgetSpan>(D4.coerceMap<WidgetStatesConstraint, WidgetSpan>(map, 'map')),
     'WidgetStatePropertyAll' => WidgetStateMapper<WidgetStatePropertyAll>(D4.coerceMap<WidgetStatesConstraint, WidgetStatePropertyAll>(map, 'map')),
     'WidgetStatesController' => WidgetStateMapper<WidgetStatesController>(D4.coerceMap<WidgetStatesConstraint, WidgetStatesController>(map, 'map')),
     'WidgetToRenderBoxAdapter' => WidgetStateMapper<WidgetToRenderBoxAdapter>(D4.coerceMap<WidgetStatesConstraint, WidgetToRenderBoxAdapter>(map, 'map')),
@@ -26374,25 +26362,25 @@ Object? _rc2WidgetStatePropertyAll(
     }
     return _rc2WidgetStatePropertyAll$leaf21(typeName, visitor, value);
   }
-  if (typeName.compareTo('SwitchListTile') < 0) {
-    if (typeName.compareTo('ShapeDecoration') < 0) {
+  if (typeName.compareTo('SwitchTheme') < 0) {
+    if (typeName.compareTo('ShapedInputBorder') < 0) {
       if (typeName.compareTo('ScrollbarTheme') < 0) {
         return _rc2WidgetStatePropertyAll$leaf22(typeName, visitor, value);
       }
       return _rc2WidgetStatePropertyAll$leaf23(typeName, visitor, value);
     }
-    if (typeName.compareTo('SliverMultiBoxAdaptorParentData') < 0) {
+    if (typeName.compareTo('SliverOffstage') < 0) {
       return _rc2WidgetStatePropertyAll$leaf24(typeName, visitor, value);
     }
     return _rc2WidgetStatePropertyAll$leaf25(typeName, visitor, value);
   }
-  if (typeName.compareTo('TreeSliverController') < 0) {
-    if (typeName.compareTo('TextMagnifier') < 0) {
+  if (typeName.compareTo('TreeSliverIndentationType') < 0) {
+    if (typeName.compareTo('TextMagnifierConfiguration') < 0) {
       return _rc2WidgetStatePropertyAll$leaf26(typeName, visitor, value);
     }
     return _rc2WidgetStatePropertyAll$leaf27(typeName, visitor, value);
   }
-  if (typeName.compareTo('WidgetSpan') < 0) {
+  if (typeName.compareTo('WidgetStateMapper') < 0) {
     return _rc2WidgetStatePropertyAll$leaf28(typeName, visitor, value);
   }
   return _rc2WidgetStatePropertyAll$leaf29(typeName, visitor, value);
@@ -28030,7 +28018,7 @@ Object? _rc2WidgetStatePropertyAll$leaf22(String typeName, dynamic visitor, Obje
   };
 }
 
-/// Selectors 'ScrollbarTheme' to 'ShapeBorderTween' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ScrollbarTheme' to 'ShapeDecoration' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStatePropertyAll$leaf23(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
     'ScrollbarTheme' => WidgetStatePropertyAll<ScrollbarTheme>(value as ScrollbarTheme),
@@ -28075,7 +28063,6 @@ Object? _rc2WidgetStatePropertyAll$leaf23(String typeName, dynamic visitor, Obje
     'SemanticsData' => WidgetStatePropertyAll<SemanticsData>(value as SemanticsData),
     'SemanticsDebugger' => WidgetStatePropertyAll<SemanticsDebugger>(value as SemanticsDebugger),
     'SemanticsFlag' => WidgetStatePropertyAll<SemanticsFlag>(value as SemanticsFlag),
-    'SemanticsFlags' => WidgetStatePropertyAll<SemanticsFlags>(value as SemanticsFlags),
     'SemanticsHandle' => WidgetStatePropertyAll<SemanticsHandle>(value as SemanticsHandle),
     'SemanticsHintOverrides' => WidgetStatePropertyAll<SemanticsHintOverrides>(value as SemanticsHintOverrides),
     'SemanticsLabelBuilder' => WidgetStatePropertyAll<SemanticsLabelBuilder>(value as SemanticsLabelBuilder),
@@ -28097,14 +28084,14 @@ Object? _rc2WidgetStatePropertyAll$leaf23(String typeName, dynamic visitor, Obje
     'Shadow' => WidgetStatePropertyAll<Shadow>(value as Shadow),
     'ShapeBorderClipper' => WidgetStatePropertyAll<ShapeBorderClipper>(value as ShapeBorderClipper),
     'ShapeBorderTween' => WidgetStatePropertyAll<ShapeBorderTween>(value as ShapeBorderTween),
+    'ShapeDecoration' => WidgetStatePropertyAll<ShapeDecoration>(value as ShapeDecoration),
     _ => null,
   };
 }
 
-/// Selectors 'ShapeDecoration' to 'SliverMultiBoxAdaptorElement' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'ShapedInputBorder' to 'SliverMultiBoxAdaptorParentData' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStatePropertyAll$leaf24(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
-    'ShapeDecoration' => WidgetStatePropertyAll<ShapeDecoration>(value as ShapeDecoration),
     'ShapedInputBorder' => WidgetStatePropertyAll<ShapedInputBorder>(value as ShapedInputBorder),
     'SharedAppData' => WidgetStatePropertyAll<SharedAppData>(value as SharedAppData),
     'ShortcutManager' => WidgetStatePropertyAll<ShortcutManager>(value as ShortcutManager),
@@ -28168,16 +28155,16 @@ Object? _rc2WidgetStatePropertyAll$leaf24(String typeName, dynamic visitor, Obje
     'SliverLogicalParentData' => WidgetStatePropertyAll<SliverLogicalParentData>(value as SliverLogicalParentData),
     'SliverMainAxisGroup' => WidgetStatePropertyAll<SliverMainAxisGroup>(value as SliverMainAxisGroup),
     'SliverMultiBoxAdaptorElement' => WidgetStatePropertyAll<SliverMultiBoxAdaptorElement>(value as SliverMultiBoxAdaptorElement),
+    'SliverMultiBoxAdaptorParentData' => WidgetStatePropertyAll<SliverMultiBoxAdaptorParentData>(value as SliverMultiBoxAdaptorParentData),
     _ => null,
   };
 }
 
-/// Selectors 'SliverMultiBoxAdaptorParentData' to 'Switch' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SliverOffstage' to 'SwitchListTile' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStatePropertyAll$leaf25(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
     'String' => WidgetStatePropertyAll<String>(value as String),
     'String?' => WidgetStatePropertyAll<String?>(value as String?),
-    'SliverMultiBoxAdaptorParentData' => WidgetStatePropertyAll<SliverMultiBoxAdaptorParentData>(value as SliverMultiBoxAdaptorParentData),
     'SliverOffstage' => WidgetStatePropertyAll<SliverOffstage>(value as SliverOffstage),
     'SliverOpacity' => WidgetStatePropertyAll<SliverOpacity>(value as SliverOpacity),
     'SliverOverlapAbsorber' => WidgetStatePropertyAll<SliverOverlapAbsorber>(value as SliverOverlapAbsorber),
@@ -28239,14 +28226,14 @@ Object? _rc2WidgetStatePropertyAll$leaf25(String typeName, dynamic visitor, Obje
     'SurfaceAndroidViewController' => WidgetStatePropertyAll<SurfaceAndroidViewController>(value as SurfaceAndroidViewController),
     'SweepGradient' => WidgetStatePropertyAll<SweepGradient>(value as SweepGradient),
     'Switch' => WidgetStatePropertyAll<Switch>(value as Switch),
+    'SwitchListTile' => WidgetStatePropertyAll<SwitchListTile>(value as SwitchListTile),
     _ => null,
   };
 }
 
-/// Selectors 'SwitchListTile' to 'TextInputType' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'SwitchTheme' to 'TextMagnifier' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStatePropertyAll$leaf26(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
-    'SwitchListTile' => WidgetStatePropertyAll<SwitchListTile>(value as SwitchListTile),
     'SwitchTheme' => WidgetStatePropertyAll<SwitchTheme>(value as SwitchTheme),
     'SwitchThemeData' => WidgetStatePropertyAll<SwitchThemeData>(value as SwitchThemeData),
     'SynchronousFuture' => WidgetStatePropertyAll<SynchronousFuture>(value as SynchronousFuture),
@@ -28310,14 +28297,14 @@ Object? _rc2WidgetStatePropertyAll$leaf26(String typeName, dynamic visitor, Obje
     'TextInputConnection' => WidgetStatePropertyAll<TextInputConnection>(value as TextInputConnection),
     'TextInputStyle' => WidgetStatePropertyAll<TextInputStyle>(value as TextInputStyle),
     'TextInputType' => WidgetStatePropertyAll<TextInputType>(value as TextInputType),
+    'TextMagnifier' => WidgetStatePropertyAll<TextMagnifier>(value as TextMagnifier),
     _ => null,
   };
 }
 
-/// Selectors 'TextMagnifier' to 'TreeSliver' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TextMagnifierConfiguration' to 'TreeSliverController' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStatePropertyAll$leaf27(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
-    'TextMagnifier' => WidgetStatePropertyAll<TextMagnifier>(value as TextMagnifier),
     'TextMagnifierConfiguration' => WidgetStatePropertyAll<TextMagnifierConfiguration>(value as TextMagnifierConfiguration),
     'TextPainter' => WidgetStatePropertyAll<TextPainter>(value as TextPainter),
     'TextParentData' => WidgetStatePropertyAll<TextParentData>(value as TextParentData),
@@ -28381,14 +28368,14 @@ Object? _rc2WidgetStatePropertyAll$leaf27(String typeName, dynamic visitor, Obje
     'TransformationController' => WidgetStatePropertyAll<TransformationController>(value as TransformationController),
     'TransposeCharactersIntent' => WidgetStatePropertyAll<TransposeCharactersIntent>(value as TransposeCharactersIntent),
     'TreeSliver' => WidgetStatePropertyAll<TreeSliver>(value as TreeSliver),
+    'TreeSliverController' => WidgetStatePropertyAll<TreeSliverController>(value as TreeSliverController),
     _ => null,
   };
 }
 
-/// Selectors 'TreeSliverController' to 'WidgetOrderTraversalPolicy' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'TreeSliverIndentationType' to 'WidgetSpan' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStatePropertyAll$leaf28(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
-    'TreeSliverController' => WidgetStatePropertyAll<TreeSliverController>(value as TreeSliverController),
     'TreeSliverIndentationType' => WidgetStatePropertyAll<TreeSliverIndentationType>(value as TreeSliverIndentationType),
     'TreeSliverNode' => WidgetStatePropertyAll<TreeSliverNode>(value as TreeSliverNode),
     'TreeSliverNodeParentData' => WidgetStatePropertyAll<TreeSliverNodeParentData>(value as TreeSliverNodeParentData),
@@ -28452,11 +28439,12 @@ Object? _rc2WidgetStatePropertyAll$leaf28(String typeName, dynamic visitor, Obje
     'WeakMap' => WidgetStatePropertyAll<WeakMap>(value as WeakMap),
     'WidgetInspector' => WidgetStatePropertyAll<WidgetInspector>(value as WidgetInspector),
     'WidgetOrderTraversalPolicy' => WidgetStatePropertyAll<WidgetOrderTraversalPolicy>(value as WidgetOrderTraversalPolicy),
+    'WidgetSpan' => WidgetStatePropertyAll<WidgetSpan>(value as WidgetSpan),
     _ => null,
   };
 }
 
-/// Selectors 'WidgetSpan' to 'num?' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
+/// Selectors 'WidgetStateMapper' to 'num?' of `_rc2WidgetStatePropertyAll` (bounded dispatch, al-the-bear/tom_d4rt#11).
 Object? _rc2WidgetStatePropertyAll$leaf29(String typeName, dynamic visitor, Object? value) {
   return switch (typeName) {
     'dynamic' => WidgetStatePropertyAll<dynamic>(value),
@@ -28468,7 +28456,6 @@ Object? _rc2WidgetStatePropertyAll$leaf29(String typeName, dynamic visitor, Obje
     'double?' => WidgetStatePropertyAll<double?>((value as num?)?.toDouble()),
     'bool?' => WidgetStatePropertyAll<bool?>(value as bool?),
     'num?' => WidgetStatePropertyAll<num?>(value as num?),
-    'WidgetSpan' => WidgetStatePropertyAll<WidgetSpan>(value as WidgetSpan),
     'WidgetStateMapper' => WidgetStatePropertyAll<WidgetStateMapper>(value as WidgetStateMapper),
     'WidgetStatesController' => WidgetStatePropertyAll<WidgetStatesController>(value as WidgetStatesController),
     'WidgetToRenderBoxAdapter' => WidgetStatePropertyAll<WidgetToRenderBoxAdapter>(value as WidgetToRenderBoxAdapter),

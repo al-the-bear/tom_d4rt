@@ -1,0 +1,17 @@
+# The app tom_d4rt_flutter's web build test (test/web_build_test.dart) compiles with
+# `flutter build web` (dart2js): it imports the package, so the whole bridge
+# set must compile for the web.
+name: tom_d4rt_flutter_web_build_app
+description: The web build probe of tom_d4rt_flutter.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  tom_d4rt_flutter:
+    path: ../..

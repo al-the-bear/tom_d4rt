@@ -12,9 +12,8 @@
 ///
 /// Pin: the import-prefix rewrite is narrow (only `package:tom_d4rt_ast/` is
 /// touched, never the `tom_d4rt_flutter_ast/doc/...` doc reference); the rewrite
-/// is idempotent on already-non-AST source; the AST-only
-/// `scene_builder_user_bridge.dart` web divergence is excluded from the shared
-/// set; and the committed non-AST copies reproduce byte-for-byte from the AST
+/// is idempotent on already-non-AST source; the
+/// `scene_builder_user_bridge.dart` web patch is in the shared set; and the committed non-AST copies reproduce byte-for-byte from the AST
 /// source-of-truth (the de-dup safety property — no behavioural change).
 ///
 /// SYNC-UB-6 and -7 pin MEMBERSHIP, and they exist because the membership was
@@ -77,11 +76,11 @@ void main() {
     );
 
     test(
-      'SYNC-UB-4: the AST-only scene_builder web divergence is excluded. [2026-06-07 00:00] (PASS)',
+      'SYNC-UB-4: the scene_builder web patch is shared by both twins, which both compile for the web. [2026-12-27 00:00] (PASS)',
       () {
         expect(
           sharedUserBridgeBasenames(Directory.current.path),
-          isNot(contains('scene_builder_user_bridge.dart')),
+          contains('scene_builder_user_bridge.dart'),
         );
       },
     );

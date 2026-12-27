@@ -474,6 +474,12 @@ test-profiles:
           at: after
           command: dart run tool/corpus_run.dart profile --out {out}
   # The fast, transport-free guards, one file at a time: this package's own and the pair guards whose subject covers both twins (`testkit :test --profile guards` in tom_ai/d4rt runs both twins' guards).
+  # dart2js over the whole bridge set (`testkit :test --profile web-build`,
+  # minutes): an app importing the package must compile with flutter build web.
+  web-build:
+    files:
+      - test/web_build_test.dart
+
   guards:
     concurrency: 1
     files:

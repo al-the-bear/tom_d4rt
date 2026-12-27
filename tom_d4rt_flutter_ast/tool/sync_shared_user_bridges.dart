@@ -21,10 +21,9 @@
 /// dependency path — so a template + copy-generator is the only viable
 /// mechanism (see `../../tom_d4rt/doc/manual_bridge_interventions.md` §1).
 ///
-/// The AST-only `scene_builder_user_bridge.dart` is a legitimate VM↔web
-/// divergence (see `manual_bridge_interventions.md` §4.5) and is
-/// **deliberately excluded** — it has no non-AST counterpart and must not be
-/// synced.
+/// `scene_builder_user_bridge.dart`, the patch of a VM↔web `dart:ui`
+/// difference (`manual_bridge_interventions.md` §4.5), is shared like the
+/// others: both twins compile for the web.
 ///
 /// **The runtime registrations too.** `lib/src/d4rt_runtime_registrations.dart`
 /// (~200 KB of hand-written interface proxies) is written once, here, and
@@ -76,12 +75,10 @@ import 'dart:io';
 /// packages — which defeats the de-dup this tool exists to enforce, so it needs
 /// a recorded reason next to the name, not just a line.
 ///
-/// This is NOT where `scene_builder_user_bridge.dart` belongs. That file is
-/// AST-only (a VM↔web divergence, `manual_bridge_interventions.md` §4.5), so it
-/// is absent from the intersection by construction and needs no exclusion. The
-/// distinction matters: "exists in one twin" is a fact the filesystem already
-/// knows, while "exists in both but must differ" is a human judgement that has
-/// to be written down.
+/// A file that exists in only one twin needs no entry: it is absent from the
+/// intersection by construction. The distinction matters: "exists in one
+/// twin" is a fact the filesystem already knows, while "exists in both but
+/// must differ" is a human judgement that has to be written down.
 const excludedUserBridgeBasenames = <String>{};
 
 /// Basenames of the user-bridge files shared verbatim (modulo the import line)

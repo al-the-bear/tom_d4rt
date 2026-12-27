@@ -114,6 +114,13 @@ d4rtgen:
     - name: dart_ui
       barrelImport: dart:ui
       outputPath: lib/src/bridges/dart_ui_bridges.b.dart
+      # Web-safety (as the AST twin): SemanticsFlags has a VM↔web API skew —
+      # `SemanticsFlags.none` is a settable static field on the VM but a const
+      # (no setter) on web, so the generated static setter fails dart2js. No
+      # corpus script references it. SceneBuilder.pushOpacity's skew is patched
+      # by the shared SceneBuilderUserBridge instead (it is used by the corpus).
+      excludeClasses:
+        - SemanticsFlags
     # --- Layer 1: Base libraries ---
     - name: flutter_painting
       barrelImport: package:flutter/painting.dart
@@ -359,6 +366,12 @@ test-profiles:
           at: after
           command: dart run ../tom_d4rt_flutter_ast/tool/corpus_run.dart profile --out {out}
   # The fast, transport-free guards of this package, one file at a time; the pair guards covering both twins are in tom_d4rt_flutter_ast's guards profile (`testkit :test --profile guards` in tom_ai/d4rt runs both).
+  # dart2js over the whole bridge set (`testkit :test --profile web-build`,
+  # minutes): an app importing the package must compile with flutter build web.
+  web-build:
+    files:
+      - test/web_build_test.dart
+
   guards:
     concurrency: 1
     files:

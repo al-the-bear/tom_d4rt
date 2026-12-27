@@ -277,7 +277,8 @@ on the web that is nullable on the VM (e.g. `pushOpacity(..., Offset offset)`).
 A script written against the VM signature passes `null` and breaks on the web.
 The generator can emit a coercion table (`_vmWebSkewNonNullParams`, gated behind
 `enableVmWebSkewCoercion`, **off by default**), but until that gate is turned on
-the coercion lives as an AST-only override that fills the missing argument:
+the coercion lives as a user bridge both Flutter twins share (the AST twin's
+copy, derived into tom_d4rt_flutter) that fills the missing argument:
 
 ```dart
 // tom_d4rt_flutter_ast/lib/src/d4rt_user_bridges/scene_builder_user_bridge.dart
