@@ -18,7 +18,7 @@ dependencies:
 
   # The source-based Flutter interpreter: FlutterD4rt plus the full
   # Flutter Material bridge surface and the SampleSource asset loaders.
-  tom_d4rt_flutter: ^3.0.0
+  tom_d4rt_flutter: ^3.0.2
   # Material and Cupertino come from these packages (Flutter 3.50); the
   # bridges are generated from them, so the host UI uses them too.
   material_ui: ^1.14.0
