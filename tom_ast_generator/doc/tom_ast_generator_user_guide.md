@@ -24,7 +24,7 @@
 depends on the `analyzer` package. It exists to confine that dependency to a
 single build/CI-time step, so everything downstream can ship without it:
 
-```
+```text
 Dart source                       ← author writes this
    │  analyzer (host/CI only)         ← THIS package's only heavy dep
    ▼
@@ -51,7 +51,7 @@ The single most common confusion in this family is the two packages with
 "generator" in the name. They do unrelated jobs:
 
 | | `tom_ast_generator` (this) | `tom_d4rt_generator` |
-|---|---|---|
+| --- | --- | --- |
 | **Input** | Dart **source** to be *interpreted* | Dart **library** to be *bridged* |
 | **Output** | `SAstNode` mirror AST / `AstBundle` JSON | `*.b.dart` `BridgedClass` registrations |
 | **Purpose** | Let the analyzer-free runtime run *your script* | Expose *native Dart classes* to interpreted code |
@@ -68,7 +68,7 @@ for the Flutter API once, and `astgen` bundles each shippable script.
 ## When to bundle vs. parse at runtime
 
 | Situation | Use |
-|-----------|-----|
+| --- | --- |
 | Host/CLI/server execution where the analyzer is available | Skip bundling — `tom_d4rt_exec` parses source directly. |
 | Flutter / web / on-device, or hot-swappable scripts | Bundle here, ship the JSON, interpret with `tom_d4rt_ast`. |
 | Tight startup even on a host | Pre-bundle to eliminate the parse step at run time. |
@@ -189,9 +189,9 @@ try {
   for the first in a process. Bundle at build time, not per request.
 - **Many scripts.** `AstResolver.checkFiles` resolves files of one project in
   one analysis context, so the analyzer starts once.
-  `dart run tool/resolve_check.dart --project <root> <folder>...` does that
+  `buildkit :tool resolve-check -- --project <root> <folder>...` does that
   from the command line; the twins' corpus is checked with it
-  (`tom_d4rt_flutter_ast/test/run_corpus_check.sh`).
+  (`buildkit :tool corpus-check` in `tom_d4rt_flutter_ast`).
 - **`astgen --resolve`** checks each entrypoint before converting it, with
   `--dart-sdk`, `--stubs <folder>` (`<folder>/<package>/<path>` declares
   `package:<package>/<path>`), `--runtime-library <uri>` and

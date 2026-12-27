@@ -355,7 +355,7 @@ decision and stay hand-written.
 4. Document *why* in a leading doc comment — these files are workarounds, and the
    "why" is the load-bearing part.
 5. Regenerate bridges and run the bridge conformance corpus
-   (`tom_d4rt_flutter/test/run_issue_analysis_tests.sh`) to confirm the override
+   (`testkit :test --profile issue-analysis` in `tom_d4rt_flutter`) to confirm the override
    is picked up and nothing regresses.
 
 ---

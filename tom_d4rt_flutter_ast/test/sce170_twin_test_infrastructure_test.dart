@@ -40,11 +40,8 @@
 ///   substitution nothing needs can only mask a real difference.
 /// - SCE170-5: no derivable copy carries the OTHER twin's parameter. Identity
 ///   cannot see that defect, because a copied-verbatim parameter compares
-///   EQUAL. It is the one this guard found on its first run: the AST twin's
-///   three profiler scripts read `TOM_D4RT_TEST_TEST_PORT`, the source twin's
-///   port variable, while the AST app binds `TOM_D4RT_AST_TEST_PORT` — so
-///   moving the AST app off a wedged port, the variable's documented purpose,
-///   left the profiler probing the old one.
+///   EQUAL: a copy that kept the other twin's package name or runner class
+///   reads the same text and talks to the wrong twin.
 library;
 
 import 'dart:io';
@@ -58,58 +55,25 @@ const String siblingTest = '../tom_d4rt_flutter/test';
 /// What legitimately differs between the twins' copies of a file that is
 /// otherwise the same code, as `(AST twin, source twin, why)`.
 ///
-/// Applied to the AST twin's text, in order, before comparing. Order matters:
-/// the app-directory name must be replaced before the package prefix it
-/// contains.
+/// Applied to the AST twin's text, in order, before comparing.
 ///
 /// SCE170-4 keeps this list to what the code needs. On its first run it
 /// removed two entries whose values occur only in comments, and flagged a
 /// third that pointed at a real defect — see SCE170-5.
 const List<(String, String, String)> twinParameters = [
-  (
-    'tom_d4rt_flutter_ast_app',
-    'tom_d4rt_flutter_test_app',
-    'the companion app each twin drives (named in the shared script path)',
-  ),
   ('tom_d4rt_flutter_ast', 'tom_d4rt_flutter', 'the twin package itself'),
-  ('tom_d4rt_ast', 'tom_d4rt', 'the interpreter each twin binds'),
-  ('4247', '4248', 'the HTTP port — distinct so the two apps cannot collide'),
-  (
-    'TOM_D4RT_AST_TEST_PORT',
-    'TOM_D4RT_TEST_TEST_PORT',
-    'the environment variable overriding that port',
-  ),
   ('D4rtRunner', 'D4rt', 'each interpreter\'s runner class'),
-  // Last, so the package rename above cannot rewrite the path it produces.
-  (
-    'tool/framework_error_inventory.dart',
-    '../tom_d4rt_flutter_ast/tool/framework_error_inventory.dart',
-    'where each twin reaches the framework-error inventory, which lives only '
-        'in the AST twin (SCE247)',
-  ),
 ];
 
 /// Shared files whose code must be identical modulo [twinParameters].
 const Set<String> derivable = {
   'bridges_fresh_test.dart',
-  'companion_app_env.sh',
   'companion_app_resolution.dart',
   'framework_error_isolation_test.dart',
-  'idle_timeout.ps1',
-  'idle_timeout.sh',
   'interpreter_generator_open_issues_test.dart',
   'registration_skip_test.dart',
   'relaxsize1_bridge_file_size_test.dart',
   'run_attribution.dart',
-  'run_base_tests.ps1',
-  'run_base_tests.sh',
-  'run_harness_tests.ps1',
-  'run_harness_tests.sh',
-  'run_issue_analysis_tests.ps1',
-  'run_issue_analysis_tests.sh',
-  'run_test_profiler.sh',
-  'start_test_profiler.sh',
-  'start_test_profiler_debug.sh',
   'tool_resolution.dart',
 };
 
@@ -150,15 +114,6 @@ const Map<String, String> divergent = {
       'prose written for each twin\'s own reader. What must agree is guarded '
       'by rule rather than by text: SCD65-3 and SCE169 in '
       'interpreter_issues_doc_test.dart.',
-  'run_guard_tests.sh':
-      '69 vs 29 code lines. This twin runs the repo-wide guards for the pair '
-      '(user-bridge sync, skip hygiene, this file); the source twin runs only '
-      'its own.',
-  'run_guard_tests.ps1':
-      'the PowerShell flavour of run_guard_tests.sh (SCE198), divergent for '
-      'the same reason: this twin runs the pair guards, the source twin runs '
-      'its own four and reaches these through --pair. Held to its .sh by '
-      'scd142\'s F-SCE197-1 rather than by twin derivation.',
   'scd133_registry_enum_resolution_test.dart':
       '18 lines: the AST line compiles the probe through AstBundler before '
       'executing it, and each twin\'s floors cite its own measured counts.',
@@ -243,15 +198,14 @@ String firstDifference(List<String> a, List<String> b) {
   return 'one copy has ${a.length} code lines, the other ${b.length}';
 }
 
-/// The twin parameters whose two values are textually distinct — neither
-/// contains the other — so finding one twin's value in the other twin's copy
-/// is unambiguous.
-///
-/// `tom_d4rt` is inside `tom_d4rt_ast` and `D4rt` inside `D4rtRunner`, so those
-/// pairs cannot be told apart by text and are left to SCE170-2.
+/// The twin parameters whose two values are distinct as words — neither
+/// occurs as a whole word in the other ([mentions]) — so finding one twin's
+/// value in the other twin's copy is unambiguous. `tom_d4rt_flutter` is a
+/// whole word of its own beside `tom_d4rt_flutter_ast`, as `D4rt` is beside
+/// `D4rtRunner`: the match is word-bounded.
 List<(String, String, String)> get distinctiveParameters => [
   for (final p in twinParameters)
-    if (!p.$1.contains(p.$2) && !p.$2.contains(p.$1)) p,
+    if (!mentions([p.$1], p.$2) && !mentions([p.$2], p.$1)) p,
 ];
 
 /// Word-bounded occurrences of [value] in [code].

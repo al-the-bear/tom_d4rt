@@ -32,8 +32,8 @@
 //
 // WHAT THIS PINS, AND WHAT IT DOES NOT. Source-shape assertions. The behaviour
 // needs a cold platform build (~2–3 minutes) to observe, and this file is
-// invoked from `run_guard_tests.sh`, which exists so that cheap checks are not
-// held hostage to expensive ones. The behaviour was verified by deleting the
+// run by the guards profile (`testkit :test --profile guards`), which exists so
+// that cheap checks are not held hostage to expensive ones. The behaviour was verified by deleting the
 // companion app's `build/` and running a base file; what is pinned here are the
 // four shapes whose loss brings the bug back.
 //

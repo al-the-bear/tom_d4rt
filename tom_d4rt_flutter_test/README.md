@@ -70,10 +70,13 @@ flutter pub get
 flutter run -d macos      # or: -d chrome, an iOS simulator, etc.
 ```
 
-Helper scripts for simulators live in the project root
-(`run_simulator.sh`, `run_iphone.sh`, `run_ipad.sh`).
+The simulators have run profiles: `buildkit :run --profile ipad` and
+`buildkit :run --profile iphone` pick a simulator of that kind (a booted one,
+else the first on the newest iOS runtime), boot it, show Simulator and run the
+app; `--device <udid>` names a specific simulator. Both refresh the bundled
+sample assets first.
 
-Before running on mobile, refresh the bundled sample assets:
+Before running on mobile with `flutter run`, refresh the bundled sample assets:
 
 ```bash
 dart run tool/sync_samples_to_assets.dart

@@ -105,8 +105,8 @@ file named in a scope sentence does not count: the mention has to be inside the
 field, because listing a file among those run is not an explanation of why one
 of its tests stopped being measured.
 
-To produce a number: `./test/run_base_tests.sh` for the 17-file base gate
-(`flutter_base_01..17`), `./test/run_issue_analysis_tests.sh` for the full
+To produce a number: `testkit :test --profile base` for the 17-file base gate
+(`flutter_base_01..17`), `testkit :test --profile issue-analysis` for the full
 41-file corpus. **Serial only, one twin at a time** — see
 `test/README.md`.
 

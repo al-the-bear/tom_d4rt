@@ -8,8 +8,9 @@ sections:
     title: The Flutter bridges and their test apps
     description: >-
       tom_d4rt_flutter, tom_d4rt_flutter_ast, their test apps (tom_d4rt_flutter_test, tom_d4rt_flutter_ast_test)
-      and d4rt_flutter_sample are Flutter packages; their test scripts (test/run_guard_tests.sh, run_macos.sh,
-      run_wasm.sh, run_simulator.sh, run_ios.sh, …) run the apps with `flutter`.
+      and d4rt_flutter_sample are Flutter packages; their testkit and buildkit profiles (`testkit :test --profile
+      guards`, `buildkit :run --profile macos | wasm | ipad`, …) and the sample's run_ios.sh, … run the apps with
+      `flutter`.
     secrets: []
     tools:
       - id: flutter
@@ -22,8 +23,8 @@ sections:
         command: xcrun
         required: false
         description: >-
-          run_simulator.sh and d4rt_flutter_sample's run_ios.sh / run_ipad.sh start a simulator with
-          `xcrun simctl` (macOS only).
+          The ipad / iphone run profiles (`buildkit :run --profile ipad`) and d4rt_flutter_sample's run_ios.sh /
+          run_ipad.sh start a simulator with `xcrun simctl` (macOS only).
         obtain: Xcode from the App Store, then `xcodebuild -runFirstLaunch` and an iOS simulator runtime.
         check: xcrun simctl help
   - id: tls_tests

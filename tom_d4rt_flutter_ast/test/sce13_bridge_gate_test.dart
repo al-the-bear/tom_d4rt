@@ -17,9 +17,9 @@
 // WHAT THIS PINS, AND WHAT IT DOES NOT. These are source-shape assertions,
 // deliberately. The property that matters — "a fresh package is left
 // untouched" — is observable only by running the generator, which takes about
-// 45 s, and this file is invoked from `run_guard_tests.sh`, whose whole reason
-// for existing is that a cheap check should not be held hostage to an
-// expensive one. So the behaviour was verified by running the gate and the
+// 45 s, and this file is run by the guards profile (`testkit :test --profile
+// guards`), whose whole reason for existing is that a cheap check should not be
+// held hostage to an expensive one. So the behaviour was verified by running the gate and the
 // base corpus (recorded on the SCE13 todo), and what is pinned here are the
 // three SHAPES whose loss brings the bug back: a buffered call, an
 // mtime-only decision, and a stamp that reaches a commit.

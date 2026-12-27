@@ -58,7 +58,7 @@ The one hand-maintained input is the tiering: the tables of
 `## Important`, `## Secondary` or `## Hardly Relevant` heading). A bridged
 class no priority file names is Hardly Relevant. Re-run the tool after adding
 or changing a corpus script, a driver or a priority row, or after regenerating
-the bridges; `test/testplan_fresh_test.dart` (in `run_guard_tests.sh`) fails
+the bridges; `test/testplan_fresh_test.dart` (in the guards profile, `testkit :test --profile guards`) fails
 while a committed plan differs from what the tool writes, or while a priority
 row names a class the bridges do not register.
 

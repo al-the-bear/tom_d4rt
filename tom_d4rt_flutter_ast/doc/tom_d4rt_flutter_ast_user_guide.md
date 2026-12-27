@@ -152,8 +152,8 @@ no `dart:io`), it compiles for web. The sample app ships both targets:
 
 ```bash
 cd ../tom_d4rt_flutter_ast_test
-./run_web.sh    # dart2js
-./run_wasm.sh   # dart2wasm (see script header for current status)
+buildkit :run --profile web    # dart2js
+buildkit :run --profile wasm   # dart2wasm
 ```
 
 The analyzer-based base runtime cannot run on web (the `analyzer` package and

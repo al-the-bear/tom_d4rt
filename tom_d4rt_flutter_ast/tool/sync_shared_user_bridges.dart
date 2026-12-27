@@ -53,15 +53,15 @@
 ///    repo pays nothing; and it FAILS OPEN with a visible message when no Dart
 ///    can be found, because an unprovisioned machine must not be unable to
 ///    commit.
-///  * `tom_d4rt_flutter_ast/test/run_guard_tests.sh`, which runs `--check` AND
-///    `test/sync_shared_user_bridges_test.dart`. This is the half a human
-///    invokes — on a fresh clone where nobody has run the `git config` yet, it
+///  * tom_d4rt_flutter_ast's guards profile (`testkit :test --profile
+///    guards`), which runs `test/sync_shared_user_bridges_test.dart`; its
+///    SYNC-UB-5 is the `--check`. This is the half a human invokes — on a fresh clone where nobody has run the `git config` yet, it
 ///    is what a reviewer has.
 ///
 /// Neither is the corpus, and that is the point. This check is pure file I/O —
 /// no companion app, no HTTP transport, no `concurrency: 1` — while
-/// `run_base_tests.sh` and `run_issue_analysis_tests.sh` are serial-only
-/// because they drive one app over one server. Folding a one-second check into
+/// the `base` and `issue-analysis` profiles are serial-only because they drive
+/// one app over one server. Folding a one-second check into
 /// a sixteen-minute suite would make the cheap guard hostage to the expensive
 /// one and answer at the wrong cadence. Its independence is a feature; its
 /// former invisibility was the bug.

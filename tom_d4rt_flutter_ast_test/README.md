@@ -51,14 +51,17 @@ flutter test tool/compile_samples_to_bundles.dart
 Run on a target:
 
 ```bash
-./run_web.sh      # Chrome — the headline web-safety target
-./run_macos.sh    # native macOS desktop
-./run_ipad.sh     # iPad simulator
-./run_iphone.sh   # iPhone simulator
-./run_simulator.sh <udid>   # a specific iOS simulator
+buildkit :run --profile web      # Chrome — the headline web-safety target
+buildkit :run --profile wasm     # Chrome, compiled to WebAssembly
+buildkit :run --profile macos    # native macOS desktop
+buildkit :run --profile ipad     # iPad simulator
+buildkit :run --profile iphone   # iPhone simulator
+buildkit :run --profile ipad --device <udid>   # a specific iOS simulator
 ```
 
-Each `run_*.sh` recompiles the bundles first, then launches the app.
+Each profile recompiles the bundles first, then launches the app. `ipad` and
+`iphone` pick a simulator of that kind (a booted one, else the first on the
+newest iOS runtime), boot it and show Simulator.
 
 ## Release builds
 

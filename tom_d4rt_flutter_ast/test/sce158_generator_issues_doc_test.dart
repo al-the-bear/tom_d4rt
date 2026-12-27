@@ -43,7 +43,7 @@
 /// register happens to be empty.
 ///
 /// This guard reads one file in its own package and needs no transport, so it
-/// belongs in `run_guard_tests.sh` rather than in either corpus runner.
+/// belongs in the guards profile rather than in a corpus profile.
 library;
 
 import 'dart:io';

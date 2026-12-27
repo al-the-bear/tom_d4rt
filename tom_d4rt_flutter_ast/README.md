@@ -333,9 +333,9 @@ Run the demo application to browse and execute them interactively:
 
 ```bash
 cd ../tom_d4rt_flutter_ast_test
-flutter run            # native target
-./run_web.sh           # dart2js web target
-./run_wasm.sh          # dart2wasm web target (see script header for status)
+flutter run                          # native target
+buildkit :run --profile web          # dart2js web target
+buildkit :run --profile wasm         # dart2wasm web target
 ```
 
 Recompile the sample bundles after editing any sample:

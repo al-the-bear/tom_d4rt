@@ -8,18 +8,19 @@ This folder holds the D4rt Flutter bridge test corpus. The corpus is split into
 `flutter_base_NN_test.dart` and `flutter_extended_NN_test.dart` files (~50 tests
 each). Each test sends a D4rt script to a **freshly-spawned companion app** over
 a **local HTTP server** and asserts on the rendered result; every file launches
-and tears down its own app. Helper scripts run the corpus reproducibly:
+and tears down its own app. The test profiles of this package's
+`buildkit.yaml` run the corpus reproducibly (`testkit :test --profile <name>`):
 
-- `run_issue_analysis_tests.sh` / `.ps1` — the **full** corpus (base + extended)
-- `run_base_tests.sh` / `.ps1` — the **base** subset only (fast regression gate)
+- `issue-analysis` — the **full** corpus (base + extended)
+- `base` — the **base** subset only (fast regression gate)
 
-The `.sh` variants are macOS / Linux (bash); the `.ps1` variants are Windows
-(PowerShell / pwsh). Each globs its file list in numeric order, so adding or
-regenerating split files needs no script edit.
+The same command runs on macOS, Linux and Windows. Each profile globs its file
+list (`drive:`) in numeric order, so adding or regenerating split files needs no
+profile edit.
 
 **Reading a run's framework errors.** A script can raise framework errors and
 still pass, so a run folder holds counts nobody sees unless they look. The
-TOTALS are in `metrics.txt`: the base and sweep runners close it with a
+TOTALS are in `metrics.txt`: the base and issue-analysis runs close it with a
 trailer of lines starting `##` (SCE247) giving the run's framework-error total and
 its refused callbacks — `type 'X' is not a subtype of type 'Y' of 'p'`, the
 GEN-125 family — broken down by signature. That trailer is the number a
@@ -37,44 +38,41 @@ then the error texts grouped by signature with numbers normalised, and a total.
 Run order is the accumulation check the cluster-entry template asks for: a
 leaking cause grows along the run, independent defects do not. The tool reads only `dart:io`, so it runs on every fleet host, and the source twin invokes this copy by path.
 
-A **harness** runner covers the tests that drive the companion app but are not
+A **harness** profile covers the tests that drive the companion app but are not
 corpus files:
 
-- `run_harness_tests.sh` / `.ps1` — globs `test/*_isolation_test.dart`, writes
-  to `testlog/harnesslog_<ID>/` like the corpus runners, and is serial for the
-  same reason they are: one app, one local HTTP server. The `.ps1` runs on
-  Windows: measured on legiondary01 on 2026-09-25, `exit=0 +4` in both twins,
-  with the same three output files as the `.sh`. The bridge freshness gate the
+- `harness` (`testkit :test --profile harness`) — globs
+  `test/*_isolation_test.dart`, writes to `testlog/harnesslog_<ID>/` like the
+  corpus runs, and drives one file at a time for the same reason they do: one
+  app, one local HTTP server. The bridge freshness gate the
   harness runs first needs no `D4RT_SKIP_BRIDGE_REGEN` on Windows: measured on
   legiondary01 on 2026-10-03 at tom_d4rt_generator 1.51.0, all 18 generated
   files fresh.
 
-It is separate from the corpus runners on purpose, and that was SCC48's original
+It is separate from the corpus profiles on purpose, and that was SCC48's original
 call: `framework_error_isolation_test.dart` is named outside the
 `flutter_base_*` / `flutter_extended_*` globs so that adding it could not shift
 the metrics tables every verification run is compared against. Right for the
 baselines — and it then left the test executed by nothing for six weeks, which is
-the gap SCD142 closes. It is also separate from `run_guard_tests.sh`, which is
+the gap SCD142 closes. It is also separate from the `guards` profile, which is
 for transport-FREE checks; a test that needs the app cannot answer in a second.
 
-A third runner is **not** part of the corpus and answers in seconds:
+A third profile is **not** part of the corpus and answers in seconds:
 
-- `run_guard_tests.sh` / `run_guard_tests.ps1` — the fast, transport-free guards (no companion app, no
-  HTTP server, no `concurrency: 1`): the AST/non-AST user-bridge de-dup, the
+- `guards` (`testkit :test --profile guards`) — the fast, transport-free guards
+  (no companion app, no HTTP server), listed one by one under `files:` and run
+  one at a time: the AST/non-AST user-bridge de-dup, the
   `doc/`-holds-no-runner-output check, the pooled-registration skip path, and
   SCD133's registry-wide bridged-enum resolution guard.
-  The `.ps1` is the Windows flavour (SCE198): same checks, same order, same
-  `--pair` mode, verified on legiondary01, and held to the `.sh` by scd142's
-  F-SCE197-1.
 
-Each check here is tagged `run` (its subject is this package alone) or `pair`
-(its subject includes `tom_d4rt_flutter` too). `tom_d4rt_flutter` has its own
-`run_guard_tests.sh` for its per-twin checks, which then calls this one with
-`--pair`, so running the guards from either twin covers everything that guards
-that twin. A `pair` check lives here once; a second copy would report
-identically on every run. `scd142_runner_coverage_test.dart` fails when a check
-that reads the source twin is tagged `run`, and when the source twin's runner
-stops calling `--pair`.
+This profile lists this package's own checks and the **pair guards**, the
+checks whose subject includes `tom_d4rt_flutter` too. `tom_d4rt_flutter`'s
+`guards` profile lists its per-twin checks; `testkit :test --profile guards` in
+`tom_ai/d4rt` runs both twins' guards in one command. A pair guard lives here
+once; a second copy would report identically on every run.
+`scd142_runner_coverage_test.dart` fails when a check here whose subject covers
+the source twin is not in this profile, and when either twin has no `guards`
+profile.
 
 It is separate on purpose (SCD108). A test matching neither corpus glob is
 invoked by nothing, which is how `text_user_bridge.dart` stayed duplicated and
@@ -83,40 +81,45 @@ sixteen-minute serial suite answers at the wrong cadence and makes the cheap
 guard hostage to the expensive one. Enforcement lives in
 `.githooks/pre-commit` at the repo root, which refuses a commit that drifts the
 twins apart; run `git config core.hooksPath .githooks` once per machine to
-enable it. This script is what a human runs on a clone where nobody has.
+enable it. This profile is what a human runs on a clone where nobody has.
 
 ## Usage
 
 ```bash
-# macOS / Linux — from anywhere; the script cd's to the project root itself.
-./test/run_issue_analysis_tests.sh                 # ID = <YYYYMMDD-HHMM>-issue-analysis
-./test/run_issue_analysis_tests.sh 20260604-1035-issue-analysis   # explicit ID
+# In this package's folder, on every OS.
+testkit :test --profile issue-analysis        # ID = <yyyymmdd-HHMM>-issue-analysis
+testkit :test --profile issue-analysis --run-id 20260604-1035-issue-analysis   # explicit ID
+testkit :test --profile issue-analysis --drive flutter_extended_07_test.dart   # one file
 ```
 
-```powershell
-# Windows
-./test/run_issue_analysis_tests.ps1
-./test/run_issue_analysis_tests.ps1 -Id 20260604-1035-issue-analysis
-```
+`--drive` takes a path, a file name or a glob of either, and may be repeated.
+`testkit :test` adds a result column to the package's latest testkit baseline
+(`--baseline` creates one when the package has none yet, `testkit :baseline
+--profile <name>` starts a new one); `--no-update` runs without recording one.
 
 Each run writes, per test file `<base>`, into a folder under `testlog/`:
 
-| Runner | Output folder |
+| Profile | Output folder |
 | --- | --- |
-| `run_base_tests.{sh,ps1}` | `testlog/basetestlog_<ID>/` |
-| `run_issue_analysis_tests.{sh,ps1}` | `testlog/testlog_<ID>/` |
+| `base` | `testlog/basetestlog_<ID>/` |
+| `issue-analysis` | `testlog/testlog_<ID>/` |
+| `harness` | `testlog/harnesslog_<ID>/` |
 
 | File | Contents |
 | --- | --- |
-| `<base>.result.json` | Machine-readable results (`flutter test --file-reporter json`) — includes per-test timing **metrics**. |
-| `<base>.log.txt` | Full stdout, including Flutter framework output (overflow errors, assertion banners, transport errors) that does **not** necessarily fail a test. |
-| `metrics.txt` | An ATTRIBUTION HEADER, then one line per file: exit code + the `+passed ~skipped -failed` summary, then the framework-error trailer (SCE247). |
+| `<base>.result.json` | Machine-readable results (package:test JSON report, `flutter test --file-reporter json`) — includes per-test timing **metrics**. |
+| `<base>.log.txt` | The readable `flutter test` output with the app's stderr, including Flutter framework output (overflow errors, assertion banners, transport errors) that does **not** necessarily fail a test. |
+| `drives.json` | testkit's record of every driven file: exit code, kill reason (`idle`, `timeout` or none), seconds, pass / skip / fail counts. |
+| `attribution.txt` | The attribution header. |
+| `metrics.txt` | The ATTRIBUTION HEADER, then one line per file: exit code + the `+passed ~skipped -failed` summary, then the framework-error trailer (SCE247). |
 
 ### The attribution header
 
-Every runner writes a header of lines starting `#` at the top of `metrics.txt`, after
-the companion app is resolved and before the first test file, and **prints the
-same header to the console** at that moment — so a sixteen-minute sweep says
+Every corpus and harness run writes a header of lines starting `#` — its
+`attribution` stage (`tool/corpus_run.dart attribution` in
+`tom_d4rt_flutter_ast`) writes it to `attribution.txt` after the companion app is
+built and before the first test file, and the `metrics` stage puts it at the top
+of `metrics.txt` — and **prints the same header to the console** at that moment — so a sixteen-minute sweep says
 which interpreter it measures at its start, not in a gitignored file after it
 ends:
 
@@ -175,36 +178,34 @@ the package config does not name the resolved copy the verdict is
 `NOT COMPARED` — unknown, which is announced, because unknown is not in step.
 
 **Drift is announced on stderr**, so a sweep says out loud which interpreter it
-is about to certify. Every runner redirects only the attribution program's
-*stdout* into `metrics.txt` — captured, then printed and appended, rather
-than piped through `tee`, whose exit status would hide a failed attribution —
-so stderr reaches the console of all twelve and the header in the file stays
-byte-for-byte what the table is read from. (The `.ps1` runners used to merge
-stderr into the header with `2>&1`; SCE228 removed it.)
+is about to certify. The attribution stage writes only the attribution
+program's *stdout* into `attribution.txt` — captured, then printed and written,
+rather than piped through `tee`, whose exit status would hide a failed
+attribution — so stderr reaches the console and the header in the file stays
+byte-for-byte what the table is read from.
 
-**The profiling workflow attributes its session too.** `start_test_profiler.sh`
-prints the header after resolving the app and before launching it, and writes
-it as the first lines of `testlog/profiling/start_<ts>.log`, which is that
-session's record. It writes no `metrics.txt`: a manual profiling session is
+**The profiling workflow attributes its session too.** `buildkit :run --profile
+profiling` (and `profiling-debug`) prints the header after resolving the app and
+before launching it, and writes it to `testlog/profiling/start_attribution.txt`,
+which is that session's record. It writes no `metrics.txt`: a manual profiling session is
 never cited as a verification run. A run whose resolutions are all in step prints
 nothing — a banner that appears every time is one nobody reads by the third.
 
-`test/scd164_run_attribution_test.dart` fails if any runner in either twin
+`test/scd164_run_attribution_test.dart` fails if any profile in either twin
 writes `metrics.txt` without attributing it, or attributes it without printing
-the header (`F-SCE228-1`), or if the profiler launcher stops attributing its
-session (`F-SCE228-2`) — globbed from disk, `.sh` and
-`.ps1` alike, since a `.ps1` left behind is exactly how this corpus once ended
-up writing to `doc/` on Windows and `testlog/` everywhere else.
+the header (`F-SCE228-1`), or if the profiling launch stops attributing its
+session (`F-SCE228-2`) — read from both twins' `buildkit.yaml`, so a profile
+added later is held to the same rule.
 
 ### Everything goes to `testlog/`, and `testlog/` is gitignored
 
-There is **no base-vs-sweep split**: all four runners, on both platforms, write
+There is **no base-vs-sweep split**: every profile, on every platform, writes
 under `testlog/`, which `.gitignore` ignores wholesale. Test artifacts are never
 versioned — a committed one is a photograph of one machine's build that nothing
 updates, so a later reader cannot tell it from a current one. `doc/` is
 hand-authored only; nothing a runner writes belongs there.
 
-**Do not "tidy" a runner back to `doc/`.** That is not hypothetical: the
+**Do not point a profile's `logs:` back to `doc/`.** That is not hypothetical: the
 `doc/` → `testlog/` decision was made on 2026-06-24 and applied in `1a4250154`
 to the two `.sh` issue-analysis runners *only*. The two `.ps1` twins and both
 `run_base_tests` scripts were missed and kept writing to `doc/` — so the same
@@ -236,7 +237,7 @@ cover the three moments the mistake can be made:
 Both match on the *shape* of a path — a `*log_*` run folder, a `.result.json`,
 a `.log.txt`, a `.console.log`, a `metrics.txt`, a testkit baseline — so a
 fourth folder name is caught on its first appearance. Run them together with
-`./test/run_guard_tests.sh`. If one goes red on your machine, move the folder
+`testkit :test --profile guards`. If one goes red on your machine, move the folder
 into `testlog/`; do not add a rule to hide it.
 
 If you write an analysis document about a run, do not leave it in the run
@@ -247,12 +248,12 @@ it belongs in `doc/` under a name that survives the run it came from. The
 the raw metrics it was written from are no longer tracked, which is the same
 convention every historical entry in `doc/interpreter_issues.md` follows.
 
-**Every test file is reachable from some runner, and that is checked.** Three
+**Every test file is reachable from some profile, and that is checked.** Three
 times a test has ended up invoked by nothing — the user-bridge de-dup (SCD108),
 SCC48's isolation test (SCD142), and three more found at once in the sibling twin
 (SCD133). `scd142_runner_coverage_test.dart` asserts it over BOTH twins: a
-`*_test.dart` must match a corpus glob, match the harness convention, or be named
-by some `run_*.sh` — or carry a recorded exemption, of which there are exactly
+`*_test.dart` must match a corpus or harness profile's `drive:` glob, or be
+listed by a `guards` profile — or carry a recorded exemption, of which there are exactly
 two (`interpreter_generator_open_issues_test.dart`, which is EXPECTED to fail, and
 `suspicious_rewrite_test.dart`, a ~16-minute corpus audit invoked directly). The
 guard fails when an exemption stops being needed, so one cannot quietly outlive
@@ -313,7 +314,7 @@ twin, never hand-edited. The other two are hand-written and the important ones:
 user bridges. Both are written once, in `tom_d4rt_flutter_ast`, and
 `tom_d4rt_flutter`'s copies are derived from them and guarded
 (`tool/sync_shared_user_bridges.dart` with `--check`, a test, both twins'
-`run_guard_tests.sh` and a pre-commit hook).
+guards profiles and a pre-commit hook).
 
 So the rule of thumb: **scripts are shared, bridges are generated per twin, the
 registrations and user bridges are derived from the AST twin, everything else
@@ -352,7 +353,7 @@ source location, or a reproduction. "Platform-dependent API" is not a mechanism:
 a script can guard a platform-dependent API and still be measured, and two of
 the three surviving skips were justified that way until SCD139 re-measured them.
 `scd140_skip_hygiene_test.dart` enforces the shape over both twins' drivers, and
-it is in `run_guard_tests.sh`.
+it is in the `guards` profile.
 
 Why the shape and not the prose: SCC47 found a skip asserting that "the d4rt
 bridge wraps the native `UnsupportedError` in a way that the script's `catch (e)`
@@ -371,8 +372,8 @@ other's results**.
 
 This is not theoretical. In one measured instance, `essential_classes_test`
 went from **108 / 0 / 0** (pass/skip/fail) when run serially to **40 / 2 / 66**
-(66 errors) when run concurrently with `important_classes_test`. The runner
-scripts therefore:
+(66 errors) when run concurrently with `important_classes_test`. The profiles
+therefore:
 
 - run the split files **one at a time**, in sequence, and
 - **must not** be launched for both projects simultaneously. Even though the AST
@@ -386,134 +387,101 @@ invocations.
 ## ⚠️ Running from a shell without a login profile
 
 An agent's shell, or `ssh host cmd`, has a minimal `PATH` and no `LANG`. The
-runners that build the companion app (`run_base_tests.sh`,
-`run_issue_analysis_tests.sh`, `run_harness_tests.sh`,
-`start_test_profiler.sh`) therefore source `companion_app_env.sh` before the
-first file:
+profiles that build the companion app (`issue-analysis`, `base`, `harness`, and
+the run profiles `profiling` / `profiling-debug`) therefore set
+`env: {LANG: en_US.UTF-8}` and run two build steps in the app's folder before
+the first file: `flutter pub get`, then `dart run …/tool/corpus_run.dart pods`
+(the script lives in `tom_d4rt_flutter_ast/tool/`):
 
-- `companion_app_env_setup` exports `LANG=en_US.UTF-8` (and `LC_ALL` /
-  `LC_CTYPE`) when no UTF-8 locale is set, and puts `pod` on `PATH` from
-  `/opt/homebrew/bin` or `/usr/local/bin` when it is not found. CocoaPods
-  refuses an ASCII locale (`Unicode Normalization not appropriate for
-  ASCII-8BIT`).
-- `companion_app_pods_check` stops the run at once, naming the remedy, when the
-  app's macOS project uses CocoaPods (`macos/Podfile`), its `Pods` are not in
-  sync with `Podfile.lock`, and no `pod` can install them:
+- CocoaPods refuses an ASCII locale (`Unicode Normalization not appropriate for
+  ASCII-8BIT`); the profile's `LANG` gives it a UTF-8 one.
+- The `pods` step checks, on macOS, whether the app's macOS project uses
+  CocoaPods (`macos/Podfile`) and its `Pods` are in sync with `Podfile.lock`.
+  When they are not, it runs `pod install` itself (found on `PATH`, else in
+  `/opt/homebrew/bin` or `/usr/local/bin`). It stops the run at once, naming
+  the remedy, when there is no `pod`, when `pod install` fails, or when
+  `LC_ALL` names a locale that is not UTF-8:
 
   ```text
   remedy: cd test/tom_d4rt_flutter_ast_app/macos && LANG=en_US.UTF-8 pod install
   ```
 
-  Without it every file failed after about two minutes with `The sandbox is not
+  Without it every file fails after about two minutes with `The sandbox is not
   in sync with the Podfile.lock`.
 
 Neither companion app uses CocoaPods today: they have no plugins, and Flutter
 runs `pod install` only for an app with plugins. So the check passes at once.
-It matters again only when a plugin brings a `Podfile` back.
-The `.ps1` runners are for Windows, where neither applies.
+It matters again only when a plugin brings a `Podfile` back. On Windows
+neither applies.
 
-## ⚠️ Why the per-test timeout is 60 s
+## ⚠️ Why the per-test timeout is 65 s
 
-Every `flutter test` command in the scripts passes `--timeout 60s`. The corpus
+Every profile's drive command (`flutter test`) passes `--timeout 65s`. The corpus
 tests include a cold-start cost (parser + interpreter + bridge warmup on the
 first script after `setUpAll`) and real widget pump/settle cycles. Flutter's
 default per-test timeout (~30 s, scaled) is **too tight on a busy host** — under
 CI load or a loaded developer machine, an otherwise-passing test can blow the
 default timeout purely because the host was busy, producing a spurious failure.
 
-The 60 s ceiling gives enough headroom that a momentarily busy host does not
+The 65 s ceiling gives enough headroom that a momentarily busy host does not
 turn green tests red, while still bounding genuinely wedged tests so the run
-cannot hang indefinitely. It is a **per-test** limit; the runners add a separate
-~15 min **per-file** wall-clock backstop — `timeout`/`gtimeout` when available on
-the `.sh` side, built into `idle_timeout.ps1` on the `.ps1` side since SCE148 —
-so a wedged transport cannot stall the entire sequence.
+cannot hang indefinitely. It is a **per-test** limit; the profiles add a
+separate 15 min **per-file** wall-clock limit (`timeout: 900s`), applied by
+testkit on every platform, so a wedged transport cannot stall the entire
+sequence.
 
 ## ⚠️ The idle-output watchdog (fail fast on a wedged run)
 
-Neither the per-test `--timeout 60s` nor the ~15 min per-file backstop helps the
+Neither the per-test `--timeout 65s` nor the 15 min per-file limit helps the
 two failure modes seen most often in practice:
 
 1. the companion-app transport **wedges mid-run** and `flutter test` sits in
-   silence for the rest of the per-file backstop, and
+   silence for the rest of the per-file limit, and
 2. the run **never even reaches the first test** (cold hang) — there is no
    running test for the per-test timeout to bound.
 
-Both waste up to ~15 minutes per file before the backstop fires. To fail fast,
-each `flutter test` invocation is wrapped by `idle_timeout.sh` (bash) /
-`idle_timeout.ps1` (PowerShell): if the run produces **no output at all for
-`IDLE_TIMEOUT` seconds (default 300)** the wrapper kills the entire process group
-— `flutter test` and any child it spawned — and returns exit code **124**. The
-metrics line for that file is annotated `(IDLE-KILLED after <n>s of no output)`.
+Both waste up to 15 minutes per file before the wall-clock limit fires. To
+fail fast, testkit drives each file under the profile's idle watchdog: if the
+run produces **no output at all for `idle-timeout:` (300 s)** testkit kills the
+whole process tree — `flutter test` and any child it spawned. The metrics line
+for that file reads `exit=124` and is annotated
+`(IDLE-KILLED after <n>s of no output)`.
 
-**The wrapper also owns the run's temp folder (ghissues44).** The command runs
-with `TMPDIR` (`TEMP` / `TMP` in the `.ps1`) pointing at a folder of its own,
-`d4rtflutter.*` under the outer one, which the wrapper removes when the command
-is gone - after a normal exit, an idle or wall-clock kill, or when the wrapper
-itself is interrupted (it takes the command's process group down first). The
-reason: the companion app's `flutter run`, which the harness starts and kills
-for every test file, leaves its `flutter_tools.*` folder (two ~300 MB `.dill`
-files) behind, and on 2026-11-11 791 of them filled mbp's disk. A
-`flutter_tools.*` folder at the top of `$TMPDIR` therefore comes from a run
-outside the wrapper. Guard: `tom_d4rt_flutter_ast/test/ghissues44_idle_timeout_temp_test.dart`.
-
-**The default was 80 (70 in the `.ps1` twins) and that was too short — SCD131.**
-The watchdog was shorter than the thing it watches: `SendTestRunner.setUp` waits
-up to **120 s** for the companion app to start, so on a cold build cache the
-first file produced no output for longer than the watchdog allowed and was
-killed with `exit=124 +0` before the harness could report anything. That reads
-as a hang and is not one, and the state it happens in is not unusual — it is
-what a `flutter pub upgrade` leaves behind, i.e. exactly the state the corpus
-protocol requires a sweep to run in. Every run between 2026-08-12 and the fix
-passed `IDLE_TIMEOUT=300` by hand.
+**The idle limit is 300 s, and less is too short — SCD131.** A shorter watchdog
+is shorter than the thing it watches: `SendTestRunner.setUp` waits up to
+**120 s** for the companion app to start, so on a cold build cache the first
+file produces no output for longer than such a watchdog allows and is killed
+with `exit=124 +0` before the harness can report anything. That reads as a hang
+and is not one, and the state it happens in is not unusual — it is what a
+`flutter pub upgrade` leaves behind, i.e. exactly the state the corpus protocol
+requires a sweep to run in.
 
 So the floor is not "the per-test maximum plus margin" but **the companion
 app's own start timeout plus margin**. Any future change to
-`SendTestRunner.setUp`'s 120 s has to move this default with it.
+`SendTestRunner.setUp`'s 120 s has to move `idle-timeout:` with it.
 
-A genuine stall is still caught on BOTH platforms: the `.sh` runners wrap each
-file in `timeout 900`, and since SCE148 `idle_timeout.ps1` applies its own
-equivalent (override with `$env:WALL_TIMEOUT`; `0` disables it). PowerShell has
-no `timeout` binary, so the cap is built into the watchdog rather than composed
-around it in each runner — one implementation, the same `taskkill /T /F` tree
-kill, and no three hand-rolled copies to drift apart.
+A genuine stall is still caught on every platform: testkit applies the
+per-file wall-clock limit (`timeout: 900s`) itself, with the same process-tree
+kill as the idle watchdog (`taskkill /T /F` on Windows).
+
+**Each driven file gets a temp folder of its own** (`TMPDIR`; `TEMP` and
+`TMP` on Windows), which testkit removes when the file's command ends, also
+when a watchdog stops it. `flutter test` leaves a `flutter_tools.*` folder of
+some 600 MB in the temp folder per run; kept, those filled mbp's disk in two
+days of corpus runs (ghissues44).
 
 **The idle watchdog cannot catch a run that keeps printing while getting
-nowhere**, which is what the wall clock is for. It matters more on Windows than
-it reads: SCD131 raised the idle default to 300 for good reasons, and until
-SCE148 that left a wedged `.ps1` file surviving 300 s where a `.sh` one died at
-900 regardless of what it printed.
+nowhere**, which is what the wall clock is for.
 
-**Both caps exit 124, and the LOG says which fired.** A wall-clock kill appends
-`== wall_timeout:` and an idle kill `== idle_timeout:`; the runners read the
-marker and annotate the metrics line `(WALL-KILLED ...)` or
-`(IDLE-KILLED after <n>s of no output)`. Before SCE148 every runner called any
-124 an idle kill, which describes a run that was producing output the whole time
-as a silent one — and on Windows neither marker ever reached the log at all,
-because `cmd /c "... > LOG 2>&1"` owns the file while it runs. The markers are
-now appended after the process tree is gone.
+**Both limits stop the file, and the LOG says which fired.** An idle kill ends
+the file's log with `== testkit: killed after 300s without output ==` and a
+wall-clock kill with `== testkit: killed after 900s in all ==`; `drives.json`
+records `killed: idle` or `killed: timeout`, and the metrics stage annotates the
+line `(IDLE-KILLED after <n>s of no output)` or
+`(WALL-KILLED after the per-file wall-clock cap)`.
 
-Verified on legiondary01 (2026-09-22), `IDLE_POLL=2`:
-
-| probe | rc | elapsed | wall marker | idle marker | surviving children |
-| --- | --- | --- | --- | --- | --- |
-| noisy run, idle 60 / wall 15 | 124 | 17 s | yes | no | 0 |
-| silent run, idle 10 / wall 300 | 124 | 11 s | no | yes | 0 |
-| quick run, idle 60 / wall 60 | 0 | 1 s | no | no | 0 |
-
-Keep any probe's limits above `IDLE_POLL` (5 s by default) or the first poll
-already exceeds them.
-
-Override with the `IDLE_TIMEOUT` env var (and `IDLE_POLL` for the check cadence,
-which defaults to 5 s — an `IDLE_TIMEOUT` below that is meaningless because the
-first poll already exceeds it):
-
-```bash
-IDLE_TIMEOUT=600 ./test/run_issue_analysis_tests.sh   # more headroom still
-```
-
-```powershell
-$env:IDLE_TIMEOUT = 600; ./test/run_issue_analysis_tests.ps1
-```
+Both limits are the profile's (`idle-timeout:` and `timeout:` in
+`buildkit.yaml`); change them there.
 
 ## The bridge gate: `setUpAll` decides by content, not by mtime
 
@@ -556,7 +524,7 @@ Two environment variables, both read by `SendTestRunner`:
 
 ```bash
 D4RT_SKIP_BRIDGE_REGEN=1 flutter test test/flutter_base_01_test.dart  # skip entirely
-D4RT_FORCE_BRIDGE_REGEN=1 ./test/run_base_tests.sh                    # rewrite unconditionally
+D4RT_FORCE_BRIDGE_REGEN=1 testkit :test --profile base              # rewrite unconditionally
 ```
 
 `D4RT_FORCE_BRIDGE_REGEN` deliberately bypasses the gate rather than running
@@ -651,16 +619,15 @@ either the corpus silently certifies that older interpreter, or the app fails
 to build and the file ends in "test app failed to start" with nothing naming
 the lock. Two things now prevent that:
 
-- **The runner scripts resolve the app** (`flutter pub get` in its directory)
-  once, before the first file. If that fails, pub's message is printed, a
-  `companion app: flutter pub get failed` line goes to `metrics.txt`, and the
-  run stops.
+- **The profiles resolve the app** (`flutter pub get` in its directory, their
+  first build step) once, before the first file. If that fails, pub's message
+  is printed and the run stops.
 - **The harness checks the app before launching it**
   (`test/companion_app_resolution.dart`, called from `SendTestRunner.setUp`).
   Every hosted `tom_*` package the app resolves must be the version this
   package resolves, and the app's lock must record this package at its current
   version. Otherwise `setUpAll` fails in seconds, naming each package with both
-  versions and the remedy. This covers files run by hand, outside the scripts.
+  versions and the remedy. This covers files run by hand, outside the profiles.
 
 If the app still does not come up, the failure says whether it exited (with its
 exit code) or never answered `/health`, lists what the app resolves beside this
@@ -670,7 +637,7 @@ than running out the launch timeout.
 
 ## The split corpus files (run order)
 
-The corpus is packed into ordered, ~50-test files. The runners glob them in
+The corpus is packed into ordered, ~50-test files. The profiles glob them in
 numeric order: all `flutter_base_*` first, then all `flutter_extended_*`.
 
 - `flutter_base_01_test.dart` … `flutter_base_17_test.dart` — the essential +

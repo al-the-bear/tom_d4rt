@@ -81,7 +81,7 @@ in `tom_d4rt_ast/test/stale_locks.dart`. A lock that will not move is a
 twin's lock moves the bridge corpus onto a new interpreter without re-running
 it — DGUC6 arriving by a side door. When the upgrade moved a lock of
 `tom_d4rt_flutter`, `tom_d4rt_flutter_ast` or their companion apps, re-run
-`./test/run_base_tests.sh` in each twin, serially, and record the run.
+`testkit :test --profile base` in each twin, serially, and record the run.
 
 ## Before any run whose result will be quoted
 

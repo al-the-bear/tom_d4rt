@@ -207,7 +207,7 @@ The strategies named here are those of
 - Run the driver alone, in each twin, one after the other:
 
   ```bash
-  FILES_OVERRIDE="flutter_extended_NN_test.dart" ./test/run_issue_analysis_tests.sh
+  testkit :test --profile issue-analysis --drive flutter_extended_NN_test.dart
   ```
 
   `flutter test` runs **strictly one at a time**, across all packages: the
@@ -222,11 +222,11 @@ The strategies named here are those of
 1. Run `dart run tool/testplan_report.dart`: the testplans and the generated
    block of [flutter_bridge_test_plan.md](flutter_bridge_test_plan.md) are
    rewritten. Each class the script names in code is now ✅.
-2. Run `test/testplan_fresh_test.dart` (part of `./test/run_guard_tests.sh`,
+2. Run `test/testplan_fresh_test.dart` (part of `testkit :test --profile guards`,
    with `scd140`, `scd142` and `sce170`). A new test file outside the corpus
    that both twins carry (a regression test for a fix found on the way) needs
    an entry in `sce170_twin_test_infrastructure_test.dart` and in both twins'
-   guard runners. `sce170` reads `git ls-files`, so `git add -N` the new files
+   guards profiles (`buildkit.yaml`). `sce170` reads `git ls-files`, so `git add -N` the new files
    before running the guards, or an untracked pair passes unnoticed.
 3. Commit the scripts, both twins' drivers and the regenerated plans together.
 4. A script that fails through an interpreter or generator fault is a cluster:

@@ -182,7 +182,8 @@ void main() {
     });
 
     test(
-      'F-SCD110-2: no tracked runner script writes into `doc/` [2026-09-14]',
+      'F-SCD110-2: no tracked runner script or test profile writes into '
+      '`doc/` [2026-12-27]',
       () {
         // The scripts are the SOURCE of the defect F-SCD110-1 detects. Catching
         // the output without catching the writer means the folder comes back on
@@ -205,6 +206,21 @@ void main() {
           for (var i = 0; i < lines.length; i++) {
             if (pattern.hasMatch(lines[i])) {
               writers.add('$script:${i + 1}: ${lines[i].trim()}');
+            }
+          }
+        }
+        // The runs that are test profiles name their folder in buildkit.yaml
+        // (`logs:` of a companion app): the same rule holds there.
+        final logsInDoc = RegExp(r'''^\s*logs:\s*["']?(\S*/)?doc/''');
+        for (final config in _gitLines(['ls-files']).where(
+          (p) => p == 'buildkit.yaml' || p.endsWith('/buildkit.yaml'),
+        )) {
+          final file = File('$_repoRoot/$config');
+          if (!file.existsSync()) continue;
+          final lines = file.readAsLinesSync();
+          for (var i = 0; i < lines.length; i++) {
+            if (logsInDoc.hasMatch(lines[i])) {
+              writers.add('$config:${i + 1}: ${lines[i].trim()}');
             }
           }
         }

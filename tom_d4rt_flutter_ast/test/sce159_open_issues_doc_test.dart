@@ -50,7 +50,7 @@
 ///   works, and the rules of -2 and -3 can actually fail.
 ///
 /// This reads files in its own package and needs no transport, so it belongs in
-/// `run_guard_tests.sh` rather than in either corpus runner. It deliberately
+/// the guards profile rather than in a corpus profile. It deliberately
 /// does NOT run the reproduction suite: that costs a companion app and its red
 /// is correct by design, so the result recorded in the register is a dated
 /// measurement rather than something to recompute on every guard run.

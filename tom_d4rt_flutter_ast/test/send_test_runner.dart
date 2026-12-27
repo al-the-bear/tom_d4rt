@@ -258,12 +258,12 @@ class SendTestRunner {
   /// True when env var `D4RT_USE_RUNNING_APP` is set. In this mode [setUp]
   /// does NOT reap/start/own a test app (nor regenerate bridges) — it
   /// connects to an app that is already listening on [port] (started
-  /// out-of-band, e.g. by `test/start_test_profiler.sh`). [tearDown] then
-  /// leaves that app alone.
+  /// out-of-band, e.g. by `buildkit :run --profile profiling`). [tearDown]
+  /// then leaves that app alone.
   ///
-  /// This is what lets `test/run_test_profiler.sh` run every
-  /// `flutter_base_*` / `flutter_extended_*` file in a SINGLE serial
-  /// `flutter test` invocation against ONE long-lived app — so a human can
+  /// This is what lets `testkit :test --profile profiling` drive every
+  /// `flutter_base_*` / `flutter_extended_*` file, one serial `flutter test`
+  /// after the other, against ONE long-lived app — so a human can
   /// attach DevTools once (before any test runs) and keep a single profiling
   /// session for the whole corpus, instead of the app being torn down and
   /// relaunched per file.

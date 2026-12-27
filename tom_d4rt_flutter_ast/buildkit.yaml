@@ -430,7 +430,6 @@ test-profiles:
       - test/sce158_generator_issues_doc_test.dart
       - test/sce159_open_issues_doc_test.dart
       - test/sce164_proxy_registry_parity_test.dart
-      - test/ghissues44_idle_timeout_temp_test.dart
       - test/sce167_pass_verdict_convention_test.dart
       - test/sce13_bridge_gate_test.dart
       - test/sce14_launch_retry_test.dart

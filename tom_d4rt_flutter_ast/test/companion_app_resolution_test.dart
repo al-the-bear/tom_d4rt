@@ -201,8 +201,9 @@ void main() {
     // sit inside `if (startApp && !useRunningApp)`, so under
     // `D4RT_USE_RUNNING_APP` — the profiler's two-terminal workflow — it was
     // skipped entirely. That is the path with no other control: the corpus
-    // runners `flutter pub get` in the app before the first file, and
-    // `start_test_profiler.sh` / `run_test_profiler.sh` do not. So the one
+    // profiles run `flutter pub get` in the app before the first file, and
+    // the profiling profile drives an app started earlier and resolves
+    // nothing. So the one
     // workflow that could not detect a stale interpreter was also the one that
     // opted out of detecting it.
     //
