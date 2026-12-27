@@ -232,7 +232,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | CrossAxisAlignment | How the children should be placed along the cross axis in a flex layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
 | Layer | Base layer | ✅ | rendering/render_view_layer_flow_test.dart |
 | MainAxisAlignment | How the children should be placed along the main axis in a flex layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1038 |
-| MainAxisSize | How much space should be occupied in the main axis | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1039 |
+| MainAxisSize | How much space should be occupied in the main axis | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1040 |
 | OffsetLayer | Offset layer | ✅ | rendering/layer_kinds_test.dart, rendering/layers_test.dart, rendering/render_view_layer_flow_test.dart |
 | PaintingContext | Painting context | ✅ | material/range_slider_track_shape_test.dart, material/thumb_test.dart, rendering/box_hit_test_result_test.dart, +11 |
 | PipelineOwner | Render pipeline | ✅ | rendering/sliver_hit_entry_binding_test.dart, widgets/widgets_binding_test.dart |
@@ -286,9 +286,9 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | --- | --- | --- | --- |
 | Align | Alignment wrapper | ✅ | animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_status_test.dart, +200 |
 | BottomNavigationBarItem | An interactive button within either material's BottomNavigationBar or the iOS themed... | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/cupertino_tabbar_scaffold_test.dart, cupertino/scaffold_test.dart, +18 |
-| BuildContext | Build context | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2162 |
+| BuildContext | Build context | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2164 |
 | Center | Center alignment | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1368 |
-| Column | Vertical layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2074 |
+| Column | Vertical layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2075 |
 | ConnectionState | The state of connection to an asynchronous computation | ✅ | widgets/futurebuilder_test.dart |
 | Container | All-in-one layout widget | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2031 |
 | EditableText | Low-level text edit | ✅ | services/text_boundary_test.dart, services/text_input_undo_test.dart, widgets/default_text_editing_shortcuts_test.dart, +5 |
@@ -313,9 +313,9 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | RichText | Rich text display | ✅ | animation/cubic_test.dart, animation/elastic_in_curve_test.dart, cupertino/class_test.dart, +218 |
 | Row | Horizontal layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2038 |
 | SingleChildScrollView | Scrollable container | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1791 |
-| SizedBox | Fixed size box | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2106 |
+| SizedBox | Fixed size box | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2107 |
 | Stack | Layered layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/catmull_rom_spline_test.dart, +726 |
 | State | Widget state | ✅ | cupertino/textfield_test.dart, dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, +364 |
 | StatefulWidget | Stateful base | ✅ | cupertino/focus_halo_shapes_test.dart, cupertino/textfield_test.dart, dart_ui/clip_r_superellipse_engine_layer_test.dart, +366 |
 | StatelessWidget | Stateless base | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +506 |
-| Text | Text display | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2142 |
+| Text | Text display | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2144 |

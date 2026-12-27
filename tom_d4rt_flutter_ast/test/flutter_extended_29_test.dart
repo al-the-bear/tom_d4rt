@@ -522,4 +522,42 @@ void main() {
       );
     });
   });
+
+  group('intl formatting and vector_math (addtest_extended34)', () {
+    // DateFormat, NumberFormat
+    test('intl/date_number_format_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'intl/date_number_format_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'pattern: 2026-12-27 14:05',
+          'yMMMd en_US: Dec 27, 2026',
+          'parsed: 2024-2-29 8:30',
+          'grouped: 1,234,567.89',
+          'compact: 1.5M',
+          'parse: 9876.5',
+        ]),
+      );
+    });
+    // Matrix3, Quaternion, Vector4
+    test('vector_math/matrix3_quaternion_vector4_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'vector_math/matrix3_quaternion_vector4_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'rotated x axis: (0.00, 1.00, 0.00)',
+          'scale determinant: 24.0',
+          'quaternion rotates x axis: (0.00, -1.00, 0.00)',
+          'dot: 20.0, sum: [5.0, 5.0, 5.0, 5.0]',
+          'length of (3, 4, 0, 0): 5.0',
+        ]),
+      );
+    });
+  });
 }

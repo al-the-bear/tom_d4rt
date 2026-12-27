@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Important. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 500 of 504 (99.2%)
+- **Exercised:** 502 of 504 (99.6%)
 
 ## animation (17)
 
@@ -144,8 +144,8 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| DateFormat | Formats and parses dates in a locale-sensitive manner | ⬜ | |
-| NumberFormat | Provides the ability to format a number in a locale-specific way | ⬜ | |
+| DateFormat | Formats and parses dates in a locale-sensitive manner | ✅ | intl/date_number_format_test.dart |
+| NumberFormat | Provides the ability to format a number in a locale-specific way | ✅ | intl/date_number_format_test.dart |
 
 ## material_ui (119)
 
@@ -429,7 +429,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| Matrix4 | 4x4 transformation matrix | ✅ | animation/tween_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +37 |
+| Matrix4 | 4x4 transformation matrix | ✅ | animation/tween_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +38 |
 
 ## widgets (149)
 
@@ -575,7 +575,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | StreamBuilder | Stream building | ✅ | widgets/streambuilder_test.dart |
 | Table | Table layout | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +195 |
 | TextEditingController | Text controller | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_focus_halo_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +81 |
-| Transform | Transformations | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/tween_test.dart, +129 |
+| Transform | Transformations | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/tween_test.dart, +130 |
 | UnconstrainedBox | No constraints | ✅ | rendering/boxconstraints_test.dart, rendering/render_constraints_transform_box_test.dart, rendering/render_object_with_child_mixin_test.dart, +4 |
 | ValueListenableBuilder | Value listenable | ✅ | cupertino/tab_test.dart, foundation/notifier_test.dart, material/list_tile_style_test.dart, +92 |
 | Visibility | Visibility control | ✅ | rendering/render_indexed_stack_test.dart, rendering/render_offstage_test.dart, widgets/offstage_test.dart, +1 |

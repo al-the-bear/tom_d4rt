@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Hardly Relevant, and every bridged name they do not classify. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 427 of 969 (44.1%)
+- **Exercised:** 428 of 969 (44.2%)
 
 ## animation (7)
 
@@ -717,7 +717,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | Sphere | Defines a sphere with a center and a radius | ⬜ | |
 | Triangle | Defines a triangle by three points | ⬜ | |
 | Vector | Base class for vectors | ⬜ | |
-| Vector3 | 3D vector | 🟨 | open_issues/a4_vector_math_64_unreachable_test.dart |
+| Vector3 | 3D vector | ✅ | vector_math/matrix3_quaternion_vector4_test.dart |
 
 ## widgets (331)
 

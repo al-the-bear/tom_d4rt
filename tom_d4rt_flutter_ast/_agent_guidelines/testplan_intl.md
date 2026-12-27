@@ -4,11 +4,11 @@
 
 Every name the bridges register for `intl` (2), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 0 of 2 (0.0%)
+- **Exercised:** 2 of 2 (100.0%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 2
+- **Not used by any script:** 0
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | DateFormat | class | Important | ⬜ | |
-| 2 | NumberFormat | class | Important | ⬜ | |
+| 1 | DateFormat | class | Important | ✅ | intl/date_number_format_test.dart |
+| 2 | NumberFormat | class | Important | ✅ | intl/date_number_format_test.dart |

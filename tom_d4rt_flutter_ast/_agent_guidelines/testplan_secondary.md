@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 795 of 799 (99.5%)
+- **Exercised:** 798 of 799 (99.9%)
 
 ## animation (19)
 
@@ -603,10 +603,10 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| Matrix3 | 3D Matrix | ⬜ | |
-| Quaternion | Defines a Quaternion (a four-dimensional vector) for efficient rotation calculations | ⬜ | |
+| Matrix3 | 3D Matrix | ✅ | vector_math/matrix3_quaternion_vector4_test.dart |
+| Quaternion | Defines a Quaternion (a four-dimensional vector) for efficient rotation calculations | ✅ | vector_math/matrix3_quaternion_vector4_test.dart |
 | Vector2 | 2D vector | ✅ | dart_ui/offset_base_path_iterator_vector2_test.dart |
-| Vector4 | 4D column vector | ⬜ | |
+| Vector4 | 4D column vector | ✅ | vector_math/matrix3_quaternion_vector4_test.dart |
 
 ## widgets (262)
 
