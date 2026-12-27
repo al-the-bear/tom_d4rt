@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 //
 // SCE210 — no FLUTTER bridge registration binds a class-shaped name to a value.
 //

@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // ghissues42 — the hand-written name-keyed dispatch reads a type argument's
 // name with its `?` and its own type arguments.
 //

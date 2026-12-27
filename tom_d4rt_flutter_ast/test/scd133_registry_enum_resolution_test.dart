@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // REPO-WIDE GUARD (tom_d4rt_flutter_ast) — asserts a property of the
 // INTERPRETER (`Environment.getRuntimeType`) across this package's entire
 // bridge registry. It lives here because this is where a registry that large

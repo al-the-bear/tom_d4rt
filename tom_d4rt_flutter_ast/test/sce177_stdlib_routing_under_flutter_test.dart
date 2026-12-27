@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 /// SCE177 — a private SDK type still reaches its STDLIB bridge when the Flutter
 /// bridges are in scope.
 ///

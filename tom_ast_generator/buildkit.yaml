@@ -38,3 +38,12 @@ compiler:
     - pipeline:
         - shell chmod -R +x $TOM_BINARY_PATH/%{current-platform-vs}/
       platforms: [macos, linux]
+
+tools:
+  resolve-check:
+    entry: tool/resolve_check.dart
+    description: >-
+      Resolves every script under the given folders or files with the
+      analyzer in a project (--project <root>) and prints each error Dart
+      would report; exit 1 when one is left. The D4rt Flutter twins' corpus
+      check (tom_d4rt_flutter_ast's corpus-check) runs it.

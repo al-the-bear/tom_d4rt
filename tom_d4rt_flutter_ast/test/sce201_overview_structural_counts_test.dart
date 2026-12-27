@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // REPO-WIDE GUARD (tom_d4rt_flutter_ast) — the quest overview's structural bridge counts match both twins' trees.
 //
 // Its subject reaches OUTSIDE this package (the source twin's lib/ and the

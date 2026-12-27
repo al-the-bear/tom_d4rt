@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // REPO-WIDE GUARD (tom_d4rt_flutter_ast) — every test here that reads a sibling tree declares which package it must run in.
 //
 // Bannered for the reason scd158 is: its detector is written about sibling

@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // REPO-WIDE GUARD (tom_d4rt_flutter_ast) — both twins' launch/retry path must kill a process TREE.
 //
 // Its subject reaches OUTSIDE this package (the sibling twin's

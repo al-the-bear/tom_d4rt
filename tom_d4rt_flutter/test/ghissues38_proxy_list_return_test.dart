@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // ghissues38 — native code calling a script override through a generated
 // proxy receives the list type the override declares.
 //

@@ -47,6 +47,8 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   path: ^1.9.0
+  # scd142 reads the test profiles of both twins' buildkit.yaml.
+  yaml: ^3.1.0
   # Bridge regeneration (tool/regenerate_bridges.dart). The generator, exec
   # and astgen are on analyzer ^14 (from 1.53.0 / 1.52.0 / 0.2.0), sharing one
   # resolution; analyzer 14 needs meta ^1.18.3, so this package needs Flutter

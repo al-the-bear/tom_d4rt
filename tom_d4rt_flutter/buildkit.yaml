@@ -257,3 +257,148 @@ d4rtgen:
     - name: vector_math_64
       barrelImport: package:vector_math/vector_math_64.dart
       outputPath: lib/src/bridges/vector_math_bridges.b.dart
+
+test-profiles:
+  # The corpus and harness runs (`testkit :test --profile <name>` in this
+  # package; `--drive <file>` runs some of the files, `--run-id <id>` names
+  # the run so the sibling twin's run can share it). Each run's folder holds
+  # every driven file's log (`<base>.log.txt`, the readable reporter's
+  # output with the app's stderr) and package:test report
+  # (`<base>.result.json`), testkit's drives.json, and metrics.txt
+  # (tool/corpus_run.dart in tom_d4rt_flutter_ast: the attribution header,
+  # one line per file, the framework-error trailer). flutter test runs one
+  # file at a time: never two runs of the corpus at once.
+  # The full corpus: the base gate and the extended drivers.
+  issue-analysis:
+    env: {LANG: en_US.UTF-8}
+    companion-app:
+      app: test/tom_d4rt_flutter_test_app
+      build:
+        - flutter pub get
+        - dart run ../../../tom_d4rt_flutter_ast/tool/corpus_run.dart pods
+      drive:
+        - test/flutter_base_*_test.dart
+        - test/flutter_extended_*_test.dart
+      drive-command: flutter test {file} --timeout 65s --file-reporter json:{out}/{base}.result.json
+      drive-report: "{out}/{base}.result.json"
+      idle-timeout: 300s
+      timeout: 900s
+      run-id: "{date}-issue-analysis"
+      logs: testlog/testlog_{id}
+      stages:
+        attribution:
+          command: dart run ../tom_d4rt_flutter_ast/tool/corpus_run.dart attribution --out {out} --app {app} --id {id}
+        metrics:
+          at: after
+          command: dart run ../tom_d4rt_flutter_ast/tool/corpus_run.dart metrics --out {out} --inventory ../tom_d4rt_flutter_ast/tool/framework_error_inventory.dart
+  # The base gate (flutter_base_*).
+  base:
+    env: {LANG: en_US.UTF-8}
+    companion-app:
+      app: test/tom_d4rt_flutter_test_app
+      build:
+        - flutter pub get
+        - dart run ../../../tom_d4rt_flutter_ast/tool/corpus_run.dart pods
+      drive:
+        - test/flutter_base_*_test.dart
+      drive-command: flutter test {file} --timeout 65s --file-reporter json:{out}/{base}.result.json
+      drive-report: "{out}/{base}.result.json"
+      idle-timeout: 300s
+      timeout: 900s
+      run-id: "{date}-base"
+      logs: testlog/basetestlog_{id}
+      stages:
+        attribution:
+          command: dart run ../tom_d4rt_flutter_ast/tool/corpus_run.dart attribution --out {out} --app {app} --id {id}
+        metrics:
+          at: after
+          command: dart run ../tom_d4rt_flutter_ast/tool/corpus_run.dart metrics --out {out} --inventory ../tom_d4rt_flutter_ast/tool/framework_error_inventory.dart
+  # The harness tests that drive the companion app outside the corpus.
+  harness:
+    env: {LANG: en_US.UTF-8}
+    companion-app:
+      app: test/tom_d4rt_flutter_test_app
+      build:
+        - flutter pub get
+        - dart run ../../../tom_d4rt_flutter_ast/tool/corpus_run.dart pods
+      drive:
+        - test/*_isolation_test.dart
+      drive-command: flutter test {file} --timeout 65s --file-reporter json:{out}/{base}.result.json
+      drive-report: "{out}/{base}.result.json"
+      idle-timeout: 300s
+      timeout: 900s
+      run-id: "{date}-harness"
+      logs: testlog/harnesslog_{id}
+      stages:
+        attribution:
+          command: dart run ../tom_d4rt_flutter_ast/tool/corpus_run.dart attribution --out {out} --app {app} --id {id}
+        metrics:
+          at: after
+          command: dart run ../tom_d4rt_flutter_ast/tool/corpus_run.dart metrics --out {out}
+  # A profiling run against the app `buildkit :run --profile profiling`
+  # started (D4RT_USE_RUNNING_APP=1: nothing is launched); `--drive` picks
+  # the files (default every corpus driver). The [PROFILE] lines need
+  # D4rtProfiler.enabled in tom_d4rt; profile.txt and metric.txt collect them.
+  profiling:
+    env: {D4RT_USE_RUNNING_APP: "1"}
+    companion-app:
+      app: test/tom_d4rt_flutter_test_app
+      build:
+        - >-
+          curl -fsS http://localhost:4248/health > /dev/null || { echo
+          "no test app on http://localhost:4248/health; start it first:
+          buildkit :run --profile profiling"; exit 1; }
+      drive: [test/flutter_*_test.dart]
+      drive-command: flutter test {file} --timeout 65s --file-reporter json:{out}/{base}.result.json
+      drive-report: "{out}/{base}.result.json"
+      idle-timeout: 300s
+      timeout: 900s
+      logs: testlog/profiling/run_{id}
+      stages:
+        profile:
+          at: after
+          command: dart run ../tom_d4rt_flutter_ast/tool/corpus_run.dart profile --out {out}
+  # The fast, transport-free guards of this package, one file at a time; the pair guards covering both twins are in tom_d4rt_flutter_ast's guards profile (`testkit :test --profile guards` in tom_ai/d4rt runs both).
+  guards:
+    concurrency: 1
+    files:
+      - test/scd133_registry_enum_resolution_test.dart
+      - test/scd195_registry_collision_test.dart
+      - test/registration_skip_test.dart
+      - test/mapped_iterable_resolution_test.dart
+      - test/ghissues25_diagnosticable_proxy_test.dart
+      - test/ghissues35_hand_written_receiver_test.dart
+      - test/ghissues38_proxy_list_return_test.dart
+      - test/ghfeatures2_sub_package_barrel_test.dart
+      - test/ghissues42_type_arg_names_test.dart
+      - test/cbtimer1_bridged_callback_no_pending_timer_test.dart
+      - test/addtestext5_proxy_value_unwrap_test.dart
+      - test/addtestext32_router_delegate_proxy_forwarding_test.dart
+      - test/relaxsize1_bridge_file_size_test.dart
+      - test/bridges_fresh_test.dart
+
+# The companion app started for a profiling session (`buildkit :run
+# --profile profiling`, AOT: best for DevTools CPU profiling, first build 1-3
+# minutes; `profiling-debug` in debug mode). Open the DevTools URL flutter
+# prints and start recording, then drive it from a second terminal:
+# `testkit :test --profile profiling`. The attribution header goes to
+# testlog/profiling/start_attribution.txt. `--device linux` on Linux.
+run:
+  profiling:
+    dir: test/tom_d4rt_flutter_test_app
+    device: macos
+    configuration: profile
+    env: {LANG: en_US.UTF-8}
+    before: &profiling-before
+      - flutter pub get
+      - dart run ../../../tom_d4rt_flutter_ast/tool/corpus_run.dart pods
+      - >-
+        mkdir -p ../../testlog/profiling && cd ../.. && dart run
+        test/run_attribution.dart . test/tom_d4rt_flutter_test_app profile_$(date +%Y%m%d-%H%M%S)
+        | tee testlog/profiling/start_attribution.txt
+  profiling-debug:
+    dir: test/tom_d4rt_flutter_test_app
+    device: macos
+    configuration: debug
+    env: {LANG: en_US.UTF-8}
+    before: *profiling-before

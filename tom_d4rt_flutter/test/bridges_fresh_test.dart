@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 //
 // The committed `lib/src/bridges/*.b.dart` must match what the generator
 // produces from this package's own `buildkit.yaml` - the bridges of

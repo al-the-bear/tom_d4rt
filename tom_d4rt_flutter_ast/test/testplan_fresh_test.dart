@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 /// The testplans under `_agent_guidelines/` are what
 /// `tool/testplan_report.dart` writes from the bridges and the corpus, and the
 /// priority files it reads name only bridged classes (ghissues20).

@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // The corpus harness must not regenerate bridges silently, and must not write
 // to the package when the generator's output has not changed.
 //

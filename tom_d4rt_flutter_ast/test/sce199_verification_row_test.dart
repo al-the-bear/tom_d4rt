@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 //
 // SCE199 — `tool/verification_row.dart` turns a run folder's attribution
 // header into `Verification runs` table rows, and says so when it cannot.

@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // relaxsize1 — no generated bridge file of this package exceeds the size a
 // GitHub push accepts.
 //

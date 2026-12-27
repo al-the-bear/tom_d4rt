@@ -2,3 +2,40 @@
 # buildkit configuration of tom_d4rt_flutter_test
 
 project_id: D4SFLTST
+
+# The demo app on an iOS simulator (`buildkit :run --profile <name>` in
+# this package): each first copies the samples into the assets
+# (dart run tool/sync_samples_to_assets.dart), then runs the app. `ipad` and `iphone` pick an
+# iOS simulator of that kind (a booted one, else the first on the newest iOS
+# runtime), boot it and show the Simulator app; `--device <udid>` runs on
+# another device.
+run:
+  ipad:
+    device: ipad
+    before: [dart run tool/sync_samples_to_assets.dart]
+  iphone:
+    device: iphone
+    before: [dart run tool/sync_samples_to_assets.dart]
+
+# The demo app's issue-analysis run (`testkit :test --profile
+# issue-analysis`): the two files that drive the samples in the tester, one
+# at a time under the idle watchdog; each file's log and package:test report
+# go to testlog/testlog_<id>/, with drives.json and metrics.txt (one line per
+# file).
+test-profiles:
+  issue-analysis:
+    companion-app:
+      app: .
+      drive:
+        - test/asset_sample_source_test.dart
+        - test/sample_apps_in_tester_test.dart
+      drive-command: flutter test {file} --timeout 60s --file-reporter json:{out}/{base}.result.json
+      drive-report: "{out}/{base}.result.json"
+      idle-timeout: 300s
+      timeout: 900s
+      run-id: "{date}-issue-analysis"
+      logs: testlog/testlog_{id}
+      stages:
+        metrics:
+          at: after
+          command: dart run ../tom_d4rt_flutter_ast/tool/corpus_run.dart metrics --out {out}

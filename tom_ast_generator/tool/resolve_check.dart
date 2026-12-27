@@ -19,8 +19,10 @@
 //   --stubs <folder>          declaration stubs: <folder>/<package>/<path>
 //                             declares package:<package>/<path>
 //
-// The twins' corpus check (`tom_d4rt_flutter_ast/test/run_corpus_check.sh`)
-// runs it over the corpus scripts in the companion app.
+// `buildkit :tool resolve-check -- --project <root> <path>...` runs it (the
+// `tools:` entry of this package's buildkit.yaml); the twins' corpus check
+// (`buildkit :tool corpus-check` in tom_d4rt_flutter_ast) runs it over the
+// corpus scripts in the companion app.
 
 import 'dart:io';
 

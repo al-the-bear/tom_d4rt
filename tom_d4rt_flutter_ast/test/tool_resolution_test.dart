@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 /// The corpus harness's tool lookup, pinned to what Windows actually prints.
 ///
 /// The Windows branch of `tool_resolution.dart` only executes on

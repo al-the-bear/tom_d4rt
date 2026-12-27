@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // ghfeatures2 — a bridged name a script did not import does not resolve, as in
 // Dart.
 //

@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // cbtimer1 — a bridged void callback leaves no timer pending.
 //
 // With `yieldVoidCallbacks` on, the generator wraps every void bridged

@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // REPO-WIDE GUARD (tom_d4rt_flutter_ast) — the two twins' hand-duplicated
 // proxy registries must agree, and every proxy must expose its instance.
 //

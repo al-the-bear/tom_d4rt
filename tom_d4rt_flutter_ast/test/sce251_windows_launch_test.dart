@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 /// SCE251: `tool/prepublish_overrides.dart` must be able to launch `flutter` on
 /// Windows.
 ///

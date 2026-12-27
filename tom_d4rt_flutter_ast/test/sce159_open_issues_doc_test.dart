@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 //
 /// SCE159 — `doc/interpreter_generator_open_issues.md` rates its open entries
 /// and derives its header from them.

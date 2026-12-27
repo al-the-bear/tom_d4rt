@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // REPO-WIDE GUARD (tom_d4rt_flutter_ast) — the inventory tool reads the format
 // that BOTH twins' corpus harness prints.
 //
@@ -31,6 +31,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../tool/framework_error_inventory.dart';
 import 'run_attribution.dart';
 import 'sibling_trees.dart';
+import 'test_profiles.dart';
 
 /// Two log files in run order, in the harness's shape.
 const _fileA =
@@ -210,24 +211,37 @@ void main() {
       expect(parseRunAttribution(metrics)!.package, 'tom_d4rt_flutter_ast');
     });
 
-    // The trailer only exists if the runners write it. A runner that stopped
+    // The trailer only exists if the runs write it. A run that stopped
     // would leave every later run looking like one from before SCE247, which
     // is the silent state the todo was filed about.
     for (final twin in const ['.', '../tom_d4rt_flutter']) {
-      for (final runner in const [
-        'run_base_tests.sh',
-        'run_base_tests.ps1',
-        'run_issue_analysis_tests.sh',
-        'run_issue_analysis_tests.ps1',
-      ]) {
-        test('FEI-13 ($twin/$runner): the corpus runner appends the trailer '
-            '[2026-09-29] (PASS)', () {
-          final source = File('$twin/test/$runner').readAsStringSync();
-          expect(source, contains('framework_error_inventory.dart'));
-          expect(source, contains('--summary'));
+      for (final profile in const ['base', 'issue-analysis']) {
+        test('FEI-13 ($twin, $profile): the corpus run appends the trailer '
+            '[2026-12-27] (PASS)', () {
+          final metrics = stagesOf(twin, profile).where(
+            (st) =>
+                st.at == 'after' &&
+                st.command.contains('corpus_run.dart metrics'),
+          );
+          expect(metrics, hasLength(1));
+          expect(
+            metrics.single.command,
+            contains('--inventory'),
+          );
+          expect(
+            metrics.single.command,
+            contains('framework_error_inventory.dart'),
+          );
         });
       }
     }
+    test('FEI-13 (tool): the metrics stage runs the inventory with --summary '
+        '[2026-12-27] (PASS)', () {
+      expect(
+        File('tool/corpus_run.dart').readAsStringSync(),
+        contains("[file, out, '--summary']"),
+      );
+    });
   });
 
   group('the harness still prints what the tool reads', () {

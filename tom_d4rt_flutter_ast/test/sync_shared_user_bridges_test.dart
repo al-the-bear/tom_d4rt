@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // REPO-WIDE GUARD (tom_d4rt_flutter_ast) — tom_d4rt_flutter's shared user bridges and runtime registrations are the ones this package derives, byte for byte after the import rewrite.
 //
 // Its subject reaches OUTSIDE this package — through the `tool/` script it

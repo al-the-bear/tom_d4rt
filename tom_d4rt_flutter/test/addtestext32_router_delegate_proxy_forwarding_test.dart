@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // The hand-written RouterDelegate proxy in d4rt_runtime_registrations.dart
 // (cluster E11) forwarded setNewRoutePath, popRoute, build and the listener
 // methods to a script subclass, but not currentConfiguration,

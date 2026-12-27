@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // The hand-written proxies in d4rt_runtime_registrations.dart call a script
 // override and accept its result only when it already is the native type
 // (`if (raw is Size) return raw;`). tom_d4rt hands a value the script built

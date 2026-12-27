@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // ghissues35 — a script override's `super.m()` on a hand-written receiver
 // proxy runs the native member once.
 //

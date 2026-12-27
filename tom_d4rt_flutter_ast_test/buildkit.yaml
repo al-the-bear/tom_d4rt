@@ -2,3 +2,27 @@
 # buildkit configuration of tom_d4rt_flutter_ast_test
 
 project_id: D4AFLTST
+
+# The demo app on a device (`buildkit :run --profile <name>` in this
+# package): each first recompiles the sample bundles
+# (flutter test tool/compile_samples_to_bundles.dart), then runs the app. `ipad` and `iphone` pick an
+# iOS simulator of that kind (a booted one, else the first on the newest iOS
+# runtime), boot it and show the Simulator app; `--device <udid>` runs on
+# another device.
+run:
+  macos:
+    device: macos
+    before: [flutter test tool/compile_samples_to_bundles.dart]
+  web:
+    device: chrome
+    before: [flutter test tool/compile_samples_to_bundles.dart]
+  wasm:
+    device: chrome
+    args: [--wasm]
+    before: [flutter test tool/compile_samples_to_bundles.dart]
+  ipad:
+    device: ipad
+    before: [flutter test tool/compile_samples_to_bundles.dart]
+  iphone:
+    device: iphone
+    before: [flutter test tool/compile_samples_to_bundles.dart]

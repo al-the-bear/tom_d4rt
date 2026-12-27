@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // REPO-WIDE GUARD (tom_d4rt_flutter_ast) — the cluster log's header table matches its sections, both twins' test/README.md agree on what the corpus certifies, and all four copies of the pass/skip/fail reading rule — including the quest overview, across the _ai mount — still state it.
 //
 // Its subject reaches OUTSIDE this package, so it runs only when tom_d4rt_flutter_ast's suite

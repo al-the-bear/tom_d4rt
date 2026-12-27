@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // REPO-WIDE GUARD (tom_d4rt_flutter_ast) — every idle_timeout.sh removes the temp folder its command wrote.
 //
 // Its subject reaches OUTSIDE this package (the source twin's and the demo

@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 //
 /// SCE158 — `doc/generator_issues.md` carries a state per entry, and its header
 /// register is DERIVED from those states.

@@ -1,5 +1,5 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
-// REPO-WIDE GUARD (tom_d4rt_flutter_ast) — every corpus runner in BOTH twins writes the attribution header, and both copies of the helper agree.
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
+// REPO-WIDE GUARD (tom_d4rt_flutter_ast) — every corpus run in BOTH twins writes the attribution header, and both copies of the helper agree.
 //
 // Its subject reaches OUTSIDE this package, so it runs only when
 // tom_d4rt_flutter_ast's suite runs and a session working elsewhere in the repo
@@ -15,14 +15,10 @@
 // identical in shape.
 //
 // F-SCD164-2 IS THE LOAD-BEARING CASE, and it is a census rather than a list.
-// The obvious form of this guard names the four scripts the fix was written
-// against; there are TWELVE writers of `metrics.txt` — three runners
-// (`run_base_tests`, `run_issue_analysis_tests`, `run_harness_tests`) times two
-// extensions times two twins — and a `.ps1` left behind is precisely how this
-// corpus previously ended up writing to `doc/` on Windows and `testlog/`
-// everywhere else. So the set is globbed from disk: anything that writes
-// `metrics.txt` must attribute it, whatever it is called and whenever it
-// arrives.
+// The runs are the test profiles of each twin's buildkit.yaml; every profile
+// whose metrics stage writes `metrics.txt` (tool/corpus_run.dart metrics)
+// must also run the attribution stage before its files are driven. The set
+// is read from the profiles, so a profile added later is held to it too.
 //
 // Fixtures are written under this package's `.dart_tool/` and deleted
 // afterwards.
@@ -33,34 +29,21 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'run_attribution.dart';
 import 'sibling_trees.dart';
+import 'test_profiles.dart';
 
 const _twins = <String>['.', '../tom_d4rt_flutter'];
 
-/// A write of `metrics.txt` into the run's own output directory.
-///
-/// Matching the bare words `metrics.txt` is too broad, and this guard found
-/// that out about itself within the hour: a COMMENT in `run_guard_tests.sh`
-/// explaining why SCD164's check lives in the AST twin mentions `metrics.txt`,
-/// which made a script that writes no such file look like one that does. The
-/// write expression — the file under the run's `$OUT`/`$out` — is the thing
-/// actually being policed.
-final RegExp _metricsWrite = RegExp(r'\$\{?(OUT|out)\}?/metrics\.txt');
+/// The test profiles of [twin] whose metrics stage writes `metrics.txt`.
+List<String> metricsWriters(String twin) => [
+  for (final name in testProfilesOf(twin).keys)
+    if (stagesOf(twin, name).any(
+      (st) => st.at == 'after' && st.command.contains('corpus_run.dart metrics'),
+    ))
+      name,
+]..sort();
 
-/// Every `run_*.{sh,ps1}` in a twin's `test/` that writes `metrics.txt`.
-List<File> metricsWriters(String twin) {
-  final dir = Directory('$twin/test');
-  if (!dir.existsSync()) return const [];
-  final writers = <File>[];
-  for (final e in dir.listSync()) {
-    if (e is! File) continue;
-    final name = e.uri.pathSegments.last;
-    if (!name.startsWith('run_')) continue;
-    if (!name.endsWith('.sh') && !name.endsWith('.ps1')) continue;
-    if (_metricsWrite.hasMatch(e.readAsStringSync())) writers.add(e);
-  }
-  writers.sort((a, b) => a.path.compareTo(b.path));
-  return writers;
-}
+/// The twin tool the stages run (tom_d4rt_flutter_ast/tool/corpus_run.dart).
+const _corpusRun = 'tool/corpus_run.dart';
 
 String _lockEntry(String name, String version, {String source = 'hosted'}) =>
     '  $name:\n'
@@ -163,118 +146,95 @@ void main() {
 
     tearDown(() => root.deleteSync(recursive: true));
 
-    test('F-SCD164-1: both twins were scanned and each has runners that '
-        'write metrics.txt [2026-09-15] (PASS)', () {
+    test('F-SCD164-1: both twins were scanned and each has runs that '
+        'write metrics.txt [2026-12-27] (PASS)', () {
       // Anti-vacuity: F-SCD164-2 iterates this census, so an empty one
-      // satisfies it while checking nothing. Six per twin today; the floor
-      // asks only that the scan found the shape it is meant to police.
+      // satisfies it while checking nothing. Three per twin today
+      // (issue-analysis, base, harness).
       for (final twin in _twins) {
         expect(
           metricsWriters(twin).length,
-          greaterThanOrEqualTo(4),
+          greaterThanOrEqualTo(3),
           reason:
-              'only ${metricsWriters(twin).length} metrics.txt writers found '
-              'under $twin/test — the census is not seeing the runners, so '
+              'only ${metricsWriters(twin)} write metrics.txt in '
+              '$twin/buildkit.yaml — the census is not seeing the profiles, so '
               'F-SCD164-2 would pass vacuously',
         );
       }
     });
 
-    test('F-SCD164-2: every runner that writes metrics.txt also writes the '
-        'attribution header [2026-09-15] (PASS)', () {
+    test('F-SCD164-2: every run that writes metrics.txt also writes the '
+        'attribution header, before its files are driven [2026-12-27] (PASS)',
+        () {
       final unattributed = <String>[];
       for (final twin in _twins) {
-        for (final script in metricsWriters(twin)) {
-          if (!script.readAsStringSync().contains('run_attribution.dart')) {
-            unattributed.add(script.path);
-          }
+        for (final profile in metricsWriters(twin)) {
+          final attributed = stagesOf(twin, profile).any(
+            (st) =>
+                st.at == 'before' &&
+                st.command.contains('corpus_run.dart attribution'),
+          );
+          if (!attributed) unattributed.add('$twin: $profile');
         }
       }
       expect(
         unattributed,
         isEmpty,
         reason:
-            'these runners write metrics.txt without attributing it, so the '
-            'testlog folders they produce cannot be matched to the interpreter '
-            'that made them. Add the run_attribution.dart call after the '
-            'companion app is resolved, in EVERY copy — .sh and .ps1, both '
-            'twins.',
+            'these test profiles write metrics.txt without attributing it, so '
+            'the testlog folders they produce cannot be matched to the '
+            'interpreter that made them. Add a before stage running '
+            '`dart run $_corpusRun attribution --out {out} --app {app} --id '
+            '{id}` (the source twin: ../tom_d4rt_flutter_ast/$_corpusRun).',
       );
     });
 
-    test('F-SCE228-1: every runner that attributes a run also PRINTS the '
-        'header, and keeps stderr out of it [2026-09-29] (PASS)', () {
+    test('F-SCE228-1: the attribution stage PRINTS the header when the run '
+        'starts, and keeps stderr out of it [2026-12-27] (PASS)', () {
       // SCD193 asked for the attribution "as the first line of output" AND in
-      // metrics.txt; only the file half shipped, so an operator watching a
-      // sixteen-minute run could not see which interpreter it measured until
-      // it ended. Checked per runner, on the census F-SCD164-2 iterates.
-      //
-      // .sh: the header goes through `tee -a` into metrics.txt, and the
-      //   attribution call is not redirected straight into the file (that is
-      //   the file-only shape). It is captured first so the FAILED line still
-      //   appears when dart exits non-zero — a bare pipe reports tee's status.
-      // .ps1: the call carries no `2>&1` — that merged the SCE63 drift
-      //   announcement into the header instead of the console — and the
-      //   captured header is written to the host.
-      final wrong = <String>[];
-      for (final twin in _twins) {
-        for (final script in metricsWriters(twin)) {
-          final text = script.readAsStringSync();
-          final call = text
-              .split('\n')
-              .where((l) => l.contains('dart run test/run_attribution.dart'))
-              .toList();
-          if (call.isEmpty) continue; // F-SCD164-2 reports it
-          if (script.path.endsWith('.sh')) {
-            final printed = text.contains('| tee -a "\$OUT/metrics.txt"');
-            final fileOnly = call.any((l) => l.contains('>>'));
-            final captured = call.any((l) => l.contains(r'attribution="$('));
-            if (!printed || fileOnly || !captured) wrong.add(script.path);
-          } else {
-            final merged = call.any((l) => l.contains('2>&1'));
-            final printed = RegExp(
-              r'\$attr\s*\|\s*ForEach-Object\s*\{\s*Write-Host',
-            ).hasMatch(text);
-            if (merged || !printed) wrong.add(script.path);
-          }
-        }
-      }
+      // metrics.txt. The stage runs before the files are driven and testkit
+      // shows a stage's output as it ends (1.32.0), so the header is printed
+      // at the start; the tool writes the header from the helper's stdout
+      // only and passes its stderr (the SCE63 drift announcement) through.
+      final tool = File(_corpusRun).readAsStringSync();
+      final from = tool.indexOf('Future<int> _attributionStage(');
+      final stage = tool.substring(from, tool.indexOf('\n}\n', from));
       expect(
-        wrong,
-        isEmpty,
-        reason:
-            'these runners attribute the run to metrics.txt only (or bury the '
-            'drift announcement in it). Capture the header, then print AND '
-            'append it — see run_base_tests.sh / .ps1.',
+        stage,
+        allOf(
+          contains('stderr.write(r.stderr)'),
+          contains('r.stdout'),
+          contains('stdout.write(text)'),
+          contains(r"File('$out/$_attributionFile').writeAsStringSync(text)"),
+        ),
+        reason: '$_corpusRun attribution no longer prints the header, writes '
+            'it, or keeps the helper\'s stderr out of it',
       );
     });
 
-    test('F-SCE228-2: the profiler launcher prints the attribution at launch '
-        'and heads its session log with it [2026-09-29] (PASS)', () {
+    test('F-SCE228-2: the profiling launch attributes the session before the '
+        'app starts [2026-12-27] (PASS)', () {
       // The two-terminal profiling workflow writes no metrics.txt, by
       // decision: a manual session is never cited as a verification run. Its
-      // record is testlog/profiling/start_<ts>.log, so that is where the
-      // header goes — first, with the flutter output APPENDED after it (a
-      // plain `tee` there would overwrite the header it follows).
+      // record is testlog/profiling/start_attribution.txt, written by a
+      // `before:` step of the run profile, which buildkit runs before
+      // `flutter run`.
       for (final twin in _twins) {
-        final text = File(
-          '$twin/test/start_test_profiler.sh',
-        ).readAsStringSync();
-        expect(
-          text,
-          allOf(
-            contains('dart run test/run_attribution.dart'),
-            contains(r'| tee "$LOG"'),
-            contains(r'2>&1 | tee -a "$LOG"'),
-          ),
-          reason: '$twin/test/start_test_profiler.sh does not attribute the '
-              'session it launches',
-        );
-        expect(
-          text.indexOf('run_attribution.dart'),
-          lessThan(text.indexOf(r'flutter "${ARGS[@]}"')),
-          reason: 'the attribution must print BEFORE the app launches',
-        );
+        for (final name in const ['profiling', 'profiling-debug']) {
+          final profile = runProfilesOf(twin)[name];
+          final before = stringsOf(
+            profile is Map ? profile['before'] : null,
+          ).join('\n');
+          expect(
+            before,
+            allOf(
+              contains('dart run test/run_attribution.dart'),
+              contains('| tee testlog/profiling/start_attribution.txt'),
+            ),
+            reason: '$twin/buildkit.yaml: the run profile `$name` does not '
+                'attribute the session it launches',
+          );
+        }
       }
     });
 

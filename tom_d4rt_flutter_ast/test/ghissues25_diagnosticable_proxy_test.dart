@@ -1,4 +1,4 @@
-// RUNNER BUCKET: guard — run_guard_tests.sh
+// RUNNER BUCKET: guard — the guards profile (buildkit.yaml)
 // ghissues25 — a script class that extends `DiagnosticableTree` or mixes in
 // `Diagnosticable` runs the members it inherits on a native proxy that calls
 // the script's overrides (GEN-130).
