@@ -24,14 +24,14 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 12 | Canvas | class | Essential | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +451 |
 | 13 | ChannelBuffers | class | Hardly Relevant | ⬜ | |
 | 14 | CheckedState | enum | Hardly Relevant | ✅ | dart_ui/checked_state_test.dart |
-| 15 | Clip | enum | Important | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +302 |
+| 15 | Clip | enum | Important | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +303 |
 | 16 | ClipOp | enum | Secondary | ✅ | dart_ui/clip_op_test.dart |
 | 17 | ClipPathEngineLayer | class | Hardly Relevant | ⬜ | |
 | 18 | ClipRRectEngineLayer | class | Hardly Relevant | ⬜ | |
 | 19 | ClipRSuperellipseEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart |
 | 20 | ClipRectEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_rect_engine_layer_test.dart |
 | 21 | Codec | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
-| 22 | Color | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2035 |
+| 22 | Color | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2036 |
 | 23 | ColorFilter | class | Important | ✅ | dart_ui/blend_mode_test.dart, dart_ui/color_filter_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +15 |
 | 24 | ColorFilterEngineLayer | class | Hardly Relevant | ✅ | dart_ui/color_filter_engine_layer_test.dart |
 | 25 | ColorSpace | enum | Secondary | ✅ | dart_ui/color_space_test.dart, retest/dart_ui/color_space_test.dart |
@@ -74,7 +74,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 62 | KeyEventDeviceType | enum | Hardly Relevant | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +2 |
 | 63 | KeyEventType | enum | Hardly Relevant | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +1 |
 | 64 | LineMetrics | class | Important | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, painting/text_painting_test.dart |
-| 65 | Locale | class | Essential | ✅ | cupertino/cupertino_localizations_test.dart, cupertino/localization_test.dart, dart_ui/locale_string_attribute_test.dart, +19 |
+| 65 | Locale | class | Essential | ✅ | cupertino/cupertino_localizations_test.dart, cupertino/localization_test.dart, dart_ui/locale_string_attribute_test.dart, +20 |
 | 66 | LocaleStringAttribute | class | Secondary | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, +5 |
 | 67 | MaskFilter | class | Important | ✅ | cupertino/magnifier_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/paint_test.dart, +5 |
 | 68 | Offset | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1609 |

@@ -66,7 +66,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | --- | --- | --- | --- |
 | AppLifecycleState | States that an application can be in once it is running | ✅ | dart_ui/app_lifecycle_state_test.dart, dart_ui/enums_ui_test.dart, scheduler/class_test.dart, +4 |
 | BlendMode | Algorithms to use when painting on the canvas | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/blend_mode_test.dart, dart_ui/clip_path_engine_layer_test.dart, +40 |
-| Clip | Different ways to clip content | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +302 |
+| Clip | Different ways to clip content | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +303 |
 | ColorFilter | Color transformations | ✅ | dart_ui/blend_mode_test.dart, dart_ui/color_filter_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +15 |
 | FilterQuality | Quality levels for image sampling in ImageFilter and Shader objects that sample images... | ✅ | dart_ui/filter_quality_test.dart, dart_ui/filters_test.dart, dart_ui/paint_test.dart, +14 |
 | FontFeature | OpenType font features | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, cupertino/class_test.dart, +50 |
@@ -455,7 +455,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Banner | Debug banner | ✅ | widgets/banner_location_test.dart, widgets/banner_test.dart, widgets/checked_mode_banner_test.dart |
 | Baseline | Baseline alignment | ✅ | rendering/render_baseline_test.dart, rendering/render_ignore_baseline_test.dart, rendering/renderobjects_sizing_test.dart |
 | BlockSemantics | Block semantics | ✅ | rendering/render_semantics_annotations_test.dart, semantics/child_semantics_configurations_result_test.dart, semantics/semantics_label_builder_test.dart |
-| Builder | Widget building | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, cupertino/cupertino_focus_halo_test.dart, +125 |
+| Builder | Widget building | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, cupertino/cupertino_focus_halo_test.dart, +127 |
 | CallbackAction | Callback action | ✅ | material/materialapp_test.dart, material/menu_accelerator_callback_binding_test.dart, retest/widgets/default_text_editing_shortcuts_test.dart, +17 |
 | ClipOval | Oval clipping | ✅ | cupertino/cupertino_text_magnifier_test.dart, dart_ui/clip_test.dart, painting/clip_context_test.dart, +11 |
 | ClipPath | Path clipping | ✅ | dart_ui/r_superellipse_test.dart, material/collapse_mode_test.dart, painting/clip_context_test.dart, +16 |
@@ -511,7 +511,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ListenableBuilder | Listenable building | ✅ | widgets/regular_window_test.dart, widgets/selection_container_delegate_test.dart, widgets/valuelistenablebuilder_test.dart |
 | Listener | Pointer events | ✅ | gestures/pointer_cancel_event_test.dart, rendering/render_pointer_listener_test.dart, rendering/render_pointer_test.dart, +5 |
 | LocalHistoryRoute | Local history | ✅ | widgets/popup_local_history_route_test.dart |
-| Localizations | Localization | ✅ | cupertino/cupertino_localizations_test.dart, widgets/localizations_resolver_test.dart, widgets/localizations_test.dart, +2 |
+| Localizations | Localization | ✅ | cupertino/cupertino_localizations_test.dart, material/global_localizations_delegates_test.dart, widgets/localizations_resolver_test.dart, +3 |
 | LocalizationsDelegate | Locale delegate | ✅ | cupertino/cupertino_localizations_test.dart, widgets/widgets_localizations_delegate_test.dart |
 | LongPressDraggable | Long press drag | ✅ | widgets/draggable_test.dart |
 | MaterialState | Widget state | ✅ | material/datatable_test.dart |

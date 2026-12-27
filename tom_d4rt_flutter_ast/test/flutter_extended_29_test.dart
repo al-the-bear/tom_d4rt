@@ -288,4 +288,42 @@ void main() {
       );
     });
   });
+
+  group('Material themes and localizations (addtest_extended30)', () {
+    // CarouselViewTheme, CarouselViewThemeData, LoadingIndicator,
+    // LoadingIndicatorTheme, LoadingIndicatorThemeData
+    test('material/carousel_loading_indicator_themes_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'material/carousel_loading_indicator_themes_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'copy elevation: 8.0, padding: EdgeInsets.all(6.0)',
+          'lerp elevation: 6.0',
+          'notifies on new data: true',
+          'copy keeps constraints: BoxConstraints(w=48.0, h=48.0)',
+          'plain value: 0.5, label: Loading',
+          'contained value: 0.25, containerColor set: true',
+        ]),
+      );
+    });
+    // GlobalMaterialLocalizations, GlobalCupertinoLocalizations
+    test('material/global_localizations_delegates_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'material/global_localizations_delegates_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'delegates: 3',
+          'supports de: true, supports xx: false',
+          'delegates: 2',
+          'supports fr: true',
+        ]),
+      );
+    });
+  });
 }

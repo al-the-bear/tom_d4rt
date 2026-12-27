@@ -4,9 +4,9 @@
 
 Every name the bridges register for `material_ui` (566), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 402 of 566 (71.0%)
+- **Exercised:** 408 of 566 (72.1%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 164
+- **Not used by any script:** 158
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -62,9 +62,9 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 50 | CardThemeData | class | Secondary | ✅ | material/card_ink_splash_test.dart, material/card_theme_data_test.dart, material/component_themes_test.dart, +33 |
 | 51 | CarouselController | class | Secondary | ✅ | material/carousel_controller_test.dart |
 | 52 | CarouselScrollPhysics | class | Hardly Relevant | ⬜ | |
-| 53 | CarouselView | class | Secondary | ✅ | material/carousel_controller_test.dart |
-| 54 | CarouselViewTheme | class | Secondary | ⬜ | |
-| 55 | CarouselViewThemeData | class | Secondary | ⬜ | |
+| 53 | CarouselView | class | Secondary | ✅ | material/carousel_controller_test.dart, material/carousel_loading_indicator_themes_test.dart |
+| 54 | CarouselViewTheme | class | Secondary | ✅ | material/carousel_loading_indicator_themes_test.dart |
+| 55 | CarouselViewThemeData | class | Secondary | ✅ | material/carousel_loading_indicator_themes_test.dart |
 | 56 | Checkbox | class | Essential | ✅ | dart_ui/semantics_update_test.dart, dart_ui/tristate_test.dart, material/animated_theme_test.dart, +36 |
 | 57 | CheckboxListTile | class | Secondary | ✅ | dart_ui/pointer_data_test.dart, material/checkbox_list_tile_test.dart, material/divider_listtile_test.dart, +11 |
 | 58 | CheckboxMenuButton | class | Important | ✅ | material/menu_advanced_test.dart, rendering/render_annotated_region_test.dart, rendering/render_app_kit_view_test.dart, +17 |
@@ -180,7 +180,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 168 | FloatingLabelBehavior | enum | Important | ✅ | material/dropdownform_test.dart, material/floating_label_alignment_test.dart, material/floating_label_behavior_test.dart, +9 |
 | 169 | GappedRangeSliderTrackShape | class | Hardly Relevant | ✅ | material/gapped_range_slider_track_shape_test.dart, retest/material/gapped_range_slider_track_shape_test.dart |
 | 170 | GappedSliderTrackShape | class | Hardly Relevant | ✅ | material/gapped_slider_track_shape_test.dart |
-| 171 | GlobalMaterialLocalizations | class | Secondary | ⬜ | |
+| 171 | GlobalMaterialLocalizations | class | Secondary | ✅ | material/global_localizations_delegates_test.dart |
 | 172 | GregorianCalendarDelegate | class | Hardly Relevant | ✅ | material/calendar_delegate_range_dialog_test.dart |
 | 173 | GridTile | class | Secondary | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
 | 174 | GridTileBar | class | Secondary | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
@@ -219,9 +219,9 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 207 | ListTileTheme | class | Important | ✅ | material/divider_listtile_test.dart, material/list_tile_style_test.dart, material/list_tile_title_alignment_test.dart, +1 |
 | 208 | ListTileThemeData | class | Secondary | ✅ | material/component_themes_test.dart, material/divider_listtile_test.dart, material/list_tile_style_test.dart, +5 |
 | 209 | ListTileTitleAlignment | enum | Secondary | ✅ | material/list_tile_title_alignment_test.dart, material/listtile_test.dart |
-| 210 | LoadingIndicator | class | Secondary | ⬜ | |
-| 211 | LoadingIndicatorTheme | class | Secondary | ⬜ | |
-| 212 | LoadingIndicatorThemeData | class | Secondary | ⬜ | |
+| 210 | LoadingIndicator | class | Secondary | ✅ | material/carousel_loading_indicator_themes_test.dart |
+| 211 | LoadingIndicatorTheme | class | Secondary | ✅ | material/carousel_loading_indicator_themes_test.dart |
+| 212 | LoadingIndicatorThemeData | class | Secondary | ✅ | material/carousel_loading_indicator_themes_test.dart |
 | 213 | Magnifier | class | Hardly Relevant | ✅ | material/magnifier_test.dart |
 | 214 | Material | class | Important | ✅ | cupertino/cupertino_themes_batch4_test.dart, cupertino/list_test.dart, dart_ui/pointer_data_test.dart, +158 |
 | 215 | MaterialAccentColor | class | Essential | ✅ | material/colors_test.dart, material/materialcolor_test.dart |
@@ -354,7 +354,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 342 | MaterialLocalizationZhHantHk | class | Hardly Relevant | ⬜ | |
 | 343 | MaterialLocalizationZhHantTw | class | Hardly Relevant | ⬜ | |
 | 344 | MaterialLocalizationZu | class | Hardly Relevant | ⬜ | |
-| 345 | MaterialLocalizations | class | Secondary | ✅ | material/datetime_utils_test.dart, material/restorable_time_of_day_test.dart, widgets/localizations_resolver_test.dart, +1 |
+| 345 | MaterialLocalizations | class | Secondary | ✅ | material/datetime_utils_test.dart, material/global_localizations_delegates_test.dart, material/restorable_time_of_day_test.dart, +2 |
 | 346 | MaterialPage | class | Important | ✅ | cupertino/cupertino_page_test.dart, material/materialapp_test.dart, widgets/navigator_test.dart, +2 |
 | 347 | MaterialPageRoute | class | Important | ✅ | material/bottom_sheet_routes_test.dart, material/materialapp_test.dart, material/pageroute_test.dart, +7 |
 | 348 | MaterialPointArcTween | class | Hardly Relevant | ✅ | material/material_point_arc_tween_test.dart, material/material_rect_arc_tween_test.dart, material/material_rect_center_arc_tween_test.dart |

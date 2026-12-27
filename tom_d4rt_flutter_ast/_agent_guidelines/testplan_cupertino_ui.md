@@ -4,9 +4,9 @@
 
 Every name the bridges register for `cupertino_ui` (212), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 91 of 212 (42.9%)
+- **Exercised:** 92 of 212 (43.4%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 121
+- **Not used by any script:** 120
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 148 | CupertinoLocalizationZhHantHk | class | Hardly Relevant | ⬜ | |
 | 149 | CupertinoLocalizationZhHantTw | class | Hardly Relevant | ⬜ | |
 | 150 | CupertinoLocalizationZu | class | Hardly Relevant | ⬜ | |
-| 151 | CupertinoLocalizations | class | Essential | ✅ | cupertino/cupertino_localizations_test.dart |
+| 151 | CupertinoLocalizations | class | Essential | ✅ | cupertino/cupertino_localizations_test.dart, material/global_localizations_delegates_test.dart |
 | 152 | CupertinoMagnifier | class | Important | ✅ | cupertino/cupertino_refresh_mag_test.dart |
 | 153 | CupertinoMenuAnchor | class | Important | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | 154 | CupertinoMenuDivider | class | Important | ✅ | cupertino/cupertino_menu_anchor_test.dart |
@@ -214,7 +214,7 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 202 | DatePickerDateTimeOrder | enum | Important | ✅ | cupertino/localization_test.dart |
 | 203 | DefaultCupertinoLocalizations | class | Important | ✅ | cupertino/cupertino_localizations_test.dart, cupertino/cupertino_misc_adv_test.dart, cupertino/localization_test.dart |
 | 204 | ExpansionTileTransitionMode | enum | Hardly Relevant | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/expansion_tile_transition_mode_test.dart |
-| 205 | GlobalCupertinoLocalizations | class | Secondary | ⬜ | |
+| 205 | GlobalCupertinoLocalizations | class | Secondary | ✅ | material/global_localizations_delegates_test.dart |
 | 206 | InheritedCupertinoTheme | class | Hardly Relevant | ⬜ | |
 | 207 | NavigationBarBottomMode | enum | Hardly Relevant | ✅ | cupertino/navigation_bar_bottom_mode_test.dart |
 | 208 | NoDefaultCupertinoThemeData | class | Important | ✅ | cupertino/cupertino_themes_batch2_test.dart, cupertino/cupertino_themes_batch4_test.dart |

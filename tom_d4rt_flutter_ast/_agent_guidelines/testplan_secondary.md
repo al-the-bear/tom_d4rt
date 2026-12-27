@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 769 of 799 (96.2%)
+- **Exercised:** 776 of 799 (97.1%)
 
 ## animation (19)
 
@@ -50,7 +50,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | CupertinoSpellCheckSuggestionsToolbar | Spell toolbar | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart |
 | CupertinoTextMagnifier | Text magnifier | ✅ | cupertino/text_magnifier_info_test.dart |
 | CupertinoTextSelectionControls | iOS controls | ✅ | cupertino/text_selection_controls_handles_test.dart |
-| GlobalCupertinoLocalizations | Implementation of localized strings for Cupertino widgets using the intl package for... | ⬜ | |
+| GlobalCupertinoLocalizations | Implementation of localized strings for Cupertino widgets using the intl package for... | ✅ | material/global_localizations_delegates_test.dart |
 | ObstructingPreferredSizeWidget | Obstructing widget | ✅ | cupertino/nav_bar_full_obstruction_test.dart |
 | OverlayVisibilityMode | Visibility of text field overlays based on the state of the current text entry | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/form_test.dart, cupertino/overlay_visibility_mode_test.dart, +1 |
 | RestorableCupertinoTabController | A RestorableProperty that knows how to store and restore a CupertinoTabController | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart |
@@ -205,9 +205,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | CalendarDelegate | Calendar delegate | ✅ | material/calendar_delegate_range_dialog_test.dart |
 | CardThemeData | Card data | ✅ | material/card_ink_splash_test.dart, material/card_theme_data_test.dart, material/component_themes_test.dart, +33 |
 | CarouselController | A controller for CarouselView | ✅ | material/carousel_controller_test.dart |
-| CarouselView | A Material Design carousel of items laid out in a scrollable list | ✅ | material/carousel_controller_test.dart |
-| CarouselViewTheme | Applies a carousel theme to descendant CarouselView widgets | ⬜ | |
-| CarouselViewThemeData | Defines default property values for descendant CarouselView widgets | ⬜ | |
+| CarouselView | A Material Design carousel of items laid out in a scrollable list | ✅ | material/carousel_controller_test.dart, material/carousel_loading_indicator_themes_test.dart |
+| CarouselViewTheme | Applies a carousel theme to descendant CarouselView widgets | ✅ | material/carousel_loading_indicator_themes_test.dart |
+| CarouselViewThemeData | Defines default property values for descendant CarouselView widgets | ✅ | material/carousel_loading_indicator_themes_test.dart |
 | CheckboxListTile | Checkbox tile | ✅ | dart_ui/pointer_data_test.dart, material/checkbox_list_tile_test.dart, material/divider_listtile_test.dart, +11 |
 | CheckboxThemeData | Checkbox data | ✅ | material/component_themes_buttons_test.dart, material/component_themes_test.dart |
 | CheckedPopupMenuItem | A popup menu item with a checkmark | ✅ | material/buttonstyle_popup_test.dart, material/popup_menu_entry_test.dart, material/popup_menu_position_test.dart |
@@ -251,7 +251,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | FloatingActionButtonLocation | FAB location | ✅ | material/bottom_app_bar_test.dart, material/component_themes_test.dart, material/fablocation_messenger_test.dart, +5 |
 | FloatingActionButtonThemeData | FAB data | ✅ | material/component_themes_buttons_test.dart, material/component_themes_test.dart, material/floatingactionbutton_test.dart, +2 |
 | FloatingLabelAlignment | Defines **where** the floating label should be displayed within an InputDecorator | ✅ | material/floating_label_alignment_test.dart, material/input_borders_test.dart, material/input_themes_test.dart, +1 |
-| GlobalMaterialLocalizations | Implementation of localized strings for the material widgets using the intl package... | ⬜ | |
+| GlobalMaterialLocalizations | Implementation of localized strings for the material widgets using the intl package... | ✅ | material/global_localizations_delegates_test.dart |
 | GridTile | A tile in a Material Design grid list | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
 | GridTileBar | A header used in a Material Design GridTile | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
 | IconButtonThemeData | Icon data | ✅ | material/end_drawer_button_test.dart, material/icon_button_theme_data_test.dart |
@@ -262,12 +262,12 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ListTileStyle | Defines the title font used for ListTile descendants of a ListTileTheme | ✅ | material/list_tile_style_test.dart, material/listtile_test.dart |
 | ListTileThemeData | Tile data | ✅ | material/component_themes_test.dart, material/divider_listtile_test.dart, material/list_tile_style_test.dart, +5 |
 | ListTileTitleAlignment | Defines how ListTile.leading and ListTile.trailing are vertically aligned relative to... | ✅ | material/list_tile_title_alignment_test.dart, material/listtile_test.dart |
-| LoadingIndicator | A Material Design loading indicator that morphs between shapes | ⬜ | |
-| LoadingIndicatorTheme | An inherited widget that defines the configuration for LoadingIndicators in this... | ⬜ | |
-| LoadingIndicatorThemeData | Defines default property values for descendant LoadingIndicator widgets | ⬜ | |
+| LoadingIndicator | A Material Design loading indicator that morphs between shapes | ✅ | material/carousel_loading_indicator_themes_test.dart |
+| LoadingIndicatorTheme | An inherited widget that defines the configuration for LoadingIndicators in this... | ✅ | material/carousel_loading_indicator_themes_test.dart |
+| LoadingIndicatorThemeData | Defines default property values for descendant LoadingIndicator widgets | ✅ | material/carousel_loading_indicator_themes_test.dart |
 | MaterialBannerThemeData | Banner data | ✅ | material/component_themes_navigation_test.dart, material/component_themes_test.dart, material/fablocation_messenger_test.dart, +1 |
 | MaterialButton | Material button | ✅ | material/button_text_theme_test.dart, material/material_button_test.dart, retest/material/button_text_theme_test.dart |
-| MaterialLocalizations | Localization | ✅ | material/datetime_utils_test.dart, material/restorable_time_of_day_test.dart, widgets/localizations_resolver_test.dart, +1 |
+| MaterialLocalizations | Localization | ✅ | material/datetime_utils_test.dart, material/global_localizations_delegates_test.dart, material/restorable_time_of_day_test.dart, +2 |
 | MaterialScrollBehavior | Describes how Scrollable widgets behave for MaterialApps | ✅ | material/material_scroll_behavior_test.dart, material/materialapp_test.dart, widgets/android_overscroll_indicator_test.dart, +1 |
 | MaterialTextSelectionControls | Material controls | ✅ | material/selection_area_state_test.dart |
 | MaterialType | Material type | ✅ | dart_ui/pointer_data_test.dart, material/aboutdialog_test.dart, material/checkbox_list_tile_test.dart, +44 |
@@ -863,7 +863,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ✅ | widgets/views_anchor_collection_test.dart |
 | ViewCollection | View collection | ✅ | widgets/views_anchor_collection_test.dart |
 | Viewport | Viewport widget | ✅ | widgets/viewports_semantics_metrics_test.dart |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2044 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2046 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/decoration_painter_placeholder_word_test.dart, painting/inline_span_semantics_information_test.dart, +16 |
 | WidgetStateBorderSide | Defines a BorderSide whose value depends on a set of WidgetStates which represent the... | ✅ | material/widgetstate_test.dart, widgets/widget_state_border_side_test.dart |
