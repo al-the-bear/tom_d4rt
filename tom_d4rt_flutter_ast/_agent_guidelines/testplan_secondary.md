@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 789 of 799 (98.7%)
+- **Exercised:** 795 of 799 (99.5%)
 
 ## animation (19)
 
@@ -37,7 +37,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | CupertinoButtonSize | The size of a CupertinoButton | ✅ | cupertino/button_test.dart, cupertino/cupertino_button_size_test.dart, cupertino/cupertino_secondary_test.dart |
 | CupertinoDesktopTextSelectionControls | Desktop Cupertino styled text selection controls | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart |
 | CupertinoExpansionTile | An iOS-style expansion tile that expands or collapses to show its children | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/expansion_tile_transition_mode_test.dart |
-| CupertinoFocusHalo | Applies an iOS-style focus border around its child when any of child focus nodes gain... | ⬜ | |
+| CupertinoFocusHalo | Applies an iOS-style focus border around its child when any of child focus nodes gain... | ✅ | cupertino/focus_halo_shapes_test.dart |
 | CupertinoLinearActivityIndicator | An iOS-style linear progress bar | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart |
 | CupertinoListSectionType | Denotes what type of the list section a CupertinoListSection is | ✅ | cupertino/cupertino_list_section_type_test.dart |
 | CupertinoListTileChevron | A typical iOS trailing widget used to denote that a CupertinoListTile is a button with... | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/cupertino_sections_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +3 |
@@ -75,7 +75,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | FrameInfo | Frame metadata | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
 | FrameTiming | Frame performance | ✅ | scheduler/frame_timing_performance_mode_test.dart |
 | GestureSettings | Gesture configuration | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/gesture_settings_test.dart |
-| Hyphens | The behavior of soft hyphens (U+00AD) at a line break | ⬜ | |
+| Hyphens | The behavior of soft hyphens (U+00AD) at a line break | ✅ | dart_ui/hyphens_paragraph_style_test.dart |
 | ImageByteFormat | Image byte format | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_byte_format_test.dart, rendering/render_repaint_boundary_test.dart |
 | ImageDescriptor | Image metadata | ✅ | dart_ui/image_descriptor_test.dart |
 | ImmutableBuffer | Immutable byte buffer | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/immutable_buffer_test.dart |
@@ -424,7 +424,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ListBodyParentData | List body data | ✅ | rendering/box_parent_data_kinds_test.dart |
 | ListWheelParentData | Wheel parent data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
 | MouseTracker | Mouse tracking | ✅ | rendering/sliver_hit_entry_binding_test.dart |
-| OverflowBoxFit | How much space should be occupied by the OverflowBox if there is no overflow | ⬜ | |
+| OverflowBoxFit | How much space should be occupied by the OverflowBox if there is no overflow | ✅ | widgets/texture_overflow_box_fit_test.dart |
 | ParentData | Base parent data | ✅ | rendering/parent_data_test.dart |
 | PerformanceOverlayLayer | Performance overlay | ✅ | rendering/layer_kinds_test.dart |
 | PictureLayer | Picture layer | ✅ | rendering/picture_layer_test.dart |
@@ -439,7 +439,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderBaseline | Baseline | ✅ | rendering/render_baseline_translation_test.dart |
 | RenderBlockSemantics | Block semantics | ✅ | rendering/render_semantics_proxies_test.dart |
 | RenderBoxContainerDefaultsMixin | Container defaults | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, widgets/render_object_widget_test.dart |
-| RenderConstrainedOverflowBox | Constrained overflow | ✅ | rendering/render_overflow_boxes_test.dart |
+| RenderConstrainedOverflowBox | Constrained overflow | ✅ | rendering/render_overflow_boxes_test.dart, widgets/texture_overflow_box_fit_test.dart |
 | RenderConstraintsTransformBox | Constraints transform | ✅ | rendering/render_overflow_boxes_test.dart, rendering/rendering_binding_overflow_mixin_test.dart |
 | RenderCustomMultiChildLayoutBox | Custom multi layout | ✅ | rendering/render_custom_layout_boxes_test.dart |
 | RenderCustomPaint | Custom paint render | ✅ | rendering/render_paint_effect_proxies_test.dart |
@@ -583,7 +583,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SuggestionSpan | Suggestion span | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, services/default_spell_check_service_test.dart, services/spell_check_service_test.dart, +2 |
 | SurfaceAndroidViewController | Surface Android | ✅ | services/platform_view_controllers_test.dart |
 | SystemChannels | System channels | ✅ | services/channels_test.dart, services/system_channels_test.dart |
-| SystemContextMenuController | Allows access to the system context menu | ⬜ | |
+| SystemContextMenuController | Allows access to the system context menu | ✅ | services/text_input_connection_context_menu_test.dart |
 | SystemSoundType | A sound provided by the system | ✅ | services/system_chrome_navigator_sound_test.dart, services/system_sound_type_test.dart |
 | SystemUiMode | Describes different display configurations for both Android and iOS | ✅ | services/services_advanced_test.dart, services/system_chrome_test.dart, services/system_ui_mode_test.dart |
 | SystemUiOverlay | Specifies a system overlay at a particular location | ✅ | services/system_chrome_test.dart, services/system_ui_overlay_test.dart, widgets/restorable_values_test.dart |
@@ -591,7 +591,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | TextEditingDeltaInsertion | A structure representing an insertion of a single/or contiguous sequence of characters... | ✅ | services/text_editing_delta_insertion_test.dart, services/text_editing_delta_non_text_update_test.dart, services/text_editing_delta_test.dart |
 | TextEditingDeltaReplacement | A structure representing a replacement of a range of characters with a new sequence of... | ✅ | services/text_editing_delta_non_text_update_test.dart, services/text_editing_delta_test.dart |
 | TextInputConfiguration | Controls the visual appearance of the text input control | ✅ | services/text_input_configuration_test.dart |
-| TextInputConnection | An interface for interacting with a text input control | ⬜ | |
+| TextInputConnection | An interface for interacting with a text input control | ✅ | services/text_input_connection_context_menu_test.dart |
 | TextLayoutMetrics | Text metrics | ✅ | services/text_input_undo_test.dart |
 | TextSelectionDelegate | A mixin for manipulating the selection, provided for toolbar or shortcut keys | ✅ | widgets/text_selection_controls_test.dart |
 | TextureAndroidViewController | Texture Android | ✅ | services/platform_view_controllers_test.dart |
@@ -714,7 +714,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | NumericFocusOrder | Can be given to a FocusTraversalOrder widget to assign a numerical order to a widget... | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, widgets/focustraversal_test.dart, +5 |
 | OrderedTraversalPolicy | A FocusTraversalPolicy that orders nodes by an explicit order that resides in the... | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, +5 |
 | OverflowBar | Overflow bar | ✅ | material/button_bar_test.dart, material/button_bar_theme_data_test.dart, rendering/render_objects_misc_test.dart, +4 |
-| OverflowBox | Overflow box | ✅ | painting/decoration_image_painter_test.dart, rendering/debug_overflow_indicator_mixin_test.dart, rendering/layers_data_test.dart, +13 |
+| OverflowBox | Overflow box | ✅ | painting/decoration_image_painter_test.dart, rendering/debug_overflow_indicator_mixin_test.dart, rendering/layers_data_test.dart, +14 |
 | OverlayPortal | A widget that renders its overlay child on an Overlay | ✅ | widgets/overlay_child_location_test.dart |
 | OverlayPortalController | A class to show, hide and bring to top an OverlayPortal's overlay child in the target... | ✅ | widgets/overlay_child_location_test.dart, widgets/overlay_portal_test.dart |
 | OverlayState | The current state of an Overlay | ✅ | widgets/router_config_overlay_state_test.dart |
@@ -843,7 +843,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | TextSelectionGestureDetector | Selection gestures | ✅ | widgets/text_selection_overlays_test.dart |
 | TextSelectionOverlay | Selection overlay | ✅ | widgets/text_selection_overlays_test.dart |
 | TextSelectionToolbarAnchors | Toolbar anchors | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, cupertino/toolbar_test.dart, widgets/context_menu_test.dart, +1 |
-| Texture | A rectangle upon which a backend texture is mapped | ⬜ | |
+| Texture | A rectangle upon which a backend texture is mapped | ✅ | widgets/texture_overflow_box_fit_test.dart |
 | TickerMode | Ticker mode | ✅ | widgets/implicit_animation_ticker_mode_test.dart |
 | TickerProviderStateMixin | Ticker mixin | ✅ | rendering/render_abstract_viewport_test.dart, retest/rendering/render_animated_size_state_test.dart, widgets/animation_test.dart, +40 |
 | Title | App title | ✅ | widgets/widgets_app_title_shared_data_test.dart |

@@ -4,9 +4,9 @@
 
 Every name the bridges register for `dart_ui` (158), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 144 of 158 (91.1%)
+- **Exercised:** 145 of 158 (91.8%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 14
+- **Not used by any script:** 13
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 31 | DisplayFeatureState | enum | Hardly Relevant | ✅ | dart_ui/display_feature_state_test.dart, widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart, +1 |
 | 32 | DisplayFeatureType | enum | Hardly Relevant | ✅ | dart_ui/display_feature_type_test.dart, widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart, +1 |
 | 33 | EngineLayer | class | Hardly Relevant | ✅ | dart_ui/color_filter_engine_layer_test.dart |
-| 34 | FilterQuality | enum | Important | ✅ | dart_ui/filter_quality_test.dart, dart_ui/filters_test.dart, dart_ui/paint_test.dart, +14 |
+| 34 | FilterQuality | enum | Important | ✅ | dart_ui/filter_quality_test.dart, dart_ui/filters_test.dart, dart_ui/paint_test.dart, +15 |
 | 35 | FlutterView | class | Secondary | ✅ | dart_ui/platform_dispatcher_test.dart, dart_ui/view_constraints_test.dart |
 | 36 | FontFeature | class | Important | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, cupertino/class_test.dart, +50 |
 | 37 | FontStyle | enum | Essential | ✅ | animation/animatable_test.dart, animation/animation_mean_test.dart, animation/animation_min_test.dart, +1026 |
@@ -60,7 +60,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 48 | Gradient | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, +10 |
 | 49 | HitTestRequest | class | Hardly Relevant | ✅ | dart_ui/hit_test_request_response_test.dart |
 | 50 | HitTestResponse | class | Hardly Relevant | ✅ | dart_ui/hit_test_request_response_test.dart |
-| 51 | Hyphens | enum | Secondary | ⬜ | |
+| 51 | Hyphens | enum | Secondary | ✅ | dart_ui/hyphens_paragraph_style_test.dart |
 | 52 | Image | class | Essential | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_descriptor_test.dart, dart_ui/image_shader_test.dart, +3 |
 | 53 | ImageByteFormat | enum | Secondary | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_byte_format_test.dart, rendering/render_repaint_boundary_test.dart |
 | 54 | ImageDescriptor | class | Secondary | ✅ | dart_ui/image_descriptor_test.dart |
@@ -126,7 +126,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 114 | Shader | class | Important | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/image_shader_test.dart, rendering/gradient_rendering_test.dart, +3 |
 | 115 | ShaderMaskEngineLayer | class | Hardly Relevant | ⬜ | |
 | 116 | Shadow | class | Essential | ✅ | animation/color_tween_test.dart, dart_ui/dart_ui_image_codec_test.dart, foundation/stack_filter_test.dart, +50 |
-| 117 | Size | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +542 |
+| 117 | Size | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +543 |
 | 118 | SpellOutStringAttribute | class | Secondary | ✅ | dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, painting/inline_span_semantics_information_test.dart, +5 |
 | 119 | StringAttribute | class | Secondary | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/string_attribute_test.dart, painting/inline_span_semantics_information_test.dart, +3 |
 | 120 | StrokeCap | enum | Important | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +111 |

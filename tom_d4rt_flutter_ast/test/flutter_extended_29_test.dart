@@ -455,4 +455,71 @@ void main() {
       );
     });
   });
+
+  group('Platform text input, textures and layout enums (addtest_extended33)', () {
+    // TextInputConnection (in a parameter type), SystemContextMenuController
+    test('services/text_input_connection_context_menu_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/text_input_connection_context_menu_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'no connection is attached: true',
+          'is a SystemContextMenuClient: true',
+          'property isVisible: false',
+          'onSystemHide set: true, hidden: 0',
+        ]),
+      );
+    });
+    // Texture, OverflowBoxFit
+    test('widgets/texture_overflow_box_fit_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/texture_overflow_box_fit_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'textureId: 7, freeze: true',
+          'filterQuality: FilterQuality.medium',
+          'max: Size(200.0, 100.0)',
+          'deferToChild: Size(40.0, 30.0)',
+        ]),
+      );
+    });
+    // CupertinoFocusHalo
+    test('cupertino/focus_halo_shapes_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'cupertino/focus_halo_shapes_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'withRect is a StatefulWidget: true',
+          'withRect child is Focus: true',
+          'withRRect child is Focus: true',
+        ]),
+      );
+    });
+    // Hyphens
+    test('dart_ui/hyphens_paragraph_style_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'dart_ui/hyphens_paragraph_style_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'values: manual, hidden',
+          'manual style names it: true',
+          'hidden style names it: true',
+          'manual == hidden: false',
+          'manual == manual again: true',
+        ]),
+      );
+    });
+  });
 }

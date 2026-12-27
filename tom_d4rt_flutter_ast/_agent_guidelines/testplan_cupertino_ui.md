@@ -4,9 +4,9 @@
 
 Every name the bridges register for `cupertino_ui` (212), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 92 of 212 (43.4%)
+- **Exercised:** 93 of 212 (43.9%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 120
+- **Not used by any script:** 119
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 19 | CupertinoDialogRoute | class | Important | ✅ | cupertino/cupertino_routes_test.dart |
 | 20 | CupertinoDynamicColor | class | Essential | ✅ | cupertino/cupertino_colors_system_test.dart, cupertino/cupertino_themes_batch2_test.dart |
 | 21 | CupertinoExpansionTile | class | Secondary | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/expansion_tile_transition_mode_test.dart |
-| 22 | CupertinoFocusHalo | class | Secondary | ⬜ | |
+| 22 | CupertinoFocusHalo | class | Secondary | ✅ | cupertino/focus_halo_shapes_test.dart |
 | 23 | CupertinoFormRow | class | Essential | ✅ | cupertino/cupertino_form_scroll_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/form_test.dart, +1 |
 | 24 | CupertinoFormSection | class | Essential | ✅ | cupertino/cupertino_form_scroll_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/form_test.dart, +1 |
 | 25 | CupertinoFullscreenDialogTransition | class | Essential | ✅ | cupertino/cupertino_page_test.dart, cupertino/cupertino_refresh_mag_test.dart |

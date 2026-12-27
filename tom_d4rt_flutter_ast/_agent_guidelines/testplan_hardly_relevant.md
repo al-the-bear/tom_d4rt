@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Hardly Relevant, and every bridged name they do not classify. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 426 of 969 (44.0%)
+- **Exercised:** 427 of 969 (44.1%)
 
 ## animation (7)
 
@@ -690,7 +690,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | SensitiveContentService | Sensitive content | ⬜ | |
 | ServicesServiceExtensions | Service extension constants for the services library | ✅ | services/services_service_extensions_test.dart |
 | SwipeEdge | Enum representing the edge from which a swipe starts in a back gesture | ✅ | services/swipe_edge_test.dart |
-| SystemContextMenuClient | Context menu | ⬜ | |
+| SystemContextMenuClient | Context menu | ✅ | services/text_input_connection_context_menu_test.dart |
 | TextEditingDeltaNonTextUpdate | A structure representing changes to the selection and/or composing regions of an... | ✅ | services/text_editing_delta_non_text_update_test.dart |
 | TextInput | An low-level interface to the system's text input control | ✅ | widgets/autofill_group_test.dart |
 | TextInputClient | An interface to receive information from TextInput | ⬜ | |

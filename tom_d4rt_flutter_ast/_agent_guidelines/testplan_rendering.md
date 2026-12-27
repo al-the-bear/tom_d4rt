@@ -4,9 +4,9 @@
 
 Every name the bridges register for `rendering` (272), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 223 of 272 (82.0%)
+- **Exercised:** 224 of 272 (82.4%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 49
+- **Not used by any script:** 48
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 5 | AnnotationResult | class | Hardly Relevant | ⬜ | |
 | 6 | BackdropFilterLayer | class | Important | ✅ | rendering/layers_test.dart |
 | 7 | BackdropKey | class | Hardly Relevant | ⬜ | |
-| 8 | BoxConstraints | class | Essential | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +270 |
+| 8 | BoxConstraints | class | Essential | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +271 |
 | 9 | BoxHitTestEntry | class | Secondary | ✅ | rendering/box_hit_test_result_test.dart, rendering/relayout_when_system_fonts_change_mixin_test.dart, rendering/render_pointer_proxies_test.dart |
 | 10 | BoxHitTestResult | class | Secondary | ✅ | gestures/hit_testable_test.dart, rendering/box_hit_test_result_test.dart, rendering/render_aligning_shifted_box_test.dart, +12 |
 | 11 | BoxParentData | class | Essential | ✅ | rendering/parent_data_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/render_custom_layout_boxes_test.dart, +8 |
@@ -70,7 +70,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 58 | ListWheelChildManager | class | Hardly Relevant | ⬜ | |
 | 59 | ListWheelParentData | class | Secondary | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
 | 60 | MainAxisAlignment | enum | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1038 |
-| 61 | MainAxisSize | enum | Essential | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1038 |
+| 61 | MainAxisSize | enum | Essential | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1039 |
 | 62 | MaxColumnWidth | class | Hardly Relevant | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | 63 | MinColumnWidth | class | Hardly Relevant | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | 64 | MouseTracker | class | Secondary | ✅ | rendering/sliver_hit_entry_binding_test.dart |
@@ -79,7 +79,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 67 | OffsetLayer | class | Essential | ✅ | rendering/layer_kinds_test.dart, rendering/layers_test.dart, rendering/render_view_layer_flow_test.dart |
 | 68 | OpacityLayer | class | Important | ✅ | rendering/layers_test.dart |
 | 69 | OverScrollHeaderStretchConfiguration | class | Hardly Relevant | ⬜ | |
-| 70 | OverflowBoxFit | enum | Secondary | ⬜ | |
+| 70 | OverflowBoxFit | enum | Secondary | ✅ | widgets/texture_overflow_box_fit_test.dart |
 | 71 | PaintingContext | class | Essential | ✅ | material/range_slider_track_shape_test.dart, material/thumb_test.dart, rendering/box_hit_test_result_test.dart, +11 |
 | 72 | ParentData | class | Secondary | ✅ | rendering/parent_data_test.dart |
 | 73 | PerformanceOverlayLayer | class | Secondary | ✅ | rendering/layer_kinds_test.dart |
@@ -115,8 +115,8 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 103 | RenderClipRRect | class | Important | ✅ | rendering/render_clip_test.dart |
 | 104 | RenderClipRSuperellipse | class | Hardly Relevant | ⬜ | |
 | 105 | RenderClipRect | class | Important | ✅ | rendering/render_clip_test.dart |
-| 106 | RenderConstrainedBox | class | Essential | ✅ | material/slider_shape_bases_test.dart, rendering/box_parent_data_kinds_test.dart, rendering/constraints_base_kinds_test.dart, +19 |
-| 107 | RenderConstrainedOverflowBox | class | Secondary | ✅ | rendering/render_overflow_boxes_test.dart |
+| 106 | RenderConstrainedBox | class | Essential | ✅ | material/slider_shape_bases_test.dart, rendering/box_parent_data_kinds_test.dart, rendering/constraints_base_kinds_test.dart, +20 |
+| 107 | RenderConstrainedOverflowBox | class | Secondary | ✅ | rendering/render_overflow_boxes_test.dart, widgets/texture_overflow_box_fit_test.dart |
 | 108 | RenderConstraintsTransformBox | class | Secondary | ✅ | rendering/render_overflow_boxes_test.dart, rendering/rendering_binding_overflow_mixin_test.dart |
 | 109 | RenderCustomMultiChildLayoutBox | class | Secondary | ✅ | rendering/render_custom_layout_boxes_test.dart |
 | 110 | RenderCustomPaint | class | Secondary | ✅ | rendering/render_paint_effect_proxies_test.dart |

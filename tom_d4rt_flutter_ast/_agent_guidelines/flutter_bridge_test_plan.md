@@ -13,8 +13,8 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | --- | --- | --- | --- | --- | --- |
 | [animation](testplan_animation.md) | 49 | 42 | 0 | 7 | 85.7% |
 | [characters](testplan_characters.md) | 2 | 0 | 0 | 2 | 0.0% |
-| [cupertino_ui](testplan_cupertino_ui.md) | 212 | 92 | 0 | 120 | 43.4% |
-| [dart_ui](testplan_dart_ui.md) | 158 | 144 | 0 | 14 | 91.1% |
+| [cupertino_ui](testplan_cupertino_ui.md) | 212 | 93 | 0 | 119 | 43.9% |
+| [dart_ui](testplan_dart_ui.md) | 158 | 145 | 0 | 13 | 91.8% |
 | [foundation](testplan_foundation.md) | 68 | 60 | 0 | 8 | 88.2% |
 | [gestures](testplan_gestures.md) | 97 | 88 | 2 | 7 | 90.7% |
 | [intl](testplan_intl.md) | 2 | 0 | 0 | 2 | 0.0% |
@@ -23,13 +23,13 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | [meta](testplan_meta.md) | 2 | 0 | 0 | 2 | 0.0% |
 | [painting](testplan_painting.md) | 100 | 93 | 0 | 7 | 93.0% |
 | [physics](testplan_physics.md) | 10 | 10 | 0 | 0 | 100.0% |
-| [rendering](testplan_rendering.md) | 272 | 223 | 0 | 49 | 82.0% |
+| [rendering](testplan_rendering.md) | 272 | 224 | 0 | 48 | 82.4% |
 | [scheduler](testplan_scheduler.md) | 9 | 9 | 0 | 0 | 100.0% |
 | [semantics](testplan_semantics.md) | 27 | 27 | 0 | 0 | 100.0% |
-| [services](testplan_services.md) | 142 | 127 | 0 | 15 | 89.4% |
+| [services](testplan_services.md) | 142 | 130 | 0 | 12 | 91.5% |
 | [vector_math](testplan_vector_math.md) | 19 | 2 | 1 | 16 | 10.5% |
-| [widgets](testplan_widgets.md) | 777 | 630 | 1 | 146 | 81.1% |
-| **Total** | **2516** | **1959** | **4** | **553** | **77.9%** |
+| [widgets](testplan_widgets.md) | 777 | 631 | 1 | 145 | 81.2% |
+| **Total** | **2516** | **1966** | **4** | **546** | **78.1%** |
 
 By tier:
 
@@ -37,8 +37,8 @@ By tier:
 | --- | --- | --- | --- |
 | [Essential](testplan_essential.md) | 244 | 244 | 100.0% |
 | [Important](testplan_important.md) | 504 | 500 | 99.2% |
-| [Secondary](testplan_secondary.md) | 799 | 789 | 98.7% |
-| [Hardly Relevant](testplan_hardly_relevant.md) | 969 | 426 | 44.0% |
+| [Secondary](testplan_secondary.md) | 799 | 795 | 99.5% |
+| [Hardly Relevant](testplan_hardly_relevant.md) | 969 | 427 | 44.1% |
 
 <!-- testplan_report:end -->
 

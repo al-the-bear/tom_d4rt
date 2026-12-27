@@ -4,9 +4,9 @@
 
 Every name the bridges register for `services` (142), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 127 of 142 (89.4%)
+- **Exercised:** 130 of 142 (91.5%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 15
+- **Not used by any script:** 12
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 90 | SelectionChangedCause | enum | Secondary | ✅ | material/selection_area_state_test.dart, material/selection_area_test.dart, retest/widgets/replace_text_intent_test.dart, +12 |
 | 91 | SelectionRect | class | Hardly Relevant | ✅ | services/selection_rect_test.dart |
 | 92 | SensitiveContentService | class | Hardly Relevant | ⬜ | |
-| 93 | ServicesBinding | class | Important | ✅ | services/services_binding_test.dart |
+| 93 | ServicesBinding | class | Important | ✅ | services/services_binding_test.dart, services/text_input_connection_context_menu_test.dart |
 | 94 | ServicesServiceExtensions | enum | Hardly Relevant | ✅ | services/services_service_extensions_test.dart |
 | 95 | SmartDashesType | enum | Secondary | ✅ | services/smart_quotes_type_test.dart, services/text_input_configuration_test.dart, widgets/editable_text_misc_test.dart, +1 |
 | 96 | SmartQuotesType | enum | Secondary | ✅ | services/smart_quotes_type_test.dart, services/text_input_configuration_test.dart, widgets/editable_text_misc_test.dart, +1 |
@@ -116,8 +116,8 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 104 | SwipeEdge | enum | Hardly Relevant | ✅ | services/swipe_edge_test.dart |
 | 105 | SystemChannels | class | Secondary | ✅ | services/channels_test.dart, services/system_channels_test.dart |
 | 106 | SystemChrome | class | Essential | ✅ | services/system_chrome_navigator_sound_test.dart |
-| 107 | SystemContextMenuClient | class | Hardly Relevant | ⬜ | |
-| 108 | SystemContextMenuController | class | Secondary | ⬜ | |
+| 107 | SystemContextMenuClient | class | Hardly Relevant | ✅ | services/text_input_connection_context_menu_test.dart |
+| 108 | SystemContextMenuController | class | Secondary | ✅ | services/text_input_connection_context_menu_test.dart |
 | 109 | SystemMouseCursor | class | Important | ✅ | services/system_mouse_cursor_test.dart |
 | 110 | SystemMouseCursors | class | Important | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +22 |
 | 111 | SystemNavigator | class | Essential | ✅ | services/system_chrome_navigator_sound_test.dart |
@@ -138,7 +138,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 126 | TextInputAction | enum | Important | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, cupertino/form_test.dart, services/smart_quotes_type_test.dart, +8 |
 | 127 | TextInputClient | class | Hardly Relevant | ⬜ | |
 | 128 | TextInputConfiguration | class | Secondary | ✅ | services/text_input_configuration_test.dart |
-| 129 | TextInputConnection | class | Secondary | ⬜ | |
+| 129 | TextInputConnection | class | Secondary | ✅ | services/text_input_connection_context_menu_test.dart |
 | 130 | TextInputControl | class | Hardly Relevant | ⬜ | |
 | 131 | TextInputFormatter | class | Essential | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, services/services_advanced_test.dart, services/text_editing_value_test.dart, +1 |
 | 132 | TextInputStyle | class | Hardly Relevant | ✅ | services/text_input_style_test.dart |

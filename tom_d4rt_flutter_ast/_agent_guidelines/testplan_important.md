@@ -68,7 +68,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | BlendMode | Algorithms to use when painting on the canvas | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/blend_mode_test.dart, dart_ui/clip_path_engine_layer_test.dart, +40 |
 | Clip | Different ways to clip content | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +303 |
 | ColorFilter | Color transformations | ✅ | dart_ui/blend_mode_test.dart, dart_ui/color_filter_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +15 |
-| FilterQuality | Quality levels for image sampling in ImageFilter and Shader objects that sample images... | ✅ | dart_ui/filter_quality_test.dart, dart_ui/filters_test.dart, dart_ui/paint_test.dart, +14 |
+| FilterQuality | Quality levels for image sampling in ImageFilter and Shader objects that sample images... | ✅ | dart_ui/filter_quality_test.dart, dart_ui/filters_test.dart, dart_ui/paint_test.dart, +15 |
 | FontFeature | OpenType font features | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, cupertino/class_test.dart, +50 |
 | FontVariation | Variable font axes | ✅ | dart_ui/font_test.dart, material/texttheme_test.dart, widgets/text_test.dart |
 | GlyphInfo | Individual glyph data | ✅ | dart_ui/glyph_info_test.dart |
@@ -410,7 +410,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | OptionalMethodChannel | Optional methods | ✅ | services/platform_channels_test.dart |
 | ParagraphBoundary | Paragraph bounds | ✅ | services/text_boundary_test.dart, services/textboundary_test.dart |
 | PhysicalKeyboardKey | Physical keys | ✅ | services/key_events_test.dart, services/key_helper_test.dart, services/key_message_test.dart, +10 |
-| ServicesBinding | Services binding | ✅ | services/services_binding_test.dart |
+| ServicesBinding | Services binding | ✅ | services/services_binding_test.dart, services/text_input_connection_context_menu_test.dart |
 | SpellCheckResults | Spell check | ✅ | services/spellcheck_test.dart, services/suggestion_span_test.dart |
 | StandardMessageCodec | Standard messages | ✅ | rendering/render_app_kit_view_test.dart, rendering/render_darwin_platform_view_test.dart, retest/widgets/android_view_surface_test.dart, +6 |
 | StandardMethodCodec | Standard codec | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
@@ -483,7 +483,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Flex | A widget that displays its children in a one-dimensional array | ✅ | gestures/drag_down_details_test.dart, painting/enums_painting_test.dart, widgets/flex_test.dart |
 | Flow | Flow layout | ✅ | proxies/flowdelegate_proxy_test.dart, widgets/table_wrap_flow_test.dart |
 | FlutterLogo | Flutter logo | ✅ | material/aboutdialog_test.dart, material/expansionpanel_test.dart, material/licensepage_test.dart, +4 |
-| Focus | Focus widget | ✅ | cupertino/cupertino_focus_halo_test.dart, retest/widgets/request_focus_action_test.dart, services/key_events_test.dart, +29 |
+| Focus | Focus widget | ✅ | cupertino/cupertino_focus_halo_test.dart, cupertino/focus_halo_shapes_test.dart, retest/widgets/request_focus_action_test.dart, +30 |
 | FocusManager | Focus manager | ✅ | retest/widgets/request_focus_action_test.dart, widgets/focustraversal_test.dart, widgets/root_element_mixin_test.dart, +2 |
 | FocusTraversalGroup | Focus traversal | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, +6 |
 | FocusTraversalPolicy | Traversal policy | ✅ | widgets/widget_order_traversal_policy_test.dart |
