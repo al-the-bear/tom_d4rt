@@ -13,7 +13,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 1 | AccessibilityFeatures | class | Secondary | ✅ | dart_ui/platform_dispatcher_test.dart, widgets/widgets_binding_test.dart |
 | 2 | AppExitResponse | enum | Secondary | ✅ | dart_ui/app_exit_response_test.dart, widgets/widgets_binding_observer_test.dart |
 | 3 | AppExitType | enum | Hardly Relevant | ⬜ | |
-| 4 | AppLifecycleState | enum | Important | ✅ | dart_ui/app_lifecycle_state_test.dart, dart_ui/enums_ui_test.dart, scheduler/class_test.dart, +4 |
+| 4 | AppLifecycleState | enum | Important | ✅ | dart_ui/app_lifecycle_state_test.dart, dart_ui/enums_ui_test.dart, scheduler/class_test.dart, +5 |
 | 5 | BackdropFilterEngineLayer | class | Hardly Relevant | ⬜ | |
 | 6 | BlendMode | enum | Important | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/blend_mode_test.dart, dart_ui/clip_path_engine_layer_test.dart, +40 |
 | 7 | BlurStyle | enum | Secondary | ✅ | cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, cupertino/magnifier_test.dart, +32 |

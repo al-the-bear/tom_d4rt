@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 783 of 799 (98.0%)
+- **Exercised:** 789 of 799 (98.7%)
 
 ## animation (19)
 
@@ -708,7 +708,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | MultiChildRenderObjectElement | Multi element | ✅ | widgets/render_object_elements_test.dart |
 | MultiChildRenderObjectWidget | Multi child | ✅ | rendering/render_box_container_defaults_mixin_test.dart, rendering/render_custom_layout_boxes_test.dart, widgets/render_object_element_test.dart, +1 |
 | NavigationToolbar | Nav toolbar | ✅ | widgets/navigation_toolbar_test.dart |
-| NavigatorPopHandler | Enables the handling of system back gestures | ⬜ | |
+| NavigatorPopHandler | Enables the handling of system back gestures | ✅ | widgets/app_lifecycle_listener_pop_handler_test.dart |
 | NeverScrollableScrollPhysics | Never scrollable | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, cupertino/cupertino_refresh_mag_test.dart, +161 |
 | Notification | A notification that can bubble up the widget tree | ✅ | widgets/keepalive_test.dart, widgets/notification_test.dart |
 | NumericFocusOrder | Can be given to a FocusTraversalOrder widget to assign a numerical order to a widget... | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, widgets/focustraversal_test.dart, +5 |
@@ -717,7 +717,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | OverflowBox | Overflow box | ✅ | painting/decoration_image_painter_test.dart, rendering/debug_overflow_indicator_mixin_test.dart, rendering/layers_data_test.dart, +13 |
 | OverlayPortal | A widget that renders its overlay child on an Overlay | ✅ | widgets/overlay_child_location_test.dart |
 | OverlayPortalController | A class to show, hide and bring to top an OverlayPortal's overlay child in the target... | ✅ | widgets/overlay_child_location_test.dart, widgets/overlay_portal_test.dart |
-| OverlayState | The current state of an Overlay | ⬜ | |
+| OverlayState | The current state of an Overlay | ✅ | widgets/router_config_overlay_state_test.dart |
 | OverscrollIndicatorNotification | A notification that either a GlowingOverscrollIndicator or a... | ✅ | widgets/glowing_overscroll_indicator_test.dart |
 | OverscrollNotification | A notification that a Scrollable widget has not changed its scroll position because... | ✅ | widgets/scroll_activity_delegate_test.dart, widgets/scroll_context_test.dart, widgets/scroll_drag_controller_test.dart, +2 |
 | PageScrollPhysics | Page scroll | ✅ | material/carousel_scroll_physics_test.dart, material/carousel_view_test.dart, widgets/box_scroll_view_test.dart, +6 |
@@ -774,7 +774,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RootWidget | Root widget | ✅ | widgets/root_widget_test.dart |
 | RouteAware | An interface for objects that are aware of their current Route | ✅ | widgets/route_observer_test.dart |
 | RouteObserver | A Navigator observer that notifies RouteAwares of changes to the state of their Route | ✅ | widgets/route_observer_test.dart |
-| RouterConfig | A convenient bundle to configure a Router widget | ⬜ | |
+| RouterConfig | A convenient bundle to configure a Router widget | ✅ | widgets/router_config_overlay_state_test.dart |
 | ScrollAction | Scroll action | ✅ | widgets/scroll_action_test.dart, widgets/scroll_increment_details_test.dart, widgets/scroll_intent_test.dart |
 | ScrollBehavior | Scroll behavior | ✅ | widgets/listview_test.dart, widgets/scroll_behavior_test.dart, widgets/scroll_configuration_test.dart, +2 |
 | ScrollConfiguration | Scroll config | ✅ | cupertino/sheet_route_scroll_behavior_test.dart, material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart, +4 |
@@ -785,7 +785,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ScrollPosition | Scroll position | ✅ | widgets/scroll_controllers_types_test.dart, widgets/scroll_position_with_single_context_test.dart, widgets/scrollbar_painter_test.dart, +1 |
 | ScrollStartNotification | A notification that a Scrollable widget has started scrolling | ✅ | widgets/notification_test.dart, widgets/scroll_activity_delegate_test.dart, widgets/scroll_context_test.dart, +7 |
 | ScrollUpdateNotification | A notification that a Scrollable widget has changed its scroll position | ✅ | rendering/hit_test_behavior_test.dart, widgets/render_nested_scroll_view_viewport_test.dart, widgets/scroll_activity_delegate_test.dart, +6 |
-| ScrollView | A widget that combines a Scrollable and a Viewport to create an interactive scrolling... | ⬜ | |
+| ScrollView | A widget that combines a Scrollable and a Viewport to create an interactive scrolling... | ✅ | widgets/scroll_view_sliver_clips_test.dart |
 | ScrollViewKeyboardDismissBehavior | A representation of how a ScrollView should dismiss the on-screen keyboard | ✅ | cupertino/form_test.dart, widgets/customscrollview_test.dart, widgets/scroll_behavior_test.dart, +3 |
 | Scrollable | Scrollable widget | ✅ | rendering/render_abstract_viewport_test.dart, rendering/render_sliver_box_child_manager_test.dart, widgets/list_wheel_viewport_test.dart, +3 |
 | ScrollableState | Scrollable state | ✅ | widgets/two_dimensional_scrollable_state_test.dart |
@@ -805,8 +805,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SliverAnimatedList | Animated sliver list | ✅ | widgets/animatedlist_test.dart, widgets/sliver_animated_list_state_test.dart, widgets/sliver_animated_list_test.dart, +1 |
 | SliverAnimatedOpacity | Animated opacity | ✅ | rendering/render_animated_opacity_mixin_test.dart, rendering/render_sliver_animated_opacity_test.dart, rendering/render_sliver_proxies_test.dart, +1 |
 | SliverChildDelegate | A delegate that supplies children for slivers | ✅ | widgets/sliver_child_delegate_test.dart |
-| SliverClipRRect | A sliver that clips its child using a rounded rectangle | ⬜ | |
-| SliverClipRect | A sliver that clips its child using a rectangle | ⬜ | |
+| SliverClipRRect | A sliver that clips its child using a rounded rectangle | ✅ | widgets/scroll_view_sliver_clips_test.dart |
+| SliverClipRect | A sliver that clips its child using a rectangle | ✅ | widgets/scroll_view_sliver_clips_test.dart |
 | SliverConstrainedCrossAxis | Constrained cross | ✅ | rendering/render_sliver_constrained_cross_axis_test.dart, rendering/render_sliver_cross_axis_group_test.dart, rendering/render_sliver_edge_insets_padding_test.dart, +4 |
 | SliverCrossAxisExpanded | Cross expanded | ✅ | rendering/render_sliver_constrained_cross_axis_test.dart, rendering/render_sliver_cross_axis_group_test.dart, widgets/sliver_cross_axis_expanded_test.dart, +1 |
 | SliverCrossAxisGroup | Cross axis group | ✅ | rendering/render_sliver_constrained_cross_axis_test.dart, rendering/render_sliver_cross_axis_group_test.dart, rendering/sliver_paint_order_test.dart, +2 |
@@ -863,7 +863,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ✅ | widgets/views_anchor_collection_test.dart |
 | ViewCollection | View collection | ✅ | widgets/views_anchor_collection_test.dart |
 | Viewport | Viewport widget | ✅ | widgets/viewports_semantics_metrics_test.dart |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2048 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2049 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/decoration_painter_placeholder_word_test.dart, painting/inline_span_semantics_information_test.dart, +16 |
 | WidgetStateBorderSide | Defines a BorderSide whose value depends on a set of WidgetStates which represent the... | ✅ | material/widgetstate_test.dart, widgets/widget_state_border_side_test.dart |
@@ -871,6 +871,6 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | WidgetStateMouseCursor | Defines a MouseCursor whose value depends on a set of WidgetStates which represent the... | ✅ | material/widgetstate_test.dart, services/cursor_test.dart, services/mouse_tracker_annotation_test.dart, +1 |
 | WidgetStateTextStyle | Defines a TextStyle that is also a WidgetStateProperty | ✅ | material/widgetstate_test.dart, widgets/widget_state_text_style_test.dart |
 | WidgetsApp | Widgets app | ✅ | widgets/widgets_app_title_shared_data_test.dart |
-| WidgetsBinding | Widgets binding | ✅ | material/dialog_and_sheet_routes_test.dart, material/dropdown_menu_close_behavior_test.dart, material/progress_indicator_test.dart, +55 |
+| WidgetsBinding | Widgets binding | ✅ | material/dialog_and_sheet_routes_test.dart, material/dropdown_menu_close_behavior_test.dart, material/progress_indicator_test.dart, +56 |
 | WidgetsBindingObserver | Binding observer | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_observer_test.dart, widgets/widgets_binding_test.dart |
 | WidgetsFlutterBinding | Flutter binding | ✅ | dart_ui/dart_ui_advanced_test.dart, widgets/widgets_flutter_binding_test.dart, widgets/widgets_service_extensions_test.dart, +2 |

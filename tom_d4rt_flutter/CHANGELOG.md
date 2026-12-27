@@ -2,6 +2,18 @@
 
 ## 3.0.2
 
+### Fixed — a script RouterDelegate's route reaches the Router
+
+The hand-written proxy behind a script subclass of `RouterDelegate`
+forwarded `setNewRoutePath`, `popRoute`, `build` and the listener methods,
+but not the overridable `currentConfiguration`, `setInitialRoutePath` and
+`setRestoredRoutePath`: natively the Router read `currentConfiguration` as
+null and the framework defaults ran in place of the script's initial and
+restored route handling. The proxy now runs a script override of each and
+falls back to the framework default otherwise.
+`test/addtestext32_router_delegate_proxy_forwarding_test.dart` checks a
+script delegate in both twins.
+
 ### Fixed — a script delegate's or clipper's value reaches native code
 
 The hand-written proxies behind script subclasses of

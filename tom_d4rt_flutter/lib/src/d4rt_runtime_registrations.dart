@@ -5196,8 +5196,9 @@ class _InterpretedTextSelectionGestureDetectorBuilderDelegate
 // Registered as the interface-proxy factory for 'RouterDelegate'.
 //
 // The proxy extends the real abstract `RouterDelegate<Object>` and forwards
-// `setNewRoutePath`, `popRoute`, `build`, and the `Listenable` contract
-// (`addListener`/`removeListener`) to the interpreted class. Test scripts
+// `setNewRoutePath`, `popRoute`, `build`, the `Listenable` contract
+// (`addListener`/`removeListener`) and the overridable `currentConfiguration`,
+// `setInitialRoutePath` and `setRestoredRoutePath` to the interpreted class. Test scripts
 // commonly mix in a small `_ChangeNotifierShim` (since the bridge does not
 // expose `ChangeNotifier`); the proxy delegates listener registration to that
 // shim via the interpreted instance.
@@ -5241,6 +5242,36 @@ class _InterpretedRouterDelegate extends RouterDelegate<Object>
     if (result is Future) {
       await result;
     }
+  }
+
+  // The concrete overridable members of RouterDelegate: a script override
+  // runs, otherwise the framework default does. Without these the Router read
+  // currentConfiguration as null and never ran a script's initial or restored
+  // route handling.
+  @override
+  Object? get currentConfiguration {
+    final getter = _instance.klass.findInstanceGetter('currentConfiguration');
+    if (getter == null) return super.currentConfiguration;
+    final result = getter.bind(_instance).call(_visitor, const [], const {});
+    return D4.unwrapInterpreterValue(result);
+  }
+
+  @override
+  Future<void> setInitialRoutePath(Object configuration) async {
+    final result = _maybeInvoke('setInitialRoutePath', [configuration]);
+    if (identical(result, _kNotImplemented)) {
+      return super.setInitialRoutePath(configuration);
+    }
+    if (result is Future) await result;
+  }
+
+  @override
+  Future<void> setRestoredRoutePath(Object configuration) async {
+    final result = _maybeInvoke('setRestoredRoutePath', [configuration]);
+    if (identical(result, _kNotImplemented)) {
+      return super.setRestoredRoutePath(configuration);
+    }
+    if (result is Future) await result;
   }
 
   @override

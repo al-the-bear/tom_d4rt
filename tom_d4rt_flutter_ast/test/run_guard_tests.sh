@@ -165,6 +165,10 @@ run "bridged void callbacks leave no timer pending" \
 # script-built return value (a BridgedInstance under tom_d4rt), in-process.
 run "a script delegate's and clipper's values reach native code" \
   flutter test test/addtestext5_proxy_value_unwrap_test.dart
+# addtestext32: the hand-written RouterDelegate proxy forwards a script's
+# currentConfiguration, setInitialRoutePath and setRestoredRoutePath, in-process.
+run "a script RouterDelegate's overrides reach native code" \
+  flutter test test/addtestext32_router_delegate_proxy_forwarding_test.dart
 # relaxsize1: no generated bridge file above 50 MB (GitHub refuses a push
 # with a file above 100 MB). File sizes only.
 run "no bridge file above the GitHub size budget" \

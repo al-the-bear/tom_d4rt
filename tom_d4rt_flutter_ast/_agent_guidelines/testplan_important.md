@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Important. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 499 of 504 (99.0%)
+- **Exercised:** 500 of 504 (99.2%)
 
 ## animation (17)
 
@@ -64,7 +64,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| AppLifecycleState | States that an application can be in once it is running | ✅ | dart_ui/app_lifecycle_state_test.dart, dart_ui/enums_ui_test.dart, scheduler/class_test.dart, +4 |
+| AppLifecycleState | States that an application can be in once it is running | ✅ | dart_ui/app_lifecycle_state_test.dart, dart_ui/enums_ui_test.dart, scheduler/class_test.dart, +5 |
 | BlendMode | Algorithms to use when painting on the canvas | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/blend_mode_test.dart, dart_ui/clip_path_engine_layer_test.dart, +40 |
 | Clip | Different ways to clip content | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +303 |
 | ColorFilter | Color transformations | ✅ | dart_ui/blend_mode_test.dart, dart_ui/color_filter_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +15 |
@@ -447,7 +447,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | AnimatedPositioned | Animated position | ✅ | animation/animatable_test.dart, cupertino/cupertino_nav_segmented_test.dart, widgets/animated_positioned_directional_test.dart, +5 |
 | AnimatedSize | Animated size | ✅ | animation/animatable_test.dart, rendering/render_animated_size_state_test.dart, rendering/render_animated_size_test.dart, +4 |
 | AnimatedWidget | Animated widget base | ✅ | widgets/animated_widget_test.dart |
-| AppLifecycleListener | A listener that can be used to listen to changes in the application lifecycle | ⬜ | |
+| AppLifecycleListener | A listener that can be used to listen to changes in the application lifecycle | ✅ | widgets/app_lifecycle_listener_pop_handler_test.dart |
 | AspectRatio | Aspect ratio | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, animation/curves_test.dart, +51 |
 | AutomaticKeepAlive | Auto keep alive | ✅ | widgets/keep_alive_test.dart |
 | AutovalidateMode | Used to configure the auto validation of FormField and Form widgets | ✅ | material/dropdownform_test.dart, material/formcontrols_test.dart, widgets/autovalidate_mode_test.dart, +4 |
@@ -465,7 +465,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ConstrainedBox | Constraints | ✅ | animation/cubic_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_test.dart, +74 |
 | CustomMultiChildLayout | Multi layout | ✅ | proxies/multichildlayout_proxy_test.dart, rendering/render_custom_multi_child_layout_box_test.dart, rendering/renderobjects_layout_test.dart, +3 |
 | CustomPaint | Custom painting | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +447 |
-| CustomScrollView | Custom scrolling | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, +139 |
+| CustomScrollView | Custom scrolling | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, +140 |
 | CustomSingleChildLayout | Single layout | ✅ | material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart, proxies/singlechildlayout_proxy_test.dart, +2 |
 | DecoratedBox | Decoration box | ✅ | animation/tweensequence_test.dart, cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, +109 |
 | DecoratedBoxTransition | Decoration animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/border_tween_test.dart, widgets/decoratedbox_test.dart |
@@ -522,7 +522,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ModalRoute | Modal routing | ✅ | widgets/navigatorstate_test.dart, widgets/popup_local_history_route_test.dart |
 | MouseRegion | Mouse events | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, rendering/mouse_tracker_test.dart, +15 |
 | NavigatorObserver | Navigation observer | ✅ | material/materialapp_test.dart, widgets/navigator_test.dart, widgets/navigatorstate_test.dart |
-| NavigatorState | Navigator state | ✅ | foundation/key_test.dart, material/materialapp_test.dart, widgets/back_button_listener_test.dart, +2 |
+| NavigatorState | Navigator state | ✅ | foundation/key_test.dart, material/materialapp_test.dart, widgets/app_lifecycle_listener_pop_handler_test.dart, +3 |
 | NestedScrollView | Nested scrolling | ✅ | painting/axis_direction_test.dart, rendering/render_abstract_viewport_test.dart, retest/widgets/nested_scroll_view_state_test.dart, +9 |
 | NotificationListener | Notification listener | ✅ | rendering/hit_test_behavior_test.dart, rendering/render_proxy_sliver_test.dart, widgets/android_overscroll_indicator_test.dart, +24 |
 | ObjectKey | A key that takes its identity from the object used as its value | ✅ | foundation/key_test.dart, foundation/local_key_test.dart, material/mergeable_material_item_test.dart, +4 |
@@ -531,11 +531,11 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | OpenUpwardsPageTransitionsBuilder | Open upwards | ✅ | material/fade_forwards_page_transitions_builder_test.dart, widgets/page_transitions_builder_test.dart |
 | Orientation | Whether in portrait or landscape | ✅ | rendering/render_object_with_layout_callback_mixin_test.dart, widgets/device_orientation_builder_test.dart, widgets/layout_builder_adv_test.dart, +3 |
 | OrientationBuilder | Builds a widget tree that can depend on the parent widget's orientation (distinct from... | ✅ | rendering/render_object_with_layout_callback_mixin_test.dart, widgets/device_orientation_builder_test.dart, widgets/layout_builder_adv_test.dart, +2 |
-| Overlay | Overlay layer | ✅ | widgets/overlay_state_test.dart, widgets/reorderable_list_feedback_test.dart, widgets/shortcut_activator_test.dart |
-| OverlayEntry | Overlay entry | ✅ | widgets/overlay_state_test.dart, widgets/reorderable_list_feedback_test.dart, widgets/shortcut_activator_test.dart |
+| Overlay | Overlay layer | ✅ | widgets/overlay_state_test.dart, widgets/reorderable_list_feedback_test.dart, widgets/router_config_overlay_state_test.dart, +1 |
+| OverlayEntry | Overlay entry | ✅ | widgets/overlay_state_test.dart, widgets/reorderable_list_feedback_test.dart, widgets/router_config_overlay_state_test.dart, +1 |
 | PageController | Page control | ✅ | rendering/render_abstract_viewport_test.dart, widgets/keep_alive_handle_test.dart, widgets/page_view_tabview_test.dart, +4 |
 | PageRoute | Page routing | ✅ | widgets/route_observer_test.dart |
-| PageRouteBuilder | A utility class for defining one-off page routes in terms of callbacks | ✅ | material/pageroute_test.dart, widgets/page_transitions_builder_test.dart, widgets/route_observer_test.dart, +1 |
+| PageRouteBuilder | A utility class for defining one-off page routes in terms of callbacks | ✅ | material/pageroute_test.dart, widgets/app_lifecycle_listener_pop_handler_test.dart, widgets/page_transitions_builder_test.dart, +2 |
 | PageTransitionsBuilder | Transition builder | ✅ | widgets/page_transitions_builder_test.dart |
 | PopupRoute | Popup routing | ✅ | cupertino/cupertino_routes_test.dart, widgets/popup_local_history_route_test.dart |
 | PositionedTransition | Position animation | ✅ | animation/alwaysstoppedanimation_test.dart |
@@ -548,9 +548,9 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Route | Base route | ✅ | material/materialapp_test.dart, widgets/navigator_test.dart, widgets/navigatorstate_test.dart, +2 |
 | RouteInformationParser | Route parsing | ✅ | material/materialapp_test.dart |
 | RouteInformationProvider | Route provider | ✅ | widgets/route_information_provider_test.dart |
-| RouteSettings | Route settings | ✅ | cupertino/cupertino_page_route_test.dart, cupertino/route_test.dart, material/materialapp_test.dart, +7 |
-| Router | Declarative routing | ✅ | retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart |
-| RouterDelegate | Router delegate | ✅ | material/materialapp_test.dart, retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart |
+| RouteSettings | Route settings | ✅ | cupertino/cupertino_page_route_test.dart, cupertino/route_test.dart, material/materialapp_test.dart, +8 |
+| Router | Declarative routing | ✅ | retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart, widgets/router_config_overlay_state_test.dart |
+| RouterDelegate | Router delegate | ✅ | material/materialapp_test.dart, retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart, +1 |
 | SafeArea | Safe area insets | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/curves_test.dart, +480 |
 | ScaleTransition | Scale animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +15 |
 | ScrollController | Scroll control | ✅ | cupertino/sheet_route_scroll_behavior_test.dart, material/carousel_view_test.dart, material/material_scroll_behavior_test.dart, +77 |
@@ -565,7 +565,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | SliverFillViewport | Fill viewport | ✅ | rendering/render_sliver_extent_lists_test.dart, rendering/render_sliver_fill_viewport_test.dart, rendering/renderobjects_sliver_test.dart, +3 |
 | SliverFixedExtentList | Fixed extent | ✅ | rendering/render_sliver_box_child_manager_test.dart, rendering/render_sliver_edge_insets_padding_test.dart, rendering/render_sliver_extent_lists_test.dart, +15 |
 | SliverGrid | Sliver grid | ✅ | material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, material/reorderable_material_test.dart, +38 |
-| SliverList | Sliver list | ✅ | cupertino/cupertino_refresh_mag_test.dart, material/collapse_mode_test.dart, material/material_scroll_behavior_test.dart, +104 |
+| SliverList | Sliver list | ✅ | cupertino/cupertino_refresh_mag_test.dart, material/collapse_mode_test.dart, material/material_scroll_behavior_test.dart, +105 |
 | SliverOpacity | Sliver opacity | ✅ | rendering/render_animated_opacity_test.dart, rendering/render_mixins_test.dart, rendering/render_proxy_sliver_test.dart, +1 |
 | SliverPadding | Sliver padding | ✅ | material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, rendering/render_abstract_viewport_test.dart, +42 |
 | SliverPersistentHeader | Persistent header | ✅ | rendering/render_sliver_animated_opacity_test.dart, rendering/render_sliver_floating_pinned_persistent_header_test.dart, rendering/render_sliver_persistent_header_test.dart, +14 |

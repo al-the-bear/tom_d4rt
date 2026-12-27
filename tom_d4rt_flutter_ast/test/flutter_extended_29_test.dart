@@ -404,4 +404,55 @@ void main() {
       skip: 'GEN-144: a native function value fails is <function type>',
     );
   });
+
+  group('Widgets navigation, overlay and sliver clipping (addtest_extended32)', () {
+    // AppLifecycleListener, NavigatorPopHandler
+    test('widgets/app_lifecycle_listener_pop_handler_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/app_lifecycle_listener_pop_handler_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'binding is the instance: true',
+          'onResume set: true, onPause set: false',
+          'onStateChange set: true',
+          'enabled: true, onPopWithResult set: true',
+        ]),
+      );
+    });
+    // RouterConfig, OverlayState (checked by throwing in the overlay entry)
+    test('widgets/router_config_overlay_state_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/router_config_overlay_state_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'delegate kept: true',
+          'provider: null, parser: null',
+          'current configuration: /home',
+          '=== OverlayState ===',
+        ]),
+      );
+    });
+    // ScrollView, SliverClipRect, SliverClipRRect
+    test('widgets/scroll_view_sliver_clips_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/scroll_view_sliver_clips_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'clipBehavior: Clip.hardEdge, clipOverlap: ClipOverlapBehavior.followEdge',
+          'borderRadius: BorderRadius.circular(12.0), clipBehavior: Clip.antiAlias',
+          'scrollDirection: Axis.vertical, reverse: true, shrinkWrap: true',
+          'clipBehavior: Clip.hardEdge, anchor: 0.0',
+        ]),
+      );
+    });
+  });
 }
