@@ -5,8 +5,18 @@
 // Builds each clip render object around a fixed-size child and reads its
 // clip behaviour and dry layout; the clip itself applies when painting, which
 // needs an attached render tree.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
+
+// Mounts the render object [make] returns, with an optional child widget.
+class RenderProbe extends SingleChildRenderObjectWidget {
+  const RenderProbe({super.key, required this.make, super.child});
+
+  final RenderObject Function() make;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => make();
+}
 
 RenderBox _box() => RenderConstrainedBox(
   additionalConstraints: const BoxConstraints.tightFor(width: 40, height: 30),
@@ -29,5 +39,23 @@ dynamic build(BuildContext context) {
   print('path: ${path.clipBehavior} ${path.getDryLayout(c).height}');
   rect.clipBehavior = Clip.none;
   print('rect after: ${rect.clipBehavior}');
-  return const Center(child: Text('RenderClip'));
+  const child = SizedBox(width: 40, height: 30);
+  return Wrap(
+    spacing: 4,
+    children: [
+      RenderProbe(
+        make: () => RenderClipRect(clipBehavior: Clip.hardEdge),
+        child: child,
+      ),
+      RenderProbe(
+        make: () => RenderClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          clipBehavior: Clip.antiAlias,
+        ),
+        child: child,
+      ),
+      RenderProbe(make: RenderClipOval.new, child: child),
+      RenderProbe(make: RenderClipPath.new, child: child),
+    ],
+  );
 }

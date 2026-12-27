@@ -1,7 +1,17 @@
 // ignore_for_file: avoid_print
 // D4rt test script: RenderListBody, RenderWrap (rendering, addtests1).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
+
+// Mounts the container render object [make] returns over child widgets.
+class MultiRenderProbe extends MultiChildRenderObjectWidget {
+  const MultiRenderProbe({super.key, required this.make, super.children});
+
+  final RenderObject Function() make;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => make();
+}
 
 RenderBox _box(double w, double h) => RenderConstrainedBox(
   additionalConstraints: BoxConstraints.tightFor(width: w, height: h),
@@ -26,5 +36,31 @@ dynamic build(BuildContext context) {
     const BoxConstraints(maxWidth: 90, maxHeight: 200),
   );
   print('wrap dry size: ${size.width} x ${size.height}');
-  return const Center(child: Text('list body / wrap'));
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      MultiRenderProbe(
+        make: RenderListBody.new,
+        children: const [
+          SizedBox(width: 30, height: 10),
+          SizedBox(width: 30, height: 20),
+        ],
+      ),
+      SizedBox(
+        width: 90,
+        child: MultiRenderProbe(
+          make: () => RenderWrap(
+            spacing: 4,
+            runSpacing: 6,
+            textDirection: TextDirection.ltr,
+          ),
+          children: const [
+            SizedBox(width: 40, height: 10),
+            SizedBox(width: 40, height: 10),
+            SizedBox(width: 40, height: 10),
+          ],
+        ),
+      ),
+    ],
+  );
 }

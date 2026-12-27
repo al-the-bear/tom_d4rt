@@ -1,8 +1,18 @@
 // ignore_for_file: avoid_print
 // D4rt test script: RenderParagraph, RenderImage, RenderTable
 // (rendering, addtests1).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
+
+// Mounts the render object [make] returns, which has no child widget.
+class LeafRenderProbe extends LeafRenderObjectWidget {
+  const LeafRenderProbe({super.key, required this.make});
+
+  final RenderObject Function() make;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => make();
+}
 
 RenderBox _box(double w, double h) => RenderConstrainedBox(
   additionalConstraints: BoxConstraints.tightFor(width: w, height: h),
@@ -39,5 +49,31 @@ dynamic build(BuildContext context) {
   print('table: ${table.rows} rows, ${table.columns} columns');
   table.defaultColumnWidth = const FixedColumnWidth(30);
   print('table min width: ${table.getMinIntrinsicWidth(100)}');
-  return const Center(child: Text('paragraph / image / table'));
+  // RenderTable takes its cells as render boxes; the leaf probe mounts the
+  // table with them.
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      LeafRenderProbe(
+        make: () => RenderParagraph(
+          const TextSpan(text: 'hello world', style: TextStyle(fontSize: 10)),
+          textDirection: TextDirection.ltr,
+          maxLines: 1,
+        ),
+      ),
+      LeafRenderProbe(
+        make: () => RenderImage(width: 64, height: 32, fit: BoxFit.cover),
+      ),
+      LeafRenderProbe(
+        make: () => RenderTable(
+          textDirection: TextDirection.ltr,
+          defaultColumnWidth: const FixedColumnWidth(30),
+          children: [
+            [_box(10, 10), _box(20, 10)],
+            [_box(10, 15), _box(20, 15)],
+          ],
+        ),
+      ),
+    ],
+  );
 }

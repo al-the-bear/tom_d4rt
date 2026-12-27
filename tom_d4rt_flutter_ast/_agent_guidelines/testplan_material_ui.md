@@ -84,7 +84,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 72 | CloseButtonIcon | class | Secondary | ✅ | material/drawer_button_test.dart |
 | 73 | CollapseMode | enum | Hardly Relevant | ✅ | material/collapse_mode_test.dart, material/sliverappbar_test.dart, retest/widgets/render_nested_scroll_view_viewport_test.dart |
 | 74 | ColorScheme | class | Essential | ✅ | animation/animationstyle_test.dart, animation/tween_test.dart, cupertino/cupertino_themes_batch4_test.dart, +279 |
-| 75 | Colors | class | Secondary | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1700 |
+| 75 | Colors | class | Secondary | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1699 |
 | 76 | ContrastLevel | class | Hardly Relevant | ⬜ | |
 | 77 | ControlsDetails | class | Secondary | ✅ | material/expansion_stepper_test.dart, material/step_style_test.dart, material/stepper_test.dart |
 | 78 | CornerRounding | class | Hardly Relevant | ⬜ | |

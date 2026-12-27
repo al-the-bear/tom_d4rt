@@ -4,8 +4,28 @@
 //
 // Builds a RenderStack whose children carry StackParentData, positions one,
 // and asks a RenderPositionedBox for its dry layout with a width factor.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
+
+// Mounts the render object [make] returns, with an optional child widget.
+class RenderProbe extends SingleChildRenderObjectWidget {
+  const RenderProbe({super.key, required this.make, super.child});
+
+  final RenderObject Function() make;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => make();
+}
+
+// Mounts the container render object [make] returns over child widgets.
+class MultiRenderProbe extends MultiChildRenderObjectWidget {
+  const MultiRenderProbe({super.key, required this.make, super.children});
+
+  final RenderObject Function() make;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => make();
+}
 
 RenderBox _box(double w, double h) => RenderConstrainedBox(
   additionalConstraints: BoxConstraints.tightFor(width: w, height: h),
@@ -43,5 +63,27 @@ dynamic build(BuildContext context) {
   );
   print('positioned dry size: ${p.width} x ${p.height}');
   print('widthFactor: ${positioned.widthFactor}');
-  return const Center(child: Text('RenderStack'));
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      MultiRenderProbe(
+        make: () => RenderStack(
+          alignment: Alignment.center,
+          textDirection: TextDirection.ltr,
+        ),
+        children: const [
+          Positioned(left: 5, top: 7, child: SizedBox(width: 20, height: 20)),
+          SizedBox(width: 60, height: 40),
+        ],
+      ),
+      RenderProbe(
+        make: () => RenderPositionedBox(
+          alignment: Alignment.topLeft,
+          widthFactor: 2,
+          heightFactor: 3,
+        ),
+        child: const SizedBox(width: 10, height: 10),
+      ),
+    ],
+  );
 }

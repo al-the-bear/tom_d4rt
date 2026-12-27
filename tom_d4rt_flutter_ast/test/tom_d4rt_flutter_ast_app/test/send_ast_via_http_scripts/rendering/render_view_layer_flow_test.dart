@@ -5,12 +5,29 @@
 // RenderView is built for the current FlutterView, not attached: the root
 // render view belongs to the binding. Layer is abstract; the script builds a
 // concrete OffsetLayer and uses it as a Layer.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
+
+// Mounts the container render object [make] returns over child widgets.
+class MultiRenderProbe extends MultiChildRenderObjectWidget {
+  const MultiRenderProbe({super.key, required this.make, super.children});
+
+  final RenderObject Function() make;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => make();
+}
 
 class _RowFlow extends FlowDelegate {
   @override
-  void paintChildren(FlowPaintingContext context) {}
+  void paintChildren(FlowPaintingContext context) {
+    for (var i = 0; i < context.childCount; i++) {
+      context.paintChild(
+        i,
+        transform: Matrix4.translationValues(i * 24.0, 0, 0),
+      );
+    }
+  }
 
   @override
   bool shouldRepaint(covariant FlowDelegate oldDelegate) => false;
@@ -39,5 +56,13 @@ dynamic build(BuildContext context) {
   final flow = RenderFlow(delegate: _RowFlow());
   print('flow children: ${flow.childCount}');
   print('flow clip: ${flow.clipBehavior}');
-  return const Center(child: Text('view / layer / flow'));
+  // RenderView belongs to the binding and a Layer to compositing; neither
+  // can be mounted by a widget, so the RenderFlow is what the tree consumes.
+  return MultiRenderProbe(
+    make: () => RenderFlow(delegate: _RowFlow()),
+    children: const [
+      SizedBox(width: 20, height: 20),
+      SizedBox(width: 20, height: 20),
+    ],
+  );
 }

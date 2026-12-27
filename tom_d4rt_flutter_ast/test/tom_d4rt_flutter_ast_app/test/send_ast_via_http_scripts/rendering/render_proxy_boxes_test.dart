@@ -6,8 +6,18 @@
 // Builds each single-child render object around a fixed-size child and asks
 // for what it computes without an attached tree: dry layouts, intrinsics,
 // and its properties.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
+
+// Mounts the render object [make] returns, with an optional child widget.
+class RenderProbe extends SingleChildRenderObjectWidget {
+  const RenderProbe({super.key, required this.make, super.child});
+
+  final RenderObject Function() make;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => make();
+}
 
 RenderBox _box(double w, double h) => RenderConstrainedBox(
   additionalConstraints: BoxConstraints.tightFor(width: w, height: h),
@@ -47,9 +57,41 @@ dynamic build(BuildContext context) {
   print('transform identity: ${transform.transformHitTests}');
 
   final decorated = RenderDecoratedBox(
-    decoration: const BoxDecoration(color: Colors.teal),
+    decoration: const BoxDecoration(color: Color(0xFF009688)),
     child: _box(12, 8),
   );
   print('decorated: ${decorated.position} ${decorated.getDryLayout(loose)}');
-  return const Center(child: Text('proxy boxes'));
+  Widget probe(RenderObject Function() make, double w, double h) => RenderProbe(
+    make: make,
+    child: SizedBox(width: w, height: h),
+  );
+  return SizedBox(
+    width: 200,
+    child: Wrap(
+      spacing: 4,
+      runSpacing: 4,
+      children: [
+        probe(() => RenderAspectRatio(aspectRatio: 2), 10, 10),
+        probe(() => RenderFittedBox(fit: BoxFit.contain), 40, 20),
+        probe(() => RenderIntrinsicWidth(stepWidth: 25), 30, 10),
+        probe(RenderIntrinsicHeight.new, 30, 15),
+        probe(() => RenderLimitedBox(maxWidth: 50, maxHeight: 60), 20, 20),
+        probe(() => RenderOpacity(opacity: 0.25), 5, 5),
+        probe(
+          () => RenderTransform(
+            transform: Matrix4.identity()..scaleByDouble(2, 2, 1, 1),
+          ),
+          5,
+          5,
+        ),
+        probe(
+          () => RenderDecoratedBox(
+            decoration: const BoxDecoration(color: Color(0xFF009688)),
+          ),
+          12,
+          8,
+        ),
+      ],
+    ),
+  );
 }

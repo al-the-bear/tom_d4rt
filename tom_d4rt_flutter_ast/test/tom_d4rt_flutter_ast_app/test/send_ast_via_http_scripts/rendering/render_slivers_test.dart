@@ -7,8 +7,18 @@
 // RenderSliverBoxChildManager, which only an element of a sliver widget
 // provides, so the script reaches those two through the CustomScrollView it
 // builds and names them in type positions. The rest are constructed directly.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
+
+// Mounts the render object [make] returns, with an optional child widget.
+class RenderProbe extends SingleChildRenderObjectWidget {
+  const RenderProbe({super.key, required this.make, super.child});
+
+  final RenderObject Function() make;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => make();
+}
 
 dynamic build(BuildContext context) {
   print('=== slivers ===');
@@ -59,6 +69,13 @@ dynamic build(BuildContext context) {
   print('sliver render types: ${sliverRenderTypes.length}');
   return CustomScrollView(
     slivers: [
+      RenderProbe(
+        make: () => RenderSliverOpacity(opacity: 0.5),
+        child: RenderProbe(
+          make: () => RenderSliverPadding(padding: const EdgeInsets.all(4)),
+          child: const SliverToBoxAdapter(child: Text('padded')),
+        ),
+      ),
       SliverList.list(children: const [Text('one'), Text('two')]),
       SliverGrid.count(
         crossAxisCount: 2,
