@@ -33,6 +33,7 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | `[ ]` | Open (GEN-141) — a relaxer calls an omitted defaulted function parameter as null | A **generator** defect. Blast radius: every generic constructor built with an explicit type argument whose non-nullable function parameter has a default the script leaves out (`TreeSliver<T>`, `PageRouteBuilder<T>.transitionsBuilder`, `RestorableRouteFuture<T>.navigatorFinder`). Found 2026-12-26 (06k_addtest_extended9). |
 | `[ ]` | Open (GEN-142) — an optional `dynamic` parameter without a default is generated as required | A **generator** defect. Blast radius: every bridged parameter typed `dynamic` (no `?`) that is optional without a default: the script must pass a non-null value (6 `creationParams` of `PlatformViewsService.init*View` measured). Found 2026-12-26 (06k_addtest_extended17). |
 | `[ ]` | Open (GEN-143) — an async function fails `is Future<T> Function(...)` | An **interpreter** defect. Blast radius: every function-type test or check of an async function declared `Future<T>`: it reads false where Dart says true. Found 2026-12-26 (06k_addtest_extended17). |
+| `[ ]` | Open (GEN-144) — a native function value fails `is` against a function type | An **interpreter** defect. Blast radius: every function-type test or check of a native function value (a tear-off of a bridged or stdlib function, a closure a bridged API returns): it reads false where Dart says true, for inline function types and typedefs alike. Found 2026-12-27 (06k_addtest_extended31). |
 | `[~]` | Partially fixed — script-side / Flutter framework limitations | **Not an interpreter defect** — a rolling sweep log of demo-script fixes (layout overflow, unbounded constraints, platform-unsupported services). Rows whose "After" column reads `1*` note a residual that *is* interpreter-side; each of those is tracked by its own cluster. Last sweep 2026-04-29. |
 
 ## No corpus numbers live in this header
@@ -272,6 +273,37 @@ decision honest, and a closed cluster has no decision left to make.
 ---
 
 ## Active clusters
+
+### [ ] Open (GEN-144) — a native function value fails `is` against a function type
+
+**Found:** 2026-12-27, 06k_addtest_extended31's runs of `flutter_extended_29`
+in both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
+0.278.1). Todo `gen144_aläe-native-function-value-type-test-false`.
+
+**Blast radius:** every `is` test (and every check against a declared
+function type) of a native function value: a tear-off of a bridged or stdlib
+function, or a closure a bridged API returns. It reads false where Dart says
+true, whether the type is written inline or through a typedef; `is Function`
+holds, and a script function matches the same types.
+
+**Measured:** `widgets/native_function_value_type_test.dart`
+(`flutter_extended_29`, recorded skip) prints `wrapForTap is
+GestureTapCallback: false` and `compare is int Function(Comparable,
+Comparable): false` in both twins (runs 20261227-0455 and 20261227-0456);
+native prints `true`, and the script-function control prints `true` in the
+interpreter too. A direct probe of `Comparable.compare` and `identical`
+against `Function`, a typedef and an inline function type, with a script
+function as control, returns `[true, false, false, false, true]` in tom_d4rt
+1.297.1 and in tom_d4rt_exec 1.65.2.
+
+**Root cause (where it is decided):** `visitIsExpression` (tom_d4rt
+`lib/src/interpreter_visitor.dart`, the `GenericFunctionType` branch, and the
+typedef path of the named-type branch) asks
+`environment.getRuntimeType(value).isSubtypeOf(target)`; a native `Function`
+value has no callable runtime type there, so the check reads false.
+
+**Mirror sites:** both interpreter trees, the runtime type of a native
+function value and the function-type subtype check.
 
 ### [ ] Open (GEN-143) — an async function fails `is Future<T> Function(...)`
 

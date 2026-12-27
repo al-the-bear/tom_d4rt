@@ -11,14 +11,14 @@ Every name the bridges register for `painting` (100), with its tier and the corp
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Accumulator | class | Hardly Relevant | ✅ | painting/accumulator_test.dart |
-| 2 | Alignment | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1877 |
+| 2 | Alignment | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1878 |
 | 3 | AlignmentDirectional | class | Essential | ✅ | dart_ui/clip_r_rect_engine_layer_test.dart, material/badge_test.dart, material/dropdown_test.dart, +17 |
 | 4 | AlignmentGeometry | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, dart_ui/vertices_test.dart, material/badge_test.dart, +14 |
 | 5 | AssetBundleImageKey | class | Hardly Relevant | ⬜ | |
 | 6 | AssetBundleImageProvider | class | Hardly Relevant | ⬜ | |
 | 7 | AssetImage | class | Essential | ✅ | dart_ui/opacity_engine_layer_test.dart, painting/decoration_test.dart, painting/image_providers_test.dart, +4 |
 | 8 | AutomaticNotchedShape | class | Secondary | ✅ | material/bottom_app_bar_test.dart, material/bottomappbar_test.dart, painting/automatic_notched_shape_test.dart, +1 |
-| 9 | Axis | enum | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animationstyle_test.dart, cupertino/cupertino_expansion_tile_test.dart, +307 |
+| 9 | Axis | enum | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animationstyle_test.dart, cupertino/cupertino_expansion_tile_test.dart, +308 |
 | 10 | AxisDirection | enum | Important | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +31 |
 | 11 | BeveledRectangleBorder | class | Important | ✅ | material/button_style_button_test.dart, material/button_styles_misc_test.dart, material/buttonstyle_test.dart, +36 |
 | 12 | Border | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2012 |

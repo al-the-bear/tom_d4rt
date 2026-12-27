@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 776 of 799 (97.1%)
+- **Exercised:** 783 of 799 (98.0%)
 
 ## animation (19)
 
@@ -649,9 +649,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | DefaultTextStyleTransition | Animated version of a DefaultTextStyle that animates the different properties of its... | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/default_text_style_transition_test.dart |
 | Directionality | Text direction | ✅ | cupertino/class_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/datepicker_modes_test.dart, +69 |
 | DisplayFeatureSubScreen | Foldable screen | ✅ | widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart |
-| DragBoundary | Provides a DragBoundaryDelegate for its descendants whose bounds are those defined by... | ⬜ | |
-| DragTargetDetails | Represents the details when a pointer event occurred on the DragTarget | ⬜ | |
-| DraggableDetails | Represents the details when a specific pointer event occurred on the Draggable | ⬜ | |
+| DragBoundary | Provides a DragBoundaryDelegate for its descendants whose bounds are those defined by... | ✅ | widgets/drag_boundary_details_test.dart |
+| DragTargetDetails | Represents the details when a pointer event occurred on the DragTarget | ✅ | widgets/drag_boundary_details_test.dart |
+| DraggableDetails | Represents the details when a specific pointer event occurred on the Draggable | ✅ | widgets/drag_boundary_details_test.dart |
 | DraggableScrollableActuator | A widget that can notify a descendent DraggableScrollableSheet that it should reset... | ✅ | widgets/draggable_scrollable_actuator_test.dart |
 | DraggableScrollableController | Controls a DraggableScrollableSheet | ✅ | widgets/draggable_sheet_test.dart |
 | DraggableScrollableNotification | A Notification related to the extent, which is the size, and scroll offset, which is... | ✅ | widgets/draggable_scrollable_actuator_test.dart |
@@ -663,7 +663,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Expansible | A StatefulWidget that expands and collapses | ✅ | widgets/expansible_test.dart |
 | ExpansibleController | A controller for managing the expansion state of an Expansible | ✅ | widgets/expansible_test.dart |
 | FadeInImage | Fade-in images | ✅ | widgets/fade_in_image_test.dart |
-| Feedback | Provides platform-specific acoustic and/or haptic feedback for certain actions | ⬜ | |
+| Feedback | Provides platform-specific acoustic and/or haptic feedback for certain actions | ✅ | widgets/reorderable_list_feedback_test.dart |
 | FixedExtentMetrics | Extent metrics | ✅ | widgets/viewports_semantics_metrics_test.dart |
 | FixedExtentScrollController | Extent controller | ✅ | cupertino/controls_test.dart, cupertino/cupertino_picker_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, +3 |
 | FixedExtentScrollPhysics | Fixed extent | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_list_delegate_test.dart, +5 |
@@ -755,9 +755,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderObjectElement | Render element | ✅ | widgets/render_object_elements_test.dart |
 | RenderObjectWidget | Render widget | ✅ | widgets/render_object_elements_test.dart |
 | ReorderableDelayedDragStartListener | A wrapper widget that will recognize the start of a drag operation by looking for a... | ✅ | material/reorderable_material_test.dart, widgets/sliver_reorderable_list_state_test.dart |
-| ReorderableDragStartListener | A wrapper widget that will recognize the start of a drag on the wrapped widget by a... | ✅ | material/reorderable_material_test.dart, widgets/sliver_reorderable_list_state_test.dart, widgets/sliver_reorderable_list_test.dart |
-| ReorderableList | A scrolling container that allows the user to interactively reorder the list items | ⬜ | |
-| RepeatingAnimationBuilder | Widget that animates an Animatable value and repeats indefinitely | ⬜ | |
+| ReorderableDragStartListener | A wrapper widget that will recognize the start of a drag on the wrapped widget by a... | ✅ | material/reorderable_material_test.dart, widgets/reorderable_list_feedback_test.dart, widgets/sliver_reorderable_list_state_test.dart, +1 |
+| ReorderableList | A scrolling container that allows the user to interactively reorder the list items | ✅ | widgets/reorderable_list_feedback_test.dart |
+| RepeatingAnimationBuilder | Widget that animates an Animatable value and repeats indefinitely | ✅ | widgets/stretch_effect_repeating_builder_test.dart |
 | RestorableBool | Restorable bool | ✅ | widgets/restorable_bool_test.dart, widgets/restorable_num_n_test.dart, widgets/restorable_value_test.dart, +4 |
 | RestorableDateTime | Restorable date | ✅ | widgets/restorable_date_time_test.dart, widgets/restorable_values_test.dart, widgets/restoration_adv_test.dart, +1 |
 | RestorableDouble | Restorable double | ✅ | widgets/restorable_double_test.dart, widgets/restorable_values_test.dart, widgets/restoration_adv_test.dart, +1 |
@@ -830,7 +830,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SpellCheckConfiguration | Spell check | ✅ | services/spell_check_service_test.dart, services/spellcheck_test.dart, widgets/spell_check_configuration_test.dart |
 | StatefulElement | Stateful element | ✅ | services/text_input_undo_test.dart, widgets/component_elements_test.dart, widgets/implicit_animation_ticker_mode_test.dart |
 | StatelessElement | Stateless element | ✅ | widgets/component_elements_test.dart |
-| StretchEffect | A widget that applies a stretching visual effect to its child | ⬜ | |
+| StretchEffect | A widget that applies a stretching visual effect to its child | ✅ | widgets/stretch_effect_repeating_builder_test.dart |
 | StretchingOverscrollIndicator | Stretch overscroll | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart |
 | SystemContextMenu | Displays the system context menu on top of the Flutter view | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
 | TableCell | Table cell | ✅ | rendering/box_parent_data_kinds_test.dart, widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
@@ -863,7 +863,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ✅ | widgets/views_anchor_collection_test.dart |
 | ViewCollection | View collection | ✅ | widgets/views_anchor_collection_test.dart |
 | Viewport | Viewport widget | ✅ | widgets/viewports_semantics_metrics_test.dart |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2046 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2048 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/decoration_painter_placeholder_word_test.dart, painting/inline_span_semantics_information_test.dart, +16 |
 | WidgetStateBorderSide | Defines a BorderSide whose value depends on a set of WidgetStates which represent the... | ✅ | material/widgetstate_test.dart, widgets/widget_state_border_side_test.dart |
@@ -871,6 +871,6 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | WidgetStateMouseCursor | Defines a MouseCursor whose value depends on a set of WidgetStates which represent the... | ✅ | material/widgetstate_test.dart, services/cursor_test.dart, services/mouse_tracker_annotation_test.dart, +1 |
 | WidgetStateTextStyle | Defines a TextStyle that is also a WidgetStateProperty | ✅ | material/widgetstate_test.dart, widgets/widget_state_text_style_test.dart |
 | WidgetsApp | Widgets app | ✅ | widgets/widgets_app_title_shared_data_test.dart |
-| WidgetsBinding | Widgets binding | ✅ | material/dialog_and_sheet_routes_test.dart, material/dropdown_menu_close_behavior_test.dart, material/progress_indicator_test.dart, +54 |
+| WidgetsBinding | Widgets binding | ✅ | material/dialog_and_sheet_routes_test.dart, material/dropdown_menu_close_behavior_test.dart, material/progress_indicator_test.dart, +55 |
 | WidgetsBindingObserver | Binding observer | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_observer_test.dart, widgets/widgets_binding_test.dart |
 | WidgetsFlutterBinding | Flutter binding | ✅ | dart_ui/dart_ui_advanced_test.dart, widgets/widgets_flutter_binding_test.dart, widgets/widgets_service_extensions_test.dart, +2 |

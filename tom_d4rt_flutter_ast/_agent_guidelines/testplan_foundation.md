@@ -76,5 +76,5 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 64 | TimedBlock | class | Secondary | ✅ | foundation/aggregated_timings_test.dart, foundation/timed_block_test.dart |
 | 65 | Unicode | class | Secondary | ✅ | foundation/unicode_test.dart |
 | 66 | UniqueKey | class | Essential | ✅ | foundation/key_test.dart, foundation/local_key_test.dart, widgets/key_test.dart, +1 |
-| 67 | ValueKey | class | Essential | ✅ | animation/animatable_test.dart, cupertino/cupertino_page_test.dart, foundation/key_test.dart, +57 |
+| 67 | ValueKey | class | Essential | ✅ | animation/animatable_test.dart, cupertino/cupertino_page_test.dart, foundation/key_test.dart, +58 |
 | 68 | WriteBuffer | class | Secondary | ✅ | foundation/buffers_misc_test.dart, foundation/read_buffer_test.dart |

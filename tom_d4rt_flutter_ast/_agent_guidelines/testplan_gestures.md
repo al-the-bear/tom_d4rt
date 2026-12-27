@@ -102,7 +102,7 @@ Every name the bridges register for `gestures` (97), with its tier and the corpu
 | 90 | TapGestureRecognizer | class | Important | ✅ | gestures/base_tap_gesture_recognizer_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +11 |
 | 91 | TapMoveDetails | class | Hardly Relevant | ✅ | gestures/tap_move_details_test.dart |
 | 92 | TapUpDetails | class | Essential | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/gesture_callbacks_test.dart, +11 |
-| 93 | Velocity | class | Important | ✅ | gestures/class_test.dart, gestures/details_test.dart, gestures/drag_test.dart, +6 |
+| 93 | Velocity | class | Important | ✅ | gestures/class_test.dart, gestures/details_test.dart, gestures/drag_test.dart, +7 |
 | 94 | VelocityEstimate | class | Secondary | ✅ | gestures/velocity_drag_test.dart |
 | 95 | VelocityTracker | class | Secondary | ✅ | gestures/i_o_s_scroll_view_fling_velocity_tracker_test.dart, gestures/velocity_drag_test.dart |
 | 96 | VerticalDragGestureRecognizer | class | Important | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/drag_recognizers_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +4 |

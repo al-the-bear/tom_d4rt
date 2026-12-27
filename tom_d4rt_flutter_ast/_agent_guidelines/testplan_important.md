@@ -137,7 +137,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | PointerRouter | Event routing | 🟨 | gestures/pointer_router_test.dart |
 | ScaleGestureRecognizer | Scale/pinch gesture | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
 | TapGestureRecognizer | Recognizes taps | ✅ | gestures/base_tap_gesture_recognizer_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +11 |
-| Velocity | Movement velocity | ✅ | gestures/class_test.dart, gestures/details_test.dart, gestures/drag_test.dart, +6 |
+| Velocity | Movement velocity | ✅ | gestures/class_test.dart, gestures/details_test.dart, gestures/drag_test.dart, +7 |
 | VerticalDragGestureRecognizer | Vertical drag | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/drag_recognizers_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +4 |
 
 ## intl (2)
@@ -527,12 +527,12 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | NotificationListener | Notification listener | ✅ | rendering/hit_test_behavior_test.dart, rendering/render_proxy_sliver_test.dart, widgets/android_overscroll_indicator_test.dart, +24 |
 | ObjectKey | A key that takes its identity from the object used as its value | ✅ | foundation/key_test.dart, foundation/local_key_test.dart, material/mergeable_material_item_test.dart, +4 |
 | Offstage | Offstage positioning | ✅ | rendering/render_indexed_stack_test.dart, rendering/render_offstage_test.dart, widgets/offstage_test.dart, +2 |
-| Opacity | Opacity control | ✅ | animation/animatable_test.dart, cupertino/cupertino_page_route_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +91 |
+| Opacity | Opacity control | ✅ | animation/animatable_test.dart, cupertino/cupertino_page_route_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +92 |
 | OpenUpwardsPageTransitionsBuilder | Open upwards | ✅ | material/fade_forwards_page_transitions_builder_test.dart, widgets/page_transitions_builder_test.dart |
 | Orientation | Whether in portrait or landscape | ✅ | rendering/render_object_with_layout_callback_mixin_test.dart, widgets/device_orientation_builder_test.dart, widgets/layout_builder_adv_test.dart, +3 |
 | OrientationBuilder | Builds a widget tree that can depend on the parent widget's orientation (distinct from... | ✅ | rendering/render_object_with_layout_callback_mixin_test.dart, widgets/device_orientation_builder_test.dart, widgets/layout_builder_adv_test.dart, +2 |
-| Overlay | Overlay layer | ✅ | widgets/overlay_state_test.dart, widgets/shortcut_activator_test.dart |
-| OverlayEntry | Overlay entry | ✅ | widgets/overlay_state_test.dart, widgets/shortcut_activator_test.dart |
+| Overlay | Overlay layer | ✅ | widgets/overlay_state_test.dart, widgets/reorderable_list_feedback_test.dart, widgets/shortcut_activator_test.dart |
+| OverlayEntry | Overlay entry | ✅ | widgets/overlay_state_test.dart, widgets/reorderable_list_feedback_test.dart, widgets/shortcut_activator_test.dart |
 | PageController | Page control | ✅ | rendering/render_abstract_viewport_test.dart, widgets/keep_alive_handle_test.dart, widgets/page_view_tabview_test.dart, +4 |
 | PageRoute | Page routing | ✅ | widgets/route_observer_test.dart |
 | PageRouteBuilder | A utility class for defining one-off page routes in terms of callbacks | ✅ | material/pageroute_test.dart, widgets/page_transitions_builder_test.dart, widgets/route_observer_test.dart, +1 |

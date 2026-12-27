@@ -77,7 +77,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 65 | Locale | class | Essential | ✅ | cupertino/cupertino_localizations_test.dart, cupertino/localization_test.dart, dart_ui/locale_string_attribute_test.dart, +20 |
 | 66 | LocaleStringAttribute | class | Secondary | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, +5 |
 | 67 | MaskFilter | class | Important | ✅ | cupertino/magnifier_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/paint_test.dart, +5 |
-| 68 | Offset | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1609 |
+| 68 | Offset | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1610 |
 | 69 | OffsetBase | class | Secondary | ✅ | dart_ui/offset_base_path_iterator_vector2_test.dart |
 | 70 | OffsetEngineLayer | class | Hardly Relevant | ⬜ | |
 | 71 | OpacityEngineLayer | class | Hardly Relevant | ⬜ | |
@@ -110,7 +110,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 98 | RSTransform | class | Important | ✅ | dart_ui/view_padding_rs_transform_test.dart |
 | 99 | RSuperellipse | class | Secondary | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/r_superellipse_test.dart, rendering/layer_kinds_test.dart |
 | 100 | Radius | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_min_test.dart, +980 |
-| 101 | Rect | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_local_listeners_mixin_test.dart, animation/animationstyle_test.dart, +343 |
+| 101 | Rect | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_local_listeners_mixin_test.dart, animation/animationstyle_test.dart, +344 |
 | 102 | RootIsolateToken | class | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/root_isolate_token_test.dart |
 | 103 | Scene | class | Secondary | ✅ | dart_ui/transform_engine_layer_test.dart |
 | 104 | SceneBuilder | class | Secondary | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, dart_ui/color_filter_engine_layer_test.dart, +7 |

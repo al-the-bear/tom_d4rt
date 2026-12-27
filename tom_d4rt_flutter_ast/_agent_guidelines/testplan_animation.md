@@ -36,7 +36,7 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 24 | Curve2DSample | class | Hardly Relevant | ⬜ | |
 | 25 | CurveTween | class | Important | ✅ | animation/animatable_test.dart, animation/curve_tween_test.dart, animation/tween_test.dart, +5 |
 | 26 | CurvedAnimation | class | Essential | ✅ | animation/animation_misc_adv_test.dart, widgets/align_transition_test.dart, widgets/animated_list_state_test.dart, +13 |
-| 27 | Curves | class | Essential | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +136 |
+| 27 | Curves | class | Essential | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +137 |
 | 28 | ElasticInCurve | class | Secondary | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/elastic_in_curve_test.dart, +2 |
 | 29 | ElasticInOutCurve | class | Secondary | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
 | 30 | ElasticOutCurve | class | Secondary | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
@@ -56,6 +56,6 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 44 | ThreePointCubic | class | Secondary | ✅ | animation/three_point_cubic_test.dart |
 | 45 | Threshold | class | Secondary | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
 | 46 | TrainHoppingAnimation | class | Important | ✅ | animation/compoundanimation_test.dart |
-| 47 | Tween | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/constant_tween_test.dart, +42 |
+| 47 | Tween | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/constant_tween_test.dart, +43 |
 | 48 | TweenSequence | class | Important | ✅ | animation/animatable_test.dart, animation/flipped_tween_sequence_test.dart, animation/tweensequence_test.dart, +3 |
 | 49 | TweenSequenceItem | class | Important | ✅ | animation/animatable_test.dart, animation/flipped_tween_sequence_test.dart, animation/tweensequence_test.dart, +3 |

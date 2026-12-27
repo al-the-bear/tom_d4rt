@@ -326,4 +326,82 @@ void main() {
       );
     });
   });
+
+  group('Widgets drag, reorder and effects (addtest_extended31)', () {
+    // DragBoundary, DragTargetDetails, DraggableDetails
+    test('widgets/drag_boundary_details_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/drag_boundary_details_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'wasAccepted: true, offset: Offset(30.0, 60.0)',
+          'speed: 126',
+          'data: card-7, offset: Offset(12.0, 34.0)',
+          '=== DragBoundary ===',
+        ]),
+      );
+    });
+    // ReorderableList, Feedback
+    test('widgets/reorderable_list_feedback_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/reorderable_list_feedback_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'itemCount: 3, itemExtent: 40.0',
+          'has onReorderItem: true',
+          'wrapForTap gives a callback: true',
+          'wrapForTap(null) is null: true',
+          'wrapForLongPress gives a callback: true',
+        ]),
+      );
+    });
+    // StretchEffect, RepeatingAnimationBuilder
+    test('widgets/stretch_effect_repeating_builder_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/stretch_effect_repeating_builder_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'stretchStrength: 0.5, axis: Axis.vertical',
+          'duration: 0:00:00.800000, repeatMode: RepeatMode.reverse',
+          'paused: true, curve is easeInOut: true',
+        ]),
+      );
+    });
+    // A native function value against a function type (GEN-144)
+    test('widgets/native_function_value_type_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/native_function_value_type_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'wrapForTap is Function: true',
+          'wrapForTap is GestureTapCallback: true',
+          'compare is int Function(Comparable, Comparable): true',
+          'script compare is int Function(Comparable, Comparable): true',
+        ]),
+      );
+    },
+      // GEN-144 (todo gen144_aläe-native-function-value-type-test-false): a
+      // native function value fails `is` against a function type, inline or
+      // typedef, in both interpreters, so the script prints
+      // `wrapForTap is GestureTapCallback: false` and
+      // `compare is int Function(Comparable, Comparable): false` in both twins
+      // (runs 20261227-0455 / 20261227-0456 flutter_extended_29, Flutter
+      // 3.50.3, tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1). Native prints the
+      // lines below; remove the skip with the interpreter fix
+      // (widgets/native_function_value_type_test.dart).
+      skip: 'GEN-144: a native function value fails is <function type>',
+    );
+  });
 }

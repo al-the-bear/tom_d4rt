@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Hardly Relevant, and every bridged name they do not classify. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 425 of 969 (43.9%)
+- **Exercised:** 426 of 969 (44.0%)
 
 ## animation (7)
 
@@ -926,7 +926,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RenderTreeRootElement | A RenderObjectElement used to manage the root of a render tree | ⬜ | |
 | RenderTwoDimensionalViewport | A base class for viewing render objects that scroll in two dimensions | ✅ | widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_list_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
 | ReorderableListState | The state for a list that allows the user to interactively reorder the list items | ⬜ | |
-| RepeatMode | Configures how RepeatingAnimationBuilder loops its animation | ⬜ | |
+| RepeatMode | Configures how RepeatingAnimationBuilder loops its animation | ✅ | widgets/stretch_effect_repeating_builder_test.dart |
 | ReplaceTextIntent | An Intent that represents a user interaction that attempts to modify the current... | ✅ | retest/widgets/replace_text_intent_test.dart, widgets/replace_text_intent_test.dart |
 | RequestFocusAction | An Action that requests the focus on the node it is given in its RequestFocusIntent | ✅ | widgets/request_focus_action_test.dart |
 | RequestFocusIntent | An intent for use with the RequestFocusAction, which supplies the FocusNode that... | ✅ | retest/widgets/request_focus_action_test.dart, widgets/request_focus_action_test.dart, widgets/request_focus_intent_test.dart |
