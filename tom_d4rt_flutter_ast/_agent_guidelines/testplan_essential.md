@@ -69,21 +69,21 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
 | Canvas | Drawing surface - custom painting | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +451 |
-| Color | Color representation - fundamental to all styling | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2032 |
+| Color | Color representation - fundamental to all styling | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2033 |
 | FontWeight | Text weight - typography | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
 | Gradient | Color gradients - backgrounds and fills | ✅ | cupertino/magnifier_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, +10 |
 | Image | Bitmap images - displaying images | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_descriptor_test.dart, dart_ui/image_shader_test.dart, +3 |
 | Locale | Language/region - internationalization | ✅ | cupertino/cupertino_localizations_test.dart, cupertino/localization_test.dart, dart_ui/locale_string_attribute_test.dart, +19 |
-| Offset | 2D point - used everywhere for positioning | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1608 |
+| Offset | 2D point - used everywhere for positioning | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1609 |
 | Paint | Drawing style/color - all custom painting | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +458 |
 | Paragraph | Text layout - text rendering | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +1 |
 | ParagraphBuilder | Text construction - building text | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +1 |
 | Path | Vector paths - shapes and clipping | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +284 |
 | RRect | Rounded rectangle - common UI element | ✅ | animation/cubic_test.dart, cupertino/class_test.dart, cupertino/cupertino_linear_activity_indicator_test.dart, +252 |
 | Radius | Corner radius - rounded corners | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_min_test.dart, +980 |
-| Rect | Rectangle geometry - layout and rendering | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_local_listeners_mixin_test.dart, animation/animationstyle_test.dart, +342 |
+| Rect | Rectangle geometry - layout and rendering | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_local_listeners_mixin_test.dart, animation/animationstyle_test.dart, +343 |
 | Shadow | Drop shadows - visual effects | ✅ | animation/color_tween_test.dart, dart_ui/dart_ui_image_codec_test.dart, foundation/stack_filter_test.dart, +50 |
-| Size | Width/height dimensions - layout fundamentals | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +541 |
+| Size | Width/height dimensions - layout fundamentals | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +542 |
 | TextStyle | Text styling - all text rendering | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
 
 ## foundation (4)
@@ -117,7 +117,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | ChangeNotifier | State change notification | ✅ | foundation/notifier_test.dart, material/materialapp_test.dart, retest/foundation/object_disposed_test.dart, +13 |
 | Listenable | Base listenable interface | ✅ | cupertino/textfield_test.dart, foundation/notifier_test.dart, material/list_tile_style_test.dart, +16 |
 | ValueListenable | Value listenable interface | ✅ | widgets/router_test.dart, widgets/text_selection_controls_test.dart |
-| ValueNotifier | Single value notification | ✅ | cupertino/tab_test.dart, foundation/notifier_test.dart, material/drawer_controller_state_test.dart, +103 |
+| ValueNotifier | Single value notification | ✅ | cupertino/tab_test.dart, cupertino/text_magnifier_info_test.dart, foundation/notifier_test.dart, +104 |
 
 ## material_ui (57)
 
@@ -125,7 +125,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | --- | --- | --- | --- |
 | ActionChip | Action chip | ✅ | dart_ui/key_data_test.dart, material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, +15 |
 | AlertDialog | Alert dialog | ✅ | material/dialog_advanced_test.dart, material/dialog_bottom_sheet_test.dart, material/dialog_test.dart, +9 |
-| AppBar | Top app bar | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, cupertino/button_test.dart, +843 |
+| AppBar | Top app bar | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, cupertino/button_test.dart, +844 |
 | BottomNavigationBar | Bottom navigation | ✅ | material/badge_test.dart, material/bottom_navigation_bar_theme_data_test.dart, material/bottom_navigation_bar_theme_test.dart, +14 |
 | BottomSheet | Bottom sheet | ✅ | material/bottom_sheet_routes_test.dart |
 | ButtonStyle | Button styling | ✅ | material/button_style_button_test.dart, material/button_styles_misc_test.dart, material/buttons_test.dart, +32 |
@@ -141,7 +141,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | Drawer | Side drawer | ✅ | material/drawer_controller_state_test.dart, material/end_drawer_button_test.dart, material/navigation_test.dart, +3 |
 | DropdownButton | Dropdown | ✅ | dart_ui/image_sampler_slot_test.dart, dart_ui/immutable_buffer_test.dart, dart_ui/isolate_name_server_test.dart, +33 |
 | DropdownMenu | Dropdown menu | ✅ | material/dropdown_menu_close_behavior_test.dart, material/dropdown_menu_entry_test.dart, material/dropdown_menu_form_field_test.dart, +4 |
-| ElevatedButton | Elevated button | ✅ | cupertino/cupertino_themes_batch3_test.dart, dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, +204 |
+| ElevatedButton | Elevated button | ✅ | cupertino/cupertino_themes_batch3_test.dart, dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, +205 |
 | FilledButton | Filled button | ✅ | dart_ui/pointer_data_test.dart, material/button_style_button_test.dart, material/button_styles_misc_test.dart, +118 |
 | FilterChip | Filter chip | ✅ | dart_ui/clip_rect_engine_layer_test.dart, dart_ui/image_descriptor_test.dart, dart_ui/image_filter_engine_layer_test.dart, +97 |
 | FloatingActionButton | FAB | ✅ | material/animated_theme_test.dart, material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, +19 |
@@ -176,8 +176,8 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | TextField | Text input | ✅ | dart_ui/key_data_test.dart, dart_ui/semantics_update_test.dart, dart_ui/text_direction_test.dart, +114 |
 | TextFormField | Form text | ✅ | dart_ui/pointer_data_test.dart, material/dropdown_menu_form_field_test.dart, material/floating_label_behavior_test.dart, +7 |
 | TextTheme | Text theme | ✅ | animation/curves_test.dart, cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +140 |
-| Theme | Theme widget | ✅ | animation/animatable_test.dart, dart_ui/app_lifecycle_state_test.dart, dart_ui/blur_style_test.dart, +243 |
-| ThemeData | Theme data | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +654 |
+| Theme | Theme widget | ✅ | animation/animatable_test.dart, dart_ui/app_lifecycle_state_test.dart, dart_ui/blur_style_test.dart, +244 |
+| ThemeData | Theme data | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +655 |
 | Tooltip | Tooltip | ✅ | dart_ui/accessibility_features_test.dart, dart_ui/semantics_update_test.dart, dart_ui/system_color_test.dart, +30 |
 | UnderlineInputBorder | Underline border | ✅ | material/dropdown_menu_test.dart, material/dropdown_test.dart, material/floating_label_alignment_test.dart, +15 |
 
@@ -271,9 +271,9 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
 | Align | Alignment wrapper | ✅ | animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_status_test.dart, +199 |
-| BuildContext | Build context | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2143 |
+| BuildContext | Build context | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2146 |
 | Center | Center alignment | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1363 |
-| Column | Vertical layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2070 |
+| Column | Vertical layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2071 |
 | Container | All-in-one layout widget | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2031 |
 | EditableText | Low-level text edit | ✅ | services/text_boundary_test.dart, services/text_input_undo_test.dart, widgets/default_text_editing_shortcuts_test.dart, +5 |
 | Expanded | Flex expansion | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2030 |
@@ -288,7 +288,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | Icon | Icon display | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1859 |
 | IconTheme | Icon theme | ✅ | cupertino/cupertino_icon_theme_data_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/cupertino_themes_batch2_test.dart, +12 |
 | Image | Image display | ✅ | painting/asset_bundle_image_provider_test.dart, widgets/img_element_platform_view_test.dart |
-| ListView | Scrollable list | ✅ | animation/animationstyle_test.dart, cupertino/class_test.dart, cupertino/controls_test.dart, +435 |
+| ListView | Scrollable list | ✅ | animation/animationstyle_test.dart, cupertino/class_test.dart, cupertino/controls_test.dart, +436 |
 | Navigator | Navigation | ✅ | cupertino/tab_test.dart, material/drawer_controller_state_test.dart, material/materialapp_test.dart, +14 |
 | Padding | Padding wrapper | ✅ | animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1894 |
 | PageView | Page scrolling | ✅ | material/material_scroll_behavior_test.dart, material/refresh_progress_indicator_test.dart, painting/axis_test.dart, +9 |
@@ -296,9 +296,9 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | RichText | Rich text display | ✅ | animation/cubic_test.dart, animation/elastic_in_curve_test.dart, cupertino/class_test.dart, +218 |
 | Row | Horizontal layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2035 |
 | SingleChildScrollView | Scrollable container | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1791 |
-| SizedBox | Fixed size box | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2088 |
-| Stack | Layered layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/catmull_rom_spline_test.dart, +725 |
+| SizedBox | Fixed size box | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2091 |
+| Stack | Layered layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/catmull_rom_spline_test.dart, +726 |
 | State | Widget state | ✅ | cupertino/textfield_test.dart, dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, +362 |
 | StatefulWidget | Stateful base | ✅ | cupertino/textfield_test.dart, dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, +363 |
 | StatelessWidget | Stateless base | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +506 |
-| Text | Text display | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2129 |
+| Text | Text display | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2131 |

@@ -4,9 +4,9 @@
 
 Every name the bridges register for `material_ui` (566), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 393 of 566 (69.4%)
+- **Exercised:** 395 of 566 (69.8%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 173
+- **Not used by any script:** 171
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -22,9 +22,9 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 10 | AnimatedIconData | class | Hardly Relevant | ✅ | material/animated_icon_data_test.dart, material/animatedicon_test.dart |
 | 11 | AnimatedIcons | class | Important | ✅ | material/animated_icon_data_test.dart, material/animatedicon_test.dart, material/search_delegate_test.dart |
 | 12 | AnimatedTheme | class | Hardly Relevant | ✅ | animation/animatable_test.dart, material/animated_theme_test.dart, widgets/animated_widgets_adv_test.dart, +1 |
-| 13 | AppBar | class | Essential | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, cupertino/button_test.dart, +843 |
+| 13 | AppBar | class | Essential | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, cupertino/button_test.dart, +844 |
 | 14 | AppBarTheme | class | Important | ✅ | foundation/diagnostics_block_test.dart, material/appbar_themes_test.dart, material/component_themes_test.dart, +52 |
-| 15 | AppBarThemeData | class | Secondary | ⬜ | |
+| 15 | AppBarThemeData | class | Secondary | ✅ | material/app_bar_theme_data_style_button_test.dart |
 | 16 | Autocomplete | class | Hardly Relevant | ✅ | material/autocomplete_chips_test.dart, widgets/autocomplete_first_option_intent_test.dart, widgets/options_view_open_direction_test.dart |
 | 17 | BackButton | class | Hardly Relevant | ✅ | material/back_button_test.dart, material/button_types_test.dart, material/close_button_test.dart, +4 |
 | 18 | BackButtonIcon | class | Hardly Relevant | ✅ | material/drawer_button_test.dart, widgets/backbutton_test.dart |
@@ -49,7 +49,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 37 | ButtonShapeVariant | enum | Hardly Relevant | ⬜ | |
 | 38 | ButtonSizeVariant | enum | Hardly Relevant | ⬜ | |
 | 39 | ButtonStyle | class | Essential | ✅ | material/button_style_button_test.dart, material/button_styles_misc_test.dart, material/buttons_test.dart, +32 |
-| 40 | ButtonStyleButton | class | Secondary | ⬜ | |
+| 40 | ButtonStyleButton | class | Secondary | ✅ | material/app_bar_theme_data_style_button_test.dart |
 | 41 | ButtonTextTheme | enum | Hardly Relevant | ✅ | material/button_text_theme_test.dart, retest/material/button_text_theme_test.dart |
 | 42 | ButtonTheme | class | Important | ✅ | retest/material/button_text_theme_test.dart |
 | 43 | ButtonThemeData | class | Important | ✅ | material/component_themes_buttons_test.dart |
@@ -143,7 +143,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 131 | Durations | class | Hardly Relevant | ✅ | material/durations_test.dart |
 | 132 | DynamicSchemeVariant | enum | Hardly Relevant | ✅ | material/dynamic_scheme_variant_test.dart |
 | 133 | Easing | class | Hardly Relevant | ✅ | material/easing_test.dart |
-| 134 | ElevatedButton | class | Essential | ✅ | cupertino/cupertino_themes_batch3_test.dart, dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, +204 |
+| 134 | ElevatedButton | class | Essential | ✅ | cupertino/cupertino_themes_batch3_test.dart, dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, +205 |
 | 135 | ElevatedButtonTheme | class | Important | ✅ | material/component_themes_buttons_test.dart |
 | 136 | ElevatedButtonThemeData | class | Important | ✅ | material/buttons_test.dart, material/buttonstyle_popup_test.dart, material/component_themes_buttons_test.dart, +3 |
 | 137 | ElevationOverlay | class | Hardly Relevant | ✅ | material/elevation_overlay_test.dart |
@@ -547,8 +547,8 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 535 | TextSelectionToolbar | class | Secondary | ✅ | material/text_selection_toolbar_test.dart |
 | 536 | TextSelectionToolbarTextButton | class | Secondary | ✅ | material/desktop_text_selection_toolbar_button_test.dart, material/text_selection_toolbar_test.dart, material/text_selection_toolbar_text_button_test.dart |
 | 537 | TextTheme | class | Essential | ✅ | animation/curves_test.dart, cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +140 |
-| 538 | Theme | class | Essential | ✅ | animation/animatable_test.dart, dart_ui/app_lifecycle_state_test.dart, dart_ui/blur_style_test.dart, +243 |
-| 539 | ThemeData | class | Essential | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +654 |
+| 538 | Theme | class | Essential | ✅ | animation/animatable_test.dart, dart_ui/app_lifecycle_state_test.dart, dart_ui/blur_style_test.dart, +244 |
+| 539 | ThemeData | class | Essential | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +655 |
 | 540 | ThemeDataTween | class | Hardly Relevant | ✅ | material/theme_data_tween_test.dart, retest/material/theme_extension_test.dart |
 | 541 | ThemeExtension | class | Hardly Relevant | ✅ | material/themadata_test.dart, material/theme_extension_test.dart, retest/material/theme_extension_test.dart |
 | 542 | ThemeMode | enum | Hardly Relevant | ✅ | material/materialapp_test.dart, material/theme_mode_test.dart |

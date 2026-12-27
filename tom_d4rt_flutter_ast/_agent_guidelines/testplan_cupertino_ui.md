@@ -4,9 +4,9 @@
 
 Every name the bridges register for `cupertino_ui` (212), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 86 of 212 (40.6%)
+- **Exercised:** 89 of 212 (42.0%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 126
+- **Not used by any script:** 123
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -180,11 +180,11 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 168 | CupertinoPopupSurface | class | Essential | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/dialog_test.dart |
 | 169 | CupertinoRadio | class | Essential | ✅ | cupertino/controls_test.dart |
 | 170 | CupertinoRouteTransitionMixin | class | Important | ✅ | cupertino/cupertino_routes_test.dart |
-| 171 | CupertinoScrollBehavior | class | Secondary | ⬜ | |
+| 171 | CupertinoScrollBehavior | class | Secondary | ✅ | cupertino/sheet_route_scroll_behavior_test.dart |
 | 172 | CupertinoScrollbar | class | Essential | ✅ | material/rawscrollbar_test.dart, material/scrollbar_test.dart, widgets/scrollbar_layout_misc_test.dart |
 | 173 | CupertinoSearchTextField | class | Essential | ✅ | cupertino/class_test.dart, cupertino/cupertino_secondary_test.dart |
 | 174 | CupertinoSegmentedControl | class | Essential | ✅ | cupertino/controls_test.dart, cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_focus_halo_test.dart, +6 |
-| 175 | CupertinoSheetRoute | class | Secondary | ⬜ | |
+| 175 | CupertinoSheetRoute | class | Secondary | ✅ | cupertino/sheet_route_scroll_behavior_test.dart |
 | 176 | CupertinoSheetTransition | class | Secondary | ✅ | cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart |
 | 177 | CupertinoSlider | class | Essential | ✅ | cupertino/class_test.dart, cupertino/controls_test.dart, cupertino/cupertino_controls_advanced_test.dart, +7 |
 | 178 | CupertinoSlidingSegmentedControl | class | Essential | ✅ | cupertino/controls_test.dart, cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_nav_segmented_test.dart, +1 |
@@ -198,7 +198,7 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 186 | CupertinoTabView | class | Essential | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/tab_test.dart |
 | 187 | CupertinoTextField | class | Essential | ✅ | cupertino/class_test.dart, cupertino/controls_test.dart, cupertino/cupertino_desktop_text_selection_controls_test.dart, +8 |
 | 188 | CupertinoTextFormFieldRow | class | Essential | ✅ | cupertino/cupertino_form_scroll_test.dart, cupertino/form_test.dart, cupertino/list_test.dart |
-| 189 | CupertinoTextMagnifier | class | Secondary | ⬜ | |
+| 189 | CupertinoTextMagnifier | class | Secondary | ✅ | cupertino/text_magnifier_info_test.dart |
 | 190 | CupertinoTextSelectionControls | class | Secondary | ⬜ | |
 | 191 | CupertinoTextSelectionToolbar | class | Important | ✅ | cupertino/cupertino_text_selection_controls_test.dart, cupertino/toolbar_test.dart |
 | 192 | CupertinoTextSelectionToolbarButton | class | Important | ✅ | cupertino/cupertino_text_selection_controls_test.dart, cupertino/toolbar_test.dart |

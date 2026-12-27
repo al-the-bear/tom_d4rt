@@ -488,7 +488,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RouterDelegate | Router delegate | ✅ | material/materialapp_test.dart, retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart |
 | SafeArea | Safe area insets | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/curves_test.dart, +480 |
 | ScaleTransition | Scale animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +15 |
-| ScrollController | Scroll control | ✅ | material/carousel_view_test.dart, material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, +76 |
+| ScrollController | Scroll control | ✅ | cupertino/sheet_route_scroll_behavior_test.dart, material/carousel_view_test.dart, material/material_scroll_behavior_test.dart, +77 |
 | ScrollNotification | Scroll notification | ✅ | material/rawscrollbar_test.dart, rendering/hit_test_behavior_test.dart, rendering/render_proxy_sliver_test.dart, +16 |
 | Semantics | Accessibility | ✅ | dart_ui/semantics_flag_test.dart, dart_ui/semantics_update_test.dart, material/tooltip_feedback_test.dart, +31 |
 | Shortcuts | Keyboard shortcuts | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, services/key_events_test.dart, widgets/action_listener_test.dart, +19 |

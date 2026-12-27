@@ -13,13 +13,13 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | --- | --- | --- | --- | --- | --- |
 | [animation](testplan_animation.md) | 49 | 42 | 0 | 7 | 85.7% |
 | [characters](testplan_characters.md) | 2 | 0 | 0 | 2 | 0.0% |
-| [cupertino_ui](testplan_cupertino_ui.md) | 212 | 86 | 0 | 126 | 40.6% |
+| [cupertino_ui](testplan_cupertino_ui.md) | 212 | 89 | 0 | 123 | 42.0% |
 | [dart_ui](testplan_dart_ui.md) | 158 | 144 | 0 | 14 | 91.1% |
 | [foundation](testplan_foundation.md) | 68 | 60 | 0 | 8 | 88.2% |
 | [gestures](testplan_gestures.md) | 97 | 88 | 2 | 7 | 90.7% |
 | [intl](testplan_intl.md) | 2 | 0 | 0 | 2 | 0.0% |
 | [listen](testplan_listen.md) | 4 | 4 | 0 | 0 | 100.0% |
-| [material_ui](testplan_material_ui.md) | 566 | 393 | 0 | 173 | 69.4% |
+| [material_ui](testplan_material_ui.md) | 566 | 395 | 0 | 171 | 69.8% |
 | [meta](testplan_meta.md) | 2 | 0 | 0 | 2 | 0.0% |
 | [painting](testplan_painting.md) | 100 | 93 | 0 | 7 | 93.0% |
 | [physics](testplan_physics.md) | 10 | 10 | 0 | 0 | 100.0% |
@@ -29,7 +29,7 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | [services](testplan_services.md) | 142 | 127 | 0 | 15 | 89.4% |
 | [vector_math](testplan_vector_math.md) | 19 | 2 | 1 | 16 | 10.5% |
 | [widgets](testplan_widgets.md) | 777 | 615 | 1 | 161 | 79.2% |
-| **Total** | **2516** | **1923** | **4** | **589** | **76.4%** |
+| **Total** | **2516** | **1928** | **4** | **584** | **76.6%** |
 
 By tier:
 
@@ -37,7 +37,7 @@ By tier:
 | --- | --- | --- | --- |
 | [Essential](testplan_essential.md) | 227 | 227 | 100.0% |
 | [Important](testplan_important.md) | 440 | 438 | 99.5% |
-| [Secondary](testplan_secondary.md) | 559 | 551 | 98.6% |
+| [Secondary](testplan_secondary.md) | 559 | 556 | 99.5% |
 | [Hardly Relevant](testplan_hardly_relevant.md) | 1290 | 707 | 54.8% |
 
 <!-- testplan_report:end -->

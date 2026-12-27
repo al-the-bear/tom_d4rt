@@ -1368,7 +1368,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | WidgetInspectorService | (not classified) | ✅ | widgets/widget_inspector_service_test.dart |
 | WidgetInspectorServiceExtensions | (not classified) | ✅ | widgets/widget_inspector_service_extensions_test.dart |
 | WidgetOrderTraversalPolicy | (not classified) | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, widgets/focustraversal_test.dart, +1 |
-| WidgetState | (not classified) | ✅ | material/button_style_button_test.dart, material/button_styles_misc_test.dart, material/buttons_test.dart, +47 |
+| WidgetState | (not classified) | ✅ | material/app_bar_theme_data_style_button_test.dart, material/button_style_button_test.dart, material/button_styles_misc_test.dart, +48 |
 | WidgetStateBorderSide | (not classified) | ✅ | material/widgetstate_test.dart, widgets/widget_state_border_side_test.dart |
 | WidgetStateColor | (not classified) | ✅ | material/picker_themes_test.dart, material/widgetstate_test.dart, widgets/widget_state_color_test.dart, +3 |
 | WidgetStateMapper | (not classified) | ✅ | widgets/widget_state_mapper_test.dart |

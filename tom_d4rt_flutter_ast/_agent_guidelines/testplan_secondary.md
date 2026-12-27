@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 551 of 559 (98.6%)
+- **Exercised:** 556 of 559 (99.5%)
 
 ## animation (4)
 
@@ -21,11 +21,11 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | --- | --- | --- | --- |
 | CupertinoPage | Page widget | ✅ | cupertino/cupertino_page_test.dart, cupertino/route_test.dart, widgets/navigator_test.dart |
 | CupertinoPickerDefaultSelectionOverlay | Selection overlay | ✅ | cupertino/cupertino_picker_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, cupertino/picker_test.dart |
-| CupertinoScrollBehavior | Scroll behavior | ⬜ | |
-| CupertinoSheetRoute | Sheet route | ⬜ | |
+| CupertinoScrollBehavior | Scroll behavior | ✅ | cupertino/sheet_route_scroll_behavior_test.dart |
+| CupertinoSheetRoute | Sheet route | ✅ | cupertino/sheet_route_scroll_behavior_test.dart |
 | CupertinoSheetTransition | Sheet transition | ✅ | cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart |
 | CupertinoSpellCheckSuggestionsToolbar | Spell toolbar | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart |
-| CupertinoTextMagnifier | Text magnifier | ⬜ | |
+| CupertinoTextMagnifier | Text magnifier | ✅ | cupertino/text_magnifier_info_test.dart |
 | CupertinoTextSelectionControls | iOS controls | ⬜ | |
 | ObstructingPreferredSizeWidget | Obstructing widget | ⬜ | |
 
@@ -126,13 +126,13 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | --- | --- | --- | --- |
 | ActionIconThemeData | Action icon data | ✅ | material/component_themes_buttons_test.dart |
 | AdaptiveTextSelectionToolbar | Adaptive toolbar | ✅ | material/selection_area_state_test.dart, material/selection_area_test.dart, widgets/context_menu_test.dart, +3 |
-| AppBarThemeData | App bar data | ⬜ | |
+| AppBarThemeData | App bar data | ✅ | material/app_bar_theme_data_style_button_test.dart |
 | BadgeThemeData | Badge data | ✅ | material/badge_test.dart, material/component_themes_navigation_test.dart, material/misc_themes_test.dart, +1 |
 | BaseRangeSliderTrackShape | Base range track | ✅ | material/slider_shape_bases_test.dart |
 | BaseSliderTrackShape | Base track | ✅ | material/slider_shape_bases_test.dart |
 | BottomAppBarThemeData | Bottom data | ✅ | material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, material/component_themes_navigation_test.dart, +1 |
 | BottomSheetThemeData | Sheet data | ✅ | material/component_themes_test.dart |
-| ButtonStyleButton | Style button base | ⬜ | |
+| ButtonStyleButton | Style button base | ✅ | material/app_bar_theme_data_style_button_test.dart |
 | CalendarDelegate | Calendar delegate | ✅ | material/calendar_delegate_range_dialog_test.dart |
 | CardThemeData | Card data | ✅ | material/card_ink_splash_test.dart, material/card_theme_data_test.dart, material/component_themes_test.dart, +33 |
 | CheckboxListTile | Checkbox tile | ✅ | dart_ui/pointer_data_test.dart, material/checkbox_list_tile_test.dart, material/divider_listtile_test.dart, +11 |
@@ -466,7 +466,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | AnimatedSwitcher | Switcher | ✅ | animation/animatable_test.dart, rendering/render_animated_size_state_test.dart, widgets/animated_switcher_test.dart, +10 |
 | AutofillGroup | Autofill | ✅ | services/autofill_configuration_test.dart, services/text_input_undo_test.dart, widgets/autofill_context_action_test.dart, +4 |
 | BackdropFilter | Backdrop effects | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/primitives_test.dart, rendering/backdrop_key_test.dart, +8 |
-| BouncingScrollPhysics | Bouncing scroll | ✅ | cupertino/form_test.dart, foundation/target_platform_test.dart, gestures/gesture_recognizer_state_test.dart, +58 |
+| BouncingScrollPhysics | Bouncing scroll | ✅ | cupertino/form_test.dart, cupertino/sheet_route_scroll_behavior_test.dart, foundation/target_platform_test.dart, +59 |
 | BuildOwner | Build owner | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_test.dart |
 | BuildScope | Build scope | ✅ | widgets/component_elements_test.dart |
 | CheckedModeBanner | Debug banner | ✅ | widgets/checked_mode_banner_test.dart |
@@ -512,9 +512,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ListWheelElement | Wheel element | ✅ | widgets/list_wheel_element_builder_test.dart |
 | ListWheelScrollView | Wheel scroll | ✅ | rendering/render_animated_size_list_wheel_test.dart, rendering/render_list_wheel_viewport_test.dart, rendering/sliver_text_wheel_parent_data_test.dart, +9 |
 | ListWheelViewport | Wheel viewport | ✅ | widgets/list_wheel_viewport_test.dart |
-| MagnifierController | Magnifier control | ✅ | material/selection_area_state_test.dart, widgets/magnifier_controller_test.dart, widgets/text_magnifier_configuration_test.dart |
+| MagnifierController | Magnifier control | ✅ | cupertino/text_magnifier_info_test.dart, material/selection_area_state_test.dart, widgets/magnifier_controller_test.dart, +1 |
 | MagnifierDecoration | Magnifier decor | ✅ | widgets/magnifier_decoration_test.dart, widgets/raw_magnifier_test.dart |
-| MagnifierInfo | Magnifier info | ✅ | material/selection_area_state_test.dart, widgets/magnifier_info_test.dart, widgets/text_magnifier_configuration_test.dart |
+| MagnifierInfo | Magnifier info | ✅ | cupertino/text_magnifier_info_test.dart, material/selection_area_state_test.dart, widgets/magnifier_info_test.dart, +1 |
 | MultiChildRenderObjectElement | Multi element | ✅ | widgets/render_object_elements_test.dart |
 | MultiChildRenderObjectWidget | Multi child | ✅ | rendering/render_box_container_defaults_mixin_test.dart, rendering/render_custom_layout_boxes_test.dart, widgets/render_object_element_test.dart, +1 |
 | NavigationToolbar | Nav toolbar | ✅ | widgets/navigation_toolbar_test.dart |
@@ -566,7 +566,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RootWidget | Root widget | ✅ | widgets/root_widget_test.dart |
 | ScrollAction | Scroll action | ✅ | widgets/scroll_action_test.dart, widgets/scroll_increment_details_test.dart, widgets/scroll_intent_test.dart |
 | ScrollBehavior | Scroll behavior | ✅ | widgets/listview_test.dart, widgets/scroll_behavior_test.dart, widgets/scroll_configuration_test.dart, +2 |
-| ScrollConfiguration | Scroll config | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart, widgets/listview_test.dart, +3 |
+| ScrollConfiguration | Scroll config | ✅ | cupertino/sheet_route_scroll_behavior_test.dart, material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart, +4 |
 | ScrollIntent | Scroll intent | ✅ | services/key_events_test.dart, widgets/activate_intent_test.dart, widgets/prioritized_intents_test.dart, +3 |
 | ScrollMetrics | Scroll metrics | ✅ | material/rawscrollbar_test.dart, widgets/scroll_increment_details_test.dart, widgets/scroll_increment_type_test.dart, +3 |
 | ScrollPhysics | Scroll physics | ✅ | foundation/target_platform_test.dart, rendering/render_sliver_fill_remaining_with_scrollable_test.dart, retest/widgets/box_scroll_view_test.dart, +11 |

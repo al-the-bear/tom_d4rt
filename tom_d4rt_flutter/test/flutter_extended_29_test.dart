@@ -163,4 +163,57 @@ void main() {
       );
     });
   });
+
+  group('Material theme data and Cupertino routes (addtest_extended26)', () {
+    // AppBarThemeData, ButtonStyleButton
+    test('material/app_bar_theme_data_style_button_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'material/app_bar_theme_data_style_button_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'toolbarHeight: 64.0, elevation: 3.0',
+          'centerTitle: true, titleSpacing: 12.0',
+          'enabled: true',
+          'style minimumSize: Size(120.0, 44.0)',
+          'defaultColor disabled: true',
+          'scaledPadding at 1x: EdgeInsets.all(8.0)',
+        ]),
+      );
+    });
+    // CupertinoSheetRoute, CupertinoScrollBehavior
+    test('cupertino/sheet_route_scroll_behavior_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'cupertino/sheet_route_scroll_behavior_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'opaque: false, maintainState: true',
+          'transitionDuration: 0:00:00.500000',
+          'enableDrag: true, showDragHandle: true',
+          'physics is BouncingScrollPhysics: true',
+        ]),
+      );
+    });
+    // CupertinoTextMagnifier
+    test('cupertino/text_magnifier_info_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'cupertino/text_magnifier_info_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'dragResistance: 6.0',
+          'hideBelowThreshold: 40.0',
+          'horizontalScreenEdgePadding: 8.0',
+          'caret height: 20.0',
+        ]),
+      );
+    });
+  });
 }
