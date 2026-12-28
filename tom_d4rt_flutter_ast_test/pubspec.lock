@@ -571,7 +571,7 @@ packages:
       path: "../tom_d4rt_flutter_ast"
       relative: true
     source: path
-    version: "3.0.3"
+    version: "3.0.5"
   tom_dcli:
     dependency: transitive
     description:
