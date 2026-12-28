@@ -677,10 +677,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_d4rt
-      sha256: "1434aa90613ffb3c04d0d6132d1021cb8c21d2b2ac055266e1c02b4ea880588a"
+      sha256: e777af85763eab7da7eb79ff252a71d7f00f6d21f9a4ae2f5ca55bc243da9649
       url: "https://pub.dev"
     source: hosted
-    version: "1.298.0"
+    version: "1.298.1"
   tom_dcli:
     dependency: transitive
     description:
