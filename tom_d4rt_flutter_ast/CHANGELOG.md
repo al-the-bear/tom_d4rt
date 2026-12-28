@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.0.4
+
+### Fixed — a script extends `AnimatedWidget`, `InheritedNotifier` and `ImplicitlyAnimatedWidget` (GEN-138)
+
+A script class extending one of these abstract widget bases failed at its
+`super(...)` call: `Bridged superclass 'AnimatedWidget' does not have a
+constructor named ''`. Each now has an interface proxy in the runtime
+registrations, built from the arguments the script passes to `super(...)`
+(`listenable`, `notifier` and `child`, `duration` / `curve` / `onEnd`), and
+kept as the instance's native object so the members it inherits
+(`listenable`, `notifier`, `duration`) answer in the script. The framework
+calls the script's `build`; an `ImplicitlyAnimatedWidget` subclass's
+`AnimatedWidgetBaseState` runs the script's `forEachTween` and `build` and
+animates to each new target. `dependOnInheritedWidgetOfExactType` and
+`InheritedModel.inheritFrom` find a script `InheritedNotifier` subclass by
+its class. `InheritedWidget`, `InheritedModel` and `ParentDataWidget`
+subclasses already worked. Covered by
+`test/gen138_abstract_widget_bases_test.dart`.
+
 ## 3.0.3
 
 ### Fixed — a bridged `remove*(callback)` removes what `add*` registered (GEN-136)

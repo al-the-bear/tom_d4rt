@@ -10,9 +10,9 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | AlwaysStoppedAnimation | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +163 |
+| 1 | AlwaysStoppedAnimation | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +164 |
 | 2 | Animatable | class | Important | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
-| 3 | Animation | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, +81 |
+| 3 | Animation | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, +82 |
 | 4 | AnimationBehavior | enum | Secondary | ✅ | animation/animation_behavior_test.dart |
 | 5 | AnimationController | class | Essential | ✅ | rendering/pipeline_manifold_test.dart, rendering/render_abstract_viewport_test.dart, rendering/render_android_view_test.dart, +78 |
 | 6 | AnimationEagerListenerMixin | class | Hardly Relevant | ⬜ | |
@@ -45,7 +45,7 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 33 | IntTween | class | Important | ✅ | animation/animatable_test.dart, animation/int_tween_test.dart, animation/reverse_tween_test.dart, +4 |
 | 34 | Interval | class | Important | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +7 |
 | 35 | ParametricCurve | class | Hardly Relevant | ⬜ | |
-| 36 | ProxyAnimation | class | Important | ✅ | animation/animation_lazy_listener_mixin_test.dart, animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, +3 |
+| 36 | ProxyAnimation | class | Important | ✅ | animation/animation_lazy_listener_mixin_test.dart, animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, +4 |
 | 37 | RectTween | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/rect_tween_test.dart, animation/reverse_tween_test.dart, +7 |
 | 38 | ReverseAnimation | class | Important | ✅ | animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, animation/class_test.dart, +2 |
 | 39 | ReverseTween | class | Secondary | ✅ | animation/reverse_tween_test.dart, animation/tween_test.dart, retest/animation/reverse_tween_test.dart |

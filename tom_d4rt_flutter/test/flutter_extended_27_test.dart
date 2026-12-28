@@ -412,17 +412,7 @@ void main() {
           'after update: 0.75',
         ]),
       );
-    },
-      // GEN-138 (todo gen138_alzb-script-subclass-abstract-widget): a script
-      // class extending AnimatedWidget fails in both twins (run 20261226
-      // flutter_extended_27, Flutter 3.50.3, tom_d4rt 1.297.1 / tom_d4rt_ast
-      // 0.278.1): `Bridged superclass 'AnimatedWidget' does not have a
-      // constructor named ''`; the bridges carry no constructor for the
-      // abstract base (generator issue C.1). Native prints the lines below;
-      // remove the skip with the fix (widgets/animated_widget_subclass_test.dart).
-      skip:
-          'GEN-138: a script cannot extend the abstract bridged AnimatedWidget',
-    );
+    });
     // CompoundAnimation
     test('animation/compound_animation_test.dart', () async {
       final result = await SendTestRunner.send(

@@ -500,6 +500,7 @@ test-profiles:
       - test/ghfeatures2_sub_package_barrel_test.dart
       - test/ghissues42_type_arg_names_test.dart
       - test/cbtimer1_bridged_callback_no_pending_timer_test.dart
+      - test/gen138_abstract_widget_bases_test.dart
       - test/addtestext5_proxy_value_unwrap_test.dart
       - test/addtestext32_router_delegate_proxy_forwarding_test.dart
       - test/relaxsize1_bridge_file_size_test.dart

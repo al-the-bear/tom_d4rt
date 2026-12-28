@@ -21,7 +21,7 @@ import 'dart:ui'
     show FontStyle, FontWeight, StrutStyle, TextLeadingDistribution, TextStyle;
 import 'dart:ui' show Color, Offset;
 
-import 'package:flutter/animation.dart' show Tween;
+import 'package:flutter/animation.dart' show Curve, Curves, Tween;
 import 'package:flutter/foundation.dart'
     show
         ChangeNotifier,
@@ -74,6 +74,11 @@ import 'package:flutter/scheduler.dart' show Ticker, TickerProvider;
 import 'package:flutter/widgets.dart'
     show
         Action,
+        AnimatedWidget,
+        AnimatedWidgetBaseState,
+        ImplicitlyAnimatedWidget,
+        InheritedNotifier,
+        TweenVisitor,
         AutomaticKeepAliveClientMixin,
         Axis,
         BoxScrollView,
@@ -356,6 +361,33 @@ void _registerInterfaceProxies() {
       key: _readKey(instance, visitor),
       child: _readChildWidget(instance, visitor) ?? const _EmptyWidget(),
     );
+  });
+
+  // GEN-138: script subclasses of the abstract widget bases AnimatedWidget,
+  // InheritedNotifier and ImplicitlyAnimatedWidget. None has a constructor
+  // adapter (they are abstract), so a script's `super(listenable: ...)`,
+  // `super(notifier: ...)` or `super(duration: ...)` had nothing to call. Each
+  // proxy is built from the script's captured super arguments (hence
+  // `markProxyCapturesSuperArgs`) and is a receiver
+  // (`markProxyIsReceiver`): the script reads the members it inherits
+  // (`listenable`, `notifier`, `duration`) on its own instance before the
+  // widget reaches the framework, and they run on the kept proxy.
+  for (final name in const [
+    'AnimatedWidget',
+    'InheritedNotifier',
+    'ImplicitlyAnimatedWidget',
+  ]) {
+    D4.markProxyCapturesSuperArgs(name);
+    D4.markProxyIsReceiver(name);
+  }
+  D4.registerInterfaceProxy('AnimatedWidget', (visitor, instance) {
+    return _InterpretedAnimatedWidget.create(visitor, instance);
+  });
+  D4.registerInterfaceProxy('InheritedNotifier', (visitor, instance) {
+    return _InterpretedInheritedNotifier.create(visitor, instance);
+  });
+  D4.registerInterfaceProxy('ImplicitlyAnimatedWidget', (visitor, instance) {
+    return _InterpretedImplicitlyAnimatedWidget.create(visitor, instance);
   });
 
   // C6b: ThemeExtension scripts subclass `ThemeExtension<T>` (F-bounded
@@ -4317,8 +4349,9 @@ void _registerBridgedMethodInterceptors() {
 /// Walk [from]'s ancestors looking for an `InheritedElement` whose widget
 /// matches the requested generic type argument.
 ///
-/// Matches are decided by name: for `_InterpretedInheritedWidget` (the proxy
-/// for a script-defined subclass) we compare against the
+/// Matches are decided by name: for `_InterpretedInheritedWidget` and
+/// `_InterpretedInheritedNotifier` (the proxies for script-defined
+/// subclasses) we compare against the
 /// `InterpretedInstance.klass.name`; for native widgets we compare
 /// `widget.runtimeType.toString()`. Returns `null` when no ancestor matches
 /// or when no type argument was supplied.
@@ -4338,8 +4371,9 @@ InheritedElement? _findInheritedElementForType(
     if (ancestor is InheritedElement) {
       final widget = ancestor.widget;
       final bool matches;
-      if (widget is _InterpretedInheritedWidget) {
-        matches = widget._instance.klass.name == wantedClass;
+      final instance = _interpretedInheritedInstance(widget);
+      if (instance != null) {
+        matches = instance.klass.name == wantedClass;
       } else {
         matches = widget.runtimeType.toString() == wantedType;
       }
@@ -4384,11 +4418,16 @@ String _typeArgNonNullName(RuntimeType typeArg) {
 /// so script field/method dispatch goes directly through the
 /// `InterpretedClass` rather than through a native proxy that doesn't know
 /// the user-defined members. Native `InheritedWidget`s are returned as-is.
-Object _unwrapInheritedWidget(InheritedWidget widget) {
-  if (widget is _InterpretedInheritedWidget) {
-    return widget._instance;
-  }
-  return widget;
+Object _unwrapInheritedWidget(InheritedWidget widget) =>
+    _interpretedInheritedInstance(widget) ?? widget;
+
+/// The script instance behind an inherited widget a script class declared:
+/// the `InheritedWidget` proxy's, or an `InheritedNotifier` subclass's
+/// (GEN-138). Null for a native inherited widget.
+InterpretedInstance? _interpretedInheritedInstance(Widget widget) {
+  if (widget is _InterpretedInheritedWidget) return widget._instance;
+  if (widget is _InterpretedInheritedNotifier) return widget._instance;
+  return null;
 }
 
 // ---------------------------------------------------------------------------
@@ -4527,6 +4566,239 @@ T? _readSuperArg<T>(
     // back to a default (e.g. `Axis.vertical`).
     return null;
   }
+}
+
+/// The super argument [name] a script subclass of [base] passed to
+/// `super(...)`; a [StateError] naming the script class when it is missing.
+T _requireSuperArg<T>(
+  InterpretedInstance instance,
+  String name,
+  String base,
+  InterpreterVisitor visitor,
+) {
+  final value = _readSuperArg<T>(instance, name, visitor);
+  if (value == null) {
+    throw StateError(
+      'GEN-138: interpreted $base subclass ${instance.klass.name} did not '
+      'pass a `$name` to super(...).',
+    );
+  }
+  return value;
+}
+
+/// Calls the script's `build(context)` on [instance] and returns the widget.
+Widget _buildInterpreted(
+  InterpreterVisitor visitor,
+  InterpretedInstance instance,
+  BuildContext context,
+) {
+  final method = instance.klass.findInstanceMethod('build');
+  if (method == null) {
+    throw StateError(
+      'Interpreted class ${instance.klass.name} does not implement build()',
+    );
+  }
+  final result = method.bind(instance).call(visitor, [context], {});
+  return D4.extractBridgedArg<Widget>(result, 'build', visitor);
+}
+
+/// Native [AnimatedWidget] backing a script subclass (GEN-138): built from the
+/// `listenable` (and `key`) the script passed to `super(...)`; the framework's
+/// rebuild on each notification calls the script's `build`.
+class _InterpretedAnimatedWidget extends AnimatedWidget
+    implements D4InterpretedProxy {
+  @override
+  Object get d4rtInstance => _instance;
+
+  const _InterpretedAnimatedWidget._(
+    this._visitor,
+    this._instance, {
+    super.key,
+    required super.listenable,
+  });
+
+  static _InterpretedAnimatedWidget create(
+    InterpreterVisitor visitor,
+    InterpretedInstance instance,
+  ) => _InterpretedAnimatedWidget._(
+    visitor,
+    instance,
+    // Only the captured super argument: reading `key` off the instance would
+    // ask this receiver for it while it is being built.
+    key: _readSuperArg<Key>(instance, 'key', visitor),
+    listenable: _requireSuperArg<Listenable>(
+      instance,
+      'listenable',
+      'AnimatedWidget',
+      visitor,
+    ),
+  );
+
+  final InterpreterVisitor _visitor;
+  final InterpretedInstance _instance;
+
+  @override
+  Widget build(BuildContext context) =>
+      _buildInterpreted(_visitor, _instance, context);
+}
+
+/// Native [InheritedNotifier] backing a script subclass (GEN-138): built from
+/// the `notifier` and `child` the script passed to `super(...)`. A script
+/// `updateShouldNotify` override is honoured; without one the base's rule
+/// (a different notifier) applies.
+class _InterpretedInheritedNotifier extends InheritedNotifier<Listenable>
+    implements D4InterpretedProxy {
+  @override
+  Object get d4rtInstance => _instance;
+
+  const _InterpretedInheritedNotifier._(
+    this._visitor,
+    this._instance, {
+    super.key,
+    super.notifier,
+    required super.child,
+  });
+
+  static _InterpretedInheritedNotifier create(
+    InterpreterVisitor visitor,
+    InterpretedInstance instance,
+  ) => _InterpretedInheritedNotifier._(
+    visitor,
+    instance,
+    key: _readSuperArg<Key>(instance, 'key', visitor),
+    notifier: _readSuperArg<Listenable>(instance, 'notifier', visitor),
+    child: _requireSuperArg<Widget>(
+      instance,
+      'child',
+      'InheritedNotifier',
+      visitor,
+    ),
+  );
+
+  final InterpreterVisitor _visitor;
+  final InterpretedInstance _instance;
+
+  @override
+  bool updateShouldNotify(covariant InheritedNotifier<Listenable> oldWidget) {
+    final method = _instance.klass.findInstanceMethod('updateShouldNotify');
+    if (method == null) return super.updateShouldNotify(oldWidget);
+    final raw = method.bind(_instance).call(_visitor, [oldWidget], {});
+    return raw is bool ? raw : super.updateShouldNotify(oldWidget);
+  }
+}
+
+/// Native [ImplicitlyAnimatedWidget] backing a script subclass (GEN-138):
+/// built from the `duration`, `curve` and `onEnd` the script passed to
+/// `super(...)`. Its state is the script's `AnimatedWidgetBaseState`
+/// subclass, run by [_InterpretedAnimatedWidgetBaseState].
+class _InterpretedImplicitlyAnimatedWidget extends ImplicitlyAnimatedWidget
+    implements D4InterpretedProxy {
+  @override
+  Object get d4rtInstance => _instance;
+
+  const _InterpretedImplicitlyAnimatedWidget._(
+    this._visitor,
+    this._instance, {
+    super.key,
+    super.curve,
+    required super.duration,
+    super.onEnd,
+  });
+
+  static _InterpretedImplicitlyAnimatedWidget create(
+    InterpreterVisitor visitor,
+    InterpretedInstance instance,
+  ) => _InterpretedImplicitlyAnimatedWidget._(
+    visitor,
+    instance,
+    key: _readSuperArg<Key>(instance, 'key', visitor),
+    curve: _readSuperArg<Curve>(instance, 'curve', visitor) ?? Curves.linear,
+    duration: _requireSuperArg<Duration>(
+      instance,
+      'duration',
+      'ImplicitlyAnimatedWidget',
+      visitor,
+    ),
+    onEnd: _readSuperArg<VoidCallback>(instance, 'onEnd', visitor),
+  );
+
+  final InterpreterVisitor _visitor;
+  final InterpretedInstance _instance;
+
+  // The script's own createState is the logic this override exists for.
+  @override
+  AnimatedWidgetBaseState<_InterpretedImplicitlyAnimatedWidget> createState() {
+    final method = _instance.klass.findInstanceMethod('createState');
+    final result = method?.bind(_instance).call(_visitor, [], {});
+    if (result is! InterpretedInstance) {
+      throw StateError(
+        'GEN-138: interpreted ImplicitlyAnimatedWidget subclass '
+        '${_instance.klass.name} must create an AnimatedWidgetBaseState '
+        'subclass declared in the script.',
+      );
+    }
+    // `widget` on the script's state answers the script's widget, and the
+    // members the state inherits (`animation`, `controller`) run on the
+    // native state.
+    result.interpretedStatefulWidget = _instance;
+    final state = _InterpretedAnimatedWidgetBaseState(_visitor, result);
+    result.nativeProxy = state;
+    return state;
+  }
+}
+
+/// Native [AnimatedWidgetBaseState] running a script's subclass: the
+/// framework's `forEachTween` (in initState and on every widget update) and
+/// `build` call the script's.
+class _InterpretedAnimatedWidgetBaseState
+    extends AnimatedWidgetBaseState<_InterpretedImplicitlyAnimatedWidget>
+    implements D4InterpretedProxy {
+  _InterpretedAnimatedWidgetBaseState(this._visitor, this._instance);
+
+  final InterpreterVisitor _visitor;
+  final InterpretedInstance _instance;
+
+  @override
+  Object get d4rtInstance => _instance;
+
+  /// The script's `widget` answers the script widget this state now has:
+  /// a rebuild with a new target hands the native state a new proxy, and the
+  /// base's `didUpdateWidget` runs `forEachTween`, which reads it.
+  @override
+  void didUpdateWidget(_InterpretedImplicitlyAnimatedWidget oldWidget) {
+    _instance.interpretedStatefulWidget = widget._instance;
+    super.didUpdateWidget(oldWidget);
+  }
+
+  @override
+  void forEachTween(TweenVisitor<dynamic> visitor) {
+    final method = _instance.klass.findInstanceMethod('forEachTween');
+    if (method == null) return;
+    method.bind(_instance).call(_visitor, [_scriptTweenVisitor(visitor)], {});
+  }
+
+  /// [visitor] as the script calls it: an interpreter callable, which its
+  /// `TweenVisitor<dynamic>` parameter accepts (a native function value is
+  /// refused there, GEN-144), with the script's tween constructor closure
+  /// handed on as a native `TweenConstructor`.
+  NativeFunction _scriptTweenVisitor(TweenVisitor<dynamic> visitor) =>
+      NativeFunction(
+        (callVisitor, positional, named, typeArguments) => visitor(
+          positional[0] as Tween<dynamic>?,
+          positional[1],
+          (dynamic value) => D4.extractBridgedArg<Tween<dynamic>>(
+            D4.callInterpreterCallback(callVisitor, positional[2], [value]),
+            'constructor',
+            callVisitor,
+          ),
+        ),
+        arity: 3,
+        name: 'TweenVisitor',
+      );
+
+  @override
+  Widget build(BuildContext context) =>
+      _buildInterpreted(_visitor, _instance, context);
 }
 
 /// Native [TwoDimensionalScrollView] backing an interpreted subclass.

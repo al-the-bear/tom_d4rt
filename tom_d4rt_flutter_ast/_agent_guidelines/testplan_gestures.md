@@ -4,8 +4,8 @@
 
 Every name the bridges register for `gestures` (97), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 88 of 97 (90.7%)
-- **Used only by scripts no running test sends:** 2
+- **Exercised:** 90 of 97 (92.8%)
+- **Used only by scripts no running test sends:** 0
 - **Not used by any script:** 7
 
 | # | Name | Kind | Tier | Status | Scripts |
@@ -25,7 +25,7 @@ Every name the bridges register for `gestures` (97), with its tier and the corpu
 | 13 | EagerGestureRecognizer | class | Secondary | ✅ | gestures/eager_gesture_recognizer_test.dart, gestures/recognizers_test.dart, retest/widgets/android_view_surface_test.dart, +1 |
 | 14 | FlutterErrorDetailsForPointerEventDispatcher | class | Hardly Relevant | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
 | 15 | ForcePressDetails | class | Important | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/tap_force_test.dart, +1 |
-| 16 | ForcePressGestureRecognizer | class | Important | 🟨 | gestures/force_press_gesture_recognizer_test.dart |
+| 16 | ForcePressGestureRecognizer | class | Important | ✅ | gestures/force_press_gesture_recognizer_test.dart |
 | 17 | GestureArenaEntry | class | Important | ✅ | gestures/gesture_arena_manager_test.dart |
 | 18 | GestureArenaManager | class | Important | ✅ | gestures/gesture_arena_manager_test.dart |
 | 19 | GestureArenaMember | class | Important | ✅ | gestures/gesture_arena_manager_test.dart |
@@ -56,13 +56,13 @@ Every name the bridges register for `gestures` (97), with its tier and the corpu
 | 44 | MultitouchDragStrategy | enum | Hardly Relevant | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/multitouch_drag_strategy_test.dart |
 | 45 | NativeHitTestTarget | class | Hardly Relevant | ✅ | gestures/native_hit_test_target_test.dart |
 | 46 | OffsetPair | class | Hardly Relevant | ✅ | gestures/offset_pair_test.dart, gestures/primary_pointer_gesture_recognizer_test.dart, gestures/tap_force_test.dart |
-| 47 | OneSequenceGestureRecognizer | class | Secondary | ✅ | gestures/one_sequence_gesture_recognizer_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
+| 47 | OneSequenceGestureRecognizer | class | Secondary | ✅ | gestures/force_press_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, rendering/render_app_kit_view_test.dart, +3 |
 | 48 | PanGestureRecognizer | class | Important | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
 | 49 | PointerAddedEvent | class | Hardly Relevant | ✅ | gestures/pointer_added_event_test.dart, gestures/pointer_event_resampler_test.dart |
 | 50 | PointerCancelEvent | class | Hardly Relevant | ✅ | gestures/pointer_cancel_event_test.dart, gestures/tap_force_test.dart, rendering/render_pointer_listener_test.dart, +1 |
-| 51 | PointerDownEvent | class | Hardly Relevant | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +14 |
+| 51 | PointerDownEvent | class | Hardly Relevant | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +15 |
 | 52 | PointerEnterEvent | class | Secondary | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/pointer_enter_event_test.dart, +4 |
-| 53 | PointerEvent | class | Hardly Relevant | ✅ | gestures/hit_testable_test.dart, gestures/pointer_event_resampler_test.dart, gestures/pointer_move_event_test.dart, +4 |
+| 53 | PointerEvent | class | Hardly Relevant | ✅ | gestures/hit_testable_test.dart, gestures/pointer_event_resampler_test.dart, gestures/pointer_move_event_test.dart, +5 |
 | 54 | PointerEventConverter | class | Hardly Relevant | ⬜ | |
 | 55 | PointerEventResampler | class | Hardly Relevant | ✅ | gestures/pointer_event_resampler_test.dart |
 | 56 | PointerExitEvent | class | Secondary | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_exit_event_test.dart, rendering/render_mouse_region_test.dart, +3 |
@@ -72,13 +72,13 @@ Every name the bridges register for `gestures` (97), with its tier and the corpu
 | 60 | PointerPanZoomStartEvent | class | Hardly Relevant | ✅ | gestures/pointer_pan_zoom_start_event_test.dart |
 | 61 | PointerPanZoomUpdateEvent | class | Hardly Relevant | ✅ | gestures/pointer_pan_zoom_update_event_test.dart |
 | 62 | PointerRemovedEvent | class | Hardly Relevant | ✅ | gestures/pointer_removed_event_test.dart |
-| 63 | PointerRouter | class | Important | 🟨 | gestures/pointer_router_test.dart |
+| 63 | PointerRouter | class | Important | ✅ | gestures/pointer_router_test.dart |
 | 64 | PointerScaleEvent | class | Hardly Relevant | ✅ | gestures/pointer_scale_event_test.dart, gestures/pointer_signal_event_test.dart |
 | 65 | PointerScrollEvent | class | Secondary | ✅ | gestures/pointer_scroll_event_test.dart, gestures/pointer_signal_event_test.dart, rendering/render_pointer_listener_test.dart, +1 |
 | 66 | PointerScrollInertiaCancelEvent | class | Hardly Relevant | ✅ | gestures/pointer_scroll_inertia_cancel_event_test.dart, gestures/pointer_signal_event_test.dart |
 | 67 | PointerSignalEvent | class | Hardly Relevant | ✅ | rendering/render_pointer_listener_test.dart, rendering/render_proxy_box_with_hit_test_behavior_test.dart |
 | 68 | PointerSignalResolver | class | Hardly Relevant | ✅ | gestures/pointer_signal_resolver_test.dart |
-| 69 | PointerUpEvent | class | Hardly Relevant | ✅ | gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, gestures/pointer_cancel_event_test.dart, +5 |
+| 69 | PointerUpEvent | class | Hardly Relevant | ✅ | gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, gestures/pointer_cancel_event_test.dart, +6 |
 | 70 | PolynomialFit | class | Hardly Relevant | ✅ | gestures/least_squares_solver_test.dart, gestures/polynomial_fit_test.dart |
 | 71 | PositionedGestureDetails | class | Secondary | ✅ | gestures/drag_recognizers_test.dart |
 | 72 | PrimaryPointerGestureRecognizer | class | Hardly Relevant | ⬜ | |

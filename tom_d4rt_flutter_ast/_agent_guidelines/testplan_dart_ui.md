@@ -77,7 +77,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 65 | Locale | class | Essential | ✅ | cupertino/cupertino_localizations_test.dart, cupertino/localization_test.dart, dart_ui/locale_string_attribute_test.dart, +20 |
 | 66 | LocaleStringAttribute | class | Secondary | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, +5 |
 | 67 | MaskFilter | class | Important | ✅ | cupertino/magnifier_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/paint_test.dart, +5 |
-| 68 | Offset | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1610 |
+| 68 | Offset | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1611 |
 | 69 | OffsetBase | class | Secondary | ✅ | dart_ui/offset_base_path_iterator_vector2_test.dart |
 | 70 | OffsetEngineLayer | class | Hardly Relevant | ⬜ | |
 | 71 | OpacityEngineLayer | class | Hardly Relevant | ⬜ | |

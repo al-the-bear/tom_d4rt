@@ -257,8 +257,8 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | OffsetPair | A container for a local and global Offset pair | ✅ | gestures/offset_pair_test.dart, gestures/primary_pointer_gesture_recognizer_test.dart, gestures/tap_force_test.dart |
 | PointerAddedEvent | The device has started tracking the pointer | ✅ | gestures/pointer_added_event_test.dart, gestures/pointer_event_resampler_test.dart |
 | PointerCancelEvent | Pointer cancel | ✅ | gestures/pointer_cancel_event_test.dart, gestures/tap_force_test.dart, rendering/render_pointer_listener_test.dart, +1 |
-| PointerDownEvent | Pointer down | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +14 |
-| PointerEvent | Base pointer event | ✅ | gestures/hit_testable_test.dart, gestures/pointer_event_resampler_test.dart, gestures/pointer_move_event_test.dart, +4 |
+| PointerDownEvent | Pointer down | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +15 |
+| PointerEvent | Base pointer event | ✅ | gestures/hit_testable_test.dart, gestures/pointer_event_resampler_test.dart, gestures/pointer_move_event_test.dart, +5 |
 | PointerEventConverter | Event conversion | ⬜ | |
 | PointerEventResampler | Event resampling | ✅ | gestures/pointer_event_resampler_test.dart |
 | PointerPanZoomEndEvent | The pan/zoom on this pointer has ended | ✅ | gestures/pointer_pan_zoom_end_event_test.dart |
@@ -269,7 +269,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | PointerScrollInertiaCancelEvent | The pointer issued a scroll-inertia cancel event | ✅ | gestures/pointer_scroll_inertia_cancel_event_test.dart, gestures/pointer_signal_event_test.dart |
 | PointerSignalEvent | Pointer signal | ✅ | rendering/render_pointer_listener_test.dart, rendering/render_proxy_box_with_hit_test_behavior_test.dart |
 | PointerSignalResolver | Signal resolution | ✅ | gestures/pointer_signal_resolver_test.dart |
-| PointerUpEvent | Pointer up | ✅ | gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, gestures/pointer_cancel_event_test.dart, +5 |
+| PointerUpEvent | Pointer up | ✅ | gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, gestures/pointer_cancel_event_test.dart, +6 |
 | PolynomialFit | Polynomial fitting | ✅ | gestures/least_squares_solver_test.dart, gestures/polynomial_fit_test.dart |
 | PrimaryPointerGestureRecognizer | A base class for gesture recognizers that track a single primary pointer | ⬜ | |
 | SamplingClock | Sampling clock | ⬜ | |
@@ -830,8 +830,8 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | FocusHighlightMode | An enum to describe which kind of focus highlight behavior to use when displaying... | ⬜ | |
 | FocusHighlightStrategy | An enum to describe how the current value of FocusManager.highlightMode is determined | ⬜ | |
 | FocusOrder | Base class for all sort orders for OrderedTraversalPolicy traversal | ⬜ | |
-| GestureRecognizerFactory | Factory for creating gesture recognizers | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +5 |
-| GestureRecognizerFactoryWithHandlers | Factory for creating gesture recognizers that delegates to callbacks | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +5 |
+| GestureRecognizerFactory | Factory for creating gesture recognizers | ✅ | gestures/force_press_gesture_recognizer_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +6 |
+| GestureRecognizerFactoryWithHandlers | Factory for creating gesture recognizers that delegates to callbacks | ✅ | gestures/force_press_gesture_recognizer_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +6 |
 | HeroFlightDirection | Direction of the hero's flight based on the navigation operation | ✅ | widgets/hero_controller_scope_test.dart, widgets/heromode_test.dart |
 | HoldScrollActivity | A scroll activity that does nothing but can be released to resume normal idle behavior | ⬜ | |
 | IOSSystemContextMenuItem | Describes a context menu button that will be rendered in the iOS system context menu... | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |

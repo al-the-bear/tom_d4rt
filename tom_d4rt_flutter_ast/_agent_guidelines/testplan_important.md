@@ -4,13 +4,13 @@
 
 The bridged names the priority files classify as Important. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 502 of 504 (99.6%)
+- **Exercised:** 504 of 504 (100.0%)
 
 ## animation (17)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +163 |
+| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +164 |
 | Animatable | Base animatable | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
 | AnimationStatus | The status of an animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +11 |
 | AnimationStyle | Animation styling | ✅ | animation/animationstyle_test.dart, material/chip_attribute_interfaces_test.dart, rendering/viewports_keepalive_tree_test.dart, +3 |
@@ -20,7 +20,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | FlippedTweenSequence | Reversed sequence | ✅ | animation/flipped_tween_sequence_test.dart |
 | IntTween | An interpolation between two integers that rounds | ✅ | animation/animatable_test.dart, animation/int_tween_test.dart, animation/reverse_tween_test.dart, +4 |
 | Interval | A curve that is 0.0 until begin, then curved (according to curve) from 0.0 at begin to... | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +7 |
-| ProxyAnimation | Animation proxy | ✅ | animation/animation_lazy_listener_mixin_test.dart, animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, +3 |
+| ProxyAnimation | Animation proxy | ✅ | animation/animation_lazy_listener_mixin_test.dart, animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, +4 |
 | RectTween | An interpolation between two rectangles | ✅ | animation/alwaysstoppedanimation_test.dart, animation/rect_tween_test.dart, animation/reverse_tween_test.dart, +7 |
 | ReverseAnimation | Reversed animation | ✅ | animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, animation/class_test.dart, +2 |
 | SizeTween | An interpolation between two sizes | ✅ | animation/size_tween_test.dart, animation/tween_test.dart, widgets/animation_test.dart |
@@ -122,7 +122,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | DoubleTapGestureRecognizer | Double tap | ✅ | gestures/recognizers_test.dart, widgets/gesturedetector_test.dart |
 | DragStartDetails | Details object for callbacks that use GestureDragStartCallback | ✅ | gestures/details_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/drag_recognizers_test.dart, +13 |
 | ForcePressDetails | Force press info | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/tap_force_test.dart, +1 |
-| ForcePressGestureRecognizer | Force press (3D Touch) | 🟨 | gestures/force_press_gesture_recognizer_test.dart |
+| ForcePressGestureRecognizer | Force press (3D Touch) | ✅ | gestures/force_press_gesture_recognizer_test.dart |
 | GestureArenaEntry | Arena entry | ✅ | gestures/gesture_arena_manager_test.dart |
 | GestureArenaManager | Gesture disambiguation | ✅ | gestures/gesture_arena_manager_test.dart |
 | GestureArenaMember | Arena member | ✅ | gestures/gesture_arena_manager_test.dart |
@@ -134,7 +134,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | HorizontalDragGestureRecognizer | Horizontal drag | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +3 |
 | LongPressGestureRecognizer | Long press | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +6 |
 | PanGestureRecognizer | Pan gesture | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
-| PointerRouter | Event routing | 🟨 | gestures/pointer_router_test.dart |
+| PointerRouter | Event routing | ✅ | gestures/pointer_router_test.dart |
 | ScaleGestureRecognizer | Scale/pinch gesture | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
 | TapGestureRecognizer | Recognizes taps | ✅ | gestures/base_tap_gesture_recognizer_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +11 |
 | Velocity | Movement velocity | ✅ | gestures/class_test.dart, gestures/details_test.dart, gestures/drag_test.dart, +7 |
@@ -446,7 +446,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | AnimatedPadding | Animated padding | ✅ | animation/animatable_test.dart, widgets/animated_widget_base_state_test.dart, widgets/animated_widgets_adv_test.dart, +2 |
 | AnimatedPositioned | Animated position | ✅ | animation/animatable_test.dart, cupertino/cupertino_nav_segmented_test.dart, widgets/animated_positioned_directional_test.dart, +5 |
 | AnimatedSize | Animated size | ✅ | animation/animatable_test.dart, rendering/render_animated_size_state_test.dart, rendering/render_animated_size_test.dart, +4 |
-| AnimatedWidget | Animated widget base | ✅ | widgets/animated_widget_test.dart |
+| AnimatedWidget | Animated widget base | ✅ | widgets/animated_widget_subclass_test.dart, widgets/animated_widget_test.dart |
 | AppLifecycleListener | A listener that can be used to listen to changes in the application lifecycle | ✅ | widgets/app_lifecycle_listener_pop_handler_test.dart |
 | AspectRatio | Aspect ratio | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, animation/curves_test.dart, +51 |
 | AutomaticKeepAlive | Auto keep alive | ✅ | widgets/keep_alive_test.dart |
@@ -558,7 +558,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Semantics | Accessibility | ✅ | dart_ui/semantics_flag_test.dart, dart_ui/semantics_update_test.dart, material/tooltip_feedback_test.dart, +31 |
 | Shortcuts | Keyboard shortcuts | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, services/key_events_test.dart, widgets/action_listener_test.dart, +19 |
 | SizeTransition | Size animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/animated_switcher_test.dart, widgets/animated_widget_test.dart, +6 |
-| SlideTransition | Slide animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +11 |
+| SlideTransition | Slide animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +12 |
 | SliverChildBuilderDelegate | A delegate that supplies children for slivers using a builder callback | ✅ | cupertino/cupertino_refresh_mag_test.dart, material/reorderable_material_test.dart, painting/axis_direction_test.dart, +77 |
 | SliverChildListDelegate | A delegate that supplies children for slivers using an explicit list | ✅ | material/material_scroll_behavior_test.dart, material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, +28 |
 | SliverFillRemaining | Fill remaining | ✅ | cupertino/obstructing_preferred_size_widget_test.dart, material/sliverappbar_test.dart, rendering/render_sliver_fill_remaining_and_overscroll_test.dart, +12 |

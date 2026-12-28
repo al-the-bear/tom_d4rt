@@ -75,6 +75,7 @@ const Set<String> derivable = {
   'relaxsize1_bridge_file_size_test.dart',
   'run_attribution.dart',
   'tool_resolution.dart',
+  'web_build_test.dart',
 };
 
 /// Shared files that diverge in code by design, with the measured reason.
@@ -98,6 +99,10 @@ const Map<String, String> divergent = {
       'the same AstBundler step as ghissues25: the AST line bundles the probe '
       'and runs it with executeAsync, the source twin runs the source with '
       'FlutterD4rt.execute (measured 2026-12-26).',
+  'gen138_abstract_widget_bases_test.dart':
+      'the same AstBundler step as ghissues25: the AST line bundles each '
+      'script and runs it with executeAsync, the source twin runs the source '
+      'with FlutterD4rt.execute (measured 2026-12-28).',
   'addtestext5_proxy_value_unwrap_test.dart':
       'the same AstBundler step as ghissues25: the AST line bundles each '
       'script and runs it with executeAsync, the source twin runs the source '

@@ -16,7 +16,7 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | [cupertino_ui](testplan_cupertino_ui.md) | 212 | 93 | 0 | 119 | 43.9% |
 | [dart_ui](testplan_dart_ui.md) | 158 | 145 | 0 | 13 | 91.8% |
 | [foundation](testplan_foundation.md) | 68 | 60 | 0 | 8 | 88.2% |
-| [gestures](testplan_gestures.md) | 97 | 88 | 2 | 7 | 90.7% |
+| [gestures](testplan_gestures.md) | 97 | 90 | 0 | 7 | 92.8% |
 | [intl](testplan_intl.md) | 2 | 2 | 0 | 0 | 100.0% |
 | [listen](testplan_listen.md) | 4 | 4 | 0 | 0 | 100.0% |
 | [material_ui](testplan_material_ui.md) | 566 | 408 | 0 | 158 | 72.1% |
@@ -29,14 +29,14 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | [services](testplan_services.md) | 142 | 130 | 0 | 12 | 91.5% |
 | [vector_math](testplan_vector_math.md) | 19 | 6 | 0 | 13 | 31.6% |
 | [widgets](testplan_widgets.md) | 777 | 631 | 1 | 145 | 81.2% |
-| **Total** | **2516** | **1972** | **3** | **541** | **78.4%** |
+| **Total** | **2516** | **1974** | **1** | **541** | **78.5%** |
 
 By tier:
 
 | Tier | Bridged | Exercised | Coverage |
 | --- | --- | --- | --- |
 | [Essential](testplan_essential.md) | 244 | 244 | 100.0% |
-| [Important](testplan_important.md) | 504 | 502 | 99.6% |
+| [Important](testplan_important.md) | 504 | 504 | 100.0% |
 | [Secondary](testplan_secondary.md) | 799 | 798 | 99.9% |
 | [Hardly Relevant](testplan_hardly_relevant.md) | 969 | 428 | 44.2% |
 

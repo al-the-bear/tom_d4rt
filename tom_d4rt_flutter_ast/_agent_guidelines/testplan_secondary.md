@@ -164,7 +164,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | MultiDragGestureRecognizer | Multi-pointer drag | ✅ | gestures/drag_recognizers_test.dart |
 | MultiDragPointerState | Multi-drag state | ✅ | gestures/drag_recognizers_test.dart |
 | MultiTapGestureRecognizer | Multi-tap | ✅ | gestures/multi_tap_gesture_recognizer_test.dart, gestures/recognizers_test.dart |
-| OneSequenceGestureRecognizer | Base class for gesture recognizers that can only recognize one gesture at a time | ✅ | gestures/one_sequence_gesture_recognizer_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
+| OneSequenceGestureRecognizer | Base class for gesture recognizers that can only recognize one gesture at a time | ✅ | gestures/force_press_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, rendering/render_app_kit_view_test.dart, +3 |
 | PointerEnterEvent | The pointer has moved with respect to the device while the pointer is or is not in... | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/pointer_enter_event_test.dart, +4 |
 | PointerExitEvent | The pointer has moved with respect to the device while the pointer is or is not in... | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_exit_event_test.dart, rendering/render_mouse_region_test.dart, +3 |
 | PointerHoverEvent | The pointer has moved with respect to the device while the pointer is not in contact... | ✅ | gestures/details_test.dart, gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/gesture_callbacks_adv_test.dart, +8 |
@@ -746,7 +746,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RadioGroup | Radio group | ✅ | material/animated_theme_test.dart, material/component_themes_test.dart, material/formcontrols_test.dart, +6 |
 | RangeMaintainingScrollPhysics | Range maintaining | ✅ | widgets/scrollphysics_test.dart |
 | RawAutocomplete | A widget for helping the user make a selection by entering some text and choosing from... | ✅ | material/autocomplete_chips_test.dart, widgets/autocomplete_highlighted_option_test.dart, widgets/raw_autocomplete_test.dart |
-| RawGestureDetector | A widget that detects gestures described by the given gesture factories | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +5 |
+| RawGestureDetector | A widget that detects gestures described by the given gesture factories | ✅ | gestures/force_press_gesture_recognizer_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +6 |
 | RawImage | A widget that displays a dart:ui.Image directly | ✅ | dart_ui/image_descriptor_test.dart, widgets/raw_image_test.dart, widgets/render_object_elements_test.dart |
 | RawMagnifier | Raw magnifier | ✅ | widgets/magnifier_decoration_test.dart, widgets/raw_magnifier_test.dart |
 | RawMenuAnchor | A widget that wraps a child and anchors a floating menu | ✅ | widgets/raw_menu_anchor_group_test.dart, widgets/raw_menu_anchor_test.dart, widgets/raw_menu_overlay_info_test.dart |
@@ -863,7 +863,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ✅ | widgets/views_anchor_collection_test.dart |
 | ViewCollection | View collection | ✅ | widgets/views_anchor_collection_test.dart |
 | Viewport | Viewport widget | ✅ | widgets/viewports_semantics_metrics_test.dart |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2050 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2051 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/decoration_painter_placeholder_word_test.dart, painting/inline_span_semantics_information_test.dart, +16 |
 | WidgetStateBorderSide | Defines a BorderSide whose value depends on a set of WidgetStates which represent the... | ✅ | material/widgetstate_test.dart, widgets/widget_state_border_side_test.dart |
