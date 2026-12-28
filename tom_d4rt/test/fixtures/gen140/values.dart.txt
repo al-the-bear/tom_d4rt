@@ -1,0 +1,19 @@
+// gen140 - an int VALUE returned from a function declared `double`. Dart
+// refuses it at compile time (an `int` is not a `double`; only a literal
+// widens), so this file is no Dart program and has no native answer; the
+// interpreter has no static types and widens it like a literal. A `.dart.txt`
+// so the analyzer leaves it alone; the gen140 tests run it (tom_d4rt_ast from
+// its parse-only bundle).
+
+double fromVariable() {
+  var n = 7;
+  return n;
+}
+
+double fromParameter(int n) => n;
+
+String intValues() {
+  final a = fromVariable();
+  final b = fromParameter(3);
+  return '$a ${a is double} $b ${b is double}';
+}

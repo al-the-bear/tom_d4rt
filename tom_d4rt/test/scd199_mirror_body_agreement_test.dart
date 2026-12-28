@@ -328,7 +328,12 @@ const _divergentBodies = <String, Map<String, String>>{
     'InterpretedFunction.new constructor': 'aab4d189',
     'InterpretedFunction.new declaration': '3060dbb6',
     'InterpretedFunction.new expression': '73245b03',
-    'InterpretedFunction.new method': '3847e56b',
+    // GEN140: 3847e56b -> ad8c6853, both trees pass `writesDoubleReturn`
+    // from the written return type; the residue is the body-flag helpers.
+    'InterpretedFunction.new method': 'ad8c6853',
+    // GEN140: the written return type is a `NamedType` here and an
+    // `SNamedType` (nullable `name`) in the AST tree.
+    'InterpretedFunction._writesDoubleReturn': 'b1de00ae',
     '_LazySyncGeneratorIterator._executeForInWithYieldSuspension': '2f4748e3',
   },
   // VSTDM3: the twin's typedef node is TypedefDeclaration and its declared
@@ -567,7 +572,8 @@ const _divergentBodies = <String, Map<String, String>>{
     // GHISSUES77: 4bce0dcf -> 232bd8f7, both trees changed alike (collection bases, statics through an instance, async extension methods, field Set literals).
     // GHISSUES79: 232bd8f7 -> 1a17684f, both trees share the constructor tear-off helpers alike.
     'InterpreterVisitor.visitPropertyAccess': '1a17684f',
-    'InterpreterVisitor.visitReturnStatement': 'f152feca',
+    // GEN140: f152feca -> b2118624, both trees widen before the type check.
+    'InterpreterVisitor.visitReturnStatement': 'b2118624',
     'InterpreterVisitor.visitSetOrMapLiteral': '1a33a2d6',
     // GHISSUES66: 62e52aee -> d2853fe6, both trees resolve an enum's own
     // values, `values` and statics by bare name inside its members alike.

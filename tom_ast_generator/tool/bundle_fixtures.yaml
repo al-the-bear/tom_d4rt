@@ -163,6 +163,17 @@ bundles:
     stubs: {package:p/holder.dart: ../tom_d4rt/test/fixtures/gen137/holder.dart}
     variants: [parse_only]
 
+  gen140:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/gen140/cases.dart}
+    variants: [parse_only, resolved]
+
+  # Int values returned as double: no Dart program, so parse-only.
+  gen140_values:
+    entry: package:p/values.dart
+    sources: {package:p/values.dart: ../tom_d4rt/test/fixtures/gen140/values.dart.txt}
+    variants: [parse_only]
+
   # The resolved bundles of ghissues70 and ghissues75 (their programs sit
   # beside the fixtures as .dart.txt), with a static facts table.
   ghissues70_map_cases:

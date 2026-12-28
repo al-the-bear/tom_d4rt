@@ -10422,6 +10422,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           );
         }
 
+        // GEN-140: Dart reads an int returned from a function declared
+        // `double` as a double. Widened before the type check, which accepts
+        // an int for `double` and so never reached a widening placed in its
+        // failure branch.
+        if (declaredType != null) {
+          returnValue = ResolvedBinding.widen(declaredType.name, returnValue);
+        }
+
         if (valueRuntimeType != null) {
           if (declaredType != null) {
             // `void` is a top type for ASSIGNABILITY, and
@@ -10455,11 +10463,6 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                 showError = false;
               }
 
-              // Bug-93 FIX: Dart implicitly promotes int to double
-              if (declaredType.name == 'double' && returnValue is int) {
-                showError = false;
-                returnValue = returnValue.toDouble();
-              }
 
               if (showError) {
                 final declaredTypeName = isNullable

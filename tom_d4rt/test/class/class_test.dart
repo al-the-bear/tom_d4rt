@@ -596,7 +596,10 @@ void main() {
 
           BankAccount(this.owner);
 
-          double get balance => 100;
+          // `int`: a `double` getter would make `getBalance` return a double
+          // from a function declared `int`, which Dart rejects (GEN-140 made
+          // the getter's `100` the double Dart reads it as).
+          int get balance => 100;
 
           int getBalance() {
             return balance;

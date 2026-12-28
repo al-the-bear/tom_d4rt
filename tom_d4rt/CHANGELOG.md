@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.298.3
+
+### Fixed — an int returned from a function declared `double` is a double
+
+Dart reads an int literal in a `double` context as a double: `double f() =>
+20;` returns `20.0`, and `f() is double` holds. Expression bodies, getters,
+methods, static and extension members and async functions returned the int
+(GEN-140): the return statement's widening sat in the failure branch of a
+type check that accepts an int for `double`, and an expression body never
+reached it. The result of a function declared `double` / `double?`
+(`Future<double>` when async) is now widened where the function returns it
+(`InterpretedFunction.widenReturnValue`), a method's by its written return
+type, and the return statement widens before its type check. A closure that
+declares no return type is not widened. Covered by `test/gen140_double_return_widening_test.dart`.
+
 ## 1.298.2
 
 ### Fixed — a script runs in a browser

@@ -189,6 +189,22 @@ class InterpretedFunction implements Callable {
   RuntimeType? get declaredReturnType => _declaredReturnType;
   RuntimeType? _declaredReturnType;
 
+  /// [value] as this function returns it: an `int` returned from a function
+  /// declared `double` or `double?` - `Future<double>` for an async one, whose
+  /// declared type is the inner `double` - is a double, as Dart reads an int
+  /// in a `double` context (GEN-140: `double f() => 20;` returns `20.0`).
+  Object? widenReturnValue(Object? value) {
+    final declared = _declaredReturnType;
+    if (declared != null) return ResolvedBinding.widen(declared.name, value);
+    return writesDoubleReturn ? ResolvedBinding.widen('double', value) : value;
+  }
+
+  /// Whether a method's return type is written `double` / `double?`, or
+  /// `Future<double>` / `FutureOr<double>` when it is async. A method keeps no
+  /// resolved [declaredReturnType]; this is what [widenReturnValue] reads
+  /// for it.
+  final bool writesDoubleReturn;
+
   /// GitHub #20 — a top-level function's return type may name a class of a
   /// library in the same import cycle that has not declared it yet; the
   /// interpreter builds the function without it and sets it here once the
@@ -708,6 +724,7 @@ class InterpretedFunction implements Callable {
     this.redirectedFactoryTarget,
     this._declaredReturnType,
     this.isNullable = false,
+    this.writesDoubleReturn = false,
     this.typeParameterNames = const [],
     this.typeParameterBounds = const {},
   }) {
@@ -805,6 +822,10 @@ class InterpretedFunction implements Callable {
          isAsyncGenerator:
              declaration.body.isAsynchronous &&
              declaration.body.isGenerator, // Pass async generator flag
+         writesDoubleReturn: _writesDoubleReturn(
+           declaration.returnType,
+           isAsync: declaration.body.isAsynchronous,
+         ),
          typeParameterNames: _extractTypeParameterNames(
            declaration.typeParameters,
          ),
@@ -814,6 +835,23 @@ class InterpretedFunction implements Callable {
            lenient: lenientBounds,
          ),
        );
+
+  /// Whether [type], a method's written return type, makes an int it returns
+  /// a double: `double` / `double?`, or `Future<double>` / `FutureOr<double>`
+  /// for an async method.
+  static bool _writesDoubleReturn(
+    TypeAnnotation? type, {
+    required bool isAsync,
+  }) {
+    if (ResolvedBinding.declaresDouble(type)) return true;
+    if (!isAsync || type is! NamedType) return false;
+    final name = type.name.lexeme;
+    final arguments = type.typeArguments?.arguments;
+    return (name == 'Future' || name == 'FutureOr') &&
+        arguments != null &&
+        arguments.length == 1 &&
+        ResolvedBinding.declaresDouble(arguments.first);
+  }
 
   /// The bounds of [typeParameters] resolved STRICTLY in [env]: an undefined
   /// bound throws.
@@ -994,6 +1032,7 @@ class InterpretedFunction implements Callable {
       isFactory: isFactory, // Copy the factory flag
       redirectedFactoryTarget: redirectedFactoryTarget, // Copy redirect target
       declaredReturnType: declaredReturnType,
+      writesDoubleReturn: writesDoubleReturn,
       typeParameterNames: typeParameterNames, // Copy type parameter names
       typeParameterBounds: typeParameterBounds, // Copy type parameter bounds
     );
@@ -2196,12 +2235,12 @@ class InterpretedFunction implements Callable {
                 "Internal error: Synchronous function returned SuspendedState.",
               );
             }
-            return syncResult; // Return sync result
+            return widenReturnValue(syncResult); // Return sync result
           }
         }
       } on ReturnException catch (e) {
         // Catch return from synchronous functions
-        return e.value;
+        return widenReturnValue(e.value);
       } finally {
         visitor.currentFunction = previousCurrentFunction; // Restore previous
 
@@ -2215,7 +2254,7 @@ class InterpretedFunction implements Callable {
       }
     } on ReturnException catch (e) {
       // Catch return from asynchronous functions
-      return e.value;
+      return widenReturnValue(e.value);
     } finally {
       visitor.currentFunction = previousFunction;
       visitor.currentAsyncState = previousAsyncState;
@@ -3716,7 +3755,9 @@ class InterpretedFunction implements Callable {
           }
 
           if (!currentState.completer.isCompleted) {
-            currentState.completer.complete(e.value);
+            currentState.completer.complete(
+              currentState.function.widenReturnValue(e.value),
+            );
           }
           return;
         }
@@ -3735,7 +3776,9 @@ class InterpretedFunction implements Callable {
           continue; // Execute the finally
         }
         if (!currentState.completer.isCompleted) {
-          currentState.completer.complete(e.value);
+          currentState.completer.complete(
+            currentState.function.widenReturnValue(e.value),
+          );
         }
         return; // Stop the state machine
       } on BreakException catch (e) {
@@ -3913,7 +3956,11 @@ class InterpretedFunction implements Callable {
       // Reset rethrow state before completing
       currentState.isHandlingErrorForRethrow = false;
       currentState.originalErrorForRethrow = null;
-      currentState.completer.complete(currentState.returnAfterFinally);
+      currentState.completer.complete(
+        currentState.function.widenReturnValue(
+          currentState.returnAfterFinally,
+        ),
+      );
       return;
     }
 
@@ -3960,7 +4007,9 @@ class InterpretedFunction implements Callable {
           }
         }
       }
-      currentState.completer.complete(finalCompletionValue);
+      currentState.completer.complete(
+        currentState.function.widenReturnValue(finalCompletionValue),
+      );
     }
   }
 
@@ -8115,6 +8164,13 @@ class InterpretedExtensionMethod implements ExtensionMemberCallable {
   /// to bind [extensionTypeParameters].
   final TypeAnnotation? onTypeAnnotation;
 
+  /// [value] as this method returns it: an `int` from a method declared
+  /// `double` / `double?` is a double, as in Dart (GEN-140).
+  Object? _widenReturn(Object? value) =>
+      ResolvedBinding.declaresDouble(declaration.returnType)
+      ? ResolvedBinding.widen('double', value)
+      : value;
+
   InterpretedExtensionMethod(
     this.declaration,
     this.closure,
@@ -8310,7 +8366,7 @@ class InterpretedExtensionMethod implements ExtensionMemberCallable {
         // For an expression body, evaluate and return the value
         final result = body.expression.accept<Object?>(visitor);
         // No need to raise ReturnException here, we return directly
-        return result;
+        return _widenReturn(result);
       } else if (body is EmptyFunctionBody) {
         throw RuntimeD4rtException(
           "Cannot execute empty body for extension method '${declaration.name.lexeme}'.",
@@ -8327,7 +8383,7 @@ class InterpretedExtensionMethod implements ExtensionMemberCallable {
           " [InterpretedExtensionMethod.call] Caught ReturnException, returning value: ${e.value}",
         );
       }
-      return e.value;
+      return _widenReturn(e.value);
     } finally {
       if (Logger.isDebug) {
         Logger.debug(
