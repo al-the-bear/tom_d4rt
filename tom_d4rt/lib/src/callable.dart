@@ -202,8 +202,11 @@ class InterpretedFunction implements Callable {
   /// Whether a method's return type is written `double` / `double?`, or
   /// `Future<double>` / `FutureOr<double>` when it is async. A method keeps no
   /// resolved [declaredReturnType]; this is what [widenReturnValue] reads
-  /// for it.
-  final bool writesDoubleReturn;
+  /// for it. Also set on a closure literal that declares no return type when
+  /// it is bound where its context type returns `double`
+  /// ([ResolvedBinding.contextTypedClosure]): each evaluation of the literal
+  /// is a new object, so the mark stays with that binding.
+  bool writesDoubleReturn;
 
   /// GitHub #20 — a top-level function's return type may name a class of a
   /// library in the same import cycle that has not declared it yet; the
@@ -519,8 +522,9 @@ class InterpretedFunction implements Callable {
     Object? value, {
     String? describedAs,
   }) {
+    final typed = ResolvedBinding.contextTypedClosure(typeNode, value);
     final binding = resolveBinding(env, typeNode, describedAs: describedAs);
-    return binding == null ? value : binding.bind(env, value);
+    return binding == null ? typed : binding.bind(env, typed);
   }
 
   /// The value-independent half of a binding check, resolved once.
@@ -1329,6 +1333,15 @@ class InterpretedFunction implements Callable {
           if (Logger.isDebug) {
             Logger.debug(
               "[_prepareEnv] Attempting to set this.$paramName = $valueToDefine for instance ${thisValue.hashCode}",
+            );
+          }
+          // A closure literal bound to a field declared with a function type
+          // takes that type's return type (GEN-140 closures).
+          if (valueToDefine is InterpretedFunction &&
+              thisValue is InterpretedInstance) {
+            ResolvedBinding.contextTypedClosure(
+              thisValue.klass.fieldTypeAnnotation(paramName),
+              valueToDefine,
             );
           }
           thisValue.set(paramName, valueToDefine);
@@ -7522,6 +7535,28 @@ class ResolvedBinding {
   static Object? widen(String declaredName, Object? value) =>
       declaredName == 'double' && value is int ? value.toDouble() : value;
 
+  /// [value] bound where [type] is written: a closure literal that declares
+  /// no return type, bound to a function type returning `double` / `double?`
+  /// (`Future<double>` for an async closure), returns an int as a double, as
+  /// Dart reads its body in that context (`final double Function() f = () =>
+  /// 12;` returns `12.0`). The closure is marked ([InterpretedFunction.
+  /// writesDoubleReturn]); every other value is unchanged.
+  static Object? contextTypedClosure(TypeAnnotation? type, Object? value) {
+    if (value is! InterpretedFunction ||
+        value.declaredReturnType != null ||
+        value.writesDoubleReturn) {
+      return value;
+    }
+    if (type is! GenericFunctionType) return value;
+    if (InterpretedFunction._writesDoubleReturn(
+      type.returnType,
+      isAsync: value.isAsync,
+    )) {
+      value.writesDoubleReturn = true;
+    }
+    return value;
+  }
+
   /// Whether [type] is written `double` or `double?` - a binding whose
   /// values [widen] turns into doubles.
   /// A field's initial value [value] for its declared [type]:
@@ -7530,6 +7565,7 @@ class ResolvedBinding {
   /// parameters, applied to fields too (so Slang's
   /// `final Set<E> translationsLoading = {};` is a set).
   static Object? fieldValue(TypeAnnotation? type, Object? value) {
+    value = contextTypedClosure(type, value);
     if (declaresDouble(type)) return widen('double', value);
     if (declaresSet(type)) return emptyBraceAsSet(value);
     return value;

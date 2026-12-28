@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.298.4
+
+### Fixed — a closure bound to a `double`-returning function type returns a double
+
+A closure that declares no return type takes it from where it is bound:
+`final double Function() f = () => 12;` returns `12.0` in Dart. Such a
+closure returned the int (GEN-140). A closure literal bound to a function
+type whose return type is `double` / `double?` (`Future<double>` /
+`FutureOr<double>` when async) is now marked to widen its result
+(`ResolvedBinding.contextTypedClosure`), where it is bound to a local or
+top-level variable, a field (initializer, field formal or static field) or a
+parameter, including a `double Function(int)` callback. A closure bound to an
+untyped variable keeps its int.
+
 ## 1.298.3
 
 ### Fixed — an int returned from a function declared `double` is a double

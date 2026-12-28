@@ -54,6 +54,31 @@ class InterpretedClass implements Callable, RuntimeType {
   };
   Set<String>? _doubleFieldNames;
 
+  /// The written type of the instance field [name] declared in this class,
+  /// its mixins or a superclass; null when none declares it or it is
+  /// unannotated.
+  TypeAnnotation? fieldTypeAnnotation(String name) {
+    for (InterpretedClass? current = this;
+        current != null;
+        current = current.superclass) {
+      for (final declaration in current.fieldDeclarations) {
+        if (declaration.isStatic) continue;
+        for (final variable in declaration.fields.variables) {
+          if (variable.name.lexeme == name) return declaration.fields.type;
+        }
+      }
+      for (final mixin in current.mixins) {
+        for (final declaration in mixin.fieldDeclarations) {
+          if (declaration.isStatic) continue;
+          for (final variable in declaration.fields.variables) {
+            if (variable.name.lexeme == name) return declaration.fields.type;
+          }
+        }
+      }
+    }
+    return null;
+  }
+
   /// [getInstanceFieldNames], computed once - every instance field
   /// this class, its superclasses and their mixins declare.
   Set<String> get instanceFieldNames =>

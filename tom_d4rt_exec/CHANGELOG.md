@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.65.6
+
+### Fixed — a closure bound to a `double`-returning function type returns a double
+
+Requires tom_d4rt_ast 0.279.3, which widens the result of a closure literal
+bound to a function type returning `double` / `double?` (GEN-140 closures).
+`test/gen140_double_return_widening_test.dart` runs the cases.
+
 ## 1.65.5
 
 ### Fixed — an int returned from a function declared `double` is a double

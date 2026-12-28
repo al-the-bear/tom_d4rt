@@ -40,6 +40,17 @@ const Map<String, String> _native = {
   'localFunction': '11.0 true',
   'extensionGetter': '1.0 true',
   'extensionMethod': '3.0 true',
+  'closureLocal': '12.0 true',
+  'closureNullable': '18.0 true',
+  'closureTopLevel': '16.0 true',
+  'closureFieldFormal': '13.0 true',
+  'closureFieldInitializer': '19.0 true',
+  'closureStaticField': '22.0 true',
+  'closureParameter': '14.0 true',
+  'closureCallback': '15.0 true',
+  'closureBlockBody': '20.0 true',
+  'closureAsync': '17.0 true',
+  'closureUntypedKeepsInt': '21 false',
   'interpolated': 'extents: 20.0 to 3.0',
   'asyncExpression': '6.0 true',
   'asyncBlock': '8.0 true',
@@ -58,7 +69,7 @@ Future<Object?> _run(AstBundle bundle, String name) async {
 void main() {
   test('G140A-00: both bundles name every case function the expected '
       'answers list [2026-12-28]', () {
-    expect(_native, hasLength(15));
+    expect(_native, hasLength(26));
     for (final mode in ['parse_only', 'resolved']) {
       final json = File('test/runtime/fixtures/gen140_$mode.bundle.json')
           .readAsStringSync();

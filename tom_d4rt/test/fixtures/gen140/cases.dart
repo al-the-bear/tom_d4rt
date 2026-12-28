@@ -2,8 +2,10 @@
 // Dart reads an int in a double context: `double f() => 20;` returns `20.0`.
 // Block and expression bodies, top-level functions, getters, methods, static
 // members, extension members, `double?` and an async `Future<double>`. A
-// function declared `num` keeps the int. An int VALUE (not a literal) is no
-// Dart program here; it is in `values.dart.txt`.
+// function declared `num` keeps the int. A closure that declares no return
+// type takes it from where it is bound: a local, top-level variable, field or
+// parameter declared `double Function(...)`. An int VALUE (not a literal) is
+// no Dart program here; it is in `values.dart.txt`.
 //
 // Every case function answers a string (`<value> <is double>`). tom_d4rt's
 // `test/gen140_double_return_widening_test.dart` imports this file for native
@@ -43,6 +45,27 @@ extension G140Ext on String {
   }
 }
 
+// Closures typed by their context: the variable, field or parameter they are
+// bound to declares the function type; the closure itself declares nothing.
+// ignore: prefer_function_declarations_over_variables
+final double Function() _topLevelClosure = () => 16;
+
+class G140Holder {
+  G140Holder(this.make);
+
+  final double Function() make;
+
+  // ignore: prefer_function_declarations_over_variables
+  final double Function() fixed = () => 19;
+
+  // ignore: prefer_function_declarations_over_variables
+  static final double Function() shared = () => 22;
+}
+
+String _callParameter(double Function() f) => _show(f());
+
+String _callCallback(double Function(int) f) => _show(f(2));
+
 Future<double> _later() async => 6;
 
 Future<double> _laterBlock() async {
@@ -76,6 +99,46 @@ String extensionGetter() => _show('x'.unit);
 
 String extensionMethod() => _show('x'.scaled());
 
+String closureLocal() {
+  // ignore: prefer_function_declarations_over_variables
+  final double Function() f = () => 12;
+  return _show(f());
+}
+
+String closureNullable() {
+  // ignore: prefer_function_declarations_over_variables
+  final double? Function() f = () => 18;
+  return _show(f());
+}
+
+String closureTopLevel() => _show(_topLevelClosure());
+
+String closureFieldFormal() => _show(G140Holder(() => 13).make());
+
+String closureFieldInitializer() => _show(G140Holder(() => 0).fixed());
+
+String closureStaticField() => _show(G140Holder.shared());
+
+String closureParameter() => _callParameter(() => 14);
+
+String closureCallback() => _callCallback((n) => 15);
+
+String closureBlockBody() => _callParameter(() {
+  return 20;
+});
+
+Future<String> closureAsync() async {
+  // ignore: prefer_function_declarations_over_variables
+  final Future<double> Function() f = () async => 17;
+  return _show(await f());
+}
+
+String closureUntypedKeepsInt() {
+  // ignore: prefer_function_declarations_over_variables
+  final f = () => 21;
+  return _show(f());
+}
+
 String interpolated() => 'extents: ${_expression()} to $_getter';
 
 Future<String> asyncExpression() async => _show(await _later());
@@ -95,6 +158,17 @@ const Map<String, Object Function()> cases = {
   'localFunction': localFunction,
   'extensionGetter': extensionGetter,
   'extensionMethod': extensionMethod,
+  'closureLocal': closureLocal,
+  'closureNullable': closureNullable,
+  'closureTopLevel': closureTopLevel,
+  'closureFieldFormal': closureFieldFormal,
+  'closureFieldInitializer': closureFieldInitializer,
+  'closureStaticField': closureStaticField,
+  'closureParameter': closureParameter,
+  'closureCallback': closureCallback,
+  'closureBlockBody': closureBlockBody,
+  'closureAsync': closureAsync,
+  'closureUntypedKeepsInt': closureUntypedKeepsInt,
   'interpolated': interpolated,
   'asyncExpression': asyncExpression,
   'asyncBlock': asyncBlock,

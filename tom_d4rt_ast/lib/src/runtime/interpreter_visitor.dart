@@ -539,7 +539,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                     final savedEnv = environment;
                     try {
                       environment = declarationEnv;
-                      return initializer.accept<Object?>(this);
+                      return ResolvedBinding.contextTypedClosure(
+                        node.variables?.type,
+                        initializer.accept<Object?>(this),
+                      );
                     } finally {
                       environment = savedEnv;
                     }
@@ -8706,9 +8709,13 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               // neither of which is a write real Dart would reject. The
               // declared type is still recorded for both, so the assignment
               // that eventually supplies the value is held.
+              final typed = ResolvedBinding.contextTypedClosure(
+                node.type,
+                result,
+              );
               initValue = declaredBinding == null
-                  ? result
-                  : declaredBinding.bind(environment, result);
+                  ? typed
+                  : declaredBinding.bind(environment, typed);
               if (Logger.isDebug) {
                 Logger.debug(
                   "[VariableDeclList] Sync init for '$variableName'. Defined as $initValue.",
@@ -12459,6 +12466,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             bool declaredSet,
           )
         >{};
+    // The written type of each static field: a closure literal bound to a
+    // function type returning `double` takes it (GEN-140 closures).
+    final staticFieldTypes = <String, STypeAnnotation?>{};
     for (final member in node.body.members) {
       if (member is SFieldDeclaration && member.isStatic) {
         final isLate = member.fields!.isLate;
@@ -12472,6 +12482,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         for (final variable in member.fields!.variables) {
           final fieldName = variable.name!.name;
           staticFieldDecls.add(variable);
+          staticFieldTypes[fieldName] = member.fields!.type;
           staticFieldMeta[fieldName] = (
             isLate,
             isFinal,
@@ -12509,7 +12520,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                   final savedEnv = environment;
                   try {
                     environment = staticFieldEvalEnv;
-                    return initializer.accept<Object?>(this);
+                    return ResolvedBinding.contextTypedClosure(
+                      staticFieldTypes[fieldName],
+                      initializer.accept<Object?>(this),
+                    );
                   } finally {
                     environment = savedEnv;
                   }

@@ -440,10 +440,14 @@ decides (`writesDoubleReturn`: `double`, `double?`, or `Future<double>` /
 `FutureOr<double>` when async); an extension member likewise.
 `visitReturnStatement` widens before its type check. An int value is widened
 like a literal (Dart refuses it at compile time; the interpreter has no static
-types). Not covered: a closure that declares no return type and takes it
-from its context (`final double Function() f = () => 12;`). Tests:
+types). A closure that declares no return type takes it from where it is
+bound (`final double Function() f = () => 12;`): bound to a local or top-level
+variable, a field (initializer, field formal or static field) or a parameter
+whose function type returns `double` / `double?` (`Future<double>` when
+async), it is marked `writesDoubleReturn`
+(`ResolvedBinding.contextTypedClosure`). Tests:
 `gen140_double_return_widening_test.dart` in tom_d4rt, tom_d4rt_ast (both
-bundle modes) and tom_d4rt_exec: fifteen cases against native Dart and the
+bundle modes) and tom_d4rt_exec: twenty-six cases against native Dart and the
 int-value case.
 
 ### [X] Fixed (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null`

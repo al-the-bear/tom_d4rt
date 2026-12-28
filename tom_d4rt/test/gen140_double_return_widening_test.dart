@@ -37,7 +37,7 @@ void main() {
         '[2026-12-28]', () {
       expect(native.topLevelExpression(), '20.0 true');
       expect(native.numKeepsInt(), '4 false');
-      expect(native.cases, hasLength(15));
+      expect(native.cases, hasLength(26));
     });
 
     var n = 0;

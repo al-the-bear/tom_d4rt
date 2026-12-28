@@ -348,6 +348,9 @@ const _divergentBodies = <String, Map<String, String>>{
     'DeclarationVisitor.visitTopLevelVariableDeclaration': '17090fd4',
   },
   'interpreter_visitor.dart': {
+    // GEN140 closures: the top-level declaration's `variables` is nullable in
+    // the AST tree.
+    'InterpreterVisitor.visitTopLevelVariableDeclaration': 'b1de00ae',
     // WONEPRPD153: the one place the call stack is reached, so the two bodies
     // that use it (executeBlock, InterpretedFunction.call) stay identical.
     // The run's loader is `moduleLoader` here and `moduleContext` in the twin.
@@ -596,6 +599,9 @@ const _divergentBodies = <String, Map<String, String>>{
     'IntrospectionBuilder.buildFromEnvironment': 'c1da1828',
   },
   'runtime_types.dart': {
+    // GEN140 closures: a field declaration's `fields` and a variable's
+    // `name` are nullable in the AST tree.
+    'InterpretedClass.fieldTypeAnnotation': 'c19c9cf3',
     // GHISSUES32: 06adb03e -> 07da2480, both trees widen an int bound to a
     // `double` field alike; the mirror model's nullable field access moved
     // with it.
