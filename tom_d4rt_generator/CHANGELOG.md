@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.86.2
+
+### Fixed — a script callback returning an int to a `double` callback parameter
+
+Dart reads an int literal a closure returns in a `double` context as a
+double: a closure `() => 12` passed to a native `double Function()` returns
+`12.0`. The interpreter evaluates the literal as an int, and the adapter the
+generator wrote cast the callback's result with `as double`, so a native
+`double Function(...)` / `double? Function(...)` parameter fed a script
+closure threw `type 'int' is not a subtype of type 'double' in type cast`
+(GEN-140, e.g. `RenderSliverVariedExtentList.itemExtentBuilder`). The adapter
+now widens the result through `num` (`(... as num).toDouble()`, `(... as
+num?)?.toDouble()`). Bridges with such callbacks change when regenerated.
+
 ## 1.86.1
 
 ### Fixed — an inherited `T?` member keeps its `?` when a subclass fixes `T`

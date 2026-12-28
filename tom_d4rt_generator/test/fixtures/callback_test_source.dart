@@ -58,6 +58,16 @@ class CallbackClass {
     return transformer(name);
   }
 
+  /// Method with a `double`-returning callback.
+  double measure(double Function(int) measurer) {
+    return measurer(2);
+  }
+
+  /// Method with a `double?`-returning callback.
+  double? maybeMeasure(double? Function(int) measurer) {
+    return measurer(2);
+  }
+
   /// Method with nullable callback.
   void maybeNotify(VoidCallback? callback) {
     callback?.call();

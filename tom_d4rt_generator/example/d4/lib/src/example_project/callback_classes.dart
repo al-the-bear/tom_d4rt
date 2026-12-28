@@ -165,3 +165,24 @@ class EventEmitter {
   /// Get listener count for an event.
   int listenerCount(String event) => _listeners[event]?.length ?? 0;
 }
+
+/// Callbacks returning `double`. Dart reads an int literal a closure returns
+/// in a `double` context as a double: `apply(() => 12)` hands native code
+/// `12.0` (GEN-140).
+class DoubleCallbacks {
+  /// Calls [f] and describes its result.
+  String apply(double Function() f) => describeValue(f());
+
+  /// Calls [f] with 2 and describes its result.
+  String applyNullable(double? Function(int) f) => describeValue(f(2));
+
+  /// Calls [scale] with 3 and describes its result.
+  String applyNamed({required double Function(int) scale}) =>
+      describeValue(scale(3));
+
+  /// Calls [f] and describes its result.
+  static String applyStatic(double Function() f) => describeValue(f());
+}
+
+/// The value and its runtime type, as `12.0 double`.
+String describeValue(Object? value) => '$value ${value.runtimeType}';

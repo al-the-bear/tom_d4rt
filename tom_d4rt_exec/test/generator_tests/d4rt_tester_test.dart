@@ -105,6 +105,22 @@ void main() {
           expect(result.processOutput, contains('ALL_ENUM_FIELD_TESTS_PASSED'));
         },
       );
+
+      test(
+        'G-TST-14b (GEN-140): a script closure returning an int literal, '
+        'passed to a native double Function parameter, arrives as a double '
+        '[2026-12-28]',
+        () async {
+          final result = await tester.runScriptOnly(
+            config,
+            '../d4_test_scripts/bin/example_project/'
+            'd4rt_test_double_callbacks.dart',
+          );
+          _expectSuccess(result, 'example_project/double_callbacks');
+          expect(result.processOutput, contains('expression: 12.0 double'));
+          expect(result.processOutput, contains('ALL_TESTS_PASSED'));
+        },
+      );
     });
 
     // ── user_guide ───────────────────────────────────────────────────
@@ -493,7 +509,7 @@ void _expectSuccess(D4rtTestResult result, String projectName) {
 /// So the count travels with the failure. It cannot be computed at runtime —
 /// the cases are gone by then — so it is recorded here and F-SCE144-1 keeps it
 /// honest against the file itself.
-const int _corpusCaseCount = 28;
+const int _corpusCaseCount = 29;
 
 void _sce144CountGuard() {
   group('SCE144: the withheld-case count is honest', () {

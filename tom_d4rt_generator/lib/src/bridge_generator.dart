@@ -15990,6 +15990,15 @@ class BridgeGenerator {
                   ? "{ return Future.value($callExpr); }"
                   : "{ return Future.value($callExpr).then((v) => v as $inner); }";
             }
+          } else if (castType == 'double' || castType == 'double?') {
+            // GEN-140 (bridged callbacks): Dart reads an int literal a
+            // closure returns in a `double` context as a double
+            // (`(() => 12)` passed as a `double Function()` returns 12.0).
+            // The interpreter evaluates it as an int, which `as double`
+            // refuses, so the result is widened through `num`.
+            wrapperBody = castType == 'double'
+                ? '{ return ($callExpr as num).toDouble(); }'
+                : '{ return ($callExpr as num?)?.toDouble(); }';
           } else if (_isPrimitiveCastType(castType)) {
             // Cluster CB: Primitive return types (bool, int, double, num,
             // String, plus nullable variants) cannot be InterpretedInstance

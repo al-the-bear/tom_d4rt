@@ -123,6 +123,35 @@ void main() {
       );
 
       test(
+        'G-CB-12b (GEN-140): a double-returning callback widens an int '
+        'result through num [2026-12-28]',
+        () {
+          // A script closure `(i) => 12` returns an int, which `as double`
+          // refuses; Dart reads the literal as 12.0 in that context.
+          expect(generatedCode, contains("'measure':"));
+          expect(
+            generatedCode,
+            contains(
+              '{ return (D4.callInterpreterCallback(visitor!, measurerRaw, '
+              '[p0]) as num).toDouble(); }',
+            ),
+          );
+          expect(generatedCode, contains("'maybeMeasure':"));
+          expect(
+            generatedCode,
+            contains(
+              '{ return (D4.callInterpreterCallback(visitor!, measurerRaw, '
+              '[p0]) as num?)?.toDouble(); }',
+            ),
+          );
+          expect(
+            generatedCode,
+            isNot(contains('measurerRaw, [p0]) as double')),
+          );
+        },
+      );
+
+      test(
         'G-CB-13 (B3b): generic method whose callback returns the method '
         'type parameter pins explicit `<Object?>` type args. [2026-06-16 13:39] (PASS)',
         () {
