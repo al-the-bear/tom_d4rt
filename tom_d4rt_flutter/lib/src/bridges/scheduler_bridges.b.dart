@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 5 files
-// Generated: 2026-12-27T21:04:54.218982 by tom_d4rt_generator 1.85.0
+// Generated: 2026-12-28T01:03:45.203233 by tom_d4rt_generator 1.86.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -490,7 +490,7 @@ BridgedClass _createSchedulerBindingBridge() {
     setters: {
       'schedulingStrategy': (visitor, target, value) {
         final schedulingStrategyRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'schedulingStrategy');
-        D4.validateTarget<$flutter_4.SchedulerBinding>(target, 'SchedulerBinding').schedulingStrategy = ({required int priority, required $flutter_4.SchedulerBinding scheduler}) { return D4.callInterpreterCallback(visitor!, schedulingStrategyRaw, [], {'priority': priority, 'scheduler': scheduler}) as bool; };
+        D4.validateTarget<$flutter_4.SchedulerBinding>(target, 'SchedulerBinding').schedulingStrategy = D4.stableCallback(schedulingStrategyRaw, ({required int priority, required $flutter_4.SchedulerBinding scheduler}) { return D4.callInterpreterCallback(visitor!, schedulingStrategyRaw, [], {'priority': priority, 'scheduler': scheduler}) as bool; });
       },
     },
     methods: {
@@ -506,7 +506,7 @@ BridgedClass _createSchedulerBindingBridge() {
           throw ArgumentError('addTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.addTimingsCallback(D4.stableCallback(callbackRaw, (List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeTimingsCallback': (visitor, target, positional, named, typeArgs) {
@@ -516,7 +516,7 @@ BridgedClass _createSchedulerBindingBridge() {
           throw ArgumentError('removeTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.removeTimingsCallback(D4.stableCallback(callbackRaw, (List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'initServiceExtensions': (visitor, target, positional, named, typeArgs) {
@@ -546,7 +546,7 @@ BridgedClass _createSchedulerBindingBridge() {
         final priority = D4.getRequiredArg<$flutter_6.Priority>(positional, 1, 'priority', 'scheduleTask');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final flow = D4.getOptionalNamedArg<Flow?>(named, 'flow');
-        return t.scheduleTask<Object?>((() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, taskRaw, [])); }) as FutureOr<Object?> Function(), priority, debugLabel: debugLabel, flow: flow);
+        return t.scheduleTask<Object?>(D4.stableCallback(taskRaw, (() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, taskRaw, [])); }) as FutureOr<Object?> Function()), priority, debugLabel: debugLabel, flow: flow);
       },
       'unlocked': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.SchedulerBinding>(target, 'SchedulerBinding');
@@ -566,7 +566,7 @@ BridgedClass _createSchedulerBindingBridge() {
         final callbackRaw = positional[0];
         final rescheduling = D4.getNamedArgWithDefault<bool>(named, 'rescheduling', false);
         final scheduleNewFrame = D4.getNamedArgWithDefault<bool>(named, 'scheduleNewFrame', true);
-        return t.scheduleFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
+        return t.scheduleFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }), rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
       },
       'cancelFrameCallbackWithId': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.SchedulerBinding>(target, 'SchedulerBinding');
@@ -600,7 +600,7 @@ BridgedClass _createSchedulerBindingBridge() {
           throw ArgumentError('addPersistentFrameCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addPersistentFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.addPersistentFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'addPostFrameCallback': (visitor, target, positional, named, typeArgs) {
@@ -611,7 +611,7 @@ BridgedClass _createSchedulerBindingBridge() {
         }
         final callbackRaw = positional[0];
         final debugLabel = D4.getNamedArgWithDefault<String>(named, 'debugLabel', 'callback');
-        t.addPostFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, debugLabel: debugLabel);
+        t.addPostFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }), debugLabel: debugLabel);
         return null;
       },
       'ensureFrameCallbacksRegistered': (visitor, target, positional, named, typeArgs) {
@@ -679,7 +679,7 @@ BridgedClass _createSchedulerBindingBridge() {
           throw ArgumentError('lockEvents: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.lockEvents((() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        return t.lockEvents(D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
       },
       'reassembleApplication': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.SchedulerBinding>(target, 'SchedulerBinding');
@@ -696,7 +696,7 @@ BridgedClass _createSchedulerBindingBridge() {
           throw ArgumentError('registerSignalServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerSignalServiceExtension(name: name, callback: (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        t.registerSignalServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
         return null;
       },
       'registerBoolServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -710,7 +710,7 @@ BridgedClass _createSchedulerBindingBridge() {
           throw ArgumentError('registerBoolServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerBoolServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function(), setter: ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool));
+        t.registerBoolServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function()), setter: D4.stableCallback(setterRaw, ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool)));
         return null;
       },
       'registerNumericServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -724,7 +724,7 @@ BridgedClass _createSchedulerBindingBridge() {
           throw ArgumentError('registerNumericServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerNumericServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function(), setter: ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double));
+        t.registerNumericServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function()), setter: D4.stableCallback(setterRaw, ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double)));
         return null;
       },
       'postEvent': (visitor, target, positional, named, typeArgs) {
@@ -749,7 +749,7 @@ BridgedClass _createSchedulerBindingBridge() {
           throw ArgumentError('registerStringServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerStringServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function(), setter: ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String));
+        t.registerStringServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function()), setter: D4.stableCallback(setterRaw, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String)));
         return null;
       },
       'registerServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -759,7 +759,7 @@ BridgedClass _createSchedulerBindingBridge() {
           throw ArgumentError('registerServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerServiceExtension(name: name, callback: ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>));
+        t.registerServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>)));
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -856,7 +856,7 @@ BridgedClass _createTickerBridge() {
         }
         final onTickRaw = positional[0];
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
-        return $flutter_8.Ticker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); }, debugLabel: debugLabel);
+        return $flutter_8.Ticker(D4.stableCallback(onTickRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); }), debugLabel: debugLabel);
       },
     },
     getters: {

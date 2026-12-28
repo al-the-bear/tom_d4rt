@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 44 files
-// Generated: 2026-12-27T21:04:59.324965 by tom_d4rt_generator 1.85.0
+// Generated: 2026-12-28T01:03:46.445698 by tom_d4rt_generator 1.86.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -1687,7 +1687,7 @@ BridgedClass _createAssetBundleBridge() {
           throw ArgumentError('loadStructuredData: Missing required argument "parser" at position 1');
         }
         final parserRaw = positional[1];
-        return t.loadStructuredData<Object?>(key, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String));
+        return t.loadStructuredData<Object?>(key, D4.stableCallback(parserRaw, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String)));
       },
       'loadStructuredBinaryData': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.AssetBundle>(target, 'AssetBundle');
@@ -1697,7 +1697,7 @@ BridgedClass _createAssetBundleBridge() {
           throw ArgumentError('loadStructuredBinaryData: Missing required argument "parser" at position 1');
         }
         final parserRaw = positional[1];
-        return t.loadStructuredBinaryData<Object?>(key, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData));
+        return t.loadStructuredBinaryData<Object?>(key, D4.stableCallback(parserRaw, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData)));
       },
       'evict': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.AssetBundle>(target, 'AssetBundle');
@@ -1774,7 +1774,7 @@ BridgedClass _createNetworkAssetBundleBridge() {
           throw ArgumentError('loadStructuredData: Missing required argument "parser" at position 1');
         }
         final parserRaw = positional[1];
-        return t.loadStructuredData<Object?>(key, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String));
+        return t.loadStructuredData<Object?>(key, D4.stableCallback(parserRaw, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String)));
       },
       'loadStructuredBinaryData': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.NetworkAssetBundle>(target, 'NetworkAssetBundle');
@@ -1784,7 +1784,7 @@ BridgedClass _createNetworkAssetBundleBridge() {
           throw ArgumentError('loadStructuredBinaryData: Missing required argument "parser" at position 1');
         }
         final parserRaw = positional[1];
-        return t.loadStructuredBinaryData<Object?>(key, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData));
+        return t.loadStructuredBinaryData<Object?>(key, D4.stableCallback(parserRaw, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData)));
       },
       'evict': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.NetworkAssetBundle>(target, 'NetworkAssetBundle');
@@ -1860,7 +1860,7 @@ BridgedClass _createCachingAssetBundleBridge() {
           throw ArgumentError('loadStructuredData: Missing required argument "parser" at position 1');
         }
         final parserRaw = positional[1];
-        return t.loadStructuredData<Object?>(key, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String));
+        return t.loadStructuredData<Object?>(key, D4.stableCallback(parserRaw, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String)));
       },
       'loadStructuredBinaryData': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.CachingAssetBundle>(target, 'CachingAssetBundle');
@@ -1870,7 +1870,7 @@ BridgedClass _createCachingAssetBundleBridge() {
           throw ArgumentError('loadStructuredBinaryData: Missing required argument "parser" at position 1');
         }
         final parserRaw = positional[1];
-        return t.loadStructuredBinaryData<Object?>(key, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData));
+        return t.loadStructuredBinaryData<Object?>(key, D4.stableCallback(parserRaw, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData)));
       },
       'evict': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.CachingAssetBundle>(target, 'CachingAssetBundle');
@@ -1945,7 +1945,7 @@ BridgedClass _createPlatformAssetBundleBridge() {
           throw ArgumentError('loadStructuredData: Missing required argument "parser" at position 1');
         }
         final parserRaw = positional[1];
-        return t.loadStructuredData<Object?>(key, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String));
+        return t.loadStructuredData<Object?>(key, D4.stableCallback(parserRaw, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String)));
       },
       'loadStructuredBinaryData': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.PlatformAssetBundle>(target, 'PlatformAssetBundle');
@@ -1955,7 +1955,7 @@ BridgedClass _createPlatformAssetBundleBridge() {
           throw ArgumentError('loadStructuredBinaryData: Missing required argument "parser" at position 1');
         }
         final parserRaw = positional[1];
-        return t.loadStructuredBinaryData<Object?>(key, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData));
+        return t.loadStructuredBinaryData<Object?>(key, D4.stableCallback(parserRaw, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData)));
       },
       'evict': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.PlatformAssetBundle>(target, 'PlatformAssetBundle');
@@ -3163,7 +3163,7 @@ BridgedClass _createSystemContextMenuControllerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final onSystemHideRaw = named['onSystemHide'];
-        return $flutter_50.SystemContextMenuController(onSystemHide: onSystemHideRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSystemHideRaw, []); await Future<void>.value(); });
+        return $flutter_50.SystemContextMenuController(onSystemHide: onSystemHideRaw == null ? null : D4.stableCallback(onSystemHideRaw, () async { D4.callInterpreterCallback(visitor!, onSystemHideRaw, []); await Future<void>.value(); }));
       },
     },
     getters: {
@@ -3692,7 +3692,7 @@ BridgedClass _createIOSSystemContextMenuItemDataCustomBridge() {
           throw ArgumentError('IOSSystemContextMenuItemDataCustom: Missing required named argument "onPressed"');
         }
         final onPressedRaw = named['onPressed'];
-        return $flutter_50.IOSSystemContextMenuItemDataCustom(title: title, onPressed: () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future<void>.value(); });
+        return $flutter_50.IOSSystemContextMenuItemDataCustom(title: title, onPressed: D4.stableCallback(onPressedRaw, () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future<void>.value(); }));
       },
     },
     getters: {
@@ -4655,7 +4655,7 @@ BridgedClass _createBinaryMessengerBridge() {
           throw ArgumentError('setMessageHandler: Missing required argument "handler" at position 1');
         }
         final handlerRaw = positional[1];
-        t.setMessageHandler(channel, handlerRaw == null ? null : ((ByteData? p0) { final r = D4.callInterpreterCallback(visitor!, handlerRaw, [p0]); return r == null ? null : Future.value(r).then((v) => v as ByteData?); }) as Future<ByteData?>? Function(ByteData?));
+        t.setMessageHandler(channel, handlerRaw == null ? null : D4.stableCallback(handlerRaw, ((ByteData? p0) { final r = D4.callInterpreterCallback(visitor!, handlerRaw, [p0]); return r == null ? null : Future.value(r).then((v) => v as ByteData?); }) as Future<ByteData?>? Function(ByteData?)));
         return null;
       },
     },
@@ -6714,7 +6714,7 @@ BridgedClass _createHardwareKeyboardBridge() {
           throw ArgumentError('addHandler: Missing required argument "handler" at position 0');
         }
         final handlerRaw = positional[0];
-        t.addHandler((($flutter_23.KeyEvent p0) { return D4.callInterpreterCallback(visitor!, handlerRaw, [p0]) as bool; }) as bool Function($flutter_23.KeyEvent));
+        t.addHandler(D4.stableCallback(handlerRaw, (($flutter_23.KeyEvent p0) { return D4.callInterpreterCallback(visitor!, handlerRaw, [p0]) as bool; }) as bool Function($flutter_23.KeyEvent)));
         return null;
       },
       'removeHandler': (visitor, target, positional, named, typeArgs) {
@@ -6724,7 +6724,7 @@ BridgedClass _createHardwareKeyboardBridge() {
           throw ArgumentError('removeHandler: Missing required argument "handler" at position 0');
         }
         final handlerRaw = positional[0];
-        t.removeHandler((($flutter_23.KeyEvent p0) { return D4.callInterpreterCallback(visitor!, handlerRaw, [p0]) as bool; }) as bool Function($flutter_23.KeyEvent));
+        t.removeHandler(D4.stableCallback(handlerRaw, (($flutter_23.KeyEvent p0) { return D4.callInterpreterCallback(visitor!, handlerRaw, [p0]) as bool; }) as bool Function($flutter_23.KeyEvent)));
         return null;
       },
       'syncKeyboardState': (visitor, target, positional, named, typeArgs) {
@@ -6844,7 +6844,7 @@ BridgedClass _createRestorationManagerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -6854,7 +6854,7 @@ BridgedClass _createRestorationManagerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -7045,7 +7045,7 @@ BridgedClass _createServicesBindingBridge() {
     setters: {
       'schedulingStrategy': (visitor, target, value) {
         final schedulingStrategyRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'schedulingStrategy');
-        D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').schedulingStrategy = ({required int priority, required $flutter_7.SchedulerBinding scheduler}) { return D4.callInterpreterCallback(visitor!, schedulingStrategyRaw, [], {'priority': priority, 'scheduler': scheduler}) as bool; };
+        D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').schedulingStrategy = D4.stableCallback(schedulingStrategyRaw, ({required int priority, required $flutter_7.SchedulerBinding scheduler}) { return D4.callInterpreterCallback(visitor!, schedulingStrategyRaw, [], {'priority': priority, 'scheduler': scheduler}) as bool; });
       },
     },
     methods: {
@@ -7120,7 +7120,7 @@ BridgedClass _createServicesBindingBridge() {
           throw ArgumentError('setSystemUiChangeCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.setSystemUiChangeCallback(callbackRaw == null ? null : ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }) as Future<void> Function(bool));
+        t.setSystemUiChangeCallback(callbackRaw == null ? null : D4.stableCallback(callbackRaw, ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }) as Future<void> Function(bool)));
         return null;
       },
       'initializationComplete': (visitor, target, positional, named, typeArgs) {
@@ -7140,7 +7140,7 @@ BridgedClass _createServicesBindingBridge() {
           throw ArgumentError('lockEvents: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.lockEvents((() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        return t.lockEvents(D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
       },
       'unlocked': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
@@ -7162,7 +7162,7 @@ BridgedClass _createServicesBindingBridge() {
           throw ArgumentError('registerSignalServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerSignalServiceExtension(name: name, callback: (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        t.registerSignalServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
         return null;
       },
       'registerBoolServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -7176,7 +7176,7 @@ BridgedClass _createServicesBindingBridge() {
           throw ArgumentError('registerBoolServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerBoolServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function(), setter: ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool));
+        t.registerBoolServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function()), setter: D4.stableCallback(setterRaw, ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool)));
         return null;
       },
       'registerNumericServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -7190,7 +7190,7 @@ BridgedClass _createServicesBindingBridge() {
           throw ArgumentError('registerNumericServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerNumericServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function(), setter: ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double));
+        t.registerNumericServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function()), setter: D4.stableCallback(setterRaw, ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double)));
         return null;
       },
       'postEvent': (visitor, target, positional, named, typeArgs) {
@@ -7215,7 +7215,7 @@ BridgedClass _createServicesBindingBridge() {
           throw ArgumentError('registerStringServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerStringServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function(), setter: ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String));
+        t.registerStringServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function()), setter: D4.stableCallback(setterRaw, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String)));
         return null;
       },
       'registerServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -7225,7 +7225,7 @@ BridgedClass _createServicesBindingBridge() {
           throw ArgumentError('registerServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerServiceExtension(name: name, callback: ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>));
+        t.registerServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>)));
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -7239,7 +7239,7 @@ BridgedClass _createServicesBindingBridge() {
           throw ArgumentError('addTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.addTimingsCallback(D4.stableCallback(callbackRaw, (List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeTimingsCallback': (visitor, target, positional, named, typeArgs) {
@@ -7249,7 +7249,7 @@ BridgedClass _createServicesBindingBridge() {
           throw ArgumentError('removeTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.removeTimingsCallback(D4.stableCallback(callbackRaw, (List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'resetInternalState': (visitor, target, positional, named, typeArgs) {
@@ -7274,7 +7274,7 @@ BridgedClass _createServicesBindingBridge() {
         final priority = D4.getRequiredArg<$flutter_8.Priority>(positional, 1, 'priority', 'scheduleTask');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final flow = D4.getOptionalNamedArg<Flow?>(named, 'flow');
-        return t.scheduleTask<Object?>((() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, taskRaw, [])); }) as FutureOr<Object?> Function(), priority, debugLabel: debugLabel, flow: flow);
+        return t.scheduleTask<Object?>(D4.stableCallback(taskRaw, (() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, taskRaw, [])); }) as FutureOr<Object?> Function()), priority, debugLabel: debugLabel, flow: flow);
       },
       'handleEventLoopCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
@@ -7289,7 +7289,7 @@ BridgedClass _createServicesBindingBridge() {
         final callbackRaw = positional[0];
         final rescheduling = D4.getNamedArgWithDefault<bool>(named, 'rescheduling', false);
         final scheduleNewFrame = D4.getNamedArgWithDefault<bool>(named, 'scheduleNewFrame', true);
-        return t.scheduleFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
+        return t.scheduleFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }), rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
       },
       'cancelFrameCallbackWithId': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
@@ -7323,7 +7323,7 @@ BridgedClass _createServicesBindingBridge() {
           throw ArgumentError('addPersistentFrameCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addPersistentFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.addPersistentFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'addPostFrameCallback': (visitor, target, positional, named, typeArgs) {
@@ -7334,7 +7334,7 @@ BridgedClass _createServicesBindingBridge() {
         }
         final callbackRaw = positional[0];
         final debugLabel = D4.getNamedArgWithDefault<String>(named, 'debugLabel', 'callback');
-        t.addPostFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, debugLabel: debugLabel);
+        t.addPostFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }), debugLabel: debugLabel);
         return null;
       },
       'ensureFrameCallbacksRegistered': (visitor, target, positional, named, typeArgs) {
@@ -8913,7 +8913,7 @@ BridgedClass _createMouseTrackerAnnotationBridge() {
         final onExitRaw = named['onExit'];
         final cursor = D4.getNamedArgWithDefault<$flutter_30.MouseCursor>(named, 'cursor', $flutter_30.MouseCursor.defer);
         final validForMouseTracker = D4.getNamedArgWithDefault<bool>(named, 'validForMouseTracker', true);
-        return $flutter_31.MouseTrackerAnnotation(onEnter: onEnterRaw == null ? null : ($flutter_6.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future<void>.value(); }, onExit: onExitRaw == null ? null : ($flutter_6.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future<void>.value(); }, cursor: cursor, validForMouseTracker: validForMouseTracker);
+        return $flutter_31.MouseTrackerAnnotation(onEnter: onEnterRaw == null ? null : D4.stableCallback(onEnterRaw, ($flutter_6.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future<void>.value(); }), onExit: onExitRaw == null ? null : D4.stableCallback(onExitRaw, ($flutter_6.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future<void>.value(); }), cursor: cursor, validForMouseTracker: validForMouseTracker);
       },
     },
     getters: {
@@ -9063,7 +9063,7 @@ BridgedClass _createMethodChannelBridge() {
           throw ArgumentError('setMethodCallHandler: Missing required argument "handler" at position 0');
         }
         final handlerRaw = positional[0];
-        t.setMethodCallHandler(handlerRaw == null ? null : (($flutter_28.MethodCall p0) { return Future.value(D4.callInterpreterCallback(visitor!, handlerRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function($flutter_28.MethodCall));
+        t.setMethodCallHandler(handlerRaw == null ? null : D4.stableCallback(handlerRaw, (($flutter_28.MethodCall p0) { return Future.value(D4.callInterpreterCallback(visitor!, handlerRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function($flutter_28.MethodCall)));
         return null;
       },
     },
@@ -9137,7 +9137,7 @@ BridgedClass _createOptionalMethodChannelBridge() {
           throw ArgumentError('setMethodCallHandler: Missing required argument "handler" at position 0');
         }
         final handlerRaw = positional[0];
-        t.setMethodCallHandler(handlerRaw == null ? null : (($flutter_28.MethodCall p0) { return Future.value(D4.callInterpreterCallback(visitor!, handlerRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function($flutter_28.MethodCall));
+        t.setMethodCallHandler(handlerRaw == null ? null : D4.stableCallback(handlerRaw, (($flutter_28.MethodCall p0) { return Future.value(D4.callInterpreterCallback(visitor!, handlerRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function($flutter_28.MethodCall)));
         return null;
       },
     },
@@ -9244,7 +9244,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initAndroidView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); };
+        final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
         return $flutter_33.PlatformViewsService.initAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initSurfaceAndroidView': (visitor, positional, named, typeArgs) {
@@ -9254,7 +9254,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initSurfaceAndroidView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); };
+        final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
         return $flutter_33.PlatformViewsService.initSurfaceAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initExpensiveAndroidView': (visitor, positional, named, typeArgs) {
@@ -9264,7 +9264,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initExpensiveAndroidView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); };
+        final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
         return $flutter_33.PlatformViewsService.initExpensiveAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initHybridAndroidView': (visitor, positional, named, typeArgs) {
@@ -9274,7 +9274,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initHybridAndroidView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); };
+        final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
         return $flutter_33.PlatformViewsService.initHybridAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initUiKitView': (visitor, positional, named, typeArgs) {
@@ -9284,7 +9284,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initUiKitView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); };
+        final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
         if (!named.containsKey('gestureBlockingPolicy')) {
           return $flutter_33.PlatformViewsService.initUiKitView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
         }
@@ -9301,7 +9301,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initAppKitView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); };
+        final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
         return $flutter_33.PlatformViewsService.initAppKitView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
     },
@@ -9538,7 +9538,7 @@ BridgedClass _createAndroidViewControllerBridge() {
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController').pointTransformer = D4.stableCallback(pointTransformerRaw, ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset));
       },
     },
     methods: {
@@ -9592,7 +9592,7 @@ BridgedClass _createAndroidViewControllerBridge() {
           throw ArgumentError('addOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addOnPlatformViewCreatedListener((int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addOnPlatformViewCreatedListener(D4.stableCallback(listenerRaw, (int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
@@ -9602,7 +9602,7 @@ BridgedClass _createAndroidViewControllerBridge() {
           throw ArgumentError('removeOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeOnPlatformViewCreatedListener((int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeOnPlatformViewCreatedListener(D4.stableCallback(listenerRaw, (int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
@@ -9705,7 +9705,7 @@ BridgedClass _createSurfaceAndroidViewControllerBridge() {
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').pointTransformer = D4.stableCallback(pointTransformerRaw, ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset));
       },
     },
     methods: {
@@ -9759,7 +9759,7 @@ BridgedClass _createSurfaceAndroidViewControllerBridge() {
           throw ArgumentError('addOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addOnPlatformViewCreatedListener((int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addOnPlatformViewCreatedListener(D4.stableCallback(listenerRaw, (int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
@@ -9769,7 +9769,7 @@ BridgedClass _createSurfaceAndroidViewControllerBridge() {
           throw ArgumentError('removeOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeOnPlatformViewCreatedListener((int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeOnPlatformViewCreatedListener(D4.stableCallback(listenerRaw, (int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
@@ -9831,7 +9831,7 @@ BridgedClass _createExpensiveAndroidViewControllerBridge() {
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').pointTransformer = D4.stableCallback(pointTransformerRaw, ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset));
       },
     },
     methods: {
@@ -9885,7 +9885,7 @@ BridgedClass _createExpensiveAndroidViewControllerBridge() {
           throw ArgumentError('addOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addOnPlatformViewCreatedListener((int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addOnPlatformViewCreatedListener(D4.stableCallback(listenerRaw, (int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
@@ -9895,7 +9895,7 @@ BridgedClass _createExpensiveAndroidViewControllerBridge() {
           throw ArgumentError('removeOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeOnPlatformViewCreatedListener((int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeOnPlatformViewCreatedListener(D4.stableCallback(listenerRaw, (int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
@@ -9957,7 +9957,7 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController').pointTransformer = D4.stableCallback(pointTransformerRaw, ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset));
       },
     },
     methods: {
@@ -10011,7 +10011,7 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
           throw ArgumentError('addOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addOnPlatformViewCreatedListener((int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addOnPlatformViewCreatedListener(D4.stableCallback(listenerRaw, (int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
@@ -10021,7 +10021,7 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
           throw ArgumentError('removeOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeOnPlatformViewCreatedListener((int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeOnPlatformViewCreatedListener(D4.stableCallback(listenerRaw, (int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
@@ -10091,7 +10091,7 @@ BridgedClass _createTextureAndroidViewControllerBridge() {
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController').pointTransformer = D4.stableCallback(pointTransformerRaw, ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset));
       },
     },
     methods: {
@@ -10145,7 +10145,7 @@ BridgedClass _createTextureAndroidViewControllerBridge() {
           throw ArgumentError('addOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addOnPlatformViewCreatedListener((int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addOnPlatformViewCreatedListener(D4.stableCallback(listenerRaw, (int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
@@ -10155,7 +10155,7 @@ BridgedClass _createTextureAndroidViewControllerBridge() {
           throw ArgumentError('removeOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeOnPlatformViewCreatedListener((int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeOnPlatformViewCreatedListener(D4.stableCallback(listenerRaw, (int p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
@@ -11099,7 +11099,7 @@ BridgedClass _createSystemChromeBridge() {
           throw ArgumentError('setSystemUIChangeCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        final callback = callbackRaw == null ? null : ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }) as Future<void> Function(bool);
+        final callback = callbackRaw == null ? null : D4.stableCallback(callbackRaw, ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }) as Future<void> Function(bool));
         return $flutter_43.SystemChrome.setSystemUIChangeCallback(callback);
       },
       'restoreSystemUIOverlays': (visitor, positional, named, typeArgs) {
@@ -11450,7 +11450,7 @@ BridgedClass _createTextInputFormatterBridge() {
           throw ArgumentError('TextInputFormatter: Missing required argument "formatFunction" at position 0');
         }
         final formatFunctionRaw = positional[0];
-        return $flutter_49.TextInputFormatter.withFunction((($flutter_50.TextEditingValue p0, $flutter_50.TextEditingValue p1) { return D4.extractBridgedArg<$flutter_50.TextEditingValue>(D4.callInterpreterCallback(visitor!, formatFunctionRaw, [p0, p1]), 'callback', visitor) as $flutter_50.TextEditingValue; }) as $flutter_50.TextEditingValue Function($flutter_50.TextEditingValue, $flutter_50.TextEditingValue));
+        return $flutter_49.TextInputFormatter.withFunction(D4.stableCallback(formatFunctionRaw, (($flutter_50.TextEditingValue p0, $flutter_50.TextEditingValue p1) { return D4.extractBridgedArg<$flutter_50.TextEditingValue>(D4.callInterpreterCallback(visitor!, formatFunctionRaw, [p0, p1]), 'callback', visitor) as $flutter_50.TextEditingValue; }) as $flutter_50.TextEditingValue Function($flutter_50.TextEditingValue, $flutter_50.TextEditingValue)));
       },
     },
     methods: {

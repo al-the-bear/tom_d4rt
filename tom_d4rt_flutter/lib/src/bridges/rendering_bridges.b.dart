@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 50 files
-// Generated: 2026-12-27T21:05:05.596302 by tom_d4rt_generator 1.85.0
+// Generated: 2026-12-28T01:03:47.797978 by tom_d4rt_generator 1.86.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -2186,7 +2186,7 @@ BridgedClass _createRenderAnimatedSizeBridge() {
         final child = D4.getOptionalNamedArg<$flutter_41.RenderBox?>(named, 'child');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
         final onEndRaw = named['onEnd'];
-        return $flutter_39.RenderAnimatedSize(vsync: vsync, duration: duration, reverseDuration: reverseDuration, curve: curve, alignment: alignment, textDirection: textDirection, child: child, clipBehavior: clipBehavior, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
+        return $flutter_39.RenderAnimatedSize(vsync: vsync, duration: duration, reverseDuration: reverseDuration, curve: curve, alignment: alignment, textDirection: textDirection, child: child, clipBehavior: clipBehavior, onEnd: onEndRaw == null ? null : D4.stableCallback(onEndRaw, () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); }));
       },
     },
     getters: {
@@ -2261,7 +2261,7 @@ BridgedClass _createRenderAnimatedSizeBridge() {
         D4.validateTarget<$flutter_39.RenderAnimatedSize>(target, 'RenderAnimatedSize').vsync = D4.extractBridgedArg<$flutter_90.TickerProvider>(value, 'vsync'),
       'onEnd': (visitor, target, value) {
         final onEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onEnd');
-        D4.validateTarget<$flutter_39.RenderAnimatedSize>(target, 'RenderAnimatedSize').onEnd = onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_39.RenderAnimatedSize>(target, 'RenderAnimatedSize').onEnd = onEndRaw == null ? null : D4.stableCallback(onEndRaw, () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     methods: {
@@ -2315,7 +2315,7 @@ BridgedClass _createRenderAnimatedSizeBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -2385,7 +2385,7 @@ BridgedClass _createRenderAnimatedSizeBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -2513,7 +2513,7 @@ BridgedClass _createRenderAnimatedSizeBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -2981,7 +2981,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
         D4.validateTarget<$flutter_40.RenderingFlutterBinding>(target, 'RenderingFlutterBinding').samplingOffset = D4.extractBridgedArg<Duration>(value, 'samplingOffset'),
       'schedulingStrategy': (visitor, target, value) {
         final schedulingStrategyRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'schedulingStrategy');
-        D4.validateTarget<$flutter_40.RenderingFlutterBinding>(target, 'RenderingFlutterBinding').schedulingStrategy = ({required int priority, required $flutter_88.SchedulerBinding scheduler}) { return D4.callInterpreterCallback(visitor!, schedulingStrategyRaw, [], {'priority': priority, 'scheduler': scheduler}) as bool; };
+        D4.validateTarget<$flutter_40.RenderingFlutterBinding>(target, 'RenderingFlutterBinding').schedulingStrategy = D4.stableCallback(schedulingStrategyRaw, ({required int priority, required $flutter_88.SchedulerBinding scheduler}) { return D4.callInterpreterCallback(visitor!, schedulingStrategyRaw, [], {'priority': priority, 'scheduler': scheduler}) as bool; });
       },
     },
     methods: {
@@ -3008,7 +3008,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('lockEvents: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.lockEvents((() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        return t.lockEvents(D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
       },
       'unlocked': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.RenderingFlutterBinding>(target, 'RenderingFlutterBinding');
@@ -3030,7 +3030,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('registerSignalServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerSignalServiceExtension(name: name, callback: (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        t.registerSignalServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
         return null;
       },
       'registerBoolServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -3044,7 +3044,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('registerBoolServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerBoolServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function(), setter: ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool));
+        t.registerBoolServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function()), setter: D4.stableCallback(setterRaw, ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool)));
         return null;
       },
       'registerNumericServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -3058,7 +3058,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('registerNumericServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerNumericServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function(), setter: ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double));
+        t.registerNumericServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function()), setter: D4.stableCallback(setterRaw, ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double)));
         return null;
       },
       'postEvent': (visitor, target, positional, named, typeArgs) {
@@ -3083,7 +3083,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('registerStringServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerStringServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function(), setter: ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String));
+        t.registerStringServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function()), setter: D4.stableCallback(setterRaw, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String)));
         return null;
       },
       'registerServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -3093,7 +3093,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('registerServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerServiceExtension(name: name, callback: ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>));
+        t.registerServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>)));
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -3159,7 +3159,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('addTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.addTimingsCallback(D4.stableCallback(callbackRaw, (List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeTimingsCallback': (visitor, target, positional, named, typeArgs) {
@@ -3169,7 +3169,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('removeTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.removeTimingsCallback(D4.stableCallback(callbackRaw, (List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'resetInternalState': (visitor, target, positional, named, typeArgs) {
@@ -3194,7 +3194,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
         final priority = D4.getRequiredArg<$flutter_89.Priority>(positional, 1, 'priority', 'scheduleTask');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final flow = D4.getOptionalNamedArg<Flow?>(named, 'flow');
-        return t.scheduleTask<Object?>((() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, taskRaw, [])); }) as FutureOr<Object?> Function(), priority, debugLabel: debugLabel, flow: flow);
+        return t.scheduleTask<Object?>(D4.stableCallback(taskRaw, (() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, taskRaw, [])); }) as FutureOr<Object?> Function()), priority, debugLabel: debugLabel, flow: flow);
       },
       'handleEventLoopCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.RenderingFlutterBinding>(target, 'RenderingFlutterBinding');
@@ -3209,7 +3209,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
         final callbackRaw = positional[0];
         final rescheduling = D4.getNamedArgWithDefault<bool>(named, 'rescheduling', false);
         final scheduleNewFrame = D4.getNamedArgWithDefault<bool>(named, 'scheduleNewFrame', true);
-        return t.scheduleFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
+        return t.scheduleFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }), rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
       },
       'cancelFrameCallbackWithId': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.RenderingFlutterBinding>(target, 'RenderingFlutterBinding');
@@ -3243,7 +3243,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('addPersistentFrameCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addPersistentFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.addPersistentFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'addPostFrameCallback': (visitor, target, positional, named, typeArgs) {
@@ -3254,7 +3254,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
         }
         final callbackRaw = positional[0];
         final debugLabel = D4.getNamedArgWithDefault<String>(named, 'debugLabel', 'callback');
-        t.addPostFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, debugLabel: debugLabel);
+        t.addPostFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }), debugLabel: debugLabel);
         return null;
       },
       'ensureFrameCallbacksRegistered': (visitor, target, positional, named, typeArgs) {
@@ -3370,7 +3370,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('setSystemUiChangeCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.setSystemUiChangeCallback(callbackRaw == null ? null : ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }) as Future<void> Function(bool));
+        t.setSystemUiChangeCallback(callbackRaw == null ? null : D4.stableCallback(callbackRaw, ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }) as Future<void> Function(bool)));
         return null;
       },
       'initializationComplete': (visitor, target, positional, named, typeArgs) {
@@ -3384,7 +3384,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('addSemanticsEnabledListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addSemanticsEnabledListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeSemanticsEnabledListener': (visitor, target, positional, named, typeArgs) {
@@ -3394,7 +3394,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('removeSemanticsEnabledListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeSemanticsEnabledListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -3404,7 +3404,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('addSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addSemanticsActionListener(D4.stableCallback(listenerRaw, (SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -3414,7 +3414,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           throw ArgumentError('removeSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeSemanticsActionListener(D4.stableCallback(listenerRaw, (SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'getRectOfSemanticsNodeInViewCoordinates': (visitor, target, positional, named, typeArgs) {
@@ -3453,7 +3453,7 @@ BridgedClass _createRenderingFlutterBindingBridge() {
         D4.requireMinArgs(positional, 1, 'instantiateImageCodecWithSize');
         final buffer = D4.getRequiredArg<ImmutableBuffer>(positional, 0, 'buffer', 'instantiateImageCodecWithSize');
         final getTargetSizeRaw = named['getTargetSize'];
-        return t.instantiateImageCodecWithSize(buffer, getTargetSize: getTargetSizeRaw == null ? null : ((int p0, int p1) { return D4.extractBridgedArg<TargetImageSize>(D4.callInterpreterCallback(visitor!, getTargetSizeRaw, [p0, p1]), 'callback', visitor) as TargetImageSize; }) as TargetImageSize Function(int, int));
+        return t.instantiateImageCodecWithSize(buffer, getTargetSize: getTargetSizeRaw == null ? null : D4.stableCallback(getTargetSizeRaw, ((int p0, int p1) { return D4.extractBridgedArg<TargetImageSize>(D4.callInterpreterCallback(visitor!, getTargetSizeRaw, [p0, p1]), 'callback', visitor) as TargetImageSize; }) as TargetImageSize Function(int, int)));
       },
       'createRootPipelineOwner': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.RenderingFlutterBinding>(target, 'RenderingFlutterBinding');
@@ -3729,7 +3729,7 @@ BridgedClass _createRendererBindingBridge() {
     setters: {
       'schedulingStrategy': (visitor, target, value) {
         final schedulingStrategyRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'schedulingStrategy');
-        D4.validateTarget<$flutter_40.RendererBinding>(target, 'RendererBinding').schedulingStrategy = ({required int priority, required $flutter_88.SchedulerBinding scheduler}) { return D4.callInterpreterCallback(visitor!, schedulingStrategyRaw, [], {'priority': priority, 'scheduler': scheduler}) as bool; };
+        D4.validateTarget<$flutter_40.RendererBinding>(target, 'RendererBinding').schedulingStrategy = D4.stableCallback(schedulingStrategyRaw, ({required int priority, required $flutter_88.SchedulerBinding scheduler}) { return D4.callInterpreterCallback(visitor!, schedulingStrategyRaw, [], {'priority': priority, 'scheduler': scheduler}) as bool; });
       },
       'resamplingEnabled': (visitor, target, value) => 
         D4.validateTarget<$flutter_40.RendererBinding>(target, 'RendererBinding').resamplingEnabled = D4.extractBridgedArg<bool>(value, 'resamplingEnabled'),
@@ -3874,7 +3874,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('lockEvents: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.lockEvents((() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        return t.lockEvents(D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
       },
       'unlocked': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.RendererBinding>(target, 'RendererBinding');
@@ -3892,7 +3892,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('registerSignalServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerSignalServiceExtension(name: name, callback: (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        t.registerSignalServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
         return null;
       },
       'registerBoolServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -3906,7 +3906,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('registerBoolServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerBoolServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function(), setter: ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool));
+        t.registerBoolServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function()), setter: D4.stableCallback(setterRaw, ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool)));
         return null;
       },
       'registerNumericServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -3920,7 +3920,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('registerNumericServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerNumericServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function(), setter: ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double));
+        t.registerNumericServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function()), setter: D4.stableCallback(setterRaw, ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double)));
         return null;
       },
       'postEvent': (visitor, target, positional, named, typeArgs) {
@@ -3945,7 +3945,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('registerStringServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerStringServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function(), setter: ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String));
+        t.registerStringServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function()), setter: D4.stableCallback(setterRaw, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String)));
         return null;
       },
       'registerServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -3955,7 +3955,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('registerServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerServiceExtension(name: name, callback: ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>));
+        t.registerServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>)));
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -4023,7 +4023,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('setSystemUiChangeCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.setSystemUiChangeCallback(callbackRaw == null ? null : ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }) as Future<void> Function(bool));
+        t.setSystemUiChangeCallback(callbackRaw == null ? null : D4.stableCallback(callbackRaw, ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }) as Future<void> Function(bool)));
         return null;
       },
       'initializationComplete': (visitor, target, positional, named, typeArgs) {
@@ -4037,7 +4037,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('addTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.addTimingsCallback(D4.stableCallback(callbackRaw, (List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeTimingsCallback': (visitor, target, positional, named, typeArgs) {
@@ -4047,7 +4047,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('removeTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.removeTimingsCallback(D4.stableCallback(callbackRaw, (List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'resetInternalState': (visitor, target, positional, named, typeArgs) {
@@ -4072,7 +4072,7 @@ BridgedClass _createRendererBindingBridge() {
         final priority = D4.getRequiredArg<$flutter_89.Priority>(positional, 1, 'priority', 'scheduleTask');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final flow = D4.getOptionalNamedArg<Flow?>(named, 'flow');
-        return t.scheduleTask<Object?>((() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, taskRaw, [])); }) as FutureOr<Object?> Function(), priority, debugLabel: debugLabel, flow: flow);
+        return t.scheduleTask<Object?>(D4.stableCallback(taskRaw, (() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, taskRaw, [])); }) as FutureOr<Object?> Function()), priority, debugLabel: debugLabel, flow: flow);
       },
       'handleEventLoopCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.RendererBinding>(target, 'RendererBinding');
@@ -4087,7 +4087,7 @@ BridgedClass _createRendererBindingBridge() {
         final callbackRaw = positional[0];
         final rescheduling = D4.getNamedArgWithDefault<bool>(named, 'rescheduling', false);
         final scheduleNewFrame = D4.getNamedArgWithDefault<bool>(named, 'scheduleNewFrame', true);
-        return t.scheduleFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
+        return t.scheduleFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }), rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
       },
       'cancelFrameCallbackWithId': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.RendererBinding>(target, 'RendererBinding');
@@ -4121,7 +4121,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('addPersistentFrameCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addPersistentFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.addPersistentFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'addPostFrameCallback': (visitor, target, positional, named, typeArgs) {
@@ -4132,7 +4132,7 @@ BridgedClass _createRendererBindingBridge() {
         }
         final callbackRaw = positional[0];
         final debugLabel = D4.getNamedArgWithDefault<String>(named, 'debugLabel', 'callback');
-        t.addPostFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, debugLabel: debugLabel);
+        t.addPostFrameCallback(D4.stableCallback(callbackRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }), debugLabel: debugLabel);
         return null;
       },
       'ensureFrameCallbacksRegistered': (visitor, target, positional, named, typeArgs) {
@@ -4229,7 +4229,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('addSemanticsEnabledListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addSemanticsEnabledListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeSemanticsEnabledListener': (visitor, target, positional, named, typeArgs) {
@@ -4239,7 +4239,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('removeSemanticsEnabledListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeSemanticsEnabledListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -4249,7 +4249,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('addSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addSemanticsActionListener(D4.stableCallback(listenerRaw, (SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -4259,7 +4259,7 @@ BridgedClass _createRendererBindingBridge() {
           throw ArgumentError('removeSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeSemanticsActionListener(D4.stableCallback(listenerRaw, (SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'ensureSemantics': (visitor, target, positional, named, typeArgs) {
@@ -4480,7 +4480,7 @@ BridgedClass _createBoxConstraintsBridge() {
         final t = D4.validateTarget<$flutter_41.BoxConstraints>(target, 'BoxConstraints');
         final isAppliedConstraint = D4.getNamedArgWithDefault<bool>(named, 'isAppliedConstraint', false);
         final informationCollectorRaw = named['informationCollector'];
-        return t.debugAssertIsValid(isAppliedConstraint: isAppliedConstraint, informationCollector: informationCollectorRaw == null ? null : (() { return D4.extractBridgedArg<Iterable<$flutter_9.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_9.DiagnosticsNode>; }) as Iterable<$flutter_9.DiagnosticsNode> Function());
+        return t.debugAssertIsValid(isAppliedConstraint: isAppliedConstraint, informationCollector: informationCollectorRaw == null ? null : D4.stableCallback(informationCollectorRaw, (() { return D4.extractBridgedArg<Iterable<$flutter_9.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_9.DiagnosticsNode>; }) as Iterable<$flutter_9.DiagnosticsNode> Function()));
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.BoxConstraints>(target, 'BoxConstraints');
@@ -4683,7 +4683,7 @@ BridgedClass _createBoxHitTestResultBridge() {
           throw ArgumentError('addWithPaintTransform: Missing required named argument "hitTest"');
         }
         final hitTestRaw = named['hitTest'];
-        return t.addWithPaintTransform(transform: transform, position: position, hitTest: (($flutter_41.BoxHitTestResult p0, Offset p1) { return D4.callInterpreterCallback(visitor!, hitTestRaw, [p0, p1]) as bool; }) as bool Function($flutter_41.BoxHitTestResult, Offset));
+        return t.addWithPaintTransform(transform: transform, position: position, hitTest: D4.stableCallback(hitTestRaw, (($flutter_41.BoxHitTestResult p0, Offset p1) { return D4.callInterpreterCallback(visitor!, hitTestRaw, [p0, p1]) as bool; }) as bool Function($flutter_41.BoxHitTestResult, Offset)));
       },
       'addWithPaintOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.BoxHitTestResult>(target, 'BoxHitTestResult');
@@ -4693,7 +4693,7 @@ BridgedClass _createBoxHitTestResultBridge() {
           throw ArgumentError('addWithPaintOffset: Missing required named argument "hitTest"');
         }
         final hitTestRaw = named['hitTest'];
-        return t.addWithPaintOffset(offset: offset, position: position, hitTest: (($flutter_41.BoxHitTestResult p0, Offset p1) { return D4.callInterpreterCallback(visitor!, hitTestRaw, [p0, p1]) as bool; }) as bool Function($flutter_41.BoxHitTestResult, Offset));
+        return t.addWithPaintOffset(offset: offset, position: position, hitTest: D4.stableCallback(hitTestRaw, (($flutter_41.BoxHitTestResult p0, Offset p1) { return D4.callInterpreterCallback(visitor!, hitTestRaw, [p0, p1]) as bool; }) as bool Function($flutter_41.BoxHitTestResult, Offset)));
       },
       'addWithRawTransform': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.BoxHitTestResult>(target, 'BoxHitTestResult');
@@ -4703,7 +4703,7 @@ BridgedClass _createBoxHitTestResultBridge() {
           throw ArgumentError('addWithRawTransform: Missing required named argument "hitTest"');
         }
         final hitTestRaw = named['hitTest'];
-        return t.addWithRawTransform(transform: transform, position: position, hitTest: (($flutter_41.BoxHitTestResult p0, Offset p1) { return D4.callInterpreterCallback(visitor!, hitTestRaw, [p0, p1]) as bool; }) as bool Function($flutter_41.BoxHitTestResult, Offset));
+        return t.addWithRawTransform(transform: transform, position: position, hitTest: D4.stableCallback(hitTestRaw, (($flutter_41.BoxHitTestResult p0, Offset p1) { return D4.callInterpreterCallback(visitor!, hitTestRaw, [p0, p1]) as bool; }) as bool Function($flutter_41.BoxHitTestResult, Offset)));
       },
       'addWithOutOfBandPosition': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.BoxHitTestResult>(target, 'BoxHitTestResult');
@@ -4714,7 +4714,7 @@ BridgedClass _createBoxHitTestResultBridge() {
           throw ArgumentError('addWithOutOfBandPosition: Missing required named argument "hitTest"');
         }
         final hitTestRaw = named['hitTest'];
-        return t.addWithOutOfBandPosition(paintOffset: paintOffset, paintTransform: paintTransform, rawTransform: rawTransform, hitTest: (($flutter_41.BoxHitTestResult p0) { return D4.callInterpreterCallback(visitor!, hitTestRaw, [p0]) as bool; }) as bool Function($flutter_41.BoxHitTestResult));
+        return t.addWithOutOfBandPosition(paintOffset: paintOffset, paintTransform: paintTransform, rawTransform: rawTransform, hitTest: D4.stableCallback(hitTestRaw, (($flutter_41.BoxHitTestResult p0) { return D4.callInterpreterCallback(visitor!, hitTestRaw, [p0]) as bool; }) as bool Function($flutter_41.BoxHitTestResult)));
       },
       'add': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.BoxHitTestResult>(target, 'BoxHitTestResult');
@@ -5019,7 +5019,7 @@ BridgedClass _createRenderBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -5089,7 +5089,7 @@ BridgedClass _createRenderBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -5217,7 +5217,7 @@ BridgedClass _createRenderBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -5711,7 +5711,7 @@ BridgedClass _createRenderBoxContainerDefaultsMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'childBefore': (visitor, target, positional, named, typeArgs) {
@@ -5823,7 +5823,7 @@ BridgedClass _createRenderBoxContainerDefaultsMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -5951,7 +5951,7 @@ BridgedClass _createRenderBoxContainerDefaultsMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -6390,7 +6390,7 @@ BridgedClass _createRenderCustomMultiChildLayoutBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -6460,7 +6460,7 @@ BridgedClass _createRenderCustomMultiChildLayoutBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -6588,7 +6588,7 @@ BridgedClass _createRenderCustomMultiChildLayoutBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -7089,7 +7089,7 @@ BridgedClass _createCustomPainterBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -7099,7 +7099,7 @@ BridgedClass _createCustomPainterBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
@@ -7318,7 +7318,7 @@ BridgedClass _createRenderCustomPaintBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -7388,7 +7388,7 @@ BridgedClass _createRenderCustomPaintBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -7516,7 +7516,7 @@ BridgedClass _createRenderCustomPaintBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -8023,7 +8023,7 @@ BridgedClass _createDebugOverflowIndicatorMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -8093,7 +8093,7 @@ BridgedClass _createDebugOverflowIndicatorMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -8221,7 +8221,7 @@ BridgedClass _createDebugOverflowIndicatorMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -8533,7 +8533,7 @@ BridgedClass _createRenderDecoratedSliverBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -8603,7 +8603,7 @@ BridgedClass _createRenderDecoratedSliverBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -8731,7 +8731,7 @@ BridgedClass _createRenderDecoratedSliverBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -9401,7 +9401,7 @@ BridgedClass _createRenderEditableBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -9471,7 +9471,7 @@ BridgedClass _createRenderEditableBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -9599,7 +9599,7 @@ BridgedClass _createRenderEditableBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -10088,7 +10088,7 @@ BridgedClass _createRenderEditableBridge() {
           throw ArgumentError('layoutInlineChildren: Missing required argument "getChildBaseline" at position 2');
         }
         final getChildBaselineRaw = positional[2];
-        return t.layoutInlineChildren(maxWidth, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints), (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as double?; }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline));
+        return t.layoutInlineChildren(maxWidth, D4.stableCallback(layoutChildRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints)), D4.stableCallback(getChildBaselineRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as double?; }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline)));
       },
       'positionInlineChildren': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.RenderEditable>(target, 'RenderEditable');
@@ -10418,7 +10418,7 @@ BridgedClass _createRenderEditablePainterBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -10428,7 +10428,7 @@ BridgedClass _createRenderEditablePainterBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -10565,7 +10565,7 @@ BridgedClass _createRenderErrorBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -10635,7 +10635,7 @@ BridgedClass _createRenderErrorBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -10763,7 +10763,7 @@ BridgedClass _createRenderErrorBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -11370,7 +11370,7 @@ BridgedClass _createRenderFlexBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -11440,7 +11440,7 @@ BridgedClass _createRenderFlexBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -11568,7 +11568,7 @@ BridgedClass _createRenderFlexBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -12378,7 +12378,7 @@ BridgedClass _createRenderFlowBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -12448,7 +12448,7 @@ BridgedClass _createRenderFlowBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -12576,7 +12576,7 @@ BridgedClass _createRenderFlowBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -13251,7 +13251,7 @@ BridgedClass _createRenderImageBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -13321,7 +13321,7 @@ BridgedClass _createRenderImageBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -13449,7 +13449,7 @@ BridgedClass _createRenderImageBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -14135,7 +14135,7 @@ BridgedClass _createLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.Layer>(target, 'Layer');
@@ -14400,7 +14400,7 @@ BridgedClass _createPictureLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.PictureLayer>(target, 'PictureLayer');
@@ -14634,7 +14634,7 @@ BridgedClass _createTextureLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.TextureLayer>(target, 'TextureLayer');
@@ -14855,7 +14855,7 @@ BridgedClass _createPlatformViewLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.PlatformViewLayer>(target, 'PlatformViewLayer');
@@ -15076,7 +15076,7 @@ BridgedClass _createPerformanceOverlayLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.PerformanceOverlayLayer>(target, 'PerformanceOverlayLayer');
@@ -15295,7 +15295,7 @@ BridgedClass _createContainerLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.ContainerLayer>(target, 'ContainerLayer');
@@ -15569,7 +15569,7 @@ BridgedClass _createOffsetLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.OffsetLayer>(target, 'OffsetLayer');
@@ -15865,7 +15865,7 @@ BridgedClass _createClipRectLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.ClipRectLayer>(target, 'ClipRectLayer');
@@ -16147,7 +16147,7 @@ BridgedClass _createClipRRectLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.ClipRRectLayer>(target, 'ClipRRectLayer');
@@ -16429,7 +16429,7 @@ BridgedClass _createClipRSuperellipseLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.ClipRSuperellipseLayer>(target, 'ClipRSuperellipseLayer');
@@ -16711,7 +16711,7 @@ BridgedClass _createClipPathLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.ClipPathLayer>(target, 'ClipPathLayer');
@@ -16989,7 +16989,7 @@ BridgedClass _createColorFilterLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.ColorFilterLayer>(target, 'ColorFilterLayer');
@@ -17269,7 +17269,7 @@ BridgedClass _createImageFilterLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.ImageFilterLayer>(target, 'ImageFilterLayer');
@@ -17567,7 +17567,7 @@ BridgedClass _createTransformLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.TransformLayer>(target, 'TransformLayer');
@@ -17865,7 +17865,7 @@ BridgedClass _createOpacityLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.OpacityLayer>(target, 'OpacityLayer');
@@ -18167,7 +18167,7 @@ BridgedClass _createShaderMaskLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.ShaderMaskLayer>(target, 'ShaderMaskLayer');
@@ -18474,7 +18474,7 @@ BridgedClass _createBackdropFilterLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.BackdropFilterLayer>(target, 'BackdropFilterLayer');
@@ -18803,7 +18803,7 @@ BridgedClass _createLeaderLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.LeaderLayer>(target, 'LeaderLayer');
@@ -19093,7 +19093,7 @@ BridgedClass _createFollowerLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.FollowerLayer>(target, 'FollowerLayer');
@@ -19385,7 +19385,7 @@ BridgedClass _createAnnotatedRegionLayerBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.AnnotatedRegionLayer>(target, 'AnnotatedRegionLayer');
@@ -19828,7 +19828,7 @@ BridgedClass _createRenderListBodyBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -19898,7 +19898,7 @@ BridgedClass _createRenderListBodyBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -20026,7 +20026,7 @@ BridgedClass _createRenderListBodyBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -20808,7 +20808,7 @@ BridgedClass _createRenderListWheelViewportBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -20878,7 +20878,7 @@ BridgedClass _createRenderListWheelViewportBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -21006,7 +21006,7 @@ BridgedClass _createRenderListWheelViewportBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -21523,7 +21523,7 @@ BridgedClass _createMouseTrackerBridge() {
           throw ArgumentError('MouseTracker: Missing required argument "hitTestInView" at position 0');
         }
         final hitTestInViewRaw = positional[0];
-        return $flutter_57.MouseTracker(((Offset p0, int p1) { return D4.extractBridgedArg<$flutter_15.HitTestResult>(D4.callInterpreterCallback(visitor!, hitTestInViewRaw, [p0, p1]), 'callback', visitor) as $flutter_15.HitTestResult; }) as $flutter_15.HitTestResult Function(Offset, int));
+        return $flutter_57.MouseTracker(D4.stableCallback(hitTestInViewRaw, ((Offset p0, int p1) { return D4.extractBridgedArg<$flutter_15.HitTestResult>(D4.callInterpreterCallback(visitor!, hitTestInViewRaw, [p0, p1]), 'callback', visitor) as $flutter_15.HitTestResult; }) as $flutter_15.HitTestResult Function(Offset, int)));
       },
     },
     getters: {
@@ -21557,7 +21557,7 @@ BridgedClass _createMouseTrackerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -21567,7 +21567,7 @@ BridgedClass _createMouseTrackerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -21681,7 +21681,7 @@ BridgedClass _createPaintingContextBridge() {
           throw ArgumentError('addCompositionCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        return t.addCompositionCallback(D4.stableCallback(callbackRaw, ($flutter_53.Layer p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
       },
       'stopRecordingIfNeeded': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_58.PaintingContext>(target, 'PaintingContext');
@@ -21715,7 +21715,7 @@ BridgedClass _createPaintingContextBridge() {
         final painterRaw = positional[1];
         final offset = D4.getRequiredArg<Offset>(positional, 2, 'offset', 'pushLayer');
         final childPaintBounds = D4.getOptionalNamedArg<Rect?>(named, 'childPaintBounds');
-        t.pushLayer(childLayer, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }, offset, childPaintBounds: childPaintBounds);
+        t.pushLayer(childLayer, D4.stableCallback(painterRaw, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }), offset, childPaintBounds: childPaintBounds);
         return null;
       },
       'createChildContext': (visitor, target, positional, named, typeArgs) {
@@ -21737,7 +21737,7 @@ BridgedClass _createPaintingContextBridge() {
         final painterRaw = positional[3];
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
         final oldLayer = D4.getOptionalNamedArg<$flutter_53.ClipRectLayer?>(named, 'oldLayer');
-        return t.pushClipRect(needsCompositing, offset, clipRect, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }, clipBehavior: clipBehavior, oldLayer: oldLayer);
+        return t.pushClipRect(needsCompositing, offset, clipRect, D4.stableCallback(painterRaw, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }), clipBehavior: clipBehavior, oldLayer: oldLayer);
       },
       'pushClipRRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_58.PaintingContext>(target, 'PaintingContext');
@@ -21752,7 +21752,7 @@ BridgedClass _createPaintingContextBridge() {
         final painterRaw = positional[4];
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.antiAlias);
         final oldLayer = D4.getOptionalNamedArg<$flutter_53.ClipRRectLayer?>(named, 'oldLayer');
-        return t.pushClipRRect(needsCompositing, offset, bounds, clipRRect, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }, clipBehavior: clipBehavior, oldLayer: oldLayer);
+        return t.pushClipRRect(needsCompositing, offset, bounds, clipRRect, D4.stableCallback(painterRaw, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }), clipBehavior: clipBehavior, oldLayer: oldLayer);
       },
       'pushClipRSuperellipse': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_58.PaintingContext>(target, 'PaintingContext');
@@ -21767,7 +21767,7 @@ BridgedClass _createPaintingContextBridge() {
         final painterRaw = positional[4];
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.antiAlias);
         final oldLayer = D4.getOptionalNamedArg<$flutter_53.ClipRSuperellipseLayer?>(named, 'oldLayer');
-        return t.pushClipRSuperellipse(needsCompositing, offset, bounds, clipRSuperellipse, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }, clipBehavior: clipBehavior, oldLayer: oldLayer);
+        return t.pushClipRSuperellipse(needsCompositing, offset, bounds, clipRSuperellipse, D4.stableCallback(painterRaw, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }), clipBehavior: clipBehavior, oldLayer: oldLayer);
       },
       'pushClipPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_58.PaintingContext>(target, 'PaintingContext');
@@ -21782,7 +21782,7 @@ BridgedClass _createPaintingContextBridge() {
         final painterRaw = positional[4];
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.antiAlias);
         final oldLayer = D4.getOptionalNamedArg<$flutter_53.ClipPathLayer?>(named, 'oldLayer');
-        return t.pushClipPath(needsCompositing, offset, bounds, clipPath, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }, clipBehavior: clipBehavior, oldLayer: oldLayer);
+        return t.pushClipPath(needsCompositing, offset, bounds, clipPath, D4.stableCallback(painterRaw, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }), clipBehavior: clipBehavior, oldLayer: oldLayer);
       },
       'pushColorFilter': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_58.PaintingContext>(target, 'PaintingContext');
@@ -21794,7 +21794,7 @@ BridgedClass _createPaintingContextBridge() {
         }
         final painterRaw = positional[2];
         final oldLayer = D4.getOptionalNamedArg<$flutter_53.ColorFilterLayer?>(named, 'oldLayer');
-        return t.pushColorFilter(offset, colorFilter, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }, oldLayer: oldLayer);
+        return t.pushColorFilter(offset, colorFilter, D4.stableCallback(painterRaw, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }), oldLayer: oldLayer);
       },
       'pushTransform': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_58.PaintingContext>(target, 'PaintingContext');
@@ -21807,7 +21807,7 @@ BridgedClass _createPaintingContextBridge() {
         }
         final painterRaw = positional[3];
         final oldLayer = D4.getOptionalNamedArg<$flutter_53.TransformLayer?>(named, 'oldLayer');
-        return t.pushTransform(needsCompositing, offset, transform, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }, oldLayer: oldLayer);
+        return t.pushTransform(needsCompositing, offset, transform, D4.stableCallback(painterRaw, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }), oldLayer: oldLayer);
       },
       'pushOpacity': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_58.PaintingContext>(target, 'PaintingContext');
@@ -21819,7 +21819,7 @@ BridgedClass _createPaintingContextBridge() {
         }
         final painterRaw = positional[2];
         final oldLayer = D4.getOptionalNamedArg<$flutter_53.OpacityLayer?>(named, 'oldLayer');
-        return t.pushOpacity(offset, alpha, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }, oldLayer: oldLayer);
+        return t.pushOpacity(offset, alpha, D4.stableCallback(painterRaw, ($flutter_58.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); }), oldLayer: oldLayer);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_58.PaintingContext>(target, 'PaintingContext');
@@ -21835,7 +21835,7 @@ BridgedClass _createPaintingContextBridge() {
           throw ArgumentError('clipPathAndPaint: Missing required argument "painter" at position 3');
         }
         final painterRaw = positional[3];
-        t.clipPathAndPaint(path, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); });
+        t.clipPathAndPaint(path, clipBehavior, bounds, D4.stableCallback(painterRaw, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); }));
         return null;
       },
       'clipRRectAndPaint': (visitor, target, positional, named, typeArgs) {
@@ -21848,7 +21848,7 @@ BridgedClass _createPaintingContextBridge() {
           throw ArgumentError('clipRRectAndPaint: Missing required argument "painter" at position 3');
         }
         final painterRaw = positional[3];
-        t.clipRRectAndPaint(rrect, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); });
+        t.clipRRectAndPaint(rrect, clipBehavior, bounds, D4.stableCallback(painterRaw, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); }));
         return null;
       },
       'clipRSuperellipseAndPaint': (visitor, target, positional, named, typeArgs) {
@@ -21861,7 +21861,7 @@ BridgedClass _createPaintingContextBridge() {
           throw ArgumentError('clipRSuperellipseAndPaint: Missing required argument "painter" at position 3');
         }
         final painterRaw = positional[3];
-        t.clipRSuperellipseAndPaint(rse, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); });
+        t.clipRSuperellipseAndPaint(rse, clipBehavior, bounds, D4.stableCallback(painterRaw, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); }));
         return null;
       },
       'clipRectAndPaint': (visitor, target, positional, named, typeArgs) {
@@ -21874,7 +21874,7 @@ BridgedClass _createPaintingContextBridge() {
           throw ArgumentError('clipRectAndPaint: Missing required argument "painter" at position 3');
         }
         final painterRaw = positional[3];
-        t.clipRectAndPaint(rect, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); });
+        t.clipRectAndPaint(rect, clipBehavior, bounds, D4.stableCallback(painterRaw, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); }));
         return null;
       },
     },
@@ -21958,7 +21958,7 @@ BridgedClass _createConstraintsBridge() {
         final t = D4.validateTarget<$flutter_58.Constraints>(target, 'Constraints');
         final isAppliedConstraint = D4.getNamedArgWithDefault<bool>(named, 'isAppliedConstraint', false);
         final informationCollectorRaw = named['informationCollector'];
-        return t.debugAssertIsValid(isAppliedConstraint: isAppliedConstraint, informationCollector: informationCollectorRaw == null ? null : (() { return D4.extractBridgedArg<Iterable<$flutter_9.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_9.DiagnosticsNode>; }) as Iterable<$flutter_9.DiagnosticsNode> Function());
+        return t.debugAssertIsValid(isAppliedConstraint: isAppliedConstraint, informationCollector: informationCollectorRaw == null ? null : D4.stableCallback(informationCollectorRaw, (() { return D4.extractBridgedArg<Iterable<$flutter_9.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_9.DiagnosticsNode>; }) as Iterable<$flutter_9.DiagnosticsNode> Function()));
       },
     },
     methodSignatures: {
@@ -21987,7 +21987,7 @@ BridgedClass _createPipelineOwnerBridge() {
         final onSemanticsOwnerCreatedRaw = named['onSemanticsOwnerCreated'];
         final onSemanticsUpdateRaw = named['onSemanticsUpdate'];
         final onSemanticsOwnerDisposedRaw = named['onSemanticsOwnerDisposed'];
-        return $flutter_58.PipelineOwner(onNeedVisualUpdate: onNeedVisualUpdateRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onNeedVisualUpdateRaw, []); await Future<void>.value(); }, onSemanticsOwnerCreated: onSemanticsOwnerCreatedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSemanticsOwnerCreatedRaw, []); await Future<void>.value(); }, onSemanticsUpdate: onSemanticsUpdateRaw == null ? null : (SemanticsUpdate p0) async { D4.callInterpreterCallback(visitor!, onSemanticsUpdateRaw, [p0]); await Future<void>.value(); }, onSemanticsOwnerDisposed: onSemanticsOwnerDisposedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSemanticsOwnerDisposedRaw, []); await Future<void>.value(); });
+        return $flutter_58.PipelineOwner(onNeedVisualUpdate: onNeedVisualUpdateRaw == null ? null : D4.stableCallback(onNeedVisualUpdateRaw, () async { D4.callInterpreterCallback(visitor!, onNeedVisualUpdateRaw, []); await Future<void>.value(); }), onSemanticsOwnerCreated: onSemanticsOwnerCreatedRaw == null ? null : D4.stableCallback(onSemanticsOwnerCreatedRaw, () async { D4.callInterpreterCallback(visitor!, onSemanticsOwnerCreatedRaw, []); await Future<void>.value(); }), onSemanticsUpdate: onSemanticsUpdateRaw == null ? null : D4.stableCallback(onSemanticsUpdateRaw, (SemanticsUpdate p0) async { D4.callInterpreterCallback(visitor!, onSemanticsUpdateRaw, [p0]); await Future<void>.value(); }), onSemanticsOwnerDisposed: onSemanticsOwnerDisposedRaw == null ? null : D4.stableCallback(onSemanticsOwnerDisposedRaw, () async { D4.callInterpreterCallback(visitor!, onSemanticsOwnerDisposedRaw, []); await Future<void>.value(); }));
       },
     },
     getters: {
@@ -22031,7 +22031,7 @@ BridgedClass _createPipelineOwnerBridge() {
       'ensureSemantics': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_58.PipelineOwner>(target, 'PipelineOwner');
         final listenerRaw = named['listener'];
-        return t.ensureSemantics(listener: listenerRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        return t.ensureSemantics(listener: listenerRaw == null ? null : D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
       },
       'flushSemantics': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_58.PipelineOwner>(target, 'PipelineOwner');
@@ -22082,7 +22082,7 @@ BridgedClass _createPipelineOwnerBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.PipelineOwner p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.PipelineOwner p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -22192,7 +22192,7 @@ BridgedClass _createPipelineManifoldBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -22202,7 +22202,7 @@ BridgedClass _createPipelineManifoldBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
     },
@@ -22318,7 +22318,7 @@ BridgedClass _createRenderObjectBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -22388,7 +22388,7 @@ BridgedClass _createRenderObjectBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -22516,7 +22516,7 @@ BridgedClass _createRenderObjectBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -22946,7 +22946,7 @@ BridgedClass _createRenderObjectWithChildMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -23016,7 +23016,7 @@ BridgedClass _createRenderObjectWithChildMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -23144,7 +23144,7 @@ BridgedClass _createRenderObjectWithChildMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -23425,7 +23425,7 @@ BridgedClass _createRenderObjectWithLayoutCallbackMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -23495,7 +23495,7 @@ BridgedClass _createRenderObjectWithLayoutCallbackMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -23623,7 +23623,7 @@ BridgedClass _createRenderObjectWithLayoutCallbackMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -23960,7 +23960,7 @@ BridgedClass _createContainerRenderObjectMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -24030,7 +24030,7 @@ BridgedClass _createContainerRenderObjectMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -24158,7 +24158,7 @@ BridgedClass _createContainerRenderObjectMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -24505,7 +24505,7 @@ BridgedClass _createRelayoutWhenSystemFontsChangeMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -24575,7 +24575,7 @@ BridgedClass _createRelayoutWhenSystemFontsChangeMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -24703,7 +24703,7 @@ BridgedClass _createRelayoutWhenSystemFontsChangeMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -25002,7 +25002,7 @@ BridgedClass _createSemanticsAnnotationsMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -25072,7 +25072,7 @@ BridgedClass _createSemanticsAnnotationsMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -25200,7 +25200,7 @@ BridgedClass _createSemanticsAnnotationsMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -25702,7 +25702,7 @@ BridgedClass _createRenderParagraphBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -25772,7 +25772,7 @@ BridgedClass _createRenderParagraphBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -25900,7 +25900,7 @@ BridgedClass _createRenderParagraphBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -26289,7 +26289,7 @@ BridgedClass _createRenderParagraphBridge() {
           throw ArgumentError('layoutInlineChildren: Missing required argument "getChildBaseline" at position 2');
         }
         final getChildBaselineRaw = positional[2];
-        return t.layoutInlineChildren(maxWidth, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints), (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as double?; }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline));
+        return t.layoutInlineChildren(maxWidth, D4.stableCallback(layoutChildRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints)), D4.stableCallback(getChildBaselineRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as double?; }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline)));
       },
       'positionInlineChildren': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_59.RenderParagraph>(target, 'RenderParagraph');
@@ -26617,7 +26617,7 @@ BridgedClass _createRenderInlineChildrenContainerDefaultsBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -26687,7 +26687,7 @@ BridgedClass _createRenderInlineChildrenContainerDefaultsBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -26815,7 +26815,7 @@ BridgedClass _createRenderInlineChildrenContainerDefaultsBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -27046,7 +27046,7 @@ BridgedClass _createRenderInlineChildrenContainerDefaultsBridge() {
           throw ArgumentError('layoutInlineChildren: Missing required argument "getChildBaseline" at position 2');
         }
         final getChildBaselineRaw = positional[2];
-        return t.layoutInlineChildren(maxWidth, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints), (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as double?; }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline));
+        return t.layoutInlineChildren(maxWidth, D4.stableCallback(layoutChildRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints)), D4.stableCallback(getChildBaselineRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as double?; }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline)));
       },
       'positionInlineChildren': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_59.RenderInlineChildrenContainerDefaults>(target, 'RenderInlineChildrenContainerDefaults');
@@ -27386,7 +27386,7 @@ BridgedClass _createRenderPerformanceOverlayBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -27456,7 +27456,7 @@ BridgedClass _createRenderPerformanceOverlayBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -27584,7 +27584,7 @@ BridgedClass _createRenderPerformanceOverlayBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -28076,7 +28076,7 @@ BridgedClass _createRenderAndroidViewBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -28146,7 +28146,7 @@ BridgedClass _createRenderAndroidViewBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -28274,7 +28274,7 @@ BridgedClass _createRenderAndroidViewBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -28748,7 +28748,7 @@ BridgedClass _createRenderDarwinPlatformViewBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -28818,7 +28818,7 @@ BridgedClass _createRenderDarwinPlatformViewBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        (t as dynamic).invokeLayoutCallback(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        (t as dynamic).invokeLayoutCallback(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -28946,7 +28946,7 @@ BridgedClass _createRenderDarwinPlatformViewBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -29420,7 +29420,7 @@ BridgedClass _createRenderUiKitViewBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -29490,7 +29490,7 @@ BridgedClass _createRenderUiKitViewBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -29618,7 +29618,7 @@ BridgedClass _createRenderUiKitViewBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -30095,7 +30095,7 @@ BridgedClass _createRenderAppKitViewBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -30165,7 +30165,7 @@ BridgedClass _createRenderAppKitViewBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -30293,7 +30293,7 @@ BridgedClass _createRenderAppKitViewBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -30773,7 +30773,7 @@ BridgedClass _createPlatformViewRenderBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -30843,7 +30843,7 @@ BridgedClass _createPlatformViewRenderBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -30971,7 +30971,7 @@ BridgedClass _createPlatformViewRenderBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -31443,7 +31443,7 @@ BridgedClass _createRenderProxyBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -31513,7 +31513,7 @@ BridgedClass _createRenderProxyBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -31641,7 +31641,7 @@ BridgedClass _createRenderProxyBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -32140,7 +32140,7 @@ BridgedClass _createRenderProxyBoxWithHitTestBehaviorBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -32210,7 +32210,7 @@ BridgedClass _createRenderProxyBoxWithHitTestBehaviorBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -32338,7 +32338,7 @@ BridgedClass _createRenderProxyBoxWithHitTestBehaviorBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -32840,7 +32840,7 @@ BridgedClass _createRenderConstrainedBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -32910,7 +32910,7 @@ BridgedClass _createRenderConstrainedBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -33038,7 +33038,7 @@ BridgedClass _createRenderConstrainedBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -33547,7 +33547,7 @@ BridgedClass _createRenderLimitedBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -33617,7 +33617,7 @@ BridgedClass _createRenderLimitedBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -33745,7 +33745,7 @@ BridgedClass _createRenderLimitedBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -34252,7 +34252,7 @@ BridgedClass _createRenderAspectRatioBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -34322,7 +34322,7 @@ BridgedClass _createRenderAspectRatioBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -34450,7 +34450,7 @@ BridgedClass _createRenderAspectRatioBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -34959,7 +34959,7 @@ BridgedClass _createRenderIntrinsicWidthBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -35029,7 +35029,7 @@ BridgedClass _createRenderIntrinsicWidthBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -35157,7 +35157,7 @@ BridgedClass _createRenderIntrinsicWidthBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -35660,7 +35660,7 @@ BridgedClass _createRenderIntrinsicHeightBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -35730,7 +35730,7 @@ BridgedClass _createRenderIntrinsicHeightBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -35858,7 +35858,7 @@ BridgedClass _createRenderIntrinsicHeightBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -36357,7 +36357,7 @@ BridgedClass _createRenderIgnoreBaselineBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -36427,7 +36427,7 @@ BridgedClass _createRenderIgnoreBaselineBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -36555,7 +36555,7 @@ BridgedClass _createRenderIgnoreBaselineBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -37062,7 +37062,7 @@ BridgedClass _createRenderOpacityBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -37132,7 +37132,7 @@ BridgedClass _createRenderOpacityBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -37260,7 +37260,7 @@ BridgedClass _createRenderOpacityBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -37771,7 +37771,7 @@ BridgedClass _createRenderAnimatedOpacityBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -37841,7 +37841,7 @@ BridgedClass _createRenderAnimatedOpacityBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -37969,7 +37969,7 @@ BridgedClass _createRenderAnimatedOpacityBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -38379,7 +38379,7 @@ BridgedClass _createRenderShaderMaskBridge() {
         }
         final shaderCallbackRaw = named['shaderCallback'];
         final blendMode = D4.getNamedArgWithDefault<BlendMode>(named, 'blendMode', $dart_ui.BlendMode.modulate);
-        return $flutter_62.RenderShaderMask(child: child, shaderCallback: ((Rect p0) { return D4.extractBridgedArg<Shader>(D4.callInterpreterCallback(visitor!, shaderCallbackRaw, [p0]), 'callback', visitor) as Shader; }) as Shader Function(Rect), blendMode: blendMode);
+        return $flutter_62.RenderShaderMask(child: child, shaderCallback: D4.stableCallback(shaderCallbackRaw, ((Rect p0) { return D4.extractBridgedArg<Shader>(D4.callInterpreterCallback(visitor!, shaderCallbackRaw, [p0]), 'callback', visitor) as Shader; }) as Shader Function(Rect)), blendMode: blendMode);
       },
     },
     getters: {
@@ -38429,7 +38429,7 @@ BridgedClass _createRenderShaderMaskBridge() {
         D4.validateTarget<$flutter_62.RenderShaderMask>(target, 'RenderShaderMask').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
       'shaderCallback': (visitor, target, value) {
         final shaderCallbackRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'shaderCallback');
-        D4.validateTarget<$flutter_62.RenderShaderMask>(target, 'RenderShaderMask').shaderCallback = ((Rect p0) { return D4.extractBridgedArg<Shader>(D4.callInterpreterCallback(visitor!, shaderCallbackRaw, [p0]), 'callback', visitor) as Shader; }) as Shader Function(Rect);
+        D4.validateTarget<$flutter_62.RenderShaderMask>(target, 'RenderShaderMask').shaderCallback = D4.stableCallback(shaderCallbackRaw, ((Rect p0) { return D4.extractBridgedArg<Shader>(D4.callInterpreterCallback(visitor!, shaderCallbackRaw, [p0]), 'callback', visitor) as Shader; }) as Shader Function(Rect));
       },
       'blendMode': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderShaderMask>(target, 'RenderShaderMask').blendMode = D4.extractBridgedArg<BlendMode>(value, 'blendMode'),
@@ -38485,7 +38485,7 @@ BridgedClass _createRenderShaderMaskBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -38555,7 +38555,7 @@ BridgedClass _createRenderShaderMaskBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -38683,7 +38683,7 @@ BridgedClass _createRenderShaderMaskBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -39206,7 +39206,7 @@ BridgedClass _createRenderBackdropFilterBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -39276,7 +39276,7 @@ BridgedClass _createRenderBackdropFilterBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -39404,7 +39404,7 @@ BridgedClass _createRenderBackdropFilterBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -39823,7 +39823,7 @@ BridgedClass _createCustomClipperBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -39833,7 +39833,7 @@ BridgedClass _createCustomClipperBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'getClip': (visitor, target, positional, named, typeArgs) {
@@ -39899,7 +39899,7 @@ BridgedClass _createShapeBorderClipperBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -39909,7 +39909,7 @@ BridgedClass _createShapeBorderClipperBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'getClip': (visitor, target, positional, named, typeArgs) {
@@ -40287,7 +40287,7 @@ BridgedClass _createRenderClipRectBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'markParentNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -40320,7 +40320,7 @@ BridgedClass _createRenderClipRectBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -40418,7 +40418,7 @@ BridgedClass _createRenderClipRectBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -41004,7 +41004,7 @@ BridgedClass _createRenderClipRRectBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'markParentNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -41037,7 +41037,7 @@ BridgedClass _createRenderClipRRectBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -41135,7 +41135,7 @@ BridgedClass _createRenderClipRRectBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -41725,7 +41725,7 @@ BridgedClass _createRenderClipRSuperellipseBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'markParentNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -41758,7 +41758,7 @@ BridgedClass _createRenderClipRSuperellipseBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -41856,7 +41856,7 @@ BridgedClass _createRenderClipRSuperellipseBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -42438,7 +42438,7 @@ BridgedClass _createRenderClipOvalBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'markParentNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -42471,7 +42471,7 @@ BridgedClass _createRenderClipOvalBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -42569,7 +42569,7 @@ BridgedClass _createRenderClipOvalBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -43147,7 +43147,7 @@ BridgedClass _createRenderClipPathBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'markParentNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -43180,7 +43180,7 @@ BridgedClass _createRenderClipPathBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -43278,7 +43278,7 @@ BridgedClass _createRenderClipPathBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -43875,7 +43875,7 @@ BridgedClass _createRenderPhysicalModelBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'markParentNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -43908,7 +43908,7 @@ BridgedClass _createRenderPhysicalModelBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -44006,7 +44006,7 @@ BridgedClass _createRenderPhysicalModelBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -44606,7 +44606,7 @@ BridgedClass _createRenderPhysicalShapeBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'markParentNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -44639,7 +44639,7 @@ BridgedClass _createRenderPhysicalShapeBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -44737,7 +44737,7 @@ BridgedClass _createRenderPhysicalShapeBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -45110,7 +45110,7 @@ BridgedClass _createRenderDecoratedBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -45180,7 +45180,7 @@ BridgedClass _createRenderDecoratedBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -45308,7 +45308,7 @@ BridgedClass _createRenderDecoratedBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -45836,7 +45836,7 @@ BridgedClass _createRenderTransformBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -45906,7 +45906,7 @@ BridgedClass _createRenderTransformBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -46034,7 +46034,7 @@ BridgedClass _createRenderTransformBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -46610,7 +46610,7 @@ BridgedClass _createRenderFittedBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -46680,7 +46680,7 @@ BridgedClass _createRenderFittedBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -46808,7 +46808,7 @@ BridgedClass _createRenderFittedBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -47323,7 +47323,7 @@ BridgedClass _createRenderFractionalTranslationBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -47393,7 +47393,7 @@ BridgedClass _createRenderFractionalTranslationBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -47521,7 +47521,7 @@ BridgedClass _createRenderFractionalTranslationBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -47936,7 +47936,7 @@ BridgedClass _createRenderPointerListenerBridge() {
         final onPointerSignalRaw = named['onPointerSignal'];
         final behavior = D4.getNamedArgWithDefault<$flutter_62.HitTestBehavior>(named, 'behavior', $flutter_62.HitTestBehavior.deferToChild);
         final child = D4.getOptionalNamedArg<$flutter_41.RenderBox?>(named, 'child');
-        return $flutter_62.RenderPointerListener(onPointerDown: onPointerDownRaw == null ? null : ($flutter_14.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerDownRaw, [p0]); await Future<void>.value(); }, onPointerMove: onPointerMoveRaw == null ? null : ($flutter_14.PointerMoveEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerMoveRaw, [p0]); await Future<void>.value(); }, onPointerUp: onPointerUpRaw == null ? null : ($flutter_14.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerUpRaw, [p0]); await Future<void>.value(); }, onPointerHover: onPointerHoverRaw == null ? null : ($flutter_14.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerHoverRaw, [p0]); await Future<void>.value(); }, onPointerCancel: onPointerCancelRaw == null ? null : ($flutter_14.PointerCancelEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerCancelRaw, [p0]); await Future<void>.value(); }, onPointerPanZoomStart: onPointerPanZoomStartRaw == null ? null : ($flutter_14.PointerPanZoomStartEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomStartRaw, [p0]); await Future<void>.value(); }, onPointerPanZoomUpdate: onPointerPanZoomUpdateRaw == null ? null : ($flutter_14.PointerPanZoomUpdateEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomUpdateRaw, [p0]); await Future<void>.value(); }, onPointerPanZoomEnd: onPointerPanZoomEndRaw == null ? null : ($flutter_14.PointerPanZoomEndEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomEndRaw, [p0]); await Future<void>.value(); }, onPointerSignal: onPointerSignalRaw == null ? null : ($flutter_14.PointerSignalEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerSignalRaw, [p0]); await Future<void>.value(); }, behavior: behavior, child: child);
+        return $flutter_62.RenderPointerListener(onPointerDown: onPointerDownRaw == null ? null : D4.stableCallback(onPointerDownRaw, ($flutter_14.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerDownRaw, [p0]); await Future<void>.value(); }), onPointerMove: onPointerMoveRaw == null ? null : D4.stableCallback(onPointerMoveRaw, ($flutter_14.PointerMoveEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerMoveRaw, [p0]); await Future<void>.value(); }), onPointerUp: onPointerUpRaw == null ? null : D4.stableCallback(onPointerUpRaw, ($flutter_14.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerUpRaw, [p0]); await Future<void>.value(); }), onPointerHover: onPointerHoverRaw == null ? null : D4.stableCallback(onPointerHoverRaw, ($flutter_14.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerHoverRaw, [p0]); await Future<void>.value(); }), onPointerCancel: onPointerCancelRaw == null ? null : D4.stableCallback(onPointerCancelRaw, ($flutter_14.PointerCancelEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerCancelRaw, [p0]); await Future<void>.value(); }), onPointerPanZoomStart: onPointerPanZoomStartRaw == null ? null : D4.stableCallback(onPointerPanZoomStartRaw, ($flutter_14.PointerPanZoomStartEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomStartRaw, [p0]); await Future<void>.value(); }), onPointerPanZoomUpdate: onPointerPanZoomUpdateRaw == null ? null : D4.stableCallback(onPointerPanZoomUpdateRaw, ($flutter_14.PointerPanZoomUpdateEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomUpdateRaw, [p0]); await Future<void>.value(); }), onPointerPanZoomEnd: onPointerPanZoomEndRaw == null ? null : D4.stableCallback(onPointerPanZoomEndRaw, ($flutter_14.PointerPanZoomEndEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomEndRaw, [p0]); await Future<void>.value(); }), onPointerSignal: onPointerSignalRaw == null ? null : D4.stableCallback(onPointerSignalRaw, ($flutter_14.PointerSignalEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerSignalRaw, [p0]); await Future<void>.value(); }), behavior: behavior, child: child);
       },
     },
     getters: {
@@ -47996,39 +47996,39 @@ BridgedClass _createRenderPointerListenerBridge() {
         D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').behavior = D4.extractBridgedArg<$flutter_62.HitTestBehavior>(value, 'behavior'),
       'onPointerDown': (visitor, target, value) {
         final onPointerDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPointerDown');
-        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerDown = onPointerDownRaw == null ? null : ($flutter_14.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerDownRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerDown = onPointerDownRaw == null ? null : D4.stableCallback(onPointerDownRaw, ($flutter_14.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerDownRaw, [p0]); await Future<void>.value(); });
       },
       'onPointerMove': (visitor, target, value) {
         final onPointerMoveRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPointerMove');
-        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerMove = onPointerMoveRaw == null ? null : ($flutter_14.PointerMoveEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerMoveRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerMove = onPointerMoveRaw == null ? null : D4.stableCallback(onPointerMoveRaw, ($flutter_14.PointerMoveEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerMoveRaw, [p0]); await Future<void>.value(); });
       },
       'onPointerUp': (visitor, target, value) {
         final onPointerUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPointerUp');
-        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerUp = onPointerUpRaw == null ? null : ($flutter_14.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerUpRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerUp = onPointerUpRaw == null ? null : D4.stableCallback(onPointerUpRaw, ($flutter_14.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerUpRaw, [p0]); await Future<void>.value(); });
       },
       'onPointerHover': (visitor, target, value) {
         final onPointerHoverRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPointerHover');
-        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerHover = onPointerHoverRaw == null ? null : ($flutter_14.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerHoverRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerHover = onPointerHoverRaw == null ? null : D4.stableCallback(onPointerHoverRaw, ($flutter_14.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerHoverRaw, [p0]); await Future<void>.value(); });
       },
       'onPointerCancel': (visitor, target, value) {
         final onPointerCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPointerCancel');
-        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerCancel = onPointerCancelRaw == null ? null : ($flutter_14.PointerCancelEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerCancelRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerCancel = onPointerCancelRaw == null ? null : D4.stableCallback(onPointerCancelRaw, ($flutter_14.PointerCancelEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerCancelRaw, [p0]); await Future<void>.value(); });
       },
       'onPointerPanZoomStart': (visitor, target, value) {
         final onPointerPanZoomStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPointerPanZoomStart');
-        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerPanZoomStart = onPointerPanZoomStartRaw == null ? null : ($flutter_14.PointerPanZoomStartEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomStartRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerPanZoomStart = onPointerPanZoomStartRaw == null ? null : D4.stableCallback(onPointerPanZoomStartRaw, ($flutter_14.PointerPanZoomStartEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomStartRaw, [p0]); await Future<void>.value(); });
       },
       'onPointerPanZoomUpdate': (visitor, target, value) {
         final onPointerPanZoomUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPointerPanZoomUpdate');
-        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerPanZoomUpdate = onPointerPanZoomUpdateRaw == null ? null : ($flutter_14.PointerPanZoomUpdateEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomUpdateRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerPanZoomUpdate = onPointerPanZoomUpdateRaw == null ? null : D4.stableCallback(onPointerPanZoomUpdateRaw, ($flutter_14.PointerPanZoomUpdateEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomUpdateRaw, [p0]); await Future<void>.value(); });
       },
       'onPointerPanZoomEnd': (visitor, target, value) {
         final onPointerPanZoomEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPointerPanZoomEnd');
-        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerPanZoomEnd = onPointerPanZoomEndRaw == null ? null : ($flutter_14.PointerPanZoomEndEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomEndRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerPanZoomEnd = onPointerPanZoomEndRaw == null ? null : D4.stableCallback(onPointerPanZoomEndRaw, ($flutter_14.PointerPanZoomEndEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomEndRaw, [p0]); await Future<void>.value(); });
       },
       'onPointerSignal': (visitor, target, value) {
         final onPointerSignalRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPointerSignal');
-        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerSignal = onPointerSignalRaw == null ? null : ($flutter_14.PointerSignalEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerSignalRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').onPointerSignal = onPointerSignalRaw == null ? null : D4.stableCallback(onPointerSignalRaw, ($flutter_14.PointerSignalEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerSignalRaw, [p0]); await Future<void>.value(); });
       },
     },
     methods: {
@@ -48082,7 +48082,7 @@ BridgedClass _createRenderPointerListenerBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -48152,7 +48152,7 @@ BridgedClass _createRenderPointerListenerBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -48280,7 +48280,7 @@ BridgedClass _createRenderPointerListenerBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -48708,7 +48708,7 @@ BridgedClass _createRenderMouseRegionBridge() {
         final opaque = D4.getNamedArgWithDefault<bool>(named, 'opaque', true);
         final child = D4.getOptionalNamedArg<$flutter_41.RenderBox?>(named, 'child');
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_62.HitTestBehavior?>(named, 'hitTestBehavior', $flutter_62.HitTestBehavior.opaque);
-        return $flutter_62.RenderMouseRegion(onEnter: onEnterRaw == null ? null : ($flutter_14.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future<void>.value(); }, onHover: onHoverRaw == null ? null : ($flutter_14.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]); await Future<void>.value(); }, onExit: onExitRaw == null ? null : ($flutter_14.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future<void>.value(); }, cursor: cursor, validForMouseTracker: validForMouseTracker, opaque: opaque, child: child, hitTestBehavior: hitTestBehavior);
+        return $flutter_62.RenderMouseRegion(onEnter: onEnterRaw == null ? null : D4.stableCallback(onEnterRaw, ($flutter_14.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future<void>.value(); }), onHover: onHoverRaw == null ? null : D4.stableCallback(onHoverRaw, ($flutter_14.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]); await Future<void>.value(); }), onExit: onExitRaw == null ? null : D4.stableCallback(onExitRaw, ($flutter_14.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future<void>.value(); }), cursor: cursor, validForMouseTracker: validForMouseTracker, opaque: opaque, child: child, hitTestBehavior: hitTestBehavior);
       },
     },
     getters: {
@@ -48766,15 +48766,15 @@ BridgedClass _createRenderMouseRegionBridge() {
         D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').behavior = D4.extractBridgedArg<$flutter_62.HitTestBehavior>(value, 'behavior'),
       'onEnter': (visitor, target, value) {
         final onEnterRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onEnter');
-        D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').onEnter = onEnterRaw == null ? null : ($flutter_14.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').onEnter = onEnterRaw == null ? null : D4.stableCallback(onEnterRaw, ($flutter_14.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future<void>.value(); });
       },
       'onHover': (visitor, target, value) {
         final onHoverRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onHover');
-        D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').onHover = onHoverRaw == null ? null : ($flutter_14.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').onHover = onHoverRaw == null ? null : D4.stableCallback(onHoverRaw, ($flutter_14.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]); await Future<void>.value(); });
       },
       'onExit': (visitor, target, value) {
         final onExitRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onExit');
-        D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').onExit = onExitRaw == null ? null : ($flutter_14.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').onExit = onExitRaw == null ? null : D4.stableCallback(onExitRaw, ($flutter_14.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future<void>.value(); });
       },
       'opaque': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').opaque = D4.extractBridgedArg<bool>(value, 'opaque'),
@@ -48834,7 +48834,7 @@ BridgedClass _createRenderMouseRegionBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -48904,7 +48904,7 @@ BridgedClass _createRenderMouseRegionBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -49032,7 +49032,7 @@ BridgedClass _createRenderMouseRegionBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -49548,7 +49548,7 @@ BridgedClass _createRenderRepaintBoundaryBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -49618,7 +49618,7 @@ BridgedClass _createRenderRepaintBoundaryBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -49746,7 +49746,7 @@ BridgedClass _createRenderRepaintBoundaryBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -50269,7 +50269,7 @@ BridgedClass _createRenderIgnorePointerBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -50339,7 +50339,7 @@ BridgedClass _createRenderIgnorePointerBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -50467,7 +50467,7 @@ BridgedClass _createRenderIgnorePointerBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -50972,7 +50972,7 @@ BridgedClass _createRenderOffstageBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -51042,7 +51042,7 @@ BridgedClass _createRenderOffstageBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -51170,7 +51170,7 @@ BridgedClass _createRenderOffstageBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -51675,7 +51675,7 @@ BridgedClass _createRenderAbsorbPointerBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -51745,7 +51745,7 @@ BridgedClass _createRenderAbsorbPointerBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -51873,7 +51873,7 @@ BridgedClass _createRenderAbsorbPointerBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -52388,7 +52388,7 @@ BridgedClass _createRenderMetaDataBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -52458,7 +52458,7 @@ BridgedClass _createRenderMetaDataBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -52586,7 +52586,7 @@ BridgedClass _createRenderMetaDataBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -52997,7 +52997,7 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
         final onVerticalDragUpdateRaw = named['onVerticalDragUpdate'];
         final scrollFactor = D4.getNamedArgWithDefault<double>(named, 'scrollFactor', 0.8);
         final behavior = D4.getNamedArgWithDefault<$flutter_62.HitTestBehavior>(named, 'behavior', $flutter_62.HitTestBehavior.deferToChild);
-        return $flutter_62.RenderSemanticsGestureHandler(child: child, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); }, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); }, onHorizontalDragUpdate: onHorizontalDragUpdateRaw == null ? null : ($flutter_13.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragUpdateRaw, [p0]); await Future<void>.value(); }, onVerticalDragUpdate: onVerticalDragUpdateRaw == null ? null : ($flutter_13.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragUpdateRaw, [p0]); await Future<void>.value(); }, scrollFactor: scrollFactor, behavior: behavior);
+        return $flutter_62.RenderSemanticsGestureHandler(child: child, onTap: onTapRaw == null ? null : D4.stableCallback(onTapRaw, () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); }), onLongPress: onLongPressRaw == null ? null : D4.stableCallback(onLongPressRaw, () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); }), onHorizontalDragUpdate: onHorizontalDragUpdateRaw == null ? null : D4.stableCallback(onHorizontalDragUpdateRaw, ($flutter_13.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragUpdateRaw, [p0]); await Future<void>.value(); }), onVerticalDragUpdate: onVerticalDragUpdateRaw == null ? null : D4.stableCallback(onVerticalDragUpdateRaw, ($flutter_13.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragUpdateRaw, [p0]); await Future<void>.value(); }), scrollFactor: scrollFactor, behavior: behavior);
       },
     },
     getters: {
@@ -53058,19 +53058,19 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
         D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').validActions = value == null ? null : D4.coerceSet<SemanticsAction>(value, 'validActions'),
       'onTap': (visitor, target, value) {
         final onTapRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTap');
-        D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').onTap = onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').onTap = onTapRaw == null ? null : D4.stableCallback(onTapRaw, () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); });
       },
       'onLongPress': (visitor, target, value) {
         final onLongPressRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onLongPress');
-        D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').onLongPress = onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').onLongPress = onLongPressRaw == null ? null : D4.stableCallback(onLongPressRaw, () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); });
       },
       'onHorizontalDragUpdate': (visitor, target, value) {
         final onHorizontalDragUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onHorizontalDragUpdate');
-        D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').onHorizontalDragUpdate = onHorizontalDragUpdateRaw == null ? null : ($flutter_13.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragUpdateRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').onHorizontalDragUpdate = onHorizontalDragUpdateRaw == null ? null : D4.stableCallback(onHorizontalDragUpdateRaw, ($flutter_13.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragUpdateRaw, [p0]); await Future<void>.value(); });
       },
       'onVerticalDragUpdate': (visitor, target, value) {
         final onVerticalDragUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onVerticalDragUpdate');
-        D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').onVerticalDragUpdate = onVerticalDragUpdateRaw == null ? null : ($flutter_13.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragUpdateRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').onVerticalDragUpdate = onVerticalDragUpdateRaw == null ? null : D4.stableCallback(onVerticalDragUpdateRaw, ($flutter_13.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragUpdateRaw, [p0]); await Future<void>.value(); });
       },
     },
     methods: {
@@ -53124,7 +53124,7 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -53194,7 +53194,7 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -53322,7 +53322,7 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -53863,7 +53863,7 @@ BridgedClass _createRenderSemanticsAnnotationsBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -53933,7 +53933,7 @@ BridgedClass _createRenderSemanticsAnnotationsBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -54061,7 +54061,7 @@ BridgedClass _createRenderSemanticsAnnotationsBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -54591,7 +54591,7 @@ BridgedClass _createRenderBlockSemanticsBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -54661,7 +54661,7 @@ BridgedClass _createRenderBlockSemanticsBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -54789,7 +54789,7 @@ BridgedClass _createRenderBlockSemanticsBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -55290,7 +55290,7 @@ BridgedClass _createRenderMergeSemanticsBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -55360,7 +55360,7 @@ BridgedClass _createRenderMergeSemanticsBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -55488,7 +55488,7 @@ BridgedClass _createRenderMergeSemanticsBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -55991,7 +55991,7 @@ BridgedClass _createRenderExcludeSemanticsBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -56061,7 +56061,7 @@ BridgedClass _createRenderExcludeSemanticsBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -56189,7 +56189,7 @@ BridgedClass _createRenderExcludeSemanticsBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -56694,7 +56694,7 @@ BridgedClass _createRenderIndexedSemanticsBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -56764,7 +56764,7 @@ BridgedClass _createRenderIndexedSemanticsBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -56892,7 +56892,7 @@ BridgedClass _createRenderIndexedSemanticsBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -57397,7 +57397,7 @@ BridgedClass _createRenderLeaderLayerBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -57467,7 +57467,7 @@ BridgedClass _createRenderLeaderLayerBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -57595,7 +57595,7 @@ BridgedClass _createRenderLeaderLayerBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -58116,7 +58116,7 @@ BridgedClass _createRenderFollowerLayerBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -58186,7 +58186,7 @@ BridgedClass _createRenderFollowerLayerBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -58314,7 +58314,7 @@ BridgedClass _createRenderFollowerLayerBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -58836,7 +58836,7 @@ BridgedClass _createRenderAnnotatedRegionBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -58906,7 +58906,7 @@ BridgedClass _createRenderAnnotatedRegionBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        (t as dynamic).invokeLayoutCallback(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        (t as dynamic).invokeLayoutCallback(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -59034,7 +59034,7 @@ BridgedClass _createRenderAnnotatedRegionBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -59535,7 +59535,7 @@ BridgedClass _createRenderProxyBoxMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -59605,7 +59605,7 @@ BridgedClass _createRenderProxyBoxMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        (t as dynamic).invokeLayoutCallback(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        (t as dynamic).invokeLayoutCallback(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -59733,7 +59733,7 @@ BridgedClass _createRenderProxyBoxMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -60229,7 +60229,7 @@ BridgedClass _createRenderAnimatedOpacityMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -60299,7 +60299,7 @@ BridgedClass _createRenderAnimatedOpacityMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        (t as dynamic).invokeLayoutCallback(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        (t as dynamic).invokeLayoutCallback(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -60427,7 +60427,7 @@ BridgedClass _createRenderAnimatedOpacityMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -60719,7 +60719,7 @@ BridgedClass _createRenderProxySliverBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -60789,7 +60789,7 @@ BridgedClass _createRenderProxySliverBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -60917,7 +60917,7 @@ BridgedClass _createRenderProxySliverBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -61299,7 +61299,7 @@ BridgedClass _createRenderSliverOpacityBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -61369,7 +61369,7 @@ BridgedClass _createRenderSliverOpacityBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -61497,7 +61497,7 @@ BridgedClass _createRenderSliverOpacityBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -61882,7 +61882,7 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -61952,7 +61952,7 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -62080,7 +62080,7 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -62463,7 +62463,7 @@ BridgedClass _createRenderSliverOffstageBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -62533,7 +62533,7 @@ BridgedClass _createRenderSliverOffstageBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -62661,7 +62661,7 @@ BridgedClass _createRenderSliverOffstageBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -63048,7 +63048,7 @@ BridgedClass _createRenderSliverAnimatedOpacityBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -63118,7 +63118,7 @@ BridgedClass _createRenderSliverAnimatedOpacityBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -63246,7 +63246,7 @@ BridgedClass _createRenderSliverAnimatedOpacityBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -63630,7 +63630,7 @@ BridgedClass _createRenderSliverConstrainedCrossAxisBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -63700,7 +63700,7 @@ BridgedClass _createRenderSliverConstrainedCrossAxisBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -63828,7 +63828,7 @@ BridgedClass _createRenderSliverConstrainedCrossAxisBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -64235,7 +64235,7 @@ BridgedClass _createRenderSliverSemanticsAnnotationsBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -64305,7 +64305,7 @@ BridgedClass _createRenderSliverSemanticsAnnotationsBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -64433,7 +64433,7 @@ BridgedClass _createRenderSliverSemanticsAnnotationsBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -64840,7 +64840,7 @@ BridgedClass _createRenderRotatedBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -64910,7 +64910,7 @@ BridgedClass _createRenderRotatedBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -65038,7 +65038,7 @@ BridgedClass _createRenderRotatedBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -65460,7 +65460,7 @@ BridgedClass _createSelectionHandlerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -65470,7 +65470,7 @@ BridgedClass _createSelectionHandlerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
     },
@@ -66174,7 +66174,7 @@ BridgedClass _createSelectableBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -66184,7 +66184,7 @@ BridgedClass _createSelectableBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
     },
@@ -66273,7 +66273,7 @@ BridgedClass _createSelectionRegistrantBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -66283,7 +66283,7 @@ BridgedClass _createSelectionRegistrantBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
     },
@@ -66418,7 +66418,7 @@ BridgedClass _createRenderShiftedBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -66488,7 +66488,7 @@ BridgedClass _createRenderShiftedBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -66616,7 +66616,7 @@ BridgedClass _createRenderShiftedBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -67113,7 +67113,7 @@ BridgedClass _createRenderPaddingBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -67183,7 +67183,7 @@ BridgedClass _createRenderPaddingBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -67311,7 +67311,7 @@ BridgedClass _createRenderPaddingBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -67818,7 +67818,7 @@ BridgedClass _createRenderAligningShiftedBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -67888,7 +67888,7 @@ BridgedClass _createRenderAligningShiftedBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -68016,7 +68016,7 @@ BridgedClass _createRenderAligningShiftedBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -68533,7 +68533,7 @@ BridgedClass _createRenderPositionedBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -68603,7 +68603,7 @@ BridgedClass _createRenderPositionedBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -68731,7 +68731,7 @@ BridgedClass _createRenderPositionedBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -69274,7 +69274,7 @@ BridgedClass _createRenderConstrainedOverflowBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -69344,7 +69344,7 @@ BridgedClass _createRenderConstrainedOverflowBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -69472,7 +69472,7 @@ BridgedClass _createRenderConstrainedOverflowBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -69901,7 +69901,7 @@ BridgedClass _createRenderConstraintsTransformBoxBridge() {
         final constraintsTransformRaw = named['constraintsTransform'];
         final child = D4.getOptionalNamedArg<$flutter_41.RenderBox?>(named, 'child');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.none);
-        return $flutter_67.RenderConstraintsTransformBox(alignment: alignment, textDirection: textDirection, constraintsTransform: (($flutter_41.BoxConstraints p0) { return D4.extractBridgedArg<$flutter_41.BoxConstraints>(D4.callInterpreterCallback(visitor!, constraintsTransformRaw, [p0]), 'callback', visitor) as $flutter_41.BoxConstraints; }) as $flutter_41.BoxConstraints Function($flutter_41.BoxConstraints), child: child, clipBehavior: clipBehavior);
+        return $flutter_67.RenderConstraintsTransformBox(alignment: alignment, textDirection: textDirection, constraintsTransform: D4.stableCallback(constraintsTransformRaw, (($flutter_41.BoxConstraints p0) { return D4.extractBridgedArg<$flutter_41.BoxConstraints>(D4.callInterpreterCallback(visitor!, constraintsTransformRaw, [p0]), 'callback', visitor) as $flutter_41.BoxConstraints; }) as $flutter_41.BoxConstraints Function($flutter_41.BoxConstraints)), child: child, clipBehavior: clipBehavior);
       },
     },
     getters: {
@@ -69958,7 +69958,7 @@ BridgedClass _createRenderConstraintsTransformBoxBridge() {
         D4.validateTarget<$flutter_67.RenderConstraintsTransformBox>(target, 'RenderConstraintsTransformBox').textDirection = D4.extractBridgedArgOrNull<TextDirection>(value, 'textDirection'),
       'constraintsTransform': (visitor, target, value) {
         final constraintsTransformRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'constraintsTransform');
-        D4.validateTarget<$flutter_67.RenderConstraintsTransformBox>(target, 'RenderConstraintsTransformBox').constraintsTransform = (($flutter_41.BoxConstraints p0) { return D4.extractBridgedArg<$flutter_41.BoxConstraints>(D4.callInterpreterCallback(visitor!, constraintsTransformRaw, [p0]), 'callback', visitor) as $flutter_41.BoxConstraints; }) as $flutter_41.BoxConstraints Function($flutter_41.BoxConstraints);
+        D4.validateTarget<$flutter_67.RenderConstraintsTransformBox>(target, 'RenderConstraintsTransformBox').constraintsTransform = D4.stableCallback(constraintsTransformRaw, (($flutter_41.BoxConstraints p0) { return D4.extractBridgedArg<$flutter_41.BoxConstraints>(D4.callInterpreterCallback(visitor!, constraintsTransformRaw, [p0]), 'callback', visitor) as $flutter_41.BoxConstraints; }) as $flutter_41.BoxConstraints Function($flutter_41.BoxConstraints));
       },
       'clipBehavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderConstraintsTransformBox>(target, 'RenderConstraintsTransformBox').clipBehavior = D4.extractBridgedArg<Clip>(value, 'clipBehavior'),
@@ -70014,7 +70014,7 @@ BridgedClass _createRenderConstraintsTransformBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -70084,7 +70084,7 @@ BridgedClass _createRenderConstraintsTransformBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -70212,7 +70212,7 @@ BridgedClass _createRenderConstraintsTransformBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -70751,7 +70751,7 @@ BridgedClass _createRenderSizedOverflowBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -70821,7 +70821,7 @@ BridgedClass _createRenderSizedOverflowBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -70949,7 +70949,7 @@ BridgedClass _createRenderSizedOverflowBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -71478,7 +71478,7 @@ BridgedClass _createRenderFractionallySizedOverflowBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -71548,7 +71548,7 @@ BridgedClass _createRenderFractionallySizedOverflowBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -71676,7 +71676,7 @@ BridgedClass _createRenderFractionallySizedOverflowBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -72242,7 +72242,7 @@ BridgedClass _createRenderCustomSingleChildLayoutBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -72312,7 +72312,7 @@ BridgedClass _createRenderCustomSingleChildLayoutBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -72440,7 +72440,7 @@ BridgedClass _createRenderCustomSingleChildLayoutBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -72949,7 +72949,7 @@ BridgedClass _createRenderBaselineBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -73019,7 +73019,7 @@ BridgedClass _createRenderBaselineBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -73147,7 +73147,7 @@ BridgedClass _createRenderBaselineBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -73644,7 +73644,7 @@ BridgedClass _createSliverConstraintsBridge() {
         final t = D4.validateTarget<$flutter_68.SliverConstraints>(target, 'SliverConstraints');
         final isAppliedConstraint = D4.getNamedArgWithDefault<bool>(named, 'isAppliedConstraint', false);
         final informationCollectorRaw = named['informationCollector'];
-        return t.debugAssertIsValid(isAppliedConstraint: isAppliedConstraint, informationCollector: informationCollectorRaw == null ? null : (() { return D4.extractBridgedArg<Iterable<$flutter_9.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_9.DiagnosticsNode>; }) as Iterable<$flutter_9.DiagnosticsNode> Function());
+        return t.debugAssertIsValid(isAppliedConstraint: isAppliedConstraint, informationCollector: informationCollectorRaw == null ? null : D4.stableCallback(informationCollectorRaw, (() { return D4.extractBridgedArg<Iterable<$flutter_9.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_9.DiagnosticsNode>; }) as Iterable<$flutter_9.DiagnosticsNode> Function()));
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_68.SliverConstraints>(target, 'SliverConstraints');
@@ -73772,7 +73772,7 @@ BridgedClass _createSliverGeometryBridge() {
       'debugAssertIsValid': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_68.SliverGeometry>(target, 'SliverGeometry');
         final informationCollectorRaw = named['informationCollector'];
-        return t.debugAssertIsValid(informationCollector: informationCollectorRaw == null ? null : (() { return D4.extractBridgedArg<Iterable<$flutter_9.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_9.DiagnosticsNode>; }) as Iterable<$flutter_9.DiagnosticsNode> Function());
+        return t.debugAssertIsValid(informationCollector: informationCollectorRaw == null ? null : D4.stableCallback(informationCollectorRaw, (() { return D4.extractBridgedArg<Iterable<$flutter_9.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_9.DiagnosticsNode>; }) as Iterable<$flutter_9.DiagnosticsNode> Function()));
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_68.SliverGeometry>(target, 'SliverGeometry');
@@ -73866,7 +73866,7 @@ BridgedClass _createSliverHitTestResultBridge() {
           throw ArgumentError('addWithAxisOffset: Missing required named argument "hitTest"');
         }
         final hitTestRaw = named['hitTest'];
-        return t.addWithAxisOffset(paintOffset: paintOffset, mainAxisOffset: mainAxisOffset, crossAxisOffset: crossAxisOffset, mainAxisPosition: mainAxisPosition, crossAxisPosition: crossAxisPosition, hitTest: ($flutter_68.SliverHitTestResult p0, {required double crossAxisPosition, required double mainAxisPosition}) { return D4.callInterpreterCallback(visitor!, hitTestRaw, [p0], {'crossAxisPosition': crossAxisPosition, 'mainAxisPosition': mainAxisPosition}) as bool; });
+        return t.addWithAxisOffset(paintOffset: paintOffset, mainAxisOffset: mainAxisOffset, crossAxisOffset: crossAxisOffset, mainAxisPosition: mainAxisPosition, crossAxisPosition: crossAxisPosition, hitTest: D4.stableCallback(hitTestRaw, ($flutter_68.SliverHitTestResult p0, {required double crossAxisPosition, required double mainAxisPosition}) { return D4.callInterpreterCallback(visitor!, hitTestRaw, [p0], {'crossAxisPosition': crossAxisPosition, 'mainAxisPosition': mainAxisPosition}) as bool; }));
       },
       'add': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_68.SliverHitTestResult>(target, 'SliverHitTestResult');
@@ -74311,7 +74311,7 @@ BridgedClass _createRenderSliverBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -74381,7 +74381,7 @@ BridgedClass _createRenderSliverBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -74509,7 +74509,7 @@ BridgedClass _createRenderSliverBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -74878,7 +74878,7 @@ BridgedClass _createRenderSliverSingleBoxAdapterBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -74948,7 +74948,7 @@ BridgedClass _createRenderSliverSingleBoxAdapterBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -75076,7 +75076,7 @@ BridgedClass _createRenderSliverSingleBoxAdapterBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -75486,7 +75486,7 @@ BridgedClass _createRenderSliverToBoxAdapterBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -75556,7 +75556,7 @@ BridgedClass _createRenderSliverToBoxAdapterBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -75684,7 +75684,7 @@ BridgedClass _createRenderSliverToBoxAdapterBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -76223,7 +76223,7 @@ BridgedClass _createRenderSliverHelpersBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -76278,7 +76278,7 @@ BridgedClass _createRenderSliverHelpersBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -76390,7 +76390,7 @@ BridgedClass _createRenderSliverHelpersBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -76873,7 +76873,7 @@ BridgedClass _createRenderSliverClipRectBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'markNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -76911,7 +76911,7 @@ BridgedClass _createRenderSliverClipRectBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -77009,7 +77009,7 @@ BridgedClass _createRenderSliverClipRectBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -77539,7 +77539,7 @@ BridgedClass _createRenderSliverClipRRectBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'markNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -77577,7 +77577,7 @@ BridgedClass _createRenderSliverClipRRectBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -77675,7 +77675,7 @@ BridgedClass _createRenderSliverClipRRectBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -78005,7 +78005,7 @@ BridgedClass _createRenderSliverFillViewportBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -78075,7 +78075,7 @@ BridgedClass _createRenderSliverFillViewportBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -78203,7 +78203,7 @@ BridgedClass _createRenderSliverFillViewportBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -78789,7 +78789,7 @@ BridgedClass _createRenderSliverFillRemainingWithScrollableBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -78859,7 +78859,7 @@ BridgedClass _createRenderSliverFillRemainingWithScrollableBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -78987,7 +78987,7 @@ BridgedClass _createRenderSliverFillRemainingWithScrollableBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -79400,7 +79400,7 @@ BridgedClass _createRenderSliverFillRemainingBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -79470,7 +79470,7 @@ BridgedClass _createRenderSliverFillRemainingBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -79598,7 +79598,7 @@ BridgedClass _createRenderSliverFillRemainingBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -80011,7 +80011,7 @@ BridgedClass _createRenderSliverFillRemainingAndOverscrollBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -80081,7 +80081,7 @@ BridgedClass _createRenderSliverFillRemainingAndOverscrollBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -80209,7 +80209,7 @@ BridgedClass _createRenderSliverFillRemainingAndOverscrollBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -80626,7 +80626,7 @@ BridgedClass _createRenderSliverFixedExtentBoxAdaptorBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -80696,7 +80696,7 @@ BridgedClass _createRenderSliverFixedExtentBoxAdaptorBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -80824,7 +80824,7 @@ BridgedClass _createRenderSliverFixedExtentBoxAdaptorBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -81413,7 +81413,7 @@ BridgedClass _createRenderSliverFixedExtentListBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -81483,7 +81483,7 @@ BridgedClass _createRenderSliverFixedExtentListBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -81611,7 +81611,7 @@ BridgedClass _createRenderSliverFixedExtentListBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -82099,7 +82099,7 @@ BridgedClass _createRenderSliverVariedExtentListBridge() {
           throw ArgumentError('RenderSliverVariedExtentList: Missing required named argument "itemExtentBuilder"');
         }
         final itemExtentBuilderRaw = named['itemExtentBuilder'];
-        return $flutter_71.RenderSliverVariedExtentList(childManager: childManager, itemExtentBuilder: ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions));
+        return $flutter_71.RenderSliverVariedExtentList(childManager: childManager, itemExtentBuilder: D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions)));
       },
     },
     getters: {
@@ -82155,7 +82155,7 @@ BridgedClass _createRenderSliverVariedExtentListBridge() {
         D4.validateTarget<$flutter_71.RenderSliverVariedExtentList>(target, 'RenderSliverVariedExtentList').debugChildIntegrityEnabled = D4.extractBridgedArg<bool>(value, 'debugChildIntegrityEnabled'),
       'itemExtentBuilder': (visitor, target, value) {
         final itemExtentBuilderRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'itemExtentBuilder');
-        D4.validateTarget<$flutter_71.RenderSliverVariedExtentList>(target, 'RenderSliverVariedExtentList').itemExtentBuilder = ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions);
+        D4.validateTarget<$flutter_71.RenderSliverVariedExtentList>(target, 'RenderSliverVariedExtentList').itemExtentBuilder = D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions));
       },
     },
     methods: {
@@ -82209,7 +82209,7 @@ BridgedClass _createRenderSliverVariedExtentListBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -82279,7 +82279,7 @@ BridgedClass _createRenderSliverVariedExtentListBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -82407,7 +82407,7 @@ BridgedClass _createRenderSliverVariedExtentListBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -83399,7 +83399,7 @@ BridgedClass _createRenderSliverGridBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -83469,7 +83469,7 @@ BridgedClass _createRenderSliverGridBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -83597,7 +83597,7 @@ BridgedClass _createRenderSliverGridBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -84134,7 +84134,7 @@ BridgedClass _createRenderSliverCrossAxisGroupBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -84204,7 +84204,7 @@ BridgedClass _createRenderSliverCrossAxisGroupBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -84332,7 +84332,7 @@ BridgedClass _createRenderSliverCrossAxisGroupBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -84781,7 +84781,7 @@ BridgedClass _createRenderSliverMainAxisGroupBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -84851,7 +84851,7 @@ BridgedClass _createRenderSliverMainAxisGroupBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -84979,7 +84979,7 @@ BridgedClass _createRenderSliverMainAxisGroupBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -85433,7 +85433,7 @@ BridgedClass _createRenderSliverListBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -85503,7 +85503,7 @@ BridgedClass _createRenderSliverListBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -85631,7 +85631,7 @@ BridgedClass _createRenderSliverListBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -86327,7 +86327,7 @@ BridgedClass _createRenderSliverMultiBoxAdaptorBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -86397,7 +86397,7 @@ BridgedClass _createRenderSliverMultiBoxAdaptorBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -86525,7 +86525,7 @@ BridgedClass _createRenderSliverMultiBoxAdaptorBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -87214,7 +87214,7 @@ BridgedClass _createRenderSliverWithKeepAliveMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -87269,7 +87269,7 @@ BridgedClass _createRenderSliverWithKeepAliveMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -87381,7 +87381,7 @@ BridgedClass _createRenderSliverWithKeepAliveMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -87672,7 +87672,7 @@ BridgedClass _createRenderSliverEdgeInsetsPaddingBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -87742,7 +87742,7 @@ BridgedClass _createRenderSliverEdgeInsetsPaddingBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -87870,7 +87870,7 @@ BridgedClass _createRenderSliverEdgeInsetsPaddingBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -88269,7 +88269,7 @@ BridgedClass _createRenderSliverPaddingBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -88339,7 +88339,7 @@ BridgedClass _createRenderSliverPaddingBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -88467,7 +88467,7 @@ BridgedClass _createRenderSliverPaddingBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -88761,7 +88761,7 @@ BridgedClass _createOverScrollHeaderStretchConfigurationBridge() {
       '': (visitor, positional, named) {
         final stretchTriggerOffset = D4.getNamedArgWithDefault<double>(named, 'stretchTriggerOffset', 100.0);
         final onStretchTriggerRaw = named['onStretchTrigger'];
-        return $flutter_77.OverScrollHeaderStretchConfiguration(stretchTriggerOffset: stretchTriggerOffset, onStretchTrigger: onStretchTriggerRaw == null ? null : (() { return Future.value(D4.callInterpreterCallback(visitor!, onStretchTriggerRaw, [])); }) as Future<void> Function());
+        return $flutter_77.OverScrollHeaderStretchConfiguration(stretchTriggerOffset: stretchTriggerOffset, onStretchTrigger: onStretchTriggerRaw == null ? null : D4.stableCallback(onStretchTriggerRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, onStretchTriggerRaw, [])); }) as Future<void> Function()));
       },
     },
     getters: {
@@ -88925,7 +88925,7 @@ BridgedClass _createRenderSliverPersistentHeaderBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -88995,7 +88995,7 @@ BridgedClass _createRenderSliverPersistentHeaderBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -89123,7 +89123,7 @@ BridgedClass _createRenderSliverPersistentHeaderBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -89547,7 +89547,7 @@ BridgedClass _createRenderSliverScrollingPersistentHeaderBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -89617,7 +89617,7 @@ BridgedClass _createRenderSliverScrollingPersistentHeaderBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -89745,7 +89745,7 @@ BridgedClass _createRenderSliverScrollingPersistentHeaderBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -90177,7 +90177,7 @@ BridgedClass _createRenderSliverPinnedPersistentHeaderBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -90247,7 +90247,7 @@ BridgedClass _createRenderSliverPinnedPersistentHeaderBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -90375,7 +90375,7 @@ BridgedClass _createRenderSliverPinnedPersistentHeaderBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -90840,7 +90840,7 @@ BridgedClass _createRenderSliverFloatingPersistentHeaderBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -90910,7 +90910,7 @@ BridgedClass _createRenderSliverFloatingPersistentHeaderBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -91038,7 +91038,7 @@ BridgedClass _createRenderSliverFloatingPersistentHeaderBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -91506,7 +91506,7 @@ BridgedClass _createRenderSliverFloatingPinnedPersistentHeaderBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -91576,7 +91576,7 @@ BridgedClass _createRenderSliverFloatingPinnedPersistentHeaderBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -91704,7 +91704,7 @@ BridgedClass _createRenderSliverFloatingPinnedPersistentHeaderBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -92182,7 +92182,7 @@ BridgedClass _createRenderTreeSliverBridge() {
         }
         final activeAnimations = D4.coerceMap<$flutter_10.UniqueKey, ({int fromIndex, int toIndex, double value})>(named['activeAnimations'], 'activeAnimations');
         final indentation = D4.getRequiredNamedArg<double>(named, 'indentation', 'RenderTreeSliver');
-        return $flutter_78.RenderTreeSliver(childManager: childManager, itemExtentBuilder: ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions), activeAnimations: activeAnimations, indentation: indentation);
+        return $flutter_78.RenderTreeSliver(childManager: childManager, itemExtentBuilder: D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions)), activeAnimations: activeAnimations, indentation: indentation);
       },
     },
     getters: {
@@ -92240,7 +92240,7 @@ BridgedClass _createRenderTreeSliverBridge() {
         D4.validateTarget<$flutter_78.RenderTreeSliver>(target, 'RenderTreeSliver').debugChildIntegrityEnabled = D4.extractBridgedArg<bool>(value, 'debugChildIntegrityEnabled'),
       'itemExtentBuilder': (visitor, target, value) {
         final itemExtentBuilderRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'itemExtentBuilder');
-        D4.validateTarget<$flutter_78.RenderTreeSliver>(target, 'RenderTreeSliver').itemExtentBuilder = ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions);
+        D4.validateTarget<$flutter_78.RenderTreeSliver>(target, 'RenderTreeSliver').itemExtentBuilder = D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions));
       },
       'indentation': (visitor, target, value) => 
         D4.validateTarget<$flutter_78.RenderTreeSliver>(target, 'RenderTreeSliver').indentation = D4.extractBridgedArg<double>(value, 'indentation'),
@@ -92296,7 +92296,7 @@ BridgedClass _createRenderTreeSliverBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -92366,7 +92366,7 @@ BridgedClass _createRenderTreeSliverBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -92494,7 +92494,7 @@ BridgedClass _createRenderTreeSliverBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -93339,7 +93339,7 @@ BridgedClass _createRenderStackBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -93409,7 +93409,7 @@ BridgedClass _createRenderStackBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -93537,7 +93537,7 @@ BridgedClass _createRenderStackBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -93904,7 +93904,7 @@ BridgedClass _createRenderStackBridge() {
           throw ArgumentError('getIntrinsicDimension: Missing required argument "mainChildSizeGetter" at position 1');
         }
         final mainChildSizeGetterRaw = positional[1];
-        final mainChildSizeGetter = (($flutter_41.RenderBox p0) { return D4.callInterpreterCallback(visitor!, mainChildSizeGetterRaw, [p0]) as double; }) as double Function($flutter_41.RenderBox);
+        final mainChildSizeGetter = D4.stableCallback(mainChildSizeGetterRaw, (($flutter_41.RenderBox p0) { return D4.callInterpreterCallback(visitor!, mainChildSizeGetterRaw, [p0]) as double; }) as double Function($flutter_41.RenderBox));
         return $flutter_79.RenderStack.getIntrinsicDimension(firstChild, mainChildSizeGetter);
       },
       'layoutPositionedChild': (visitor, positional, named, typeArgs) {
@@ -94199,7 +94199,7 @@ BridgedClass _createRenderIndexedStackBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -94269,7 +94269,7 @@ BridgedClass _createRenderIndexedStackBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -94397,7 +94397,7 @@ BridgedClass _createRenderIndexedStackBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -95596,7 +95596,7 @@ BridgedClass _createRenderTableBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -95666,7 +95666,7 @@ BridgedClass _createRenderTableBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -95794,7 +95794,7 @@ BridgedClass _createRenderTableBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -96504,7 +96504,7 @@ BridgedClass _createTextureBoxBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -96574,7 +96574,7 @@ BridgedClass _createTextureBoxBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -96702,7 +96702,7 @@ BridgedClass _createTextureBoxBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -97500,7 +97500,7 @@ BridgedClass _createRenderViewBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -97570,7 +97570,7 @@ BridgedClass _createRenderViewBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -97698,7 +97698,7 @@ BridgedClass _createRenderViewBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -97822,7 +97822,7 @@ BridgedClass _createRenderViewBridge() {
           throw ArgumentError('debugAddPaintCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        final callback = ($flutter_58.PaintingContext p0, Offset p1, $flutter_84.RenderView p2) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0, p1, p2]); await Future<void>.value(); };
+        final callback = D4.stableCallback(callbackRaw, ($flutter_58.PaintingContext p0, Offset p1, $flutter_84.RenderView p2) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0, p1, p2]); await Future<void>.value(); });
         return $flutter_84.RenderView.debugAddPaintCallback(callback);
       },
       'debugRemovePaintCallback': (visitor, positional, named, typeArgs) {
@@ -97831,7 +97831,7 @@ BridgedClass _createRenderViewBridge() {
           throw ArgumentError('debugRemovePaintCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        final callback = ($flutter_58.PaintingContext p0, Offset p1, $flutter_84.RenderView p2) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0, p1, p2]); await Future<void>.value(); };
+        final callback = D4.stableCallback(callbackRaw, ($flutter_58.PaintingContext p0, Offset p1, $flutter_84.RenderView p2) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0, p1, p2]); await Future<void>.value(); });
         return $flutter_84.RenderView.debugRemovePaintCallback(callback);
       },
     },
@@ -98083,7 +98083,7 @@ BridgedClass _createRenderAbstractViewportBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -98153,7 +98153,7 @@ BridgedClass _createRenderAbstractViewportBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -98281,7 +98281,7 @@ BridgedClass _createRenderAbstractViewportBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -98670,7 +98670,7 @@ BridgedClass _createRenderViewportBaseBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -98740,7 +98740,7 @@ BridgedClass _createRenderViewportBaseBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -98868,7 +98868,7 @@ BridgedClass _createRenderViewportBaseBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -99118,7 +99118,7 @@ BridgedClass _createRenderViewportBaseBridge() {
         final advanceRaw = named['advance'];
         final remainingCacheExtent = D4.getRequiredNamedArg<double>(named, 'remainingCacheExtent', 'layoutChildSequence');
         final cacheOrigin = D4.getRequiredNamedArg<double>(named, 'cacheOrigin', 'layoutChildSequence');
-        return t.layoutChildSequence(child: child, scrollOffset: scrollOffset, overlap: overlap, layoutOffset: layoutOffset, remainingPaintExtent: remainingPaintExtent, mainAxisExtent: mainAxisExtent, crossAxisExtent: crossAxisExtent, growthDirection: growthDirection, advance: (($flutter_68.RenderSliver p0) { return D4.extractBridgedArg<$flutter_68.RenderSliver?>(D4.callInterpreterCallback(visitor!, advanceRaw, [p0]), 'callback', visitor) as $flutter_68.RenderSliver?; }) as $flutter_68.RenderSliver? Function($flutter_68.RenderSliver), remainingCacheExtent: remainingCacheExtent, cacheOrigin: cacheOrigin);
+        return t.layoutChildSequence(child: child, scrollOffset: scrollOffset, overlap: overlap, layoutOffset: layoutOffset, remainingPaintExtent: remainingPaintExtent, mainAxisExtent: mainAxisExtent, crossAxisExtent: crossAxisExtent, growthDirection: growthDirection, advance: D4.stableCallback(advanceRaw, (($flutter_68.RenderSliver p0) { return D4.extractBridgedArg<$flutter_68.RenderSliver?>(D4.callInterpreterCallback(visitor!, advanceRaw, [p0]), 'callback', visitor) as $flutter_68.RenderSliver?; }) as $flutter_68.RenderSliver? Function($flutter_68.RenderSliver)), remainingCacheExtent: remainingCacheExtent, cacheOrigin: cacheOrigin);
       },
       'getOffsetToReveal': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_85.RenderViewportBase>(target, 'RenderViewportBase');
@@ -99580,7 +99580,7 @@ BridgedClass _createRenderViewportBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -99650,7 +99650,7 @@ BridgedClass _createRenderViewportBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -99778,7 +99778,7 @@ BridgedClass _createRenderViewportBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -100028,7 +100028,7 @@ BridgedClass _createRenderViewportBridge() {
         final advanceRaw = named['advance'];
         final remainingCacheExtent = D4.getRequiredNamedArg<double>(named, 'remainingCacheExtent', 'layoutChildSequence');
         final cacheOrigin = D4.getRequiredNamedArg<double>(named, 'cacheOrigin', 'layoutChildSequence');
-        return t.layoutChildSequence(child: child, scrollOffset: scrollOffset, overlap: overlap, layoutOffset: layoutOffset, remainingPaintExtent: remainingPaintExtent, mainAxisExtent: mainAxisExtent, crossAxisExtent: crossAxisExtent, growthDirection: growthDirection, advance: (($flutter_68.RenderSliver p0) { return D4.extractBridgedArg<$flutter_68.RenderSliver?>(D4.callInterpreterCallback(visitor!, advanceRaw, [p0]), 'callback', visitor) as $flutter_68.RenderSliver?; }) as $flutter_68.RenderSliver? Function($flutter_68.RenderSliver), remainingCacheExtent: remainingCacheExtent, cacheOrigin: cacheOrigin);
+        return t.layoutChildSequence(child: child, scrollOffset: scrollOffset, overlap: overlap, layoutOffset: layoutOffset, remainingPaintExtent: remainingPaintExtent, mainAxisExtent: mainAxisExtent, crossAxisExtent: crossAxisExtent, growthDirection: growthDirection, advance: D4.stableCallback(advanceRaw, (($flutter_68.RenderSliver p0) { return D4.extractBridgedArg<$flutter_68.RenderSliver?>(D4.callInterpreterCallback(visitor!, advanceRaw, [p0]), 'callback', visitor) as $flutter_68.RenderSliver?; }) as $flutter_68.RenderSliver? Function($flutter_68.RenderSliver)), remainingCacheExtent: remainingCacheExtent, cacheOrigin: cacheOrigin);
       },
       'getOffsetToReveal': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_85.RenderViewport>(target, 'RenderViewport');
@@ -100488,7 +100488,7 @@ BridgedClass _createRenderShrinkWrappingViewportBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -100558,7 +100558,7 @@ BridgedClass _createRenderShrinkWrappingViewportBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -100686,7 +100686,7 @@ BridgedClass _createRenderShrinkWrappingViewportBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -100936,7 +100936,7 @@ BridgedClass _createRenderShrinkWrappingViewportBridge() {
         final advanceRaw = named['advance'];
         final remainingCacheExtent = D4.getRequiredNamedArg<double>(named, 'remainingCacheExtent', 'layoutChildSequence');
         final cacheOrigin = D4.getRequiredNamedArg<double>(named, 'cacheOrigin', 'layoutChildSequence');
-        return t.layoutChildSequence(child: child, scrollOffset: scrollOffset, overlap: overlap, layoutOffset: layoutOffset, remainingPaintExtent: remainingPaintExtent, mainAxisExtent: mainAxisExtent, crossAxisExtent: crossAxisExtent, growthDirection: growthDirection, advance: (($flutter_68.RenderSliver p0) { return D4.extractBridgedArg<$flutter_68.RenderSliver?>(D4.callInterpreterCallback(visitor!, advanceRaw, [p0]), 'callback', visitor) as $flutter_68.RenderSliver?; }) as $flutter_68.RenderSliver? Function($flutter_68.RenderSliver), remainingCacheExtent: remainingCacheExtent, cacheOrigin: cacheOrigin);
+        return t.layoutChildSequence(child: child, scrollOffset: scrollOffset, overlap: overlap, layoutOffset: layoutOffset, remainingPaintExtent: remainingPaintExtent, mainAxisExtent: mainAxisExtent, crossAxisExtent: crossAxisExtent, growthDirection: growthDirection, advance: D4.stableCallback(advanceRaw, (($flutter_68.RenderSliver p0) { return D4.extractBridgedArg<$flutter_68.RenderSliver?>(D4.callInterpreterCallback(visitor!, advanceRaw, [p0]), 'callback', visitor) as $flutter_68.RenderSliver?; }) as $flutter_68.RenderSliver? Function($flutter_68.RenderSliver)), remainingCacheExtent: remainingCacheExtent, cacheOrigin: cacheOrigin);
       },
       'getOffsetToReveal': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_85.RenderShrinkWrappingViewport>(target, 'RenderShrinkWrappingViewport');
@@ -101325,7 +101325,7 @@ BridgedClass _createViewportOffsetBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -101335,7 +101335,7 @@ BridgedClass _createViewportOffsetBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -101583,7 +101583,7 @@ BridgedClass _createRenderWrapBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildren(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -101653,7 +101653,7 @@ BridgedClass _createRenderWrapBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$flutter_58.Constraints>(($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
+        t.invokeLayoutCallback<$flutter_58.Constraints>(D4.stableCallback(callbackRaw, ($flutter_58.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -101781,7 +101781,7 @@ BridgedClass _createRenderWrapBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
+        t.visitChildrenForSemantics(D4.stableCallback(visitor_Raw, ($flutter_58.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {

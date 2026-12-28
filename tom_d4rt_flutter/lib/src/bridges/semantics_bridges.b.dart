@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 5 files
-// Generated: 2026-12-27T21:04:56.874922 by tom_d4rt_generator 1.85.0
+// Generated: 2026-12-28T01:03:45.816711 by tom_d4rt_generator 1.86.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -868,7 +868,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('addSemanticsEnabledListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addSemanticsEnabledListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeSemanticsEnabledListener': (visitor, target, positional, named, typeArgs) {
@@ -878,7 +878,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('removeSemanticsEnabledListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeSemanticsEnabledListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -888,7 +888,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('addSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addSemanticsActionListener(D4.stableCallback(listenerRaw, (SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -898,7 +898,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('removeSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeSemanticsActionListener(D4.stableCallback(listenerRaw, (SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'getRectOfSemanticsNodeInViewCoordinates': (visitor, target, positional, named, typeArgs) {
@@ -946,7 +946,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('lockEvents: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.lockEvents((() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        return t.lockEvents(D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
       },
       'unlocked': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_5.SemanticsBinding>(target, 'SemanticsBinding');
@@ -968,7 +968,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('registerSignalServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerSignalServiceExtension(name: name, callback: (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        t.registerSignalServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
         return null;
       },
       'registerBoolServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -982,7 +982,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('registerBoolServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerBoolServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function(), setter: ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool));
+        t.registerBoolServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function()), setter: D4.stableCallback(setterRaw, ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool)));
         return null;
       },
       'registerNumericServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -996,7 +996,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('registerNumericServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerNumericServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function(), setter: ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double));
+        t.registerNumericServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function()), setter: D4.stableCallback(setterRaw, ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double)));
         return null;
       },
       'postEvent': (visitor, target, positional, named, typeArgs) {
@@ -1021,7 +1021,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('registerStringServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerStringServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function(), setter: ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String));
+        t.registerStringServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function()), setter: D4.stableCallback(setterRaw, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String)));
         return null;
       },
       'registerServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -1031,7 +1031,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('registerServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerServiceExtension(name: name, callback: ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>));
+        t.registerServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>)));
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -2217,7 +2217,7 @@ BridgedClass _createSemanticsPropertiesBridge() {
                 // Skip null values for non-nullable function type
               } else if (v is Callable) {
                 customSemanticsActions ??= <$flutter_7.CustomSemanticsAction, void Function()>{};
-                customSemanticsActions![k] = () async { D4.callInterpreterCallback(visitor, v, []); await Future<void>.value(); };
+                customSemanticsActions![k] = D4.stableCallback(v, () async { D4.callInterpreterCallback(visitor, v, []); await Future<void>.value(); });
               } else {
                 customSemanticsActions ??= <$flutter_7.CustomSemanticsAction, void Function()>{};
                 customSemanticsActions![k] = v as void Function();
@@ -2229,7 +2229,7 @@ BridgedClass _createSemanticsPropertiesBridge() {
         }
         final minValue = D4.getOptionalNamedArg<String?>(named, 'minValue');
         final maxValue = D4.getOptionalNamedArg<String?>(named, 'maxValue');
-        return $flutter_7.SemanticsProperties(enabled: enabled, checked: checked, mixed: mixed, expanded: expanded, selected: selected, toggled: toggled, button: button, link: link, linkUrl: linkUrl, header: header, headingLevel: headingLevel, textField: textField, slider: slider, keyboardKey: keyboardKey, readOnly: readOnly, focusable: focusable, focused: focused, accessibilityFocusBlockType: accessibilityFocusBlockType, inMutuallyExclusiveGroup: inMutuallyExclusiveGroup, hidden: hidden, obscured: obscured, multiline: multiline, scopesRoute: scopesRoute, namesRoute: namesRoute, image: image, liveRegion: liveRegion, isRequired: isRequired, maxValueLength: maxValueLength, currentValueLength: currentValueLength, identifier: identifier, traversalParentIdentifier: traversalParentIdentifier, traversalChildIdentifier: traversalChildIdentifier, label: label, attributedLabel: attributedLabel, value: value, attributedValue: attributedValue, increasedValue: increasedValue, attributedIncreasedValue: attributedIncreasedValue, decreasedValue: decreasedValue, attributedDecreasedValue: attributedDecreasedValue, hint: hint, tooltip: tooltip, attributedHint: attributedHint, hintOverrides: hintOverrides, textDirection: textDirection, sortKey: sortKey, tagForChildren: tagForChildren, role: role, controlsNodes: controlsNodes, inputType: inputType, validationResult: validationResult, hitTestBehavior: hitTestBehavior, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); }, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); }, onScrollLeft: onScrollLeftRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []); await Future<void>.value(); }, onScrollRight: onScrollRightRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollRightRaw, []); await Future<void>.value(); }, onScrollUp: onScrollUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollUpRaw, []); await Future<void>.value(); }, onScrollDown: onScrollDownRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollDownRaw, []); await Future<void>.value(); }, onIncrease: onIncreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onIncreaseRaw, []); await Future<void>.value(); }, onDecrease: onDecreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDecreaseRaw, []); await Future<void>.value(); }, onCopy: onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future<void>.value(); }, onCut: onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future<void>.value(); }, onPaste: onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future<void>.value(); }, onMoveCursorForwardByCharacter: onMoveCursorForwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByCharacterRaw, [p0]); await Future<void>.value(); }, onMoveCursorBackwardByCharacter: onMoveCursorBackwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByCharacterRaw, [p0]); await Future<void>.value(); }, onMoveCursorForwardByWord: onMoveCursorForwardByWordRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByWordRaw, [p0]); await Future<void>.value(); }, onMoveCursorBackwardByWord: onMoveCursorBackwardByWordRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByWordRaw, [p0]); await Future<void>.value(); }, onSetSelection: onSetSelectionRaw == null ? null : ($flutter_10.TextSelection p0) async { D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]); await Future<void>.value(); }, onSetText: onSetTextRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]); await Future<void>.value(); }, onDidGainAccessibilityFocus: onDidGainAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidGainAccessibilityFocusRaw, []); await Future<void>.value(); }, onDidLoseAccessibilityFocus: onDidLoseAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidLoseAccessibilityFocusRaw, []); await Future<void>.value(); }, onFocus: onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); }, onDismiss: onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future<void>.value(); }, onExpand: onExpandRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onExpandRaw, []); await Future<void>.value(); }, onCollapse: onCollapseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCollapseRaw, []); await Future<void>.value(); }, customSemanticsActions: customSemanticsActions, minValue: minValue, maxValue: maxValue);
+        return $flutter_7.SemanticsProperties(enabled: enabled, checked: checked, mixed: mixed, expanded: expanded, selected: selected, toggled: toggled, button: button, link: link, linkUrl: linkUrl, header: header, headingLevel: headingLevel, textField: textField, slider: slider, keyboardKey: keyboardKey, readOnly: readOnly, focusable: focusable, focused: focused, accessibilityFocusBlockType: accessibilityFocusBlockType, inMutuallyExclusiveGroup: inMutuallyExclusiveGroup, hidden: hidden, obscured: obscured, multiline: multiline, scopesRoute: scopesRoute, namesRoute: namesRoute, image: image, liveRegion: liveRegion, isRequired: isRequired, maxValueLength: maxValueLength, currentValueLength: currentValueLength, identifier: identifier, traversalParentIdentifier: traversalParentIdentifier, traversalChildIdentifier: traversalChildIdentifier, label: label, attributedLabel: attributedLabel, value: value, attributedValue: attributedValue, increasedValue: increasedValue, attributedIncreasedValue: attributedIncreasedValue, decreasedValue: decreasedValue, attributedDecreasedValue: attributedDecreasedValue, hint: hint, tooltip: tooltip, attributedHint: attributedHint, hintOverrides: hintOverrides, textDirection: textDirection, sortKey: sortKey, tagForChildren: tagForChildren, role: role, controlsNodes: controlsNodes, inputType: inputType, validationResult: validationResult, hitTestBehavior: hitTestBehavior, onTap: onTapRaw == null ? null : D4.stableCallback(onTapRaw, () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); }), onLongPress: onLongPressRaw == null ? null : D4.stableCallback(onLongPressRaw, () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); }), onScrollLeft: onScrollLeftRaw == null ? null : D4.stableCallback(onScrollLeftRaw, () async { D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []); await Future<void>.value(); }), onScrollRight: onScrollRightRaw == null ? null : D4.stableCallback(onScrollRightRaw, () async { D4.callInterpreterCallback(visitor!, onScrollRightRaw, []); await Future<void>.value(); }), onScrollUp: onScrollUpRaw == null ? null : D4.stableCallback(onScrollUpRaw, () async { D4.callInterpreterCallback(visitor!, onScrollUpRaw, []); await Future<void>.value(); }), onScrollDown: onScrollDownRaw == null ? null : D4.stableCallback(onScrollDownRaw, () async { D4.callInterpreterCallback(visitor!, onScrollDownRaw, []); await Future<void>.value(); }), onIncrease: onIncreaseRaw == null ? null : D4.stableCallback(onIncreaseRaw, () async { D4.callInterpreterCallback(visitor!, onIncreaseRaw, []); await Future<void>.value(); }), onDecrease: onDecreaseRaw == null ? null : D4.stableCallback(onDecreaseRaw, () async { D4.callInterpreterCallback(visitor!, onDecreaseRaw, []); await Future<void>.value(); }), onCopy: onCopyRaw == null ? null : D4.stableCallback(onCopyRaw, () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future<void>.value(); }), onCut: onCutRaw == null ? null : D4.stableCallback(onCutRaw, () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future<void>.value(); }), onPaste: onPasteRaw == null ? null : D4.stableCallback(onPasteRaw, () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future<void>.value(); }), onMoveCursorForwardByCharacter: onMoveCursorForwardByCharacterRaw == null ? null : D4.stableCallback(onMoveCursorForwardByCharacterRaw, (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByCharacterRaw, [p0]); await Future<void>.value(); }), onMoveCursorBackwardByCharacter: onMoveCursorBackwardByCharacterRaw == null ? null : D4.stableCallback(onMoveCursorBackwardByCharacterRaw, (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByCharacterRaw, [p0]); await Future<void>.value(); }), onMoveCursorForwardByWord: onMoveCursorForwardByWordRaw == null ? null : D4.stableCallback(onMoveCursorForwardByWordRaw, (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByWordRaw, [p0]); await Future<void>.value(); }), onMoveCursorBackwardByWord: onMoveCursorBackwardByWordRaw == null ? null : D4.stableCallback(onMoveCursorBackwardByWordRaw, (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByWordRaw, [p0]); await Future<void>.value(); }), onSetSelection: onSetSelectionRaw == null ? null : D4.stableCallback(onSetSelectionRaw, ($flutter_10.TextSelection p0) async { D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]); await Future<void>.value(); }), onSetText: onSetTextRaw == null ? null : D4.stableCallback(onSetTextRaw, (String p0) async { D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]); await Future<void>.value(); }), onDidGainAccessibilityFocus: onDidGainAccessibilityFocusRaw == null ? null : D4.stableCallback(onDidGainAccessibilityFocusRaw, () async { D4.callInterpreterCallback(visitor!, onDidGainAccessibilityFocusRaw, []); await Future<void>.value(); }), onDidLoseAccessibilityFocus: onDidLoseAccessibilityFocusRaw == null ? null : D4.stableCallback(onDidLoseAccessibilityFocusRaw, () async { D4.callInterpreterCallback(visitor!, onDidLoseAccessibilityFocusRaw, []); await Future<void>.value(); }), onFocus: onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); }), onDismiss: onDismissRaw == null ? null : D4.stableCallback(onDismissRaw, () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future<void>.value(); }), onExpand: onExpandRaw == null ? null : D4.stableCallback(onExpandRaw, () async { D4.callInterpreterCallback(visitor!, onExpandRaw, []); await Future<void>.value(); }), onCollapse: onCollapseRaw == null ? null : D4.stableCallback(onCollapseRaw, () async { D4.callInterpreterCallback(visitor!, onCollapseRaw, []); await Future<void>.value(); }), customSemanticsActions: customSemanticsActions, minValue: minValue, maxValue: maxValue);
       },
     },
     getters: {
@@ -2463,13 +2463,13 @@ BridgedClass _createSemanticsNodeBridge() {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_4.Key?>(named, 'key');
         final showOnScreenRaw = named['showOnScreen'];
-        return $flutter_7.SemanticsNode(key: key, showOnScreen: showOnScreenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, showOnScreenRaw, []); await Future<void>.value(); });
+        return $flutter_7.SemanticsNode(key: key, showOnScreen: showOnScreenRaw == null ? null : D4.stableCallback(showOnScreenRaw, () async { D4.callInterpreterCallback(visitor!, showOnScreenRaw, []); await Future<void>.value(); }));
       },
       'root': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_4.Key?>(named, 'key');
         final showOnScreenRaw = named['showOnScreen'];
         final owner = D4.getRequiredNamedArg<$flutter_7.SemanticsOwner>(named, 'owner', 'SemanticsNode');
-        return $flutter_7.SemanticsNode.root(key: key, showOnScreen: showOnScreenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, showOnScreenRaw, []); await Future<void>.value(); }, owner: owner);
+        return $flutter_7.SemanticsNode.root(key: key, showOnScreen: showOnScreenRaw == null ? null : D4.stableCallback(showOnScreenRaw, () async { D4.callInterpreterCallback(visitor!, showOnScreenRaw, []); await Future<void>.value(); }), owner: owner);
       },
     },
     getters: {
@@ -2561,7 +2561,7 @@ BridgedClass _createSemanticsNodeBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren((($flutter_7.SemanticsNode p0) { return D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]) as bool; }) as bool Function($flutter_7.SemanticsNode));
+        t.visitChildren(D4.stableCallback(visitor_Raw, (($flutter_7.SemanticsNode p0) { return D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]) as bool; }) as bool Function($flutter_7.SemanticsNode)));
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -2774,7 +2774,7 @@ BridgedClass _createSemanticsOwnerBridge() {
           throw ArgumentError('SemanticsOwner: Missing required named argument "onSemanticsUpdate"');
         }
         final onSemanticsUpdateRaw = named['onSemanticsUpdate'];
-        return $flutter_7.SemanticsOwner(onSemanticsUpdate: (SemanticsUpdate p0) async { D4.callInterpreterCallback(visitor!, onSemanticsUpdateRaw, [p0]); await Future<void>.value(); });
+        return $flutter_7.SemanticsOwner(onSemanticsUpdate: D4.stableCallback(onSemanticsUpdateRaw, (SemanticsUpdate p0) async { D4.callInterpreterCallback(visitor!, onSemanticsUpdateRaw, [p0]); await Future<void>.value(); }));
       },
     },
     getters: {
@@ -2828,7 +2828,7 @@ BridgedClass _createSemanticsOwnerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -2838,7 +2838,7 @@ BridgedClass _createSemanticsOwnerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -2998,107 +2998,107 @@ BridgedClass _createSemanticsConfigurationBridge() {
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').localeForSubtree = D4.extractBridgedArgOrNull<Locale>(value, 'localeForSubtree'),
       'onTap': (visitor, target, value) {
         final onTapRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTap');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onTap = onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onTap = onTapRaw == null ? null : D4.stableCallback(onTapRaw, () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); });
       },
       'onLongPress': (visitor, target, value) {
         final onLongPressRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onLongPress');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onLongPress = onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onLongPress = onLongPressRaw == null ? null : D4.stableCallback(onLongPressRaw, () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); });
       },
       'onScrollLeft': (visitor, target, value) {
         final onScrollLeftRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onScrollLeft');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollLeft = onScrollLeftRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollLeft = onScrollLeftRaw == null ? null : D4.stableCallback(onScrollLeftRaw, () async { D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []); await Future<void>.value(); });
       },
       'onDismiss': (visitor, target, value) {
         final onDismissRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDismiss');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDismiss = onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDismiss = onDismissRaw == null ? null : D4.stableCallback(onDismissRaw, () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future<void>.value(); });
       },
       'onScrollRight': (visitor, target, value) {
         final onScrollRightRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onScrollRight');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollRight = onScrollRightRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollRightRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollRight = onScrollRightRaw == null ? null : D4.stableCallback(onScrollRightRaw, () async { D4.callInterpreterCallback(visitor!, onScrollRightRaw, []); await Future<void>.value(); });
       },
       'onScrollUp': (visitor, target, value) {
         final onScrollUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onScrollUp');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollUp = onScrollUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollUpRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollUp = onScrollUpRaw == null ? null : D4.stableCallback(onScrollUpRaw, () async { D4.callInterpreterCallback(visitor!, onScrollUpRaw, []); await Future<void>.value(); });
       },
       'onScrollDown': (visitor, target, value) {
         final onScrollDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onScrollDown');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollDown = onScrollDownRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollDownRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollDown = onScrollDownRaw == null ? null : D4.stableCallback(onScrollDownRaw, () async { D4.callInterpreterCallback(visitor!, onScrollDownRaw, []); await Future<void>.value(); });
       },
       'onScrollToOffset': (visitor, target, value) {
         final onScrollToOffsetRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onScrollToOffset');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollToOffset = onScrollToOffsetRaw == null ? null : (Offset p0) async { D4.callInterpreterCallback(visitor!, onScrollToOffsetRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollToOffset = onScrollToOffsetRaw == null ? null : D4.stableCallback(onScrollToOffsetRaw, (Offset p0) async { D4.callInterpreterCallback(visitor!, onScrollToOffsetRaw, [p0]); await Future<void>.value(); });
       },
       'onIncrease': (visitor, target, value) {
         final onIncreaseRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onIncrease');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onIncrease = onIncreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onIncreaseRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onIncrease = onIncreaseRaw == null ? null : D4.stableCallback(onIncreaseRaw, () async { D4.callInterpreterCallback(visitor!, onIncreaseRaw, []); await Future<void>.value(); });
       },
       'onDecrease': (visitor, target, value) {
         final onDecreaseRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDecrease');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDecrease = onDecreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDecreaseRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDecrease = onDecreaseRaw == null ? null : D4.stableCallback(onDecreaseRaw, () async { D4.callInterpreterCallback(visitor!, onDecreaseRaw, []); await Future<void>.value(); });
       },
       'onCopy': (visitor, target, value) {
         final onCopyRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCopy');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCopy = onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCopy = onCopyRaw == null ? null : D4.stableCallback(onCopyRaw, () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future<void>.value(); });
       },
       'onCut': (visitor, target, value) {
         final onCutRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCut');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCut = onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCut = onCutRaw == null ? null : D4.stableCallback(onCutRaw, () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future<void>.value(); });
       },
       'onPaste': (visitor, target, value) {
         final onPasteRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPaste');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onPaste = onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onPaste = onPasteRaw == null ? null : D4.stableCallback(onPasteRaw, () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future<void>.value(); });
       },
       'onShowOnScreen': (visitor, target, value) {
         final onShowOnScreenRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onShowOnScreen');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onShowOnScreen = onShowOnScreenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onShowOnScreenRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onShowOnScreen = onShowOnScreenRaw == null ? null : D4.stableCallback(onShowOnScreenRaw, () async { D4.callInterpreterCallback(visitor!, onShowOnScreenRaw, []); await Future<void>.value(); });
       },
       'onMoveCursorForwardByCharacter': (visitor, target, value) {
         final onMoveCursorForwardByCharacterRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onMoveCursorForwardByCharacter');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onMoveCursorForwardByCharacter = onMoveCursorForwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByCharacterRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onMoveCursorForwardByCharacter = onMoveCursorForwardByCharacterRaw == null ? null : D4.stableCallback(onMoveCursorForwardByCharacterRaw, (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByCharacterRaw, [p0]); await Future<void>.value(); });
       },
       'onMoveCursorBackwardByCharacter': (visitor, target, value) {
         final onMoveCursorBackwardByCharacterRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onMoveCursorBackwardByCharacter');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onMoveCursorBackwardByCharacter = onMoveCursorBackwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByCharacterRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onMoveCursorBackwardByCharacter = onMoveCursorBackwardByCharacterRaw == null ? null : D4.stableCallback(onMoveCursorBackwardByCharacterRaw, (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByCharacterRaw, [p0]); await Future<void>.value(); });
       },
       'onMoveCursorForwardByWord': (visitor, target, value) {
         final onMoveCursorForwardByWordRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onMoveCursorForwardByWord');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onMoveCursorForwardByWord = onMoveCursorForwardByWordRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByWordRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onMoveCursorForwardByWord = onMoveCursorForwardByWordRaw == null ? null : D4.stableCallback(onMoveCursorForwardByWordRaw, (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByWordRaw, [p0]); await Future<void>.value(); });
       },
       'onMoveCursorBackwardByWord': (visitor, target, value) {
         final onMoveCursorBackwardByWordRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onMoveCursorBackwardByWord');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onMoveCursorBackwardByWord = onMoveCursorBackwardByWordRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByWordRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onMoveCursorBackwardByWord = onMoveCursorBackwardByWordRaw == null ? null : D4.stableCallback(onMoveCursorBackwardByWordRaw, (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByWordRaw, [p0]); await Future<void>.value(); });
       },
       'onSetSelection': (visitor, target, value) {
         final onSetSelectionRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSetSelection');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onSetSelection = onSetSelectionRaw == null ? null : ($flutter_10.TextSelection p0) async { D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onSetSelection = onSetSelectionRaw == null ? null : D4.stableCallback(onSetSelectionRaw, ($flutter_10.TextSelection p0) async { D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]); await Future<void>.value(); });
       },
       'onSetText': (visitor, target, value) {
         final onSetTextRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSetText');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onSetText = onSetTextRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onSetText = onSetTextRaw == null ? null : D4.stableCallback(onSetTextRaw, (String p0) async { D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]); await Future<void>.value(); });
       },
       'onDidGainAccessibilityFocus': (visitor, target, value) {
         final onDidGainAccessibilityFocusRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDidGainAccessibilityFocus');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDidGainAccessibilityFocus = onDidGainAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidGainAccessibilityFocusRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDidGainAccessibilityFocus = onDidGainAccessibilityFocusRaw == null ? null : D4.stableCallback(onDidGainAccessibilityFocusRaw, () async { D4.callInterpreterCallback(visitor!, onDidGainAccessibilityFocusRaw, []); await Future<void>.value(); });
       },
       'onDidLoseAccessibilityFocus': (visitor, target, value) {
         final onDidLoseAccessibilityFocusRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDidLoseAccessibilityFocus');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDidLoseAccessibilityFocus = onDidLoseAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidLoseAccessibilityFocusRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDidLoseAccessibilityFocus = onDidLoseAccessibilityFocusRaw == null ? null : D4.stableCallback(onDidLoseAccessibilityFocusRaw, () async { D4.callInterpreterCallback(visitor!, onDidLoseAccessibilityFocusRaw, []); await Future<void>.value(); });
       },
       'onFocus': (visitor, target, value) {
         final onFocusRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onFocus');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
       },
       'onExpand': (visitor, target, value) {
         final onExpandRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onExpand');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onExpand = onExpandRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onExpandRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onExpand = onExpandRaw == null ? null : D4.stableCallback(onExpandRaw, () async { D4.callInterpreterCallback(visitor!, onExpandRaw, []); await Future<void>.value(); });
       },
       'onCollapse': (visitor, target, value) {
         final onCollapseRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCollapse');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCollapse = onCollapseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCollapseRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCollapse = onCollapseRaw == null ? null : D4.stableCallback(onCollapseRaw, () async { D4.callInterpreterCallback(visitor!, onCollapseRaw, []); await Future<void>.value(); });
       },
       'childConfigurationsDelegate': (visitor, target, value) {
         final childConfigurationsDelegateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'childConfigurationsDelegate');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').childConfigurationsDelegate = childConfigurationsDelegateRaw == null ? null : ((List<$flutter_7.SemanticsConfiguration> p0) { return D4.extractBridgedArg<$flutter_7.ChildSemanticsConfigurationsResult>(D4.callInterpreterCallback(visitor!, childConfigurationsDelegateRaw, [p0]), 'callback', visitor) as $flutter_7.ChildSemanticsConfigurationsResult; }) as $flutter_7.ChildSemanticsConfigurationsResult Function(List<$flutter_7.SemanticsConfiguration>);
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').childConfigurationsDelegate = childConfigurationsDelegateRaw == null ? null : D4.stableCallback(childConfigurationsDelegateRaw, ((List<$flutter_7.SemanticsConfiguration> p0) { return D4.extractBridgedArg<$flutter_7.ChildSemanticsConfigurationsResult>(D4.callInterpreterCallback(visitor!, childConfigurationsDelegateRaw, [p0]), 'callback', visitor) as $flutter_7.ChildSemanticsConfigurationsResult; }) as $flutter_7.ChildSemanticsConfigurationsResult Function(List<$flutter_7.SemanticsConfiguration>));
       },
       'sortKey': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').sortKey = D4.extractBridgedArgOrNull<$flutter_7.SemanticsSortKey>(value, 'sortKey'),
@@ -3130,7 +3130,7 @@ BridgedClass _createSemanticsConfigurationBridge() {
             if (v == null) {
               // Skip null values for non-nullable function type
             } else if (v is Callable) {
-              customSemanticsActionsMap[k] = () async { D4.callInterpreterCallback(visitor!, v, []); await Future<void>.value(); };
+              customSemanticsActionsMap[k] = D4.stableCallback(v, () async { D4.callInterpreterCallback(visitor!, v, []); await Future<void>.value(); });
             } else {
               customSemanticsActionsMap[k] = v as void Function();
             }

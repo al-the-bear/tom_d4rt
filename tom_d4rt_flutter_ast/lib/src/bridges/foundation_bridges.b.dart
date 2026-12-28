@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 27 files
-// Generated: 2026-12-25T19:02:18.711584 by tom_d4rt_generator 1.85.0
+// Generated: 2026-12-28T01:05:17.299520 by tom_d4rt_generator 1.86.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -1033,7 +1033,7 @@ class FlutterFoundationBridge {
         final start = D4.getNamedArgWithDefault<int>(named, 'start', 0);
         final end = D4.getOptionalNamedArg<int?>(named, 'end');
         final compareRaw = named['compare'];
-        final compare = compareRaw == null ? null : ((dynamic p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, compareRaw, [p0, p1]) as int; }) as int Function(dynamic, dynamic);
+        final compare = compareRaw == null ? null : D4.stableCallback(compareRaw, ((dynamic p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, compareRaw, [p0, p1]) as int; }) as int Function(dynamic, dynamic));
         return $flutter_7.mergeSort<dynamic>(list, start: start, end: end, compare: compare);
       },
       'debugPrintSynchronously': (visitor, positional, named, typeArgs) {
@@ -1063,7 +1063,7 @@ class FlutterFoundationBridge {
         }
         if (named.containsKey('debugPrintOverride')) {
           final debugPrintOverrideRaw = named['debugPrintOverride'];
-          final debugPrintOverride = (String? p0, {int? wrapWidth}) async { D4.callInterpreterCallback(visitor!, debugPrintOverrideRaw, [p0], {'wrapWidth': wrapWidth}); await Future<void>.value(); };
+          final debugPrintOverride = D4.stableCallback(debugPrintOverrideRaw, (String? p0, {int? wrapWidth}) async { D4.callInterpreterCallback(visitor!, debugPrintOverrideRaw, [p0], {'wrapWidth': wrapWidth}); await Future<void>.value(); });
           return $flutter_9.debugAssertAllFoundationVarsUnset(reason, debugPrintOverride: debugPrintOverride);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -1075,7 +1075,7 @@ class FlutterFoundationBridge {
           throw ArgumentError('debugInstrumentAction: Missing required argument "action" at position 1');
         }
         final actionRaw = positional[1];
-        final action = (() { return Future.value(D4.callInterpreterCallback(visitor!, actionRaw, [])).then((v) => v as dynamic); }) as Future<dynamic> Function();
+        final action = D4.stableCallback(actionRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, actionRaw, [])).then((v) => v as dynamic); }) as Future<dynamic> Function());
         return $flutter_9.debugInstrumentAction<dynamic>(description, action);
       },
       'debugFormatDouble': (visitor, positional, named, typeArgs) {
@@ -1101,7 +1101,7 @@ class FlutterFoundationBridge {
           throw ArgumentError('compute: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        final callback = ((dynamic p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }) as FutureOr<Object?> Function(dynamic);
+        final callback = D4.stableCallback(callbackRaw, ((dynamic p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }) as FutureOr<Object?> Function(dynamic));
         final message = D4.getRequiredArg<dynamic>(positional, 1, 'message', 'compute');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         return $flutter_11.compute<dynamic, dynamic>(callback, message, debugLabel: debugLabel);
@@ -1268,7 +1268,7 @@ BridgedClass _createListenableBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -1278,7 +1278,7 @@ BridgedClass _createListenableBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
     },
@@ -1290,15 +1290,15 @@ BridgedClass _createListenableBridge() {
     staticSetters: {
       'onError': (visitor, value) {
         final onErrorRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onError');
-        $listen_1.Listenable.onError = (Object p0, StackTrace? p1, $listen_1.ErrorContext p2) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1, p2]); await Future<void>.value(); };
+        $listen_1.Listenable.onError = D4.stableCallback(onErrorRaw, (Object p0, StackTrace? p1, $listen_1.ErrorContext p2) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1, p2]); await Future<void>.value(); });
       },
       'debugMaybeDispatchCreated': (visitor, value) {
         final debugMaybeDispatchCreatedRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'debugMaybeDispatchCreated');
-        $listen_1.Listenable.debugMaybeDispatchCreated = (String p0, Object p1) async { D4.callInterpreterCallback(visitor!, debugMaybeDispatchCreatedRaw, [p0, p1]); await Future<void>.value(); };
+        $listen_1.Listenable.debugMaybeDispatchCreated = D4.stableCallback(debugMaybeDispatchCreatedRaw, (String p0, Object p1) async { D4.callInterpreterCallback(visitor!, debugMaybeDispatchCreatedRaw, [p0, p1]); await Future<void>.value(); });
       },
       'debugMaybeDispatchDisposed': (visitor, value) {
         final debugMaybeDispatchDisposedRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'debugMaybeDispatchDisposed');
-        $listen_1.Listenable.debugMaybeDispatchDisposed = (Object p0) async { D4.callInterpreterCallback(visitor!, debugMaybeDispatchDisposedRaw, [p0]); await Future<void>.value(); };
+        $listen_1.Listenable.debugMaybeDispatchDisposed = D4.stableCallback(debugMaybeDispatchDisposedRaw, (Object p0) async { D4.callInterpreterCallback(visitor!, debugMaybeDispatchDisposedRaw, [p0]); await Future<void>.value(); });
       },
     },
     constructorSignatures: {
@@ -1345,7 +1345,7 @@ BridgedClass _createValueListenableBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -1355,7 +1355,7 @@ BridgedClass _createValueListenableBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
     },
@@ -1396,7 +1396,7 @@ BridgedClass _createChangeNotifierBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -1406,7 +1406,7 @@ BridgedClass _createChangeNotifierBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -1559,7 +1559,7 @@ BridgedClass _createValueNotifierBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -1569,7 +1569,7 @@ BridgedClass _createValueNotifierBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -1748,7 +1748,7 @@ BridgedClass _createCachingIterableBridge() {
           throw ArgumentError('map: Missing required argument "toElement" at position 0');
         }
         final toElementRaw = positional[0];
-        return (t as dynamic).map((dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, toElementRaw, [p0])); });
+        return (t as dynamic).map(D4.stableCallback(toElementRaw, (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, toElementRaw, [p0])); }));
       },
       'where': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1757,7 +1757,7 @@ BridgedClass _createCachingIterableBridge() {
           throw ArgumentError('where: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).where(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).where(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'expand': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1766,7 +1766,7 @@ BridgedClass _createCachingIterableBridge() {
           throw ArgumentError('expand: Missing required argument "toElements" at position 0');
         }
         final toElementsRaw = positional[0];
-        return (t as dynamic).expand(((dynamic p0) { return D4.extractBridgedArg<Iterable<dynamic>>(D4.callInterpreterCallback(visitor!, toElementsRaw, [p0]), 'callback', visitor) as Iterable<dynamic>; }) as Iterable<dynamic> Function(dynamic));
+        return (t as dynamic).expand(D4.stableCallback(toElementsRaw, ((dynamic p0) { return D4.extractBridgedArg<Iterable<dynamic>>(D4.callInterpreterCallback(visitor!, toElementsRaw, [p0]), 'callback', visitor) as Iterable<dynamic>; }) as Iterable<dynamic> Function(dynamic)));
       },
       'take': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1781,7 +1781,7 @@ BridgedClass _createCachingIterableBridge() {
           throw ArgumentError('takeWhile: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).takeWhile(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).takeWhile(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'skip': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1796,7 +1796,7 @@ BridgedClass _createCachingIterableBridge() {
           throw ArgumentError('skipWhile: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).skipWhile(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).skipWhile(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'elementAt': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1839,7 +1839,7 @@ BridgedClass _createCachingIterableBridge() {
           throw ArgumentError('forEach: Missing required argument "action" at position 0');
         }
         final actionRaw = positional[0];
-        (t as dynamic).forEach((dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future<void>.value(); });
+        (t as dynamic).forEach(D4.stableCallback(actionRaw, (dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'reduce': (visitor, target, positional, named, typeArgs) {
@@ -1849,7 +1849,7 @@ BridgedClass _createCachingIterableBridge() {
           throw ArgumentError('reduce: Missing required argument "combine" at position 0');
         }
         final combineRaw = positional[0];
-        return (t as dynamic).reduce((dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); });
+        return (t as dynamic).reduce(D4.stableCallback(combineRaw, (dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); }));
       },
       'fold': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1859,7 +1859,7 @@ BridgedClass _createCachingIterableBridge() {
           throw ArgumentError('fold: Missing required argument "combine" at position 1');
         }
         final combineRaw = positional[1];
-        return (t as dynamic).fold(initialValue, (dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); });
+        return (t as dynamic).fold(initialValue, D4.stableCallback(combineRaw, (dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); }));
       },
       'every': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1868,7 +1868,7 @@ BridgedClass _createCachingIterableBridge() {
           throw ArgumentError('every: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).every(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).every(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'join': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1882,7 +1882,7 @@ BridgedClass _createCachingIterableBridge() {
           throw ArgumentError('any: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).any(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).any(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'toSet': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1896,7 +1896,7 @@ BridgedClass _createCachingIterableBridge() {
         }
         final testRaw = positional[0];
         final orElseRaw = named['orElse'];
-        return (t as dynamic).firstWhere(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic), orElse: orElseRaw == null ? null : () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); });
+        return (t as dynamic).firstWhere(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)), orElse: orElseRaw == null ? null : D4.stableCallback(orElseRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); }));
       },
       'lastWhere': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1906,7 +1906,7 @@ BridgedClass _createCachingIterableBridge() {
         }
         final testRaw = positional[0];
         final orElseRaw = named['orElse'];
-        return (t as dynamic).lastWhere(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic), orElse: orElseRaw == null ? null : () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); });
+        return (t as dynamic).lastWhere(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)), orElse: orElseRaw == null ? null : D4.stableCallback(orElseRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); }));
       },
       'singleWhere': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1916,7 +1916,7 @@ BridgedClass _createCachingIterableBridge() {
         }
         final testRaw = positional[0];
         final orElseRaw = named['orElse'];
-        return (t as dynamic).singleWhere(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic), orElse: orElseRaw == null ? null : () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); });
+        return (t as dynamic).singleWhere(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)), orElse: orElseRaw == null ? null : D4.stableCallback(orElseRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); }));
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.CachingIterable>(target, 'CachingIterable');
@@ -1980,7 +1980,7 @@ BridgedClass _createFactoryBridge() {
           throw ArgumentError('Factory: Missing required argument "constructor" at position 0');
         }
         final constructorRaw = positional[0];
-        return $flutter_3.Factory(() { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, constructorRaw, [])); });
+        return $flutter_3.Factory(D4.stableCallback(constructorRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, constructorRaw, [])); }));
       },
     },
     getters: {
@@ -2616,11 +2616,11 @@ BridgedClass _createDoublePropertyBridge() {
         final tooltip = D4.getOptionalNamedArg<String?>(named, 'tooltip');
         final level = D4.getNamedArgWithDefault<$flutter_10.DiagnosticLevel>(named, 'level', $flutter_10.DiagnosticLevel.info);
         if (!named.containsKey('defaultValue')) {
-          return $flutter_10.DoubleProperty.lazy(name, (() { return D4.callInterpreterCallback(visitor!, computeValueRaw, []) as double?; }) as double? Function(), ifNull: ifNull, showName: showName, unit: unit, tooltip: tooltip, level: level);
+          return $flutter_10.DoubleProperty.lazy(name, D4.stableCallback(computeValueRaw, (() { return D4.callInterpreterCallback(visitor!, computeValueRaw, []) as double?; }) as double? Function()), ifNull: ifNull, showName: showName, unit: unit, tooltip: tooltip, level: level);
         }
         if (named.containsKey('defaultValue')) {
           final defaultValue = D4.getRequiredNamedArg<Object?>(named, 'defaultValue', 'DoubleProperty');
-          return $flutter_10.DoubleProperty.lazy(name, (() { return D4.callInterpreterCallback(visitor!, computeValueRaw, []) as double?; }) as double? Function(), ifNull: ifNull, showName: showName, unit: unit, tooltip: tooltip, level: level, defaultValue: defaultValue);
+          return $flutter_10.DoubleProperty.lazy(name, D4.stableCallback(computeValueRaw, (() { return D4.callInterpreterCallback(visitor!, computeValueRaw, []) as double?; }) as double? Function()), ifNull: ifNull, showName: showName, unit: unit, tooltip: tooltip, level: level, defaultValue: defaultValue);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -4019,11 +4019,11 @@ BridgedClass _createDiagnosticsPropertyBridge() {
         final style = D4.getNamedArgWithDefault<$flutter_10.DiagnosticsTreeStyle>(named, 'style', $flutter_10.DiagnosticsTreeStyle.singleLine);
         final level = D4.getNamedArgWithDefault<$flutter_10.DiagnosticLevel>(named, 'level', $flutter_10.DiagnosticLevel.info);
         if (!named.containsKey('defaultValue')) {
-          return $flutter_10.DiagnosticsProperty.lazy(name, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, computeValueRaw, [])); }, description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level);
+          return $flutter_10.DiagnosticsProperty.lazy(name, D4.stableCallback(computeValueRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, computeValueRaw, [])); }), description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level);
         }
         if (named.containsKey('defaultValue')) {
           final defaultValue = D4.getRequiredNamedArg<Object?>(named, 'defaultValue', 'DiagnosticsProperty');
-          return $flutter_10.DiagnosticsProperty.lazy(name, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, computeValueRaw, [])); }, description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level, defaultValue: defaultValue);
+          return $flutter_10.DiagnosticsProperty.lazy(name, D4.stableCallback(computeValueRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, computeValueRaw, [])); }), description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level, defaultValue: defaultValue);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -5683,7 +5683,7 @@ BridgedClass _createFlutterErrorDetailsBridge() {
         final stackFilterRaw = named['stackFilter'];
         final informationCollectorRaw = named['informationCollector'];
         final silent = D4.getNamedArgWithDefault<bool>(named, 'silent', false);
-        return $flutter_2.FlutterErrorDetails(exception: exception, stack: stack, library: library, context: context, stackFilter: stackFilterRaw == null ? null : ((Iterable<String> p0) { return D4.extractBridgedArg<Iterable<String>>(D4.callInterpreterCallback(visitor!, stackFilterRaw, [p0]), 'callback', visitor) as Iterable<String>; }) as Iterable<String> Function(Iterable<String>), informationCollector: informationCollectorRaw == null ? null : (() { return D4.extractBridgedArg<Iterable<$flutter_10.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_10.DiagnosticsNode>; }) as Iterable<$flutter_10.DiagnosticsNode> Function(), silent: silent);
+        return $flutter_2.FlutterErrorDetails(exception: exception, stack: stack, library: library, context: context, stackFilter: stackFilterRaw == null ? null : D4.stableCallback(stackFilterRaw, ((Iterable<String> p0) { return D4.extractBridgedArg<Iterable<String>>(D4.callInterpreterCallback(visitor!, stackFilterRaw, [p0]), 'callback', visitor) as Iterable<String>; }) as Iterable<String> Function(Iterable<String>)), informationCollector: informationCollectorRaw == null ? null : D4.stableCallback(informationCollectorRaw, (() { return D4.extractBridgedArg<Iterable<$flutter_10.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_10.DiagnosticsNode>; }) as Iterable<$flutter_10.DiagnosticsNode> Function()), silent: silent);
       },
     },
     getters: {
@@ -5706,7 +5706,7 @@ BridgedClass _createFlutterErrorDetailsBridge() {
         final silent = D4.getOptionalNamedArg<bool?>(named, 'silent');
         final stack = D4.getOptionalNamedArg<StackTrace?>(named, 'stack');
         final stackFilterRaw = named['stackFilter'];
-        return t.copyWith(context: context, exception: exception, informationCollector: informationCollectorRaw == null ? null : (() { return D4.extractBridgedArg<Iterable<$flutter_10.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_10.DiagnosticsNode>; }) as Iterable<$flutter_10.DiagnosticsNode> Function(), library: library, silent: silent, stack: stack, stackFilter: stackFilterRaw == null ? null : ((Iterable<String> p0) { return D4.extractBridgedArg<Iterable<String>>(D4.callInterpreterCallback(visitor!, stackFilterRaw, [p0]), 'callback', visitor) as Iterable<String>; }) as Iterable<String> Function(Iterable<String>));
+        return t.copyWith(context: context, exception: exception, informationCollector: informationCollectorRaw == null ? null : D4.stableCallback(informationCollectorRaw, (() { return D4.extractBridgedArg<Iterable<$flutter_10.DiagnosticsNode>>(D4.callInterpreterCallback(visitor!, informationCollectorRaw, []), 'callback', visitor) as Iterable<$flutter_10.DiagnosticsNode>; }) as Iterable<$flutter_10.DiagnosticsNode> Function()), library: library, silent: silent, stack: stack, stackFilter: stackFilterRaw == null ? null : D4.stableCallback(stackFilterRaw, ((Iterable<String> p0) { return D4.extractBridgedArg<Iterable<String>>(D4.callInterpreterCallback(visitor!, stackFilterRaw, [p0]), 'callback', visitor) as Iterable<String>; }) as Iterable<String> Function(Iterable<String>)));
       },
       'exceptionAsString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_2.FlutterErrorDetails>(target, 'FlutterErrorDetails');
@@ -5875,15 +5875,15 @@ BridgedClass _createFlutterErrorBridge() {
     staticSetters: {
       'onError': (visitor, value) {
         final onErrorRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onError');
-        $flutter_2.FlutterError.onError = onErrorRaw == null ? null : ($flutter_2.FlutterErrorDetails p0) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0]); await Future<void>.value(); };
+        $flutter_2.FlutterError.onError = onErrorRaw == null ? null : D4.stableCallback(onErrorRaw, ($flutter_2.FlutterErrorDetails p0) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0]); await Future<void>.value(); });
       },
       'demangleStackTrace': (visitor, value) {
         final demangleStackTraceRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'demangleStackTrace');
-        $flutter_2.FlutterError.demangleStackTrace = ((StackTrace p0) { return D4.extractBridgedArg<StackTrace>(D4.callInterpreterCallback(visitor!, demangleStackTraceRaw, [p0]), 'callback', visitor) as StackTrace; }) as StackTrace Function(StackTrace);
+        $flutter_2.FlutterError.demangleStackTrace = D4.stableCallback(demangleStackTraceRaw, ((StackTrace p0) { return D4.extractBridgedArg<StackTrace>(D4.callInterpreterCallback(visitor!, demangleStackTraceRaw, [p0]), 'callback', visitor) as StackTrace; }) as StackTrace Function(StackTrace));
       },
       'presentError': (visitor, value) {
         final presentErrorRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'presentError');
-        $flutter_2.FlutterError.presentError = ($flutter_2.FlutterErrorDetails p0) async { D4.callInterpreterCallback(visitor!, presentErrorRaw, [p0]); await Future<void>.value(); };
+        $flutter_2.FlutterError.presentError = D4.stableCallback(presentErrorRaw, ($flutter_2.FlutterErrorDetails p0) async { D4.callInterpreterCallback(visitor!, presentErrorRaw, [p0]); await Future<void>.value(); });
       },
     },
     constructorSignatures: {
@@ -5942,7 +5942,7 @@ BridgedClass _createDiagnosticsStackTraceBridge() {
         final stack = D4.getRequiredArg<StackTrace?>(positional, 1, 'stack', 'DiagnosticsStackTrace');
         final stackFilterRaw = named['stackFilter'];
         final showSeparator = D4.getNamedArgWithDefault<bool>(named, 'showSeparator', true);
-        return $flutter_2.DiagnosticsStackTrace(name, stack, stackFilter: stackFilterRaw == null ? null : ((Iterable<String> p0) { return D4.extractBridgedArg<Iterable<String>>(D4.callInterpreterCallback(visitor!, stackFilterRaw, [p0]), 'callback', visitor) as Iterable<String>; }) as Iterable<String> Function(Iterable<String>), showSeparator: showSeparator);
+        return $flutter_2.DiagnosticsStackTrace(name, stack, stackFilter: stackFilterRaw == null ? null : D4.stableCallback(stackFilterRaw, ((Iterable<String> p0) { return D4.extractBridgedArg<Iterable<String>>(D4.callInterpreterCallback(visitor!, stackFilterRaw, [p0]), 'callback', visitor) as Iterable<String>; }) as Iterable<String> Function(Iterable<String>)), showSeparator: showSeparator);
       },
       'singleFrame': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'DiagnosticsStackTrace');
@@ -6090,7 +6090,7 @@ BridgedClass _createBindingBaseBridge() {
           throw ArgumentError('lockEvents: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return t.lockEvents((() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        return t.lockEvents(D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
       },
       'unlocked': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.BindingBase>(target, 'BindingBase');
@@ -6112,7 +6112,7 @@ BridgedClass _createBindingBaseBridge() {
           throw ArgumentError('registerSignalServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerSignalServiceExtension(name: name, callback: (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
+        t.registerSignalServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function()));
         return null;
       },
       'registerBoolServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -6126,7 +6126,7 @@ BridgedClass _createBindingBaseBridge() {
           throw ArgumentError('registerBoolServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerBoolServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function(), setter: ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool));
+        t.registerBoolServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as bool); }) as Future<bool> Function()), setter: D4.stableCallback(setterRaw, ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(bool)));
         return null;
       },
       'registerNumericServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -6140,7 +6140,7 @@ BridgedClass _createBindingBaseBridge() {
           throw ArgumentError('registerNumericServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerNumericServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function(), setter: ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double));
+        t.registerNumericServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as double); }) as Future<double> Function()), setter: D4.stableCallback(setterRaw, ((double p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(double)));
         return null;
       },
       'postEvent': (visitor, target, positional, named, typeArgs) {
@@ -6165,7 +6165,7 @@ BridgedClass _createBindingBaseBridge() {
           throw ArgumentError('registerStringServiceExtension: Missing required named argument "setter"');
         }
         final setterRaw = named['setter'];
-        t.registerStringServiceExtension(name: name, getter: (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function(), setter: ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String));
+        t.registerStringServiceExtension(name: name, getter: D4.stableCallback(getterRaw, (() { return Future.value(D4.callInterpreterCallback(visitor!, getterRaw, [])).then((v) => v as String); }) as Future<String> Function()), setter: D4.stableCallback(setterRaw, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, setterRaw, [p0])); }) as Future<void> Function(String)));
         return null;
       },
       'registerServiceExtension': (visitor, target, positional, named, typeArgs) {
@@ -6175,7 +6175,7 @@ BridgedClass _createBindingBaseBridge() {
           throw ArgumentError('registerServiceExtension: Missing required named argument "callback"');
         }
         final callbackRaw = named['callback'];
-        t.registerServiceExtension(name: name, callback: ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>));
+        t.registerServiceExtension(name: name, callback: D4.stableCallback(callbackRaw, ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>)));
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -6596,7 +6596,7 @@ BridgedClass _createLicenseRegistryBridge() {
           throw ArgumentError('addLicense: Missing required argument "collector" at position 0');
         }
         final collectorRaw = positional[0];
-        final collector = (() { return D4.extractBridgedArg<Stream<$flutter_13.LicenseEntry>>(D4.callInterpreterCallback(visitor!, collectorRaw, []), 'callback', visitor) as Stream<$flutter_13.LicenseEntry>; }) as Stream<$flutter_13.LicenseEntry> Function();
+        final collector = D4.stableCallback(collectorRaw, (() { return D4.extractBridgedArg<Stream<$flutter_13.LicenseEntry>>(D4.callInterpreterCallback(visitor!, collectorRaw, []), 'callback', visitor) as Stream<$flutter_13.LicenseEntry>; }) as Stream<$flutter_13.LicenseEntry> Function());
         return $flutter_13.LicenseRegistry.addLicense(collector);
       },
       'reset': (visitor, positional, named, typeArgs) {
@@ -6745,7 +6745,7 @@ BridgedClass _createFlutterMemoryAllocationsBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(($flutter_14.ObjectEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, ($flutter_14.ObjectEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -6755,7 +6755,7 @@ BridgedClass _createFlutterMemoryAllocationsBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(($flutter_14.ObjectEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, ($flutter_14.ObjectEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'dispatchObjectEvent': (visitor, target, positional, named, typeArgs) {
@@ -6873,7 +6873,7 @@ BridgedClass _createObserverListBridge() {
           throw ArgumentError('map: Missing required argument "toElement" at position 0');
         }
         final toElementRaw = positional[0];
-        return (t as dynamic).map((dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, toElementRaw, [p0])); });
+        return (t as dynamic).map(D4.stableCallback(toElementRaw, (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, toElementRaw, [p0])); }));
       },
       'where': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -6882,7 +6882,7 @@ BridgedClass _createObserverListBridge() {
           throw ArgumentError('where: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).where(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).where(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'whereType': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -6895,7 +6895,7 @@ BridgedClass _createObserverListBridge() {
           throw ArgumentError('expand: Missing required argument "toElements" at position 0');
         }
         final toElementsRaw = positional[0];
-        return (t as dynamic).expand(((dynamic p0) { return D4.extractBridgedArg<Iterable<dynamic>>(D4.callInterpreterCallback(visitor!, toElementsRaw, [p0]), 'callback', visitor) as Iterable<dynamic>; }) as Iterable<dynamic> Function(dynamic));
+        return (t as dynamic).expand(D4.stableCallback(toElementsRaw, ((dynamic p0) { return D4.extractBridgedArg<Iterable<dynamic>>(D4.callInterpreterCallback(visitor!, toElementsRaw, [p0]), 'callback', visitor) as Iterable<dynamic>; }) as Iterable<dynamic> Function(dynamic)));
       },
       'forEach': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -6904,7 +6904,7 @@ BridgedClass _createObserverListBridge() {
           throw ArgumentError('forEach: Missing required argument "action" at position 0');
         }
         final actionRaw = positional[0];
-        (t as dynamic).forEach((dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future<void>.value(); });
+        (t as dynamic).forEach(D4.stableCallback(actionRaw, (dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'reduce': (visitor, target, positional, named, typeArgs) {
@@ -6914,7 +6914,7 @@ BridgedClass _createObserverListBridge() {
           throw ArgumentError('reduce: Missing required argument "combine" at position 0');
         }
         final combineRaw = positional[0];
-        return (t as dynamic).reduce((dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); });
+        return (t as dynamic).reduce(D4.stableCallback(combineRaw, (dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); }));
       },
       'fold': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -6924,7 +6924,7 @@ BridgedClass _createObserverListBridge() {
           throw ArgumentError('fold: Missing required argument "combine" at position 1');
         }
         final combineRaw = positional[1];
-        return (t as dynamic).fold(initialValue, (dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); });
+        return (t as dynamic).fold(initialValue, D4.stableCallback(combineRaw, (dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); }));
       },
       'every': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -6933,7 +6933,7 @@ BridgedClass _createObserverListBridge() {
           throw ArgumentError('every: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).every(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).every(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'join': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -6947,7 +6947,7 @@ BridgedClass _createObserverListBridge() {
           throw ArgumentError('any: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).any(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).any(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'toSet': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -6966,7 +6966,7 @@ BridgedClass _createObserverListBridge() {
           throw ArgumentError('takeWhile: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).takeWhile(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).takeWhile(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'skip': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -6981,7 +6981,7 @@ BridgedClass _createObserverListBridge() {
           throw ArgumentError('skipWhile: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).skipWhile(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).skipWhile(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'firstWhere': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -6991,7 +6991,7 @@ BridgedClass _createObserverListBridge() {
         }
         final testRaw = positional[0];
         final orElseRaw = named['orElse'];
-        return (t as dynamic).firstWhere(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic), orElse: orElseRaw == null ? null : () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); });
+        return (t as dynamic).firstWhere(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)), orElse: orElseRaw == null ? null : D4.stableCallback(orElseRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); }));
       },
       'lastWhere': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -7001,7 +7001,7 @@ BridgedClass _createObserverListBridge() {
         }
         final testRaw = positional[0];
         final orElseRaw = named['orElse'];
-        return (t as dynamic).lastWhere(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic), orElse: orElseRaw == null ? null : () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); });
+        return (t as dynamic).lastWhere(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)), orElse: orElseRaw == null ? null : D4.stableCallback(orElseRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); }));
       },
       'singleWhere': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -7011,7 +7011,7 @@ BridgedClass _createObserverListBridge() {
         }
         final testRaw = positional[0];
         final orElseRaw = named['orElse'];
-        return (t as dynamic).singleWhere(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic), orElse: orElseRaw == null ? null : () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); });
+        return (t as dynamic).singleWhere(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)), orElse: orElseRaw == null ? null : D4.stableCallback(orElseRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); }));
       },
       'elementAt': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.ObserverList>(target, 'ObserverList');
@@ -7142,7 +7142,7 @@ BridgedClass _createHashedObserverListBridge() {
           throw ArgumentError('map: Missing required argument "toElement" at position 0');
         }
         final toElementRaw = positional[0];
-        return (t as dynamic).map((dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, toElementRaw, [p0])); });
+        return (t as dynamic).map(D4.stableCallback(toElementRaw, (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, toElementRaw, [p0])); }));
       },
       'where': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7151,7 +7151,7 @@ BridgedClass _createHashedObserverListBridge() {
           throw ArgumentError('where: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).where(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).where(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'whereType': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7164,7 +7164,7 @@ BridgedClass _createHashedObserverListBridge() {
           throw ArgumentError('expand: Missing required argument "toElements" at position 0');
         }
         final toElementsRaw = positional[0];
-        return (t as dynamic).expand(((dynamic p0) { return D4.extractBridgedArg<Iterable<dynamic>>(D4.callInterpreterCallback(visitor!, toElementsRaw, [p0]), 'callback', visitor) as Iterable<dynamic>; }) as Iterable<dynamic> Function(dynamic));
+        return (t as dynamic).expand(D4.stableCallback(toElementsRaw, ((dynamic p0) { return D4.extractBridgedArg<Iterable<dynamic>>(D4.callInterpreterCallback(visitor!, toElementsRaw, [p0]), 'callback', visitor) as Iterable<dynamic>; }) as Iterable<dynamic> Function(dynamic)));
       },
       'forEach': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7173,7 +7173,7 @@ BridgedClass _createHashedObserverListBridge() {
           throw ArgumentError('forEach: Missing required argument "action" at position 0');
         }
         final actionRaw = positional[0];
-        (t as dynamic).forEach((dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future<void>.value(); });
+        (t as dynamic).forEach(D4.stableCallback(actionRaw, (dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'reduce': (visitor, target, positional, named, typeArgs) {
@@ -7183,7 +7183,7 @@ BridgedClass _createHashedObserverListBridge() {
           throw ArgumentError('reduce: Missing required argument "combine" at position 0');
         }
         final combineRaw = positional[0];
-        return (t as dynamic).reduce((dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); });
+        return (t as dynamic).reduce(D4.stableCallback(combineRaw, (dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); }));
       },
       'fold': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7193,7 +7193,7 @@ BridgedClass _createHashedObserverListBridge() {
           throw ArgumentError('fold: Missing required argument "combine" at position 1');
         }
         final combineRaw = positional[1];
-        return (t as dynamic).fold(initialValue, (dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); });
+        return (t as dynamic).fold(initialValue, D4.stableCallback(combineRaw, (dynamic p0, dynamic p1) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, combineRaw, [p0, p1])); }));
       },
       'every': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7202,7 +7202,7 @@ BridgedClass _createHashedObserverListBridge() {
           throw ArgumentError('every: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).every(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).every(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'join': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7216,7 +7216,7 @@ BridgedClass _createHashedObserverListBridge() {
           throw ArgumentError('any: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).any(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).any(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'toSet': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7235,7 +7235,7 @@ BridgedClass _createHashedObserverListBridge() {
           throw ArgumentError('takeWhile: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).takeWhile(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).takeWhile(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'skip': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7250,7 +7250,7 @@ BridgedClass _createHashedObserverListBridge() {
           throw ArgumentError('skipWhile: Missing required argument "test" at position 0');
         }
         final testRaw = positional[0];
-        return (t as dynamic).skipWhile(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic));
+        return (t as dynamic).skipWhile(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)));
       },
       'firstWhere': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7260,7 +7260,7 @@ BridgedClass _createHashedObserverListBridge() {
         }
         final testRaw = positional[0];
         final orElseRaw = named['orElse'];
-        return (t as dynamic).firstWhere(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic), orElse: orElseRaw == null ? null : () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); });
+        return (t as dynamic).firstWhere(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)), orElse: orElseRaw == null ? null : D4.stableCallback(orElseRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); }));
       },
       'lastWhere': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7270,7 +7270,7 @@ BridgedClass _createHashedObserverListBridge() {
         }
         final testRaw = positional[0];
         final orElseRaw = named['orElse'];
-        return (t as dynamic).lastWhere(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic), orElse: orElseRaw == null ? null : () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); });
+        return (t as dynamic).lastWhere(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)), orElse: orElseRaw == null ? null : D4.stableCallback(orElseRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); }));
       },
       'singleWhere': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7280,7 +7280,7 @@ BridgedClass _createHashedObserverListBridge() {
         }
         final testRaw = positional[0];
         final orElseRaw = named['orElse'];
-        return (t as dynamic).singleWhere(((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic), orElse: orElseRaw == null ? null : () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); });
+        return (t as dynamic).singleWhere(D4.stableCallback(testRaw, ((dynamic p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(dynamic)), orElse: orElseRaw == null ? null : D4.stableCallback(orElseRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, orElseRaw, [])); }));
       },
       'elementAt': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.HashedObserverList>(target, 'HashedObserverList');
@@ -7703,7 +7703,7 @@ BridgedClass _createSynchronousFutureBridge() {
         D4.requireMinArgs(positional, 1, 'catchError');
         final onError = D4.getRequiredArg<Function>(positional, 0, 'onError', 'catchError');
         final testRaw = named['test'];
-        return t.catchError(onError, test: testRaw == null ? null : ((Object p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(Object));
+        return t.catchError(onError, test: testRaw == null ? null : D4.stableCallback(testRaw, ((Object p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(Object)));
       },
       'then': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.SynchronousFuture>(target, 'SynchronousFuture');
@@ -7713,14 +7713,14 @@ BridgedClass _createSynchronousFutureBridge() {
         }
         final onValueRaw = positional[0];
         final onError = D4.getOptionalNamedArg<Function?>(named, 'onError');
-        return (t as dynamic).then(((dynamic p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, onValueRaw, [p0])); }) as FutureOr<Object?> Function(dynamic), onError: onError);
+        return (t as dynamic).then(D4.stableCallback(onValueRaw, ((dynamic p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, onValueRaw, [p0])); }) as FutureOr<Object?> Function(dynamic)), onError: onError);
       },
       'timeout': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.SynchronousFuture>(target, 'SynchronousFuture');
         D4.requireMinArgs(positional, 1, 'timeout');
         final timeLimit = D4.getRequiredArg<Duration>(positional, 0, 'timeLimit', 'timeout');
         final onTimeoutRaw = named['onTimeout'];
-        return (t as dynamic).timeout(timeLimit, onTimeout: onTimeoutRaw == null ? null : (() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, onTimeoutRaw, [])); }) as FutureOr<Object?> Function());
+        return (t as dynamic).timeout(timeLimit, onTimeout: onTimeoutRaw == null ? null : D4.stableCallback(onTimeoutRaw, (() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, onTimeoutRaw, [])); }) as FutureOr<Object?> Function()));
       },
       'whenComplete': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.SynchronousFuture>(target, 'SynchronousFuture');
@@ -7729,7 +7729,7 @@ BridgedClass _createSynchronousFutureBridge() {
           throw ArgumentError('whenComplete: Missing required argument "action" at position 0');
         }
         final actionRaw = positional[0];
-        return t.whenComplete((() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, actionRaw, [])); }) as FutureOr<Object?> Function());
+        return t.whenComplete(D4.stableCallback(actionRaw, (() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, actionRaw, [])); }) as FutureOr<Object?> Function()));
       },
     },
     constructorSignatures: {
@@ -7785,7 +7785,7 @@ BridgedClass _createFlutterTimelineBridge() {
           throw ArgumentError('timeSync: Missing required argument "function" at position 1');
         }
         final functionRaw = positional[1];
-        final function = () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, functionRaw, [])); };
+        final function = D4.stableCallback(functionRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, functionRaw, [])); });
         final arguments = D4.coerceMapOrNull<String, Object?>(named['arguments'], 'arguments');
         final flow = D4.getOptionalNamedArg<Flow?>(named, 'flow');
         return $flutter_24.FlutterTimeline.timeSync(name, function, arguments: arguments, flow: flow);

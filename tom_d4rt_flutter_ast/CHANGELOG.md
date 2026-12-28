@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.0.3
+
+### Fixed — a bridged `remove*(callback)` removes what `add*` registered (GEN-136)
+
+The bridges are regenerated with tom_d4rt_generator 1.86.0 and
+`stableCallbackWrappers: true`: every callback adapter goes through
+`D4.stableCallback`, which hands the same native wrapper for the same script
+function and callback type. `removeListener`, `PointerRouter.removeRoute`
+and the other `remove*` APIs now find the closure `add*` registered; before,
+`removeListener` leaked silently and `removeRoute` failed its assertion.
+Requires tom_d4rt_ast 0.279.0.
+
 ## 3.0.2
 
 ### Fixed — a script RouterDelegate's route reaches the Router

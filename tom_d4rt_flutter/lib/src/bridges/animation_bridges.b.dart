@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 11 files
-// Generated: 2026-12-27T21:04:50.936260 by tom_d4rt_generator 1.85.0
+// Generated: 2026-12-28T01:03:44.531365 by tom_d4rt_generator 1.86.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -654,7 +654,7 @@ BridgedClass _createTickerProviderBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
+        return t.createTicker(D4.stableCallback(onTickRaw, (Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); }));
       },
     },
     methodSignatures: {
@@ -689,7 +689,7 @@ BridgedClass _createTickerFutureBridge() {
           throw ArgumentError('whenCompleteOrCancel: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.whenCompleteOrCancel(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); });
+        t.whenCompleteOrCancel(D4.stableCallback(callbackRaw, () async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); }));
         return null;
       },
       'asStream': (visitor, target, positional, named, typeArgs) {
@@ -701,7 +701,7 @@ BridgedClass _createTickerFutureBridge() {
         D4.requireMinArgs(positional, 1, 'catchError');
         final onError = D4.getRequiredArg<Function>(positional, 0, 'onError', 'catchError');
         final testRaw = named['test'];
-        return t.catchError(onError, test: testRaw == null ? null : ((Object p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(Object));
+        return t.catchError(onError, test: testRaw == null ? null : D4.stableCallback(testRaw, ((Object p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(Object)));
       },
       'then': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture');
@@ -711,14 +711,14 @@ BridgedClass _createTickerFutureBridge() {
         }
         final onValueRaw = positional[0];
         final onError = D4.getOptionalNamedArg<Function?>(named, 'onError');
-        return t.then<Object?>(((void p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, onValueRaw, [null])); }) as FutureOr<Object?> Function(void), onError: onError);
+        return t.then<Object?>(D4.stableCallback(onValueRaw, ((void p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, onValueRaw, [null])); }) as FutureOr<Object?> Function(void)), onError: onError);
       },
       'timeout': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture');
         D4.requireMinArgs(positional, 1, 'timeout');
         final timeLimit = D4.getRequiredArg<Duration>(positional, 0, 'timeLimit', 'timeout');
         final onTimeoutRaw = named['onTimeout'];
-        return t.timeout(timeLimit, onTimeout: onTimeoutRaw == null ? null : (() { return D4.extractBridgedArg<FutureOr<void>>(D4.callInterpreterCallback(visitor!, onTimeoutRaw, []), 'callback', visitor) as FutureOr<void>; }) as FutureOr<void> Function());
+        return t.timeout(timeLimit, onTimeout: onTimeoutRaw == null ? null : D4.stableCallback(onTimeoutRaw, (() { return D4.extractBridgedArg<FutureOr<void>>(D4.callInterpreterCallback(visitor!, onTimeoutRaw, []), 'callback', visitor) as FutureOr<void>; }) as FutureOr<void> Function()));
       },
       'whenComplete': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture');
@@ -727,7 +727,7 @@ BridgedClass _createTickerFutureBridge() {
           throw ArgumentError('whenComplete: Missing required argument "action" at position 0');
         }
         final actionRaw = positional[0];
-        return t.whenComplete(() { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, actionRaw, [])); });
+        return t.whenComplete(D4.stableCallback(actionRaw, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, actionRaw, [])); }));
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture');
@@ -805,7 +805,7 @@ BridgedClass _createAnimationBridge() {
         D4.requireMinArgs(positional, 1, 'Animation');
         final listenable = D4.getRequiredArg<$listen_1.ValueListenable<dynamic>>(positional, 0, 'listenable', 'Animation');
         final transformerRaw = named['transformer'];
-        return $flutter_1.Animation.fromValueListenable(listenable, transformer: transformerRaw == null ? null : (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, transformerRaw, [p0])); });
+        return $flutter_1.Animation.fromValueListenable(listenable, transformer: transformerRaw == null ? null : D4.stableCallback(transformerRaw, (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, transformerRaw, [p0])); }));
       },
     },
     getters: {
@@ -824,7 +824,7 @@ BridgedClass _createAnimationBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -834,7 +834,7 @@ BridgedClass _createAnimationBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -844,7 +844,7 @@ BridgedClass _createAnimationBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -854,7 +854,7 @@ BridgedClass _createAnimationBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'drive': (visitor, target, positional, named, typeArgs) {
@@ -1960,7 +1960,7 @@ BridgedClass _createAnimatableBridge() {
           throw ArgumentError('Animatable: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return $flutter_7.Animatable.fromCallback((double p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); });
+        return $flutter_7.Animatable.fromCallback(D4.stableCallback(callbackRaw, (double p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }));
       },
     },
     methods: {
@@ -2995,7 +2995,7 @@ BridgedClass _createAnimationControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -3005,7 +3005,7 @@ BridgedClass _createAnimationControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3015,7 +3015,7 @@ BridgedClass _createAnimationControllerBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3025,7 +3025,7 @@ BridgedClass _createAnimationControllerBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'drive': (visitor, target, positional, named, typeArgs) {
@@ -3415,7 +3415,7 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -3425,7 +3425,7 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3435,7 +3435,7 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3445,7 +3445,7 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'drive': (visitor, target, positional, named, typeArgs) {
@@ -3524,7 +3524,7 @@ BridgedClass _createProxyAnimationBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -3534,7 +3534,7 @@ BridgedClass _createProxyAnimationBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3544,7 +3544,7 @@ BridgedClass _createProxyAnimationBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3554,7 +3554,7 @@ BridgedClass _createProxyAnimationBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'drive': (visitor, target, positional, named, typeArgs) {
@@ -3685,7 +3685,7 @@ BridgedClass _createReverseAnimationBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -3695,7 +3695,7 @@ BridgedClass _createReverseAnimationBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3705,7 +3705,7 @@ BridgedClass _createReverseAnimationBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3715,7 +3715,7 @@ BridgedClass _createReverseAnimationBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'drive': (visitor, target, positional, named, typeArgs) {
@@ -3842,7 +3842,7 @@ BridgedClass _createCurvedAnimationBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -3852,7 +3852,7 @@ BridgedClass _createCurvedAnimationBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3862,7 +3862,7 @@ BridgedClass _createCurvedAnimationBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3872,7 +3872,7 @@ BridgedClass _createCurvedAnimationBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'drive': (visitor, target, positional, named, typeArgs) {
@@ -3944,7 +3944,7 @@ BridgedClass _createTrainHoppingAnimationBridge() {
         final currentTrain = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 0, '_currentTrain', 'TrainHoppingAnimation');
         final nextTrain = D4.getRequiredArg<$flutter_1.Animation<double>?>(positional, 1, '_nextTrain', 'TrainHoppingAnimation');
         final onSwitchedTrainRaw = named['onSwitchedTrain'];
-        return $flutter_4.TrainHoppingAnimation(currentTrain, nextTrain, onSwitchedTrain: onSwitchedTrainRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSwitchedTrainRaw, []); await Future<void>.value(); });
+        return $flutter_4.TrainHoppingAnimation(currentTrain, nextTrain, onSwitchedTrain: onSwitchedTrainRaw == null ? null : D4.stableCallback(onSwitchedTrainRaw, () async { D4.callInterpreterCallback(visitor!, onSwitchedTrainRaw, []); await Future<void>.value(); }));
       },
     },
     getters: {
@@ -3960,7 +3960,7 @@ BridgedClass _createTrainHoppingAnimationBridge() {
     setters: {
       'onSwitchedTrain': (visitor, target, value) {
         final onSwitchedTrainRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSwitchedTrain');
-        D4.validateTarget<$flutter_4.TrainHoppingAnimation>(target, 'TrainHoppingAnimation').onSwitchedTrain = onSwitchedTrainRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSwitchedTrainRaw, []); await Future<void>.value(); };
+        D4.validateTarget<$flutter_4.TrainHoppingAnimation>(target, 'TrainHoppingAnimation').onSwitchedTrain = onSwitchedTrainRaw == null ? null : D4.stableCallback(onSwitchedTrainRaw, () async { D4.callInterpreterCallback(visitor!, onSwitchedTrainRaw, []); await Future<void>.value(); });
       },
     },
     methods: {
@@ -3971,7 +3971,7 @@ BridgedClass _createTrainHoppingAnimationBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -3981,7 +3981,7 @@ BridgedClass _createTrainHoppingAnimationBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3991,7 +3991,7 @@ BridgedClass _createTrainHoppingAnimationBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4001,7 +4001,7 @@ BridgedClass _createTrainHoppingAnimationBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'drive': (visitor, target, positional, named, typeArgs) {
@@ -4123,7 +4123,7 @@ BridgedClass _createCompoundAnimationBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -4133,7 +4133,7 @@ BridgedClass _createCompoundAnimationBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4143,7 +4143,7 @@ BridgedClass _createCompoundAnimationBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4153,7 +4153,7 @@ BridgedClass _createCompoundAnimationBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'drive': (visitor, target, positional, named, typeArgs) {
@@ -4280,7 +4280,7 @@ BridgedClass _createAnimationMeanBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -4290,7 +4290,7 @@ BridgedClass _createAnimationMeanBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4300,7 +4300,7 @@ BridgedClass _createAnimationMeanBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4310,7 +4310,7 @@ BridgedClass _createAnimationMeanBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'drive': (visitor, target, positional, named, typeArgs) {
@@ -4441,7 +4441,7 @@ BridgedClass _createAnimationMaxBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -4451,7 +4451,7 @@ BridgedClass _createAnimationMaxBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4461,7 +4461,7 @@ BridgedClass _createAnimationMaxBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4471,7 +4471,7 @@ BridgedClass _createAnimationMaxBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'drive': (visitor, target, positional, named, typeArgs) {
@@ -4602,7 +4602,7 @@ BridgedClass _createAnimationMinBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -4612,7 +4612,7 @@ BridgedClass _createAnimationMinBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4622,7 +4622,7 @@ BridgedClass _createAnimationMinBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4632,7 +4632,7 @@ BridgedClass _createAnimationMinBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'drive': (visitor, target, positional, named, typeArgs) {
@@ -4751,7 +4751,7 @@ BridgedClass _createAnimationWithParentMixinBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -4761,7 +4761,7 @@ BridgedClass _createAnimationWithParentMixinBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4771,7 +4771,7 @@ BridgedClass _createAnimationWithParentMixinBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4781,7 +4781,7 @@ BridgedClass _createAnimationWithParentMixinBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
     },
@@ -4917,7 +4917,7 @@ BridgedClass _createAnimationLocalListenersMixinBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.addListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -4927,7 +4927,7 @@ BridgedClass _createAnimationLocalListenersMixinBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
+        t.removeListener(D4.stableCallback(listenerRaw, () async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); }));
         return null;
       },
       'clearListeners': (visitor, target, positional, named, typeArgs) {
@@ -4983,7 +4983,7 @@ BridgedClass _createAnimationLocalStatusListenersMixinBridge() {
           throw ArgumentError('addStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.addStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'removeStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4993,7 +4993,7 @@ BridgedClass _createAnimationLocalStatusListenersMixinBridge() {
           throw ArgumentError('removeStatusListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
+        t.removeStatusListener(D4.stableCallback(listenerRaw, ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }));
         return null;
       },
       'clearStatusListeners': (visitor, target, positional, named, typeArgs) {

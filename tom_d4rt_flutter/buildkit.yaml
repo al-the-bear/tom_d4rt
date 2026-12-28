@@ -38,6 +38,10 @@ d4rtgen:
   # Covers the void-callback class only; paint/build, non-void callbacks, and
   # recursive game logic remain the three accepted-out-of-scope blockers.
   yieldVoidCallbacks: true
+  # GEN-136: one native wrapper per script function and callback type
+  # (D4.stableCallback), so a bridged remove*(callback) - removeListener,
+  # PointerRouter.removeRoute - removes what add* registered.
+  stableCallbackWrappers: true
   proxyClasses:
     - CustomPainter
     - CustomClipper

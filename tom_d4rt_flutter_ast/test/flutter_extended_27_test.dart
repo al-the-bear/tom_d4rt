@@ -205,18 +205,7 @@ void main() {
           'debugGlobalRouteCount: 0',
         ]),
       );
-    },
-      // GEN-136 (todo gen136_alza-callback-wrapper-identity-remove): every
-      // generated adapter wraps a script function in a new native closure, so
-      // `removeRoute(7, pointerRoute)` passes a different function than
-      // `addRoute` registered and PointerRouter asserts
-      // (`'routes.containsKey(route)': is not true`, both twins, run
-      // 20261226 flutter_extended_27, Flutter 3.50.3, tom_d4rt 1.297.1 /
-      // tom_d4rt_ast 0.278.1). Native prints the lines below; remove the skip
-      // with the fix (gestures/pointer_router_test.dart).
-      skip:
-          'GEN-136: a bridged remove*(callback) gets a new wrapper and never matches add*',
-    );
+    });
     // ForcePressGestureRecognizer
     test('gestures/force_press_gesture_recognizer_test.dart', () async {
       final result = await SendTestRunner.send(
