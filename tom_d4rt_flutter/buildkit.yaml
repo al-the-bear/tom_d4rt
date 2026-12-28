@@ -376,6 +376,15 @@ test-profiles:
     files:
       - test/web_build_test.dart
 
+  # The browser-only tests (`@TestOn('browser')`), run in Chrome:
+  #   testkit :test --profile web-run --test-args="--platform chrome"
+  # Without the flag every test is skipped on the VM, which `all-skipped:
+  # fail` turns into a failed run rather than a silent pass.
+  web-run:
+    all-skipped: fail
+    files:
+      - test/web_run_test.dart
+
   guards:
     concurrency: 1
     files:

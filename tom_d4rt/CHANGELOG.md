@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.298.2
+
+### Fixed — a script runs in a browser
+
+Every execute read `dart:io`'s `Platform.environment` to look up
+`D4RT_LOG_RELAXER_USAGE`, and a browser has no process environment:
+`FlutterD4rt().build(...)` compiled with dart2js but threw `Unsupported
+operation: Platform._environment` at run time. The variable is now read only
+where there is a process environment; in a browser it counts as unset. The
+native behaviour is unchanged. tom_d4rt_flutter's
+`test/web_run_test.dart` builds a widget from source in Chrome.
+
 ## 1.298.1
 
 ### Fixed — an int argument to a native function value's `double` parameter is widened

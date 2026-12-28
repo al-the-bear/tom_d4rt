@@ -127,6 +127,10 @@ const _expectedAbsences = <String, Map<String, String>>{
         'registerExtensions/finalizeBridges delegate to D4rtRunner '
         'in tom_d4rt_ast, which is where the StateError is thrown; this file '
         'only forwards.',
+    'UnsupportedError':
+        'tom_d4rt catches it where it reads the D4RT_LOG_RELAXER_USAGE '
+        'environment variable, which a browser refuses; this front end reads '
+        'no environment variable.',
   },
 };
 

@@ -1651,16 +1651,29 @@ class D4rt {
   /// Enable [D4.usageLogEnabled] when `D4RT_LOG_RELAXER_USAGE` is set to
   /// a truthy value (`1`, `true`, `yes`, `on`, case-insensitive). Resets the
   /// log so each process run starts fresh, and arms the automatic end-of-run
-  /// summary. No-op if the env var is unset or the flag is already on.
+  /// summary. No-op if the env var is unset or the flag is already on, and
+  /// in a browser, which has no process environment.
   void _maybeEnableUsageLogFromEnv() {
     if (_usageLogFromEnv) return;
-    final raw = Platform.environment['D4RT_LOG_RELAXER_USAGE'];
+    final raw = _environmentVariable('D4RT_LOG_RELAXER_USAGE');
     if (raw == null) return;
     const truthy = {'1', 'true', 'yes', 'on'};
     if (!truthy.contains(raw.trim().toLowerCase())) return;
     D4.usageLogEnabled = true;
     D4.resetUsageLog();
     _usageLogFromEnv = true;
+  }
+
+  /// The process environment variable [name], or null when it is unset or
+  /// there is no process environment: in a browser `dart:io`'s
+  /// `Platform.environment` throws (`Unsupported operation:
+  /// Platform._environment`), and this is read on every execute.
+  static String? _environmentVariable(String name) {
+    try {
+      return Platform.environment[name];
+    } on UnsupportedError {
+      return null;
+    }
   }
 
   /// Print the [D4.usageLogSummary] at run end when the usage log was

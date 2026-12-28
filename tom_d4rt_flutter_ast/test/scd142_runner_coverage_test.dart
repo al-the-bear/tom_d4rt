@@ -64,6 +64,10 @@ const _guardsProfile = 'guards';
 /// The profile that builds the web probe app with dart2js (minutes).
 const _webBuildProfile = 'web-build';
 
+/// The profile of the browser-only tests, run in Chrome
+/// (`testkit :test --profile web-run --test-args="--platform chrome"`).
+const _webRunProfile = 'web-run';
+
 const _exempt = <String, String>{
   'interpreter_generator_open_issues_test.dart':
       'EXPECTED TO FAIL. It drives a reproduction script per open A.x/B.x/C.x '
@@ -98,7 +102,7 @@ Set<String> matching(String twin, List<String> globs) {
 }
 
 /// The bucket a profile reaches [file] by in [twin]: corpus, guard, harness,
-/// web-build, or exempt.
+/// web-build, web-run, or exempt.
 String measuredBucket(String twin, String file) {
   if (matching(twin, [
     for (final p in _corpusProfiles) ...driveGlobs(twin, p),
@@ -110,6 +114,7 @@ String measuredBucket(String twin, String file) {
     return 'harness';
   }
   if (profileFiles(twin, _webBuildProfile).contains(file)) return 'web-build';
+  if (profileFiles(twin, _webRunProfile).contains(file)) return 'web-run';
   return 'exempt';
 }
 
@@ -257,6 +262,8 @@ void main() {
             'first $_bucketWindow lines:\n\n'
             '    // RUNNER BUCKET: guard — the guards profile (buildkit.yaml)\n'
             '    // RUNNER BUCKET: web-build — the web-build profile '
+            '(buildkit.yaml)\n'
+            '    // RUNNER BUCKET: web-run — the web-run profile, in Chrome '
             '(buildkit.yaml)\n'
             '    // RUNNER BUCKET: harness — the harness profile, by its '
             '*_isolation_test.dart glob\n'
