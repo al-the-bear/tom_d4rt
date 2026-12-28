@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.65.7
+
+### Fixed — an async function has its written `Future<T>` function type
+
+Requires tom_d4rt_ast 0.279.4: `Future<int> f() async` is a `Future<int>
+Function()`, `FutureOr<T>` and `Stream<T>` (`async*`) likewise (GEN-143).
+`test/gen143_async_function_type_test.dart` runs the cases.
+
 ## 1.65.6
 
 ### Fixed — a closure bound to a `double`-returning function type returns a double

@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.279.4
+
+### Fixed — an async function has its written `Future<T>` function type
+
+In Dart `Future<int> f(bool b) async` is a `Future<int> Function(bool)`. The
+interpreter answered `f is Future<int> Function(bool)` false and
+`f is int Function(bool)` true (GEN-143): an async function's declared type
+is recorded as the inner `T` its returns are checked against, and its
+function type was built from it. The function type now wraps `T` back as
+written (`Future<T>`, `FutureOr<T>`, `Stream<T>` for `async*`); a function
+type annotation's `Future<T>` / `FutureOr<T>` / `Stream<T>` return keeps its
+type argument (`FutureOr` was not found at all), and a type is a
+`FutureOr<T>` when it is a `T` or a `Future<T>`. The same holds where a
+function is passed to a parameter typed `Future<T> Function(...)`.
+
+`FutureOr<T> f() async` and `Stream<T> f() async*` resolve their declared
+type as the analyzer interpreter does: their `T` (`FutureOr<int> f() async`
+threw `Type 'FutureOr' not found`).
+
 ## 0.279.3
 
 ### Fixed — a closure bound to a `double`-returning function type returns a double

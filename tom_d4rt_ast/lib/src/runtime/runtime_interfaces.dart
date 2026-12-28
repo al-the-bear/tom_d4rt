@@ -54,7 +54,35 @@ bool _runtimeTypeCompatible(RuntimeType sub, RuntimeType sup) {
   }
   if (sub is NullableRuntimeType) return sub.isSubtypeOf(sup);
   if (sub.name == sup.name) return true;
+  // A raw type whose arguments were not recorded (a sync function declared
+  // `Future<int>` keeps `Future`) fits an applied type of the same base, as it
+  // did before function types kept their return's arguments (GEN-143).
+  if (sup is AppliedRuntimeType &&
+      sub is! AppliedRuntimeType &&
+      sub.name == sup.baseType.name) {
+    return true;
+  }
+  if (_isFutureOrOf(sup) && !_isFutureOrOf(sub)) {
+    return _fitsFutureOr(sub, (sup as AppliedRuntimeType).typeArguments.single);
+  }
   return sub.isSubtypeOf(sup);
+}
+
+/// Whether [type] is `FutureOr<T>`.
+bool _isFutureOrOf(RuntimeType type) =>
+    type is AppliedRuntimeType &&
+    type.baseType.name == 'FutureOr' &&
+    type.typeArguments.length == 1;
+
+/// GEN-143: `X` is a `FutureOr<T>` when it is a `T` or a `Future<T>`; a raw
+/// `Future` (its argument not recorded) is taken to fit.
+bool _fitsFutureOr(RuntimeType sub, RuntimeType t) {
+  if (_runtimeTypeCompatible(sub, t)) return true;
+  if (sub is AppliedRuntimeType && sub.baseType.name == 'Future') {
+    return sub.typeArguments.length != 1 ||
+        _runtimeTypeCompatible(sub.typeArguments.single, t);
+  }
+  return sub.name == 'Future';
 }
 
 /// A type written with `?` where the type is part of a structural type — a

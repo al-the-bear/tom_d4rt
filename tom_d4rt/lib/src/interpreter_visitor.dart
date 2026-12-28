@@ -16012,10 +16012,7 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
     FormalParameterList? parameters,
     Environment env,
   ) {
-    final returnType = _resolveTypeAnnotationWithEnvironment(
-      returnTypeNode,
-      env,
-    );
+    final returnType = _functionReturnRuntimeType(returnTypeNode, env);
     final positional = <RuntimeType>[];
     final optionalPositional = <RuntimeType>[];
     final named = <String, RuntimeType>{};
@@ -16037,6 +16034,33 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
       optionalPositionalParameterTypes: optionalPositional,
       namedParameterTypes: named,
     );
+  }
+
+  /// The return type of a function type annotation. A `Future<T>`,
+  /// `FutureOr<T>` or `Stream<T>` keeps its type argument, as an async
+  /// function's runtime type does ([InterpretedFunction.asyncReturnWrapper]),
+  /// so `Future<int> Function()` and `Future<String> Function()` differ
+  /// (GEN-143); `FutureOr` resolves although no class bridges it.
+  RuntimeType _functionReturnRuntimeType(
+    TypeAnnotation? returnTypeNode,
+    Environment env,
+  ) {
+    if (returnTypeNode is NamedType && returnTypeNode.importPrefix == null) {
+      final name = returnTypeNode.name.lexeme;
+      final arguments = returnTypeNode.typeArguments?.arguments;
+      if ((name == 'Future' || name == 'FutureOr' || name == 'Stream') &&
+          arguments != null &&
+          arguments.length == 1) {
+        final applied = AppliedRuntimeType(
+          InterpretedFunction.asyncWrapperType(name, env),
+          [_resolveTypeAnnotationWithEnvironment(arguments.single, env)],
+        );
+        return returnTypeNode.question != null
+            ? NullableRuntimeType(applied)
+            : applied;
+      }
+    }
+    return _resolveTypeAnnotationWithEnvironment(returnTypeNode, env);
   }
 
   /// Resolve the declared type of a single formal parameter to a

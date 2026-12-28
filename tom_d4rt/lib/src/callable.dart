@@ -219,6 +219,15 @@ class InterpretedFunction implements Callable {
 
   final bool isNullable; // Store if the return type is nullable
 
+  /// How an async function's return type is written: `Future`, `FutureOr`,
+  /// or `Stream` for `async*`; null for a sync function or a function whose
+  /// [declaredReturnType] is not resolved (a method, a closure). The resolver
+  /// records an async function's declared type as the inner `T` of
+  /// `Future<T>`, which is what its returns are checked against; its function
+  /// type carries the written `Future<T>` (GEN-143: `Future<int> f() async`
+  /// is a `Future<int> Function()`, not an `int Function()`).
+  final String? asyncReturnWrapper;
+
   // Store type parameter names from the original declaration
   final List<String> typeParameterNames; // e.g., ['T', 'U', 'V']
 
@@ -684,7 +693,13 @@ class InterpretedFunction implements Callable {
   RuntimeType get callableRuntimeType {
     final cached = _cachedCallableRuntimeType;
     if (cached != null) return cached;
-    final returnType = declaredReturnType ?? const NamedRuntimeType('dynamic');
+    final declared = declaredReturnType;
+    final wrapper = asyncReturnWrapper;
+    final RuntimeType returnType = declared == null
+        ? const NamedRuntimeType('dynamic')
+        : wrapper == null
+        ? declared
+        : AppliedRuntimeType(asyncWrapperType(wrapper, _closure), [declared]);
     final positional = <RuntimeType>[];
     final optionalPositional = <RuntimeType>[];
     final named = <String, RuntimeType>{};
@@ -729,6 +744,7 @@ class InterpretedFunction implements Callable {
     this._declaredReturnType,
     this.isNullable = false,
     this.writesDoubleReturn = false,
+    this.asyncReturnWrapper,
     this.typeParameterNames = const [],
     this.typeParameterBounds = const {},
   }) {
@@ -769,6 +785,10 @@ class InterpretedFunction implements Callable {
                  .isGenerator, // Pass async generator flag
          declaredReturnType: declaredReturnType,
          isNullable: isNullable,
+         asyncReturnWrapper: _asyncReturnWrapper(
+           declaration.functionExpression.body,
+           declaration.returnType,
+         ),
          typeParameterNames: _extractTypeParameterNames(
            declaration.functionExpression.typeParameters,
          ),
@@ -839,6 +859,30 @@ class InterpretedFunction implements Callable {
            lenient: lenientBounds,
          ),
        );
+
+  /// The type an async function's return type is written as
+  /// ([asyncReturnWrapper]): `Stream` for `async*`, `FutureOr` when written
+  /// so, else `Future`; null for a sync [body].
+  static String? _asyncReturnWrapper(
+    FunctionBody body,
+    TypeAnnotation? returnType,
+  ) {
+    if (!body.isAsynchronous) return null;
+    if (body.isGenerator) return 'Stream';
+    if (returnType is NamedType && returnType.name.lexeme == 'FutureOr') {
+      return 'FutureOr';
+    }
+    return 'Future';
+  }
+
+  /// The runtime type of the async wrapper [name] (`Future`, `FutureOr`,
+  /// `Stream`) as [env] knows it; `FutureOr` is no bridged class and stands as
+  /// its name, which [AppliedRuntimeType]'s subtyping reads (GEN-143).
+  static RuntimeType asyncWrapperType(String name, Environment env) {
+    if (name == 'FutureOr') return const NamedRuntimeType('FutureOr');
+    final found = env.lookup(name);
+    return found is RuntimeType ? found : NamedRuntimeType(name);
+  }
 
   /// Whether [type], a method's written return type, makes an int it returns
   /// a double: `double` / `double?`, or `Future<double>` / `FutureOr<double>`
@@ -1037,6 +1081,7 @@ class InterpretedFunction implements Callable {
       redirectedFactoryTarget: redirectedFactoryTarget, // Copy redirect target
       declaredReturnType: declaredReturnType,
       writesDoubleReturn: writesDoubleReturn,
+      asyncReturnWrapper: asyncReturnWrapper,
       typeParameterNames: typeParameterNames, // Copy type parameter names
       typeParameterBounds: typeParameterBounds, // Copy type parameter bounds
     );

@@ -326,7 +326,12 @@ const _divergentBodies = <String, Map<String, String>>{
     // itself is unchanged.
     'InterpretedFunction.get callableRuntimeType': '818a3898',
     'InterpretedFunction.new constructor': 'aab4d189',
-    'InterpretedFunction.new declaration': '3060dbb6',
+    // GEN143: 3060dbb6 -> 00955aab, both trees pass `asyncReturnWrapper`;
+    // the residue is the AST tree's body helpers and nullable names.
+    'InterpretedFunction.new declaration': '00955aab',
+    // GEN143: the body flags are `_isBodyAsync` / `_isBodyGenerator` and the
+    // type's name is nullable in the AST tree.
+    'InterpretedFunction._asyncReturnWrapper': '7f2324ae',
     'InterpretedFunction.new expression': '73245b03',
     // GEN140: 3847e56b -> ad8c6853, both trees pass `writesDoubleReturn`
     // from the written return type; the residue is the body-flag helpers.
@@ -387,7 +392,12 @@ const _divergentBodies = <String, Map<String, String>>{
     // GHISSUES23: both trees give a record field its `?`, spelled
     // `question != null` here and `isNullable` (on a nullable field type) in
     // the twin.
-    'InterpreterVisitor._resolveTypeAnnotationWithEnvironment': 'b17502f8',
+    // GEN143: b17502f8 -> e9108509, the AST tree unwraps an async
+    // function's `FutureOr<T>` and `Stream<T>` as well as `Future<T>`, as this
+    // tree does.
+    'InterpreterVisitor._resolveTypeAnnotationWithEnvironment': 'e9108509',
+    // GEN143: nullable names and `isNullable` for `?` in the AST tree.
+    'InterpreterVisitor._functionReturnRuntimeType': 'b1de00ae',
     'InterpreterVisitor._statementsIntroduceBindings': '73f8180e',
     'InterpreterVisitor._subtreeContainsClosure': 'b6e41360',
     'InterpreterVisitor._valueHasType': '716e1f67',

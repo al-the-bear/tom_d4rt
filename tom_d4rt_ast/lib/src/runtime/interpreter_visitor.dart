@@ -15866,10 +15866,16 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
     if (typeNode is SNamedType) {
       String typeName;
+      final asyncWrapper = typeNode.name?.name;
       if (isAsync &&
-          typeNode.name?.name == 'Future' &&
+          (asyncWrapper == 'Future' ||
+              asyncWrapper == 'FutureOr' ||
+              asyncWrapper == 'Stream') &&
           typeNode.typeArguments != null) {
-        // For async functions with Future<T> return type, unwrap to T
+        // An async function's `Future<T>` / `FutureOr<T>`, an `async*`
+        // function's `Stream<T>`, unwraps to T, as the analyzer twin's
+        // resolver does (GEN-143: `FutureOr<int> f() async` threw "Type
+        // 'FutureOr' not found")
         final typeArgs = typeNode.typeArguments!.arguments;
         if (typeArgs.isNotEmpty) {
           // Recursively resolve the inner type argument
@@ -16001,10 +16007,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     SFormalParameterList? parameters,
     Environment env,
   ) {
-    final returnType = _resolveTypeAnnotationWithEnvironment(
-      returnTypeNode,
-      env,
-    );
+    final returnType = _functionReturnRuntimeType(returnTypeNode, env);
     final positional = <RuntimeType>[];
     final optionalPositional = <RuntimeType>[];
     final named = <String, RuntimeType>{};
@@ -16026,6 +16029,33 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       optionalPositionalParameterTypes: optionalPositional,
       namedParameterTypes: named,
     );
+  }
+
+  /// The return type of a function type annotation. A `Future<T>`,
+  /// `FutureOr<T>` or `Stream<T>` keeps its type argument, as an async
+  /// function's runtime type does ([InterpretedFunction.asyncReturnWrapper]),
+  /// so `Future<int> Function()` and `Future<String> Function()` differ
+  /// (GEN-143); `FutureOr` resolves although no class bridges it.
+  RuntimeType _functionReturnRuntimeType(
+    SAstNode? returnTypeNode,
+    Environment env,
+  ) {
+    if (returnTypeNode is SNamedType && returnTypeNode.importPrefix == null) {
+      final name = returnTypeNode.name?.name;
+      final arguments = returnTypeNode.typeArguments?.arguments;
+      if ((name == 'Future' || name == 'FutureOr' || name == 'Stream') &&
+          arguments != null &&
+          arguments.length == 1) {
+        final applied = AppliedRuntimeType(
+          InterpretedFunction.asyncWrapperType(name!, env),
+          [_resolveTypeAnnotationWithEnvironment(arguments.single, env)],
+        );
+        return returnTypeNode.isNullable
+            ? NullableRuntimeType(applied)
+            : applied;
+      }
+    }
+    return _resolveTypeAnnotationWithEnvironment(returnTypeNode, env);
   }
 
   /// Resolve the declared type of a single formal parameter to a
