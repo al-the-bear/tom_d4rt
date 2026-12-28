@@ -570,7 +570,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | PlatformAssetBundle | Platform assets | ✅ | services/assets_view_registry_version_test.dart |
 | PlatformViewController | View controller | ✅ | widgets/platform_view_link_surface_test.dart |
 | PlatformViewsRegistry | View registry | ✅ | services/assets_view_registry_version_test.dart |
-| PlatformViewsService | Platform views | ✅ | retest/widgets/android_view_surface_test.dart, services/platform_view_controllers_test.dart |
+| PlatformViewsService | Platform views | ✅ | retest/widgets/android_view_surface_test.dart, services/android_view_default_creation_params_test.dart, services/platform_view_controllers_test.dart |
 | PredictiveBackEvent | Predictive back | ✅ | services/predictive_back_event_decode_test.dart |
 | ProcessTextAction | Process action | ✅ | services/default_process_text_service_test.dart, services/process_text_action_test.dart |
 | ProcessTextService | Text processing | ✅ | services/default_process_text_service_test.dart |
@@ -594,7 +594,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | TextInputConnection | An interface for interacting with a text input control | ✅ | services/text_input_connection_context_menu_test.dart |
 | TextLayoutMetrics | Text metrics | ✅ | services/text_input_undo_test.dart |
 | TextSelectionDelegate | A mixin for manipulating the selection, provided for toolbar or shortcut keys | ✅ | widgets/text_selection_controls_test.dart |
-| TextureAndroidViewController | Texture Android | ✅ | services/platform_view_controllers_test.dart |
+| TextureAndroidViewController | Texture Android | ✅ | services/android_view_default_creation_params_test.dart, services/platform_view_controllers_test.dart |
 | UiKitViewController | iOS views | ✅ | services/platform_view_controllers_test.dart |
 | UndoManager | Undo system | ✅ | services/text_input_undo_test.dart |
 | UndoManagerClient | Undo client | ✅ | services/text_input_undo_test.dart |

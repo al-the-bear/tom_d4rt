@@ -686,19 +686,7 @@ void main() {
           'is texture controller: true',
         ]),
       );
-    },
-      // GEN-142 (todo gen142_alzq-dynamic-optional-param-treated-required):
-      // the generated bridge of PlatformViewsService.initAndroidView reads the
-      // optional `dynamic creationParams` as required, `Argument Error:
-      // initAndroidView: Parameter "creationParams" has non-wrappable default
-      // (<default unavailable>)`, in both twins (runs 20261226-1638 /
-      // 20261226-1642 flutter_extended_28, Flutter 3.50.3, tom_d4rt 1.297.1 /
-      // tom_d4rt_ast 0.278.1, generator 1.85.0). Native prints the lines
-      // below; remove the skip with the generator fix
-      // (services/android_view_default_creation_params_test.dart).
-      skip:
-          'GEN-142: an optional dynamic parameter without a default is generated as required',
-    );
+    });
     // An async function against a Future-returning function type (GEN-143)
     test('services/async_controller_factory_type_test.dart', () async {
       final result = await SendTestRunner.send(

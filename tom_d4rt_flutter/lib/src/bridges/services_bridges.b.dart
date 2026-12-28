@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 44 files
-// Generated: 2026-12-28T01:03:46.445698 by tom_d4rt_generator 1.86.0
+// Generated: 2026-12-28T22:25:33.988209 by tom_d4rt_generator 1.86.3
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -8010,15 +8010,9 @@ BridgedClass _createPlatformExceptionBridge() {
       '': (visitor, positional, named) {
         final code = D4.getRequiredNamedArg<String>(named, 'code', 'PlatformException');
         final message = D4.getOptionalNamedArg<String?>(named, 'message');
+        final details = D4.getOptionalNamedArg<dynamic>(named, 'details');
         final stacktrace = D4.getOptionalNamedArg<String?>(named, 'stacktrace');
-        if (!named.containsKey('details')) {
-          return $flutter_28.PlatformException(code: code, message: message, stacktrace: stacktrace);
-        }
-        if (named.containsKey('details')) {
-          final details = D4.getRequiredNamedArg<dynamic>(named, 'details', 'PlatformException');
-          return $flutter_28.PlatformException(code: code, message: message, stacktrace: stacktrace, details: details);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_28.PlatformException(code: code, message: message, details: details, stacktrace: stacktrace);
       },
     },
     getters: {
@@ -9241,7 +9235,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initAndroidView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initAndroidView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initAndroidView');
-        final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initAndroidView', '<default unavailable>');
+        final creationParams = D4.getOptionalNamedArg<dynamic>(named, 'creationParams');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
@@ -9251,7 +9245,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initSurfaceAndroidView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initSurfaceAndroidView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initSurfaceAndroidView');
-        final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initSurfaceAndroidView', '<default unavailable>');
+        final creationParams = D4.getOptionalNamedArg<dynamic>(named, 'creationParams');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
@@ -9261,7 +9255,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initExpensiveAndroidView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initExpensiveAndroidView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initExpensiveAndroidView');
-        final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initExpensiveAndroidView', '<default unavailable>');
+        final creationParams = D4.getOptionalNamedArg<dynamic>(named, 'creationParams');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
@@ -9271,7 +9265,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initHybridAndroidView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initHybridAndroidView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initHybridAndroidView');
-        final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initHybridAndroidView', '<default unavailable>');
+        final creationParams = D4.getOptionalNamedArg<dynamic>(named, 'creationParams');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
@@ -9281,7 +9275,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initUiKitView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initUiKitView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initUiKitView');
-        final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initUiKitView', '<default unavailable>');
+        final creationParams = D4.getOptionalNamedArg<dynamic>(named, 'creationParams');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });
@@ -9298,7 +9292,7 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initAppKitView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initAppKitView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initAppKitView');
-        final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initAppKitView', '<default unavailable>');
+        final creationParams = D4.getOptionalNamedArg<dynamic>(named, 'creationParams');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : D4.stableCallback(onFocusRaw, () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); });

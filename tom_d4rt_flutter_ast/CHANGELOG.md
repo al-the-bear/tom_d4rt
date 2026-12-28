@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.8
+
+### Fixed — an omitted optional `dynamic` parameter reaches native code as null (GEN-142)
+
+The bridges are regenerated with tom_d4rt_generator 1.86.4. An optional
+`dynamic` parameter without a default is read as optional:
+`PlatformViewsService.initAndroidView(...)` and the other `init*View` methods
+accept a call without `creationParams` instead of failing with `Parameter
+"creationParams" has non-wrappable default`. `AndroidView`, `UiKitView`,
+`AppKitView` (`creationParams`), `MetaData`, `RenderMetaData` (`metaData`)
+and `PlatformException` (`details`) take an explicit `null` too. Requires
+tom_d4rt_generator 1.86.4.
+
 ## 3.0.7
 
 ### Fixed — a generic constructor accepts an omitted defaulted callback (GEN-141)

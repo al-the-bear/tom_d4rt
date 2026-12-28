@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 175 files
-// Generated: 2026-12-28T19:39:00.606772 by tom_d4rt_generator 1.86.2
+// Generated: 2026-12-28T22:25:56.838312 by tom_d4rt_generator 1.86.3
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -22883,16 +22883,10 @@ BridgedClass _createMetaDataBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_11.Key?>(named, 'key');
+        final metaData = D4.getOptionalNamedArg<dynamic>(named, 'metaData');
         final behavior = D4.getNamedArgWithDefault<$flutter_71.HitTestBehavior>(named, 'behavior', $flutter_71.HitTestBehavior.deferToChild);
         final child = D4.getOptionalNamedArg<$flutter_165.Widget?>(named, 'child');
-        if (!named.containsKey('metaData')) {
-          return $flutter_136.MetaData(key: key, behavior: behavior, child: child);
-        }
-        if (named.containsKey('metaData')) {
-          final metaData = D4.getRequiredNamedArg<dynamic>(named, 'metaData', 'MetaData');
-          return $flutter_136.MetaData(key: key, behavior: behavior, child: child, metaData: metaData);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_136.MetaData(key: key, metaData: metaData, behavior: behavior, child: child);
       },
     },
     getters: {
@@ -63917,16 +63911,10 @@ BridgedClass _createAndroidViewBridge() {
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_70.PlatformViewHitTestBehavior>(named, 'hitTestBehavior', $flutter_70.PlatformViewHitTestBehavior.opaque);
         final layoutDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'layoutDirection');
         final gestureRecognizers = D4.coerceSetOrNull<$flutter_8.Factory<$flutter_26.OneSequenceGestureRecognizer>>(named['gestureRecognizers'], 'gestureRecognizers');
+        final creationParams = D4.getOptionalNamedArg<dynamic>(named, 'creationParams');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_107.MessageCodec?>(named, 'creationParamsCodec');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
-        if (!named.containsKey('creationParams')) {
-          return $flutter_207.AndroidView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : D4.stableCallback(onPlatformViewCreatedRaw, (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }), hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, gestureRecognizers: gestureRecognizers, creationParamsCodec: creationParamsCodec, clipBehavior: clipBehavior);
-        }
-        if (named.containsKey('creationParams')) {
-          final creationParams = D4.getRequiredNamedArg<dynamic>(named, 'creationParams', 'AndroidView');
-          return $flutter_207.AndroidView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : D4.stableCallback(onPlatformViewCreatedRaw, (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }), hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, gestureRecognizers: gestureRecognizers, creationParamsCodec: creationParamsCodec, clipBehavior: clipBehavior, creationParams: creationParams);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_207.AndroidView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : D4.stableCallback(onPlatformViewCreatedRaw, (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }), hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, gestureRecognizers: gestureRecognizers, creationParams: creationParams, creationParamsCodec: creationParamsCodec, clipBehavior: clipBehavior);
       },
     },
     getters: {
@@ -64045,16 +64033,10 @@ BridgedClass _createUiKitViewBridge() {
         final onPlatformViewCreatedRaw = named['onPlatformViewCreated'];
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_70.PlatformViewHitTestBehavior>(named, 'hitTestBehavior', $flutter_70.PlatformViewHitTestBehavior.opaque);
         final layoutDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'layoutDirection');
+        final creationParams = D4.getOptionalNamedArg<dynamic>(named, 'creationParams');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_107.MessageCodec?>(named, 'creationParamsCodec');
         final gestureRecognizers = D4.coerceSetOrNull<$flutter_8.Factory<$flutter_26.OneSequenceGestureRecognizer>>(named['gestureRecognizers'], 'gestureRecognizers');
-        if (!named.containsKey('creationParams')) {
-          return $flutter_207.UiKitView(key: key, viewType: viewType, gestureBlockingPolicy: gestureBlockingPolicy, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : D4.stableCallback(onPlatformViewCreatedRaw, (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }), hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers);
-        }
-        if (named.containsKey('creationParams')) {
-          final creationParams = D4.getRequiredNamedArg<dynamic>(named, 'creationParams', 'UiKitView');
-          return $flutter_207.UiKitView(key: key, viewType: viewType, gestureBlockingPolicy: gestureBlockingPolicy, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : D4.stableCallback(onPlatformViewCreatedRaw, (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }), hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers, creationParams: creationParams);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_207.UiKitView(key: key, viewType: viewType, gestureBlockingPolicy: gestureBlockingPolicy, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : D4.stableCallback(onPlatformViewCreatedRaw, (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }), hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers);
       },
     },
     getters: {
@@ -64172,16 +64154,10 @@ BridgedClass _createAppKitViewBridge() {
         final onPlatformViewCreatedRaw = named['onPlatformViewCreated'];
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_70.PlatformViewHitTestBehavior>(named, 'hitTestBehavior', $flutter_70.PlatformViewHitTestBehavior.opaque);
         final layoutDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'layoutDirection');
+        final creationParams = D4.getOptionalNamedArg<dynamic>(named, 'creationParams');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_107.MessageCodec?>(named, 'creationParamsCodec');
         final gestureRecognizers = D4.coerceSetOrNull<$flutter_8.Factory<$flutter_26.OneSequenceGestureRecognizer>>(named['gestureRecognizers'], 'gestureRecognizers');
-        if (!named.containsKey('creationParams')) {
-          return $flutter_207.AppKitView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : D4.stableCallback(onPlatformViewCreatedRaw, (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }), hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers);
-        }
-        if (named.containsKey('creationParams')) {
-          final creationParams = D4.getRequiredNamedArg<dynamic>(named, 'creationParams', 'AppKitView');
-          return $flutter_207.AppKitView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : D4.stableCallback(onPlatformViewCreatedRaw, (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }), hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers, creationParams: creationParams);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_207.AppKitView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : D4.stableCallback(onPlatformViewCreatedRaw, (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }), hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers);
       },
     },
     getters: {

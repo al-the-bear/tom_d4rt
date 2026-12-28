@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 50 files
-// Generated: 2026-12-28T19:38:51.156564 by tom_d4rt_generator 1.86.2
+// Generated: 2026-12-28T22:25:43.502037 by tom_d4rt_generator 1.86.3
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -52275,16 +52275,10 @@ BridgedClass _createRenderMetaDataBridge() {
     hierarchyDepth: 10,
     constructors: {
       '': (visitor, positional, named) {
+        final metaData = D4.getOptionalNamedArg<dynamic>(named, 'metaData');
         final behavior = D4.getNamedArgWithDefault<$flutter_62.HitTestBehavior>(named, 'behavior', $flutter_62.HitTestBehavior.deferToChild);
         final child = D4.getOptionalNamedArg<$flutter_41.RenderBox?>(named, 'child');
-        if (!named.containsKey('metaData')) {
-          return $flutter_62.RenderMetaData(behavior: behavior, child: child);
-        }
-        if (named.containsKey('metaData')) {
-          final metaData = D4.getRequiredNamedArg<dynamic>(named, 'metaData', 'RenderMetaData');
-          return $flutter_62.RenderMetaData(behavior: behavior, child: child, metaData: metaData);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_62.RenderMetaData(metaData: metaData, behavior: behavior, child: child);
       },
     },
     getters: {
