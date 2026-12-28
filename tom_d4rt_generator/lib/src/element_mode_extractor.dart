@@ -1449,15 +1449,21 @@ class ElementModeExtractor {
     return result;
   }
 
-  /// Mirrors `_ResolvedClassVisitor._substituteTypeParameters`.
+  /// [type] with the type parameters in [substitution] replaced by their
+  /// type arguments, as source text. The declared type's own nullability is
+  /// kept: `C?` with C := RenderBox is `RenderBox?`, `List<C>?` is
+  /// `List<RenderBox>?` (GEN-139: an inherited `set child(ChildType? value)`
+  /// read its value as required).
   String _substituteTypeParameters(
     DartType type,
     Map<String, DartType> substitution,
   ) {
+    final nullable = type.nullabilitySuffix == NullabilitySuffix.question;
     if (type is TypeParameterType) {
       final tpName = type.element.name;
       if (tpName != null && substitution.containsKey(tpName)) {
-        return substitution[tpName]!.getDisplayString();
+        final argument = substitution[tpName]!.getDisplayString();
+        return nullable ? _withNullability(argument) : argument;
       }
       return 'dynamic';
     }
@@ -1471,7 +1477,7 @@ class ElementModeExtractor {
           .map((arg) => _substituteTypeParameters(arg, substitution))
           .join(', ');
       final baseName = type.element.name;
-      return '$baseName<$substitutedArgs>';
+      return '$baseName<$substitutedArgs>${nullable ? '?' : ''}';
     }
 
     if (type is FunctionType) {
@@ -1513,10 +1519,23 @@ class ElementModeExtractor {
       if (namedParts.isNotEmpty) {
         params.add('{${namedParts.join(', ')}}');
       }
-      return '$returnType Function(${params.join(', ')})';
+      return '$returnType Function(${params.join(', ')})${nullable ? '?' : ''}';
     }
 
     return type.getDisplayString();
+  }
+
+  /// [type] (source text) made nullable: unchanged when it already is, or is
+  /// a type that is nullable by itself (`dynamic`, `void`, `Null`), which
+  /// takes no `?`.
+  static String _withNullability(String type) {
+    if (type.endsWith('?') ||
+        type == 'dynamic' ||
+        type == 'void' ||
+        type == 'Null') {
+      return type;
+    }
+    return '$type?';
   }
 
   /// Mirrors `_ResolvedClassVisitor._parseMemberFromGetterElement`.

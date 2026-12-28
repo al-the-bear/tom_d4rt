@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.86.1
+
+### Fixed — an inherited `T?` member keeps its `?` when a subclass fixes `T`
+
+A field, getter or setter a class inherits from a generic supertype declared
+`T?` was emitted with the type argument substituted and the `?` dropped:
+`RenderObjectWithChildMixin<ChildType>`'s `set child(ChildType? value)`
+became `D4.extractBridgedArg<RenderBox>` on every render object that fixes
+`ChildType`, so a script's `render.child = null` failed where Dart accepts it
+(GEN-139). The substitution now keeps the declared nullability (`C?` with
+C := RenderBox is `RenderBox?`, `List<C>?` is `List<RenderBox>?`): the setter
+reads the value with `extractBridgedArgOrNull`, a nullable list is guarded,
+and the signatures show the `?`. Inherited methods were not affected.
+Covered by `test/gen139_substituted_nullable_type_param_test.dart`.
+
 ## 1.86.0
 
 ### Added — `stableCallbackWrappers`: a bridged `remove*(callback)` removes what `add*` registered
