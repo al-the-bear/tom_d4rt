@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.86.3
+
+### Fixed — a relaxer leaves out an omitted defaulted function parameter
+
+A generic constructor called with a type argument (`TreeSliver<String>(...)`)
+is built by the relaxer, one constructor call per type argument. A
+non-nullable function parameter with a default value was always passed,
+wrapped in a closure calling the script's value; when the script left it out
+that value is null, and the framework's first call failed with `Expected a
+callable function, got null` (GEN-141). Several defaults are private
+(`_kDefaultSemanticIndexCallback`), so the relaxer cannot write them: the arm
+of a constructor with such a parameter now calls its tear-off through
+`Function.apply`, with `if (x != null)` entries for those parameters. In the
+Flutter bridges: `TreeSliver`, `PageRouteBuilder`, `RestorableRouteFuture`,
+`MaterialPage` and `CupertinoPage`. Every other relaxer arm is unchanged.
+
 ## 1.86.2
 
 ### Fixed — a script callback returning an int to a `double` callback parameter

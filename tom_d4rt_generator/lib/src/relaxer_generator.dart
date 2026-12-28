@@ -3416,8 +3416,59 @@ DispatchArm _rc2Arm(
     }
   }
 
+  // GEN-141: a non-nullable function parameter with a default the script
+  // left out must stay out — its wrapper would call null. The default may be
+  // private (`_kDefaultSemanticIndexCallback`), so the arm cannot write it;
+  // a call cannot omit an argument conditionally, so such a constructor's
+  // tear-off is called through `Function.apply` with `if (x != null)`
+  // entries. Constructors without such a parameter keep their plain call.
+  final omittable = {
+    for (final p in namedParams)
+      if (_rc2IsOmittableCallback(p)) p.name,
+  };
+  if (omittable.isNotEmpty) {
+    assert(namedArgParts.length == namedParams.length);
+    final entries = <String>[
+      for (var i = 0; i < namedParams.length; i++)
+        _rc2NamedApplyEntry(
+          namedParams[i],
+          namedArgParts[i],
+          omittable: omittable.contains(namedParams[i].name),
+        ),
+    ];
+    final tearOff =
+        '$className<$typeArg>${ctorSuffix.isEmpty ? '.new' : ctorSuffix}';
+    final positional = args.isEmpty ? 'const []' : '[${args.join(', ')}]';
+    return DispatchArm(
+      selectors,
+      'Function.apply($tearOff, $positional, {${entries.join(', ')}})',
+    );
+  }
+
   final allArgs = [...args, ...namedArgParts].join(', ');
   return DispatchArm(selectors, '$className<$typeArg>$ctorSuffix($allArgs)');
+}
+
+/// Whether the named parameter [p] is an optional, non-nullable function
+/// parameter with a default value: the relaxer passes it only when the script
+/// did (GEN-141).
+bool _rc2IsOmittableCallback(ParameterInfo p) =>
+    p.isFunctionType &&
+    !p.type.endsWith('?') &&
+    !p.isRequired &&
+    p.defaultValue != null;
+
+/// The `Function.apply` named-map entry of [p] from its `name: expr` argument
+/// [part]; an [omittable] one only when the script gave a value.
+String _rc2NamedApplyEntry(
+  ParameterInfo p,
+  String part, {
+  required bool omittable,
+}) {
+  final expr = part.substring('${p.name}: '.length);
+  return omittable
+      ? 'if (${_rc2SafeName(p.name)} != null) #${p.name}: $expr'
+      : '#${p.name}: $expr';
 }
 
 /// [type] with the class type parameter [typeParamName] replaced by [typeArg].
