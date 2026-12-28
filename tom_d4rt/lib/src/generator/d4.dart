@@ -2913,6 +2913,153 @@ class D4 {
     return wrapper;
   }
 
+  /// Calls the native [function] with [positional] and [named] arguments as
+  /// `Function.apply` does, widening an `int` argument to `double` where the
+  /// function's parameter is `double` or `double?` (GEN-137).
+  ///
+  /// Dart reads an int literal in a `double` context as a double, so a script
+  /// writing `interpolation(0, 1, 0.25)` against a
+  /// `double Function(double, double, double)` means `0.0` and `1.0`. The
+  /// interpreter evaluates the literal as an `int`, and `Function.apply`
+  /// hands it to the native closure unchanged, which refuses it (`type 'int'
+  /// is not a subtype of type 'double' of 'min'`). The parameter types are
+  /// read from the function's reified type (`(double, double, double) =>
+  /// double`); a parameter typed `num`, `Object`, `dynamic` or a type
+  /// variable keeps the int, as in Dart. A type whose text cannot be read
+  /// widens nothing. On the web an int already is a double, so nothing is
+  /// refused there.
+  static Object? applyNativeFunction(
+    Function function,
+    List<Object?> positional, [
+    Map<Symbol, Object?> named = const <Symbol, Object?>{},
+  ]) {
+    if (!positional.any(_isWidenableInt) &&
+        !named.values.any(_isWidenableInt)) {
+      return Function.apply(function, positional, named);
+    }
+    final parameters = _doubleParameters(function.runtimeType);
+    if (parameters == null) {
+      return Function.apply(function, positional, named);
+    }
+    final widenedPositional = <Object?>[
+      for (var i = 0; i < positional.length; i++)
+        _isWidenableInt(positional[i]) && parameters.positional.contains(i)
+            ? (positional[i] as int).toDouble()
+            : positional[i],
+    ];
+    final widenedNamed = <Symbol, Object?>{
+      for (final entry in named.entries)
+        entry.key:
+            _isWidenableInt(entry.value) && parameters.named.contains(entry.key)
+            ? (entry.value as int).toDouble()
+            : entry.value,
+    };
+    return Function.apply(function, widenedPositional, widenedNamed);
+  }
+
+  static bool _isWidenableInt(Object? value) =>
+      value is int && value is! double;
+
+  /// The positions and names of the `double` / `double?` parameters of a
+  /// function type, read once per type; null when its text is not a
+  /// function type this reads.
+  static final Map<Type, ({Set<int> positional, Set<Symbol> named})?>
+  _doubleParameterCache = {};
+
+  static ({Set<int> positional, Set<Symbol> named})? _doubleParameters(
+    Type type,
+  ) {
+    if (_doubleParameterCache.containsKey(type)) {
+      return _doubleParameterCache[type];
+    }
+    final parsed = parseDoubleParameters(type.toString());
+    if (_doubleParameterCache.length < 1024) {
+      _doubleParameterCache[type] = parsed;
+    }
+    return parsed;
+  }
+
+  /// Reads the `double` / `double?` parameters out of a function type's text
+  /// as the VM prints it: `(double, int) => void`, `<T>(T, [double]) => T`,
+  /// `(int, {required double x, Object? y}) => String`. Answers null when
+  /// [text] is not such a type. Visible for tests.
+  static ({Set<int> positional, Set<Symbol> named})? parseDoubleParameters(
+    String text,
+  ) {
+    var start = 0;
+    if (text.startsWith('<')) {
+      final close = _matchingClose(text, 0);
+      if (close < 0) return null;
+      start = close + 1;
+    }
+    if (start >= text.length || text[start] != '(') return null;
+    final close = _matchingClose(text, start);
+    if (close < 0 || !text.substring(close + 1).trimLeft().startsWith('=>')) {
+      return null;
+    }
+    final positional = <int>{};
+    final named = <Symbol>{};
+    var section = 0; // 0 required, 1 optional positional, 2 named
+    var depth = 0;
+    var index = 0;
+    final piece = StringBuffer();
+    void endPiece() {
+      final words = piece
+          .toString()
+          .trim()
+          .split(RegExp(r'\s+'))
+          .where((w) => w.isNotEmpty && w != 'required')
+          .toList();
+      piece.clear();
+      if (words.isEmpty) return;
+      final isDouble = words.first == 'double' || words.first == 'double?';
+      if (section == 2) {
+        if (isDouble && words.length > 1) named.add(Symbol(words.last));
+      } else {
+        if (isDouble) positional.add(index);
+        index++;
+      }
+    }
+
+    for (var i = start + 1; i < close; i++) {
+      final c = text[i];
+      if (c == '(' || c == '<') {
+        depth++;
+      } else if (c == ')' || c == '>') {
+        // `=>` inside a nested function type is no closing bracket.
+        if (!(c == '>' && i > 0 && text[i - 1] == '=')) depth--;
+      } else if (depth == 0 && (c == '[' || c == '{')) {
+        endPiece();
+        section = c == '[' ? 1 : 2;
+        continue;
+      } else if (depth == 0 && (c == ']' || c == '}')) {
+        endPiece();
+        continue;
+      } else if (depth == 0 && c == ',') {
+        endPiece();
+        continue;
+      }
+      piece.write(c);
+    }
+    endPiece();
+    return (positional: positional, named: named);
+  }
+
+  /// The index of the bracket closing the one at [open] in [text] (`(`
+  /// with `)`, `<` with `>`, skipping the `>` of `=>`), or -1.
+  static int _matchingClose(String text, int open) {
+    var depth = 0;
+    for (var i = open; i < text.length; i++) {
+      final c = text[i];
+      if (c == '(' || c == '<') depth++;
+      if (c == ')' || (c == '>' && !(i > 0 && text[i - 1] == '='))) {
+        depth--;
+        if (depth == 0) return i;
+      }
+    }
+    return -1;
+  }
+
   /// Call an interpreter callback that may be either an InterpretedFunction
   /// or a NativeFunction.
   ///

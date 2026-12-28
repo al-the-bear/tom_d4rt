@@ -150,6 +150,19 @@ bundles:
     stubs: {package:p/notifier.dart: ../tom_d4rt/test/fixtures/gen136/notifier.dart}
     variants: [parse_only, resolved]
 
+  gen137:
+    entry: package:p/cases.dart
+    sources: {package:p/cases.dart: ../tom_d4rt/test/fixtures/gen137/cases.dart}
+    stubs: {package:p/holder.dart: ../tom_d4rt/test/fixtures/gen137/holder.dart}
+    variants: [parse_only, resolved]
+
+  # Int variables against double parameters: no Dart program, so parse-only.
+  gen137_variables:
+    entry: package:p/variables.dart
+    sources: {package:p/variables.dart: ../tom_d4rt/test/fixtures/gen137/variables.dart.txt}
+    stubs: {package:p/holder.dart: ../tom_d4rt/test/fixtures/gen137/holder.dart}
+    variants: [parse_only]
+
   # The resolved bundles of ghissues70 and ghissues75 (their programs sit
   # beside the fixtures as .dart.txt), with a static facts table.
   ghissues70_map_cases:

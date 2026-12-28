@@ -1,0 +1,15 @@
+// gen137 - int VARIABLES passed to a native function value's `double`
+// parameters. Dart refuses them at compile time (an `int` is not a `double`),
+// so this file is no Dart program and has no native answer; the interpreter
+// has no static types and widens them like literals. A `.dart.txt` so the
+// analyzer leaves it alone; tom_d4rt's and tom_d4rt_ast's gen137 tests run
+// it (the latter from its parse-only bundle).
+
+import 'package:p/holder.dart';
+
+String intVariables() {
+  var lo = 0;
+  var hi = 4;
+  final f = G137Holder().interpolation;
+  return '${f(lo, hi, 0.5)} ${G137Holder().interpolation(lo, hi, 1)}';
+}

@@ -5352,7 +5352,7 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
                       (k, v) => MapEntry(Symbol(k), v),
                     );
               try {
-                return Function.apply(
+                return D4.applyNativeFunction(
                   getterValue as Function,
                   positionalArgs,
                   symbolNamed,
@@ -5935,6 +5935,46 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
               );
             }
           } else {
+            // A static getter whose value is callable, called with arguments
+            // (`ForcePressGestureRecognizer.interpolation`-shaped values a
+            // class hands out statically): Dart reads `C.g(args)` as
+            // `(C.g)(args)` (gen137).
+            final staticGetterAdapter = bridgedClass.findStaticGetterAdapter(
+              methodName,
+            );
+            if (staticGetterAdapter != null) {
+              final getterValue = staticGetterAdapter(this);
+              if (getterValue is Callable || getterValue is Function) {
+                final evaluationResult = _evaluateArgumentsAsync(
+                  node.argumentList,
+                );
+                if (evaluationResult is AsyncSuspensionRequest) {
+                  return evaluationResult;
+                }
+                final (positionalArgs, namedArgs) =
+                    evaluationResult as (List<Object?>, Map<String, Object?>);
+                if (getterValue is Callable) {
+                  return getterValue.call(this, positionalArgs, namedArgs);
+                }
+                try {
+                  return D4.applyNativeFunction(
+                    getterValue as Function,
+                    positionalArgs
+                        .map((a) => D4.coerceCallableToFunction(this, a))
+                        .toList(),
+                    {
+                      for (final entry in namedArgs.entries)
+                        Symbol(entry.key): D4.coerceCallableToFunction(
+                          this,
+                          entry.value,
+                        ),
+                    },
+                  );
+                } on ReturnException catch (e) {
+                  return e.value;
+                }
+              }
+            }
             // Cluster C32: class-as-value (Type literal) semantics. A script
             // that does `final Type t = SomeBridgedClass; t.toString();`
             // expects `Object.toString()` on the Type instance. Real Dart
@@ -6651,7 +6691,11 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
                 (k, v) => MapEntry(Symbol(k), v),
               );
         try {
-          return Function.apply(calleeValue, wrappedPositional, symbolNamed);
+          return D4.applyNativeFunction(
+            calleeValue,
+            wrappedPositional,
+            symbolNamed,
+          );
         } on ReturnException catch (e) {
           return e.value;
         }
@@ -15239,7 +15283,7 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
       return function.call(this, arguments, namedArguments, typeArguments);
     }
     if (function is Function) {
-      return Function.apply(function, arguments, {
+      return D4.applyNativeFunction(function, arguments, {
         for (final entry in namedArguments.entries)
           Symbol(entry.key): entry.value,
       });
@@ -16843,7 +16887,11 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
                 (k, v) => MapEntry(Symbol(k), v),
               );
         try {
-          return Function.apply(calleeValue, wrappedPositional, symbolNamed);
+          return D4.applyNativeFunction(
+            calleeValue,
+            wrappedPositional,
+            symbolNamed,
+          );
         } on ReturnException catch (e) {
           return e.value;
         }

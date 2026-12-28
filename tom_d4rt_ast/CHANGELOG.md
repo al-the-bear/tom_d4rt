@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.279.1
+
+### Fixed — an int argument to a native function value's `double` parameter is widened
+
+A script calling a native function value (a bridged getter's closure,
+`ForcePressGestureRecognizer.interpolation(0, 1, 0.25)` against a
+`double Function(double, double, double)`) passed its int literals to
+`Function.apply` unchanged, and the native closure refused them: `type 'int'
+is not a subtype of type 'double' of 'min'` (GEN-137). Dart reads them as
+`0.0` and `1.0`. `D4.applyNativeFunction` reads the parameter types from the
+function's reified type and widens the ints that meet a `double` or `double?`
+parameter, positional, optional or named; a `num`, `Object` or type-variable
+parameter keeps the int. Every `Function.apply` of the interpreter goes
+through it. A bridged static getter whose value is callable is now also
+called with arguments (`C.getter(args)`, as Dart reads it). Covered by
+`test/runtime/gen137_native_function_double_args_test.dart`.
+
 ## 0.279.0
 
 ### Added — `D4.stableCallback`: one native wrapper per script function and callback type
