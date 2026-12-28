@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.12.3
+
+### Changed — bridges regenerated for pubspec_manager 4.2.0
+
+The `PubSpec` bridge carries the members pubspec_manager 4.2.0 added
+(`workspace`, `resolution`, `hooks`, `flutter`), regenerated with
+tom_d4rt_generator 1.86.1. Requires pubspec_manager 4.2.0.
+
 ## 2.12.2
 
 ### Changed — bridges regenerated with tom_d4rt_generator 1.85.0

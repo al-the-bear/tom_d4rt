@@ -1,6 +1,6 @@
 name: tom_dcli_exec
 description: Base D4rt CLI with dcli bridges using tom_d4rt_exec (analyzer-free). Extensible foundation for D4rt tools.
-version: 2.12.3
+version: 2.12.4
 repository: https://github.com/al-the-bear/tom_d4rt
 homepage: https://github.com/al-the-bear/tom_d4rt/tree/main/tom_dcli_exec
 topics:
@@ -70,7 +70,7 @@ dependencies:
   args: ^2.7.0
   logging: ^1.3.0
   pub_semver: ^2.2.0
-  pubspec_manager: ^4.1.0
+  pubspec_manager: ^4.2.0
   scope: ^5.1.0
   settings_yaml: ^8.3.1
   stack_trace: ^1.12.1
