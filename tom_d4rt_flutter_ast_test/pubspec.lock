@@ -21,10 +21,10 @@ packages:
     dependency: transitive
     description:
       name: archive
-      sha256: "57670d6054bd89d25a1ad52c56ffb8e126e2bef28302e0d36c9a1368a7e74cce"
+      sha256: "391f231752160a87b9952569cbc03a4001a7bd8782fa9429ea6c4bde077af9b9"
       url: "https://pub.dev"
     source: hosted
-    version: "4.8.0"
+    version: "4.8.3"
   args:
     dependency: transitive
     description:
@@ -264,14 +264,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
-  globbing:
-    dependency: transitive
-    description:
-      name: globbing
-      sha256: "4f89cfaf6fa74c9c1740a96259da06bd45411ede56744e28017cc534a12b6e2d"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.0"
   intl:
     dependency: transitive
     description:
@@ -521,10 +513,10 @@ packages:
     dependency: transitive
     description:
       name: system_info2
-      sha256: "2d5e586c5e6b569d2e3afab1e61542d8fc0603be2d6ee671e573c041541a1541"
+      sha256: "904eb96cece14add9bdb821aa6e91dac70e7f25886ecb6f503220f9019332e54"
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.0"
+    version: "4.2.2"
   term_glyph:
     dependency: transitive
     description:
@@ -545,10 +537,10 @@ packages:
     dependency: "direct dev"
     description:
       name: tom_ast_generator
-      sha256: fa16ef0f3165053fcbabefc954f99eed03f8e7443e778fc4f5e965f2dceec86d
+      sha256: f8ed7d165f95e1f8d497796786d465e7e836cf02e434d984e827db9a54d2ba2d
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.21"
+    version: "0.2.22"
   tom_ast_model:
     dependency: transitive
     description:
@@ -561,25 +553,25 @@ packages:
     dependency: transitive
     description:
       name: tom_build_base
-      sha256: "7f32be9ee196de38a0b757224a51430428c0aaeb671a36ce6c6ff979343aed6c"
+      sha256: dbc667437886cb7a294745d4362c4f60ac967f5c942989da50af0adb1e45d04e
       url: "https://pub.dev"
     source: hosted
-    version: "2.79.0"
+    version: "2.80.2"
   tom_d4rt_ast:
     dependency: "direct main"
     description:
       name: tom_d4rt_ast
-      sha256: "0c0607bcbdb902364c29a0da0763176d936b30e073b71fb6bce3752b968cdeae"
+      sha256: c9eebd3b06f15263522751e11b797f9f44fafdd4370f94d3f3fd8c0c43edff79
       url: "https://pub.dev"
     source: hosted
-    version: "0.278.1"
+    version: "0.279.0"
   tom_d4rt_flutter_ast:
     dependency: "direct main"
     description:
       path: "../tom_d4rt_flutter_ast"
       relative: true
     source: path
-    version: "3.0.2"
+    version: "3.0.3"
   tom_dcli:
     dependency: transitive
     description:
