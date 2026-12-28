@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.0.6
+
+### Fixed — a script callback returning an int to a `double` callback parameter (GEN-140)
+
+The bridges are regenerated with tom_d4rt_generator 1.86.2. A native
+parameter typed as a function returning `double` / `double?` now takes a
+script closure that returns an int literal, as Dart reads it: the result is
+widened to a double instead of failing with `type 'int' is not a subtype of
+type 'double' in type cast`. Among them
+`RenderSliverVariedExtentList.itemExtentBuilder` (`(index, dimensions) =>
+50`) and the `getChildBaseline` callback of
+`RenderParagraph.layoutInlineChildren`; 30 adapters in all. Requires
+tom_d4rt_generator 1.86.2.
+
 ## 3.0.5
 
 ### Fixed — an inherited `T?` setter of a bridged class accepts `null` (GEN-139)

@@ -450,6 +450,22 @@ async), it is marked `writesDoubleReturn`
 bundle modes) and tom_d4rt_exec: twenty-six cases against native Dart and the
 int-value case.
 
+A script closure handed to a native (bridged) parameter typed as a function
+returning `double` goes through the adapter the generator writes, which
+cast the callback's result with `as double` / `as double?`. Measured
+2026-12-28 with an adapter of that shape in both interpreters: `() => 12` and
+`() { return 3; }` threw `type 'int' is not a subtype of type 'double' in type
+cast`, `() => 12.5` passed. Such parameters are in the Flutter bridges, e.g.
+`RenderSliverVariedExtentList.itemExtentBuilder` and
+`RenderParagraph.layoutInlineChildren`'s `getChildBaseline`. The generator
+(1.86.2) widens the result through `num`: `(... as num).toDouble()`, `(...
+as num?)?.toDouble()`. Tests: `G-CB-12b` in tom_d4rt_generator's
+`callback_wrapping_test.dart` (the adapter text), and `G-TST-14b` in the
+`d4rt_tester_test.dart` of tom_d4rt_generator (tom_d4rt) and tom_d4rt_exec
+(tom_d4rt_ast), which run `d4rt_test_double_callbacks.dart` on generated
+bridges: an expression and a block body, `double?`, a named parameter and a
+static method.
+
 ### [X] Fixed (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null`
 
 **Found:** 2026-12-26, 06k_addtest_extended3's runs of `flutter_extended_28`
@@ -5406,10 +5422,54 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-28 — base corpus and `flutter_extended_28`, both twins, at tom_d4rt 1.298.3 / tom_d4rt_ast 0.279.2 / tom_d4rt_generator 1.86.1, on Flutter 3.50.3: an int returned from a function declared `double` is a double (GEN-140)
+### 2026-12-28 — base corpus, both twins, at tom_d4rt 1.298.4 / tom_d4rt_ast 0.279.3 / tom_d4rt_generator 1.86.2, on Flutter 3.50.3: a script callback returning an int to a `double` callback parameter (GEN-140; 3.0.7 / 3.0.6, in the tree)
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** tom_d4rt_generator 1.86.2 widens the result of a
+script callback handed to a native `double` / `double?` callback parameter
+through `num`. Both twins' bridges are regenerated: 30 adapters in 5 files
+per twin (foundation, gestures, material widgets, rendering, widgets), every
+other line unchanged apart from the files' headers. The base corpus is run
+for that. The twins resolve themselves by path, the interpreters and the
+generator hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.298.4** | — | **1.86.2** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.298.4** | — | — |
+| `tom_d4rt_flutter_ast` | **1.298.4** | **0.279.3** | **1.86.2** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.279.3** | — |
+
+**Result.** `testkit :test --profile base` in each twin, on Flutter 3.50.3,
+the source twin first, one twin at a time. Per-file sums (testkit's totals add
+the profile's three companion-app stages):
+
+| Twin | Run | files | base (17) |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | `basetestlog_20261228-1947-base` | 17 | **927 / 1 / 0** |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261228-2013-base` | 17 | **927 / 1 / 0** |
+
+**Against the baselines.** Equal to the base entry below in both twins, every
+file exiting 0; the skip is `flutter_base_15`'s platform skip. No base script
+passes an int-returning closure to a `double` callback parameter, so the run
+certifies that the regeneration changed nothing else; the fix itself is
+tested by `G-TST-14b` in tom_d4rt_generator and tom_d4rt_exec. The full corpus
+was not run; its baseline stays on the entry below.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-28 — base corpus and `flutter_extended_28`, both twins, at tom_d4rt 1.298.3 / tom_d4rt_ast 0.279.2 / tom_d4rt_generator 1.86.1, on Flutter 3.50.3: an int returned from a function declared `double` is a double (GEN-140)
+
+**Superseded as the base-corpus baseline** by the 2026-12-28 base run above
+(GEN-140, bridged callbacks).
 
 **Why this run exists.** GEN-140 is fixed in tom_d4rt 1.298.3 / tom_d4rt_ast
 0.279.2: the result of every function declared `double` is widened where the

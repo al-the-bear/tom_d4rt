@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 50 files
-// Generated: 2026-12-28T08:05:29.583802 by tom_d4rt_generator 1.86.1
+// Generated: 2026-12-28T19:38:51.156564 by tom_d4rt_generator 1.86.2
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -10088,7 +10088,7 @@ BridgedClass _createRenderEditableBridge() {
           throw ArgumentError('layoutInlineChildren: Missing required argument "getChildBaseline" at position 2');
         }
         final getChildBaselineRaw = positional[2];
-        return t.layoutInlineChildren(maxWidth, D4.stableCallback(layoutChildRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints)), D4.stableCallback(getChildBaselineRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as double?; }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline)));
+        return t.layoutInlineChildren(maxWidth, D4.stableCallback(layoutChildRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints)), D4.stableCallback(getChildBaselineRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return (D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as num?)?.toDouble(); }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline)));
       },
       'positionInlineChildren': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.RenderEditable>(target, 'RenderEditable');
@@ -26289,7 +26289,7 @@ BridgedClass _createRenderParagraphBridge() {
           throw ArgumentError('layoutInlineChildren: Missing required argument "getChildBaseline" at position 2');
         }
         final getChildBaselineRaw = positional[2];
-        return t.layoutInlineChildren(maxWidth, D4.stableCallback(layoutChildRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints)), D4.stableCallback(getChildBaselineRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as double?; }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline)));
+        return t.layoutInlineChildren(maxWidth, D4.stableCallback(layoutChildRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints)), D4.stableCallback(getChildBaselineRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return (D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as num?)?.toDouble(); }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline)));
       },
       'positionInlineChildren': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_59.RenderParagraph>(target, 'RenderParagraph');
@@ -27046,7 +27046,7 @@ BridgedClass _createRenderInlineChildrenContainerDefaultsBridge() {
           throw ArgumentError('layoutInlineChildren: Missing required argument "getChildBaseline" at position 2');
         }
         final getChildBaselineRaw = positional[2];
-        return t.layoutInlineChildren(maxWidth, D4.stableCallback(layoutChildRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints)), D4.stableCallback(getChildBaselineRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as double?; }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline)));
+        return t.layoutInlineChildren(maxWidth, D4.stableCallback(layoutChildRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1) { return D4.extractBridgedArg<Size>(D4.callInterpreterCallback(visitor!, layoutChildRaw, [p0, p1]), 'callback', visitor) as Size; }) as Size Function($flutter_41.RenderBox, $flutter_41.BoxConstraints)), D4.stableCallback(getChildBaselineRaw, (($flutter_41.RenderBox p0, $flutter_41.BoxConstraints p1, TextBaseline p2) { return (D4.callInterpreterCallback(visitor!, getChildBaselineRaw, [p0, p1, p2]) as num?)?.toDouble(); }) as double? Function($flutter_41.RenderBox, $flutter_41.BoxConstraints, TextBaseline)));
       },
       'positionInlineChildren': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_59.RenderInlineChildrenContainerDefaults>(target, 'RenderInlineChildrenContainerDefaults');
@@ -82099,7 +82099,7 @@ BridgedClass _createRenderSliverVariedExtentListBridge() {
           throw ArgumentError('RenderSliverVariedExtentList: Missing required named argument "itemExtentBuilder"');
         }
         final itemExtentBuilderRaw = named['itemExtentBuilder'];
-        return $flutter_71.RenderSliverVariedExtentList(childManager: childManager, itemExtentBuilder: D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions)));
+        return $flutter_71.RenderSliverVariedExtentList(childManager: childManager, itemExtentBuilder: D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return (D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as num?)?.toDouble(); }) as double? Function(int, $flutter_68.SliverLayoutDimensions)));
       },
     },
     getters: {
@@ -82155,7 +82155,7 @@ BridgedClass _createRenderSliverVariedExtentListBridge() {
         D4.validateTarget<$flutter_71.RenderSliverVariedExtentList>(target, 'RenderSliverVariedExtentList').debugChildIntegrityEnabled = D4.extractBridgedArg<bool>(value, 'debugChildIntegrityEnabled'),
       'itemExtentBuilder': (visitor, target, value) {
         final itemExtentBuilderRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'itemExtentBuilder');
-        D4.validateTarget<$flutter_71.RenderSliverVariedExtentList>(target, 'RenderSliverVariedExtentList').itemExtentBuilder = D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions));
+        D4.validateTarget<$flutter_71.RenderSliverVariedExtentList>(target, 'RenderSliverVariedExtentList').itemExtentBuilder = D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return (D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as num?)?.toDouble(); }) as double? Function(int, $flutter_68.SliverLayoutDimensions));
       },
     },
     methods: {
@@ -92182,7 +92182,7 @@ BridgedClass _createRenderTreeSliverBridge() {
         }
         final activeAnimations = D4.coerceMap<$flutter_10.UniqueKey, ({int fromIndex, int toIndex, double value})>(named['activeAnimations'], 'activeAnimations');
         final indentation = D4.getRequiredNamedArg<double>(named, 'indentation', 'RenderTreeSliver');
-        return $flutter_78.RenderTreeSliver(childManager: childManager, itemExtentBuilder: D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions)), activeAnimations: activeAnimations, indentation: indentation);
+        return $flutter_78.RenderTreeSliver(childManager: childManager, itemExtentBuilder: D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return (D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as num?)?.toDouble(); }) as double? Function(int, $flutter_68.SliverLayoutDimensions)), activeAnimations: activeAnimations, indentation: indentation);
       },
     },
     getters: {
@@ -92240,7 +92240,7 @@ BridgedClass _createRenderTreeSliverBridge() {
         D4.validateTarget<$flutter_78.RenderTreeSliver>(target, 'RenderTreeSliver').debugChildIntegrityEnabled = D4.extractBridgedArg<bool>(value, 'debugChildIntegrityEnabled'),
       'itemExtentBuilder': (visitor, target, value) {
         final itemExtentBuilderRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'itemExtentBuilder');
-        D4.validateTarget<$flutter_78.RenderTreeSliver>(target, 'RenderTreeSliver').itemExtentBuilder = D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_68.SliverLayoutDimensions));
+        D4.validateTarget<$flutter_78.RenderTreeSliver>(target, 'RenderTreeSliver').itemExtentBuilder = D4.stableCallback(itemExtentBuilderRaw, ((int p0, $flutter_68.SliverLayoutDimensions p1) { return (D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as num?)?.toDouble(); }) as double? Function(int, $flutter_68.SliverLayoutDimensions));
       },
       'indentation': (visitor, target, value) => 
         D4.validateTarget<$flutter_78.RenderTreeSliver>(target, 'RenderTreeSliver').indentation = D4.extractBridgedArg<double>(value, 'indentation'),
@@ -93904,7 +93904,7 @@ BridgedClass _createRenderStackBridge() {
           throw ArgumentError('getIntrinsicDimension: Missing required argument "mainChildSizeGetter" at position 1');
         }
         final mainChildSizeGetterRaw = positional[1];
-        final mainChildSizeGetter = D4.stableCallback(mainChildSizeGetterRaw, (($flutter_41.RenderBox p0) { return D4.callInterpreterCallback(visitor!, mainChildSizeGetterRaw, [p0]) as double; }) as double Function($flutter_41.RenderBox));
+        final mainChildSizeGetter = D4.stableCallback(mainChildSizeGetterRaw, (($flutter_41.RenderBox p0) { return (D4.callInterpreterCallback(visitor!, mainChildSizeGetterRaw, [p0]) as num).toDouble(); }) as double Function($flutter_41.RenderBox));
         return $flutter_79.RenderStack.getIntrinsicDimension(firstChild, mainChildSizeGetter);
       },
       'layoutPositionedChild': (visitor, positional, named, typeArgs) {

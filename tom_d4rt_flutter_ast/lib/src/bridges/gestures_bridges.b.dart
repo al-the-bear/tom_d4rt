@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 27 files
-// Generated: 2026-12-28T01:05:20.589762 by tom_d4rt_generator 1.86.0
+// Generated: 2026-12-28T19:41:32.150075 by tom_d4rt_generator 1.86.2
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -5032,7 +5032,7 @@ BridgedClass _createPointerEventConverterBridge() {
           throw ArgumentError('expand: Missing required argument "devicePixelRatioForView" at position 1');
         }
         final devicePixelRatioForViewRaw = positional[1];
-        final devicePixelRatioForView = D4.stableCallback(devicePixelRatioForViewRaw, ((int p0) { return D4.callInterpreterCallback(visitor!, devicePixelRatioForViewRaw, [p0]) as double?; }) as double? Function(int));
+        final devicePixelRatioForView = D4.stableCallback(devicePixelRatioForViewRaw, ((int p0) { return (D4.callInterpreterCallback(visitor!, devicePixelRatioForViewRaw, [p0]) as num?)?.toDouble(); }) as double? Function(int));
         return $flutter_8.PointerEventConverter.expand(data, devicePixelRatioForView);
       },
     },
@@ -5989,7 +5989,7 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
         }
         if (named.containsKey('interpolation') && !named.containsKey('allowedButtonsFilter')) {
           final interpolationRaw = named['interpolation'];
-          final interpolation = D4.stableCallback(interpolationRaw, ((double p0, double p1, double p2) { return D4.callInterpreterCallback(visitor!, interpolationRaw, [p0, p1, p2]) as double; }) as double Function(double, double, double));
+          final interpolation = D4.stableCallback(interpolationRaw, ((double p0, double p1, double p2) { return (D4.callInterpreterCallback(visitor!, interpolationRaw, [p0, p1, p2]) as num).toDouble(); }) as double Function(double, double, double));
           return $flutter_14.ForcePressGestureRecognizer(startPressure: startPressure, peakPressure: peakPressure, debugOwner: debugOwner, supportedDevices: supportedDevices, interpolation: interpolation);
         }
         if (!named.containsKey('interpolation') && named.containsKey('allowedButtonsFilter')) {
@@ -5999,7 +5999,7 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
         }
         if (named.containsKey('interpolation') && named.containsKey('allowedButtonsFilter')) {
           final interpolationRaw = named['interpolation'];
-          final interpolation = D4.stableCallback(interpolationRaw, ((double p0, double p1, double p2) { return D4.callInterpreterCallback(visitor!, interpolationRaw, [p0, p1, p2]) as double; }) as double Function(double, double, double));
+          final interpolation = D4.stableCallback(interpolationRaw, ((double p0, double p1, double p2) { return (D4.callInterpreterCallback(visitor!, interpolationRaw, [p0, p1, p2]) as num).toDouble(); }) as double Function(double, double, double));
           final allowedButtonsFilterRaw = named['allowedButtonsFilter'];
           final allowedButtonsFilter = D4.stableCallback(allowedButtonsFilterRaw, ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int));
           return $flutter_14.ForcePressGestureRecognizer(startPressure: startPressure, peakPressure: peakPressure, debugOwner: debugOwner, supportedDevices: supportedDevices, interpolation: interpolation, allowedButtonsFilter: allowedButtonsFilter);

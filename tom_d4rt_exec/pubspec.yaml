@@ -47,7 +47,7 @@ dev_dependencies:
   # enter through `D4.enterInterpreted`, sub-package barrels register only
   # their own package's declarations), and example_bridges_fresh_test compares
   # against the generator this package resolves.
-  tom_d4rt_generator: "^1.84.0"
+  tom_d4rt_generator: "^1.86.2"
   # The analyzer-tree interpreter that `test/generator_tests/` compares the
   # analyzer-free tree against. It is declared here ONLY to record the reference
   # version where a reader looks: nothing in lib/ imports it. Without this line
