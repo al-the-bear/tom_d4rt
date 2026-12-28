@@ -818,7 +818,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SliverOffstage | Sliver offstage | ✅ | rendering/render_offstage_test.dart, rendering/render_proxy_sliver_test.dart, rendering/render_sliver_offstage_test.dart, +2 |
 | SliverOverlapAbsorber | A sliver that wraps another, forcing its layout extent to be treated as overlap | ✅ | retest/widgets/render_nested_scroll_view_viewport_test.dart, widgets/nested_scroll_view_state_test.dart, widgets/nested_scroll_view_viewport_test.dart, +6 |
 | SliverOverlapInjector | A sliver that has a sliver geometry based on the values stored in a... | ✅ | retest/widgets/render_nested_scroll_view_viewport_test.dart, widgets/nested_scroll_view_state_test.dart, widgets/nested_scroll_view_viewport_test.dart, +6 |
-| SliverPersistentHeaderDelegate | Delegate for configuring a SliverPersistentHeader | ✅ | rendering/render_sliver_animated_opacity_test.dart, rendering/render_sliver_floating_pinned_persistent_header_test.dart, rendering/render_sliver_persistent_header_test.dart, +14 |
+| SliverPersistentHeaderDelegate | Delegate for configuring a SliverPersistentHeader | ✅ | rendering/persistent_header_int_extent_test.dart, rendering/render_sliver_animated_opacity_test.dart, rendering/render_sliver_floating_pinned_persistent_header_test.dart, +15 |
 | SliverPrototypeExtentList | Prototype list | ✅ | rendering/render_sliver_types_test.dart, rendering/sliver_delegates_test.dart, retest/rendering/render_sliver_box_child_manager_test.dart, +3 |
 | SliverReorderableList | Reorderable sliver | ✅ | material/reorderable_material_test.dart, widgets/sliver_reorderable_list_state_test.dart, widgets/sliver_reorderable_list_test.dart |
 | SliverResizingHeader | Resizing header | ✅ | widgets/sliver_resizing_header_test.dart |
@@ -863,7 +863,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ✅ | widgets/views_anchor_collection_test.dart |
 | ViewCollection | View collection | ✅ | widgets/views_anchor_collection_test.dart |
 | Viewport | Viewport widget | ✅ | widgets/viewports_semantics_metrics_test.dart |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2051 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2052 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/decoration_painter_placeholder_word_test.dart, painting/inline_span_semantics_information_test.dart, +16 |
 | WidgetStateBorderSide | Defines a BorderSide whose value depends on a set of WidgetStates which represent the... | ✅ | material/widgetstate_test.dart, widgets/widget_state_border_side_test.dart |

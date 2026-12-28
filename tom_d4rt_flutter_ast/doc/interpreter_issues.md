@@ -25,7 +25,6 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | Marker | Section (heading text, verbatim) | What it is |
 | --- | --- | --- |
 | `[ ]` | Open (GEN-125) — an interpreted closure is rejected against a bridged function typedef (`VoidCallback`, `ValueChanged`) | An **interpreter / bridge** defect. Blast radius: every script closure passed to a parameter typed as a Flutter function typedef — which is every Flutter callback, on every widget, wherever a declared parameter type is checked. Nothing narrows it to the widgets the corpus happens to contain. Found 2026-09-06. **Fixed in the interpreter (scd136) and published in 1.192.0 / 0.177.0; re-measured 2026-09-28**, base corpus, both twins: 0 refused callbacks across 910 scripts, against 117 on 2026-09-15. Open until a FULL-corpus run at a published fix confirms the 4 failing extended files (sce160). |
-| `[ ]` | Open (GEN-140) — an int returned from a function declared `double` is not widened | An **interpreter** defect. Blast radius: every script function, getter or method declared `double` that returns an int literal or int value: the script reads an `int` (`is double` false, `20` where Dart prints `20.0`). Found 2026-12-26 (06k_addtest_extended8). |
 | `[ ]` | Open (GEN-141) — a relaxer calls an omitted defaulted function parameter as null | A **generator** defect. Blast radius: every generic constructor built with an explicit type argument whose non-nullable function parameter has a default the script leaves out (`TreeSliver<T>`, `PageRouteBuilder<T>.transitionsBuilder`, `RestorableRouteFuture<T>.navigatorFinder`). Found 2026-12-26 (06k_addtest_extended9). |
 | `[ ]` | Open (GEN-142) — an optional `dynamic` parameter without a default is generated as required | A **generator** defect. Blast radius: every bridged parameter typed `dynamic` (no `?`) that is optional without a default: the script must pass a non-null value (6 `creationParams` of `PlatformViewsService.init*View` measured). Found 2026-12-26 (06k_addtest_extended17). |
 | `[ ]` | Open (GEN-143) — an async function fails `is Future<T> Function(...)` | An **interpreter** defect. Blast radius: every function-type test or check of an async function declared `Future<T>`: it reads false where Dart says true. Found 2026-12-26 (06k_addtest_extended17). |
@@ -393,11 +392,16 @@ framework invokes it. Several defaults are private
 (`_kDefaultSemanticIndexCallback`, `_defaultTransitionsBuilder`), so the
 relaxer cannot substitute the default; it must leave the argument out.
 
-### [ ] Open (GEN-140) — an int returned from a function declared `double` is not widened
+### [X] Fixed (GEN-140) — an int returned from a function declared `double` is not widened
 
 **Found:** 2026-12-26, 06k_addtest_extended8's runs of `flutter_extended_28`
 in both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
 0.278.1). Todo `gen140_alzj-double-return-int-literal-not-widened`.
+
+**Fixed:** 2026-12-28 in tom_d4rt 1.298.3 / tom_d4rt_ast 0.279.2.
+`rendering/persistent_header_int_extent_test.dart` runs without its skip and
+passes in both twins; certified by the 2026-12-28 run under "Verification
+runs". The resolution is at the end of this entry.
 
 **Blast radius:** every script function, getter or method declared `double`
 (or `double?`) that returns an int literal or an int value, by block body or
@@ -421,11 +425,26 @@ top-level `double v = 6` and a local `double local = 7` widen.
 `valueRuntimeType.isSubtypeOf(declaredType, value: returnValue)` is false; that
 check accepts an int for `double`, so the widening never runs. An expression
 body does not pass through `visitReturnStatement`. The widening rule exists
-as `TypeCheck.widen` in `lib/src/callable.dart`, used for parameters, fields
-and variables.
+as `ResolvedBinding.widen` in `lib/src/callable.dart`, used for parameters,
+fields and variables.
 
 **Mirror sites:** both interpreter trees, the return path of block and
 expression bodies.
+
+**Resolution:** in both trees `InterpretedFunction.widenReturnValue` widens
+the result of a function declared `double` / `double?` (an async function's
+declared type is the inner `double` of `Future<double>`) where the callable
+hands it back: the sync result, the return exceptions and the async
+completions. A method keeps no resolved return type, so its written one
+decides (`writesDoubleReturn`: `double`, `double?`, or `Future<double>` /
+`FutureOr<double>` when async); an extension member likewise.
+`visitReturnStatement` widens before its type check. An int value is widened
+like a literal (Dart refuses it at compile time; the interpreter has no static
+types). Not covered: a closure that declares no return type and takes it
+from its context (`final double Function() f = () => 12;`). Tests:
+`gen140_double_return_widening_test.dart` in tom_d4rt, tom_d4rt_ast (both
+bundle modes) and tom_d4rt_exec: fifteen cases against native Dart and the
+int-value case.
 
 ### [X] Fixed (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null`
 
@@ -5383,13 +5402,61 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
+### 2026-12-28 — base corpus and `flutter_extended_28`, both twins, at tom_d4rt 1.298.3 / tom_d4rt_ast 0.279.2 / tom_d4rt_generator 1.86.1, on Flutter 3.50.3: an int returned from a function declared `double` is a double (GEN-140)
+
+**Current base-corpus baseline.** The newest run of the base corpus; a new base
+run is compared against this one, and moves the marker.
+
+**Why this run exists.** GEN-140 is fixed in tom_d4rt 1.298.3 / tom_d4rt_ast
+0.279.2: the result of every function declared `double` is widened where the
+function returns it, so every such script function changed path; the base
+corpus is run for that, and `flutter_extended_28` for the lifted GEN-140 skip
+of `rendering/persistent_header_int_extent_test.dart`. The bridges are
+unchanged. The twins resolve themselves by path, the interpreters and the
+generator hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.298.3** | — | **1.86.1** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.298.3** | — | — |
+| `tom_d4rt_flutter_ast` | **1.298.3** | **0.279.2** | **1.86.1** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.279.2** | — |
+
+**Result.** `testkit :test --profile issue-analysis --drive
+test/flutter_extended_28_test.dart`, then `testkit :test --profile base`, in
+each twin, on Flutter 3.50.3, the source twin first, one twin at a time.
+Per-file sums (testkit's totals add the profiles' three companion-app stages):
+
+| Twin | Run | files | base (17) | extended 28 |
+| --- | --- | --- | --- | --- |
+| `tom_d4rt_flutter` | `testlog_20261228-gen140-ext28` | 1 | — | **43 / 3 / 0** |
+| `tom_d4rt_flutter_ast` | `testlog_20261228-gen140-ext28` | 1 | — | **43 / 3 / 0** |
+| `tom_d4rt_flutter` | `basetestlog_20261228-gen140-base` | 17 | **927 / 1 / 0** | — |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261228-gen140-base` | 17 | **927 / 1 / 0** | — |
+
+**Against the baselines.** The base files equal the full-corpus entry below
+file for file in both twins, every file exiting 0; the skip is
+`flutter_base_15`'s platform skip. In `flutter_extended_28` the
+persistent-header script passes in both twins (`delegate extents: 20.0 to
+50.0`); its three skips are GEN-141, GEN-142 and GEN-143, recorded, one fewer
+than the entry below. The full corpus was not run; its baseline stays on the
+entry below.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
 ### 2026-12-28 — BOTH corpora (one full run), both twins, at tom_d4rt 1.298.1 / tom_d4rt_ast 0.279.1 / tom_d4rt_generator 1.86.1, on Flutter 3.50.3: an inherited `T?` setter accepts `null` (GEN-139; 3.0.6 / 3.0.5, in the tree)
 
 **Current full-corpus baseline.** The newest run of the full corpus; a new full
 run is compared against this one, and moves the marker.
 
-**Current base-corpus baseline.** The newest run of the base corpus; a new base
-run is compared against this one, and moves the marker.
+**Superseded as the base-corpus baseline** by the 2026-12-28 base run above
+(GEN-140).
 
 **Why this run exists.** GEN-139 is fixed in tom_d4rt_generator 1.86.1: an
 inherited member declared `T?` keeps its `?` when the class fixes `T`. Both

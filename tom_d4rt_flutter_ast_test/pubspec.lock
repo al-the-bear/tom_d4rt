@@ -561,10 +561,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_d4rt_ast
-      sha256: "3197538c90a202e6e0ed0fa56a3a9b84d1da4c32f4708f31cbfd822b4c30d45e"
+      sha256: "7173ade6093bb44e20df334ceb6e612ff52dd1741948b46f267ab89d24ead040"
       url: "https://pub.dev"
     source: hosted
-    version: "0.279.1"
+    version: "0.279.2"
   tom_d4rt_flutter_ast:
     dependency: "direct main"
     description:

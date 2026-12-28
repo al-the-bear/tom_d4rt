@@ -329,17 +329,7 @@ void main() {
           'maxExtent == 50.0: true',
         ]),
       );
-    },
-      // GEN-140 (todo gen140_alzj-double-return-int-literal-not-widened): a
-      // getter declared `double` returning an int literal returns the int in
-      // both interpreters, so the script prints `delegate extents: 20 to 50`
-      // and `minExtent is double: false` in both twins (run 20261226
-      // flutter_extended_28, Flutter 3.50.3, tom_d4rt 1.297.1 / tom_d4rt_ast
-      // 0.278.1). Native prints the lines below; remove the skip with the
-      // interpreter fix (rendering/persistent_header_int_extent_test.dart).
-      skip:
-          'GEN-140: an int returned from a getter declared double is not widened',
-    );
+    });
   });
 
   group('Rendering: viewports and grid layout (addtest_extended9)', () {

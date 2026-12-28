@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.65.5
+
+### Fixed — an int returned from a function declared `double` is a double
+
+Requires tom_d4rt_ast 0.279.2, which widens the result of a function declared
+`double` / `double?` (`Future<double>` when async), including expression
+bodies, getters, methods, static and extension members (GEN-140).
+`test/gen140_double_return_widening_test.dart` runs the cases.
+
 ## 1.65.4
 
 ### Fixed — an int argument to a native function value's `double` parameter is widened
