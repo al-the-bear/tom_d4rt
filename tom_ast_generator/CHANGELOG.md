@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.23
+
+### Changed — requires tom_d4rt_ast 0.279.0
+
+Requires tom_d4rt_ast 0.279.0 (`D4.stableCallback`) with a caret again; the
+tests resolve tom_d4rt_exec 1.65.3.
+
 ## 0.2.22
 
 ### Changed — accepts tom_d4rt_ast 0.279.0
