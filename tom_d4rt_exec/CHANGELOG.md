@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.65.4
+
+### Fixed — an int argument to a native function value's `double` parameter is widened
+
+Requires tom_d4rt_ast 0.279.1, which widens an int argument meeting a
+`double` / `double?` parameter of a native function value
+(`D4.applyNativeFunction`), as Dart reads an int literal in a double context
+(GEN-137). `test/gen137_native_function_double_args_test.dart` runs the
+cases.
+
 ## 1.65.3
 
 ### Added — `D4.stableCallback`: one native wrapper per script callback
