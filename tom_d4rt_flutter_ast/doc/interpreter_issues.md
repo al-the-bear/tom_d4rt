@@ -25,7 +25,6 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | Marker | Section (heading text, verbatim) | What it is |
 | --- | --- | --- |
 | `[ ]` | Open (GEN-125) — an interpreted closure is rejected against a bridged function typedef (`VoidCallback`, `ValueChanged`) | An **interpreter / bridge** defect. Blast radius: every script closure passed to a parameter typed as a Flutter function typedef — which is every Flutter callback, on every widget, wherever a declared parameter type is checked. Nothing narrows it to the widgets the corpus happens to contain. Found 2026-09-06. **Fixed in the interpreter (scd136) and published in 1.192.0 / 0.177.0; re-measured 2026-09-28**, base corpus, both twins: 0 refused callbacks across 910 scripts, against 117 on 2026-09-15. Open until a FULL-corpus run at a published fix confirms the 4 failing extended files (sce160). |
-| `[ ]` | Open (GEN-136) — a bridged `remove*(callback)` gets a new native wrapper, so it never removes what `add*` registered | A **generator** defect. Blast radius: every bridged API that removes a script callback by identity (`removeListener`, `removeRoute`, ...): it asserts or silently removes nothing, so listeners leak. Found 2026-12-26 (05b_addtest_base7). |
 | `[ ]` | Open (GEN-137) — an int argument to a native function value is not widened to double | An **interpreter** defect. Blast radius: every script call of a native function value with `double` parameters made with an int. Found 2026-12-26 (05b_addtest_base7). |
 | `[ ]` | Open (GEN-138) — a script cannot extend an abstract bridged widget such as `AnimatedWidget` | A **generator** defect (a case of C.1). Blast radius: every script widget extending an abstract bridged widget base other than `StatelessWidget` / `StatefulWidget` (`AnimatedWidget` measured). Found 2026-12-26 (05b_addtest_base10). |
 | `[ ]` | Open (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null` | A **generator** defect. Blast radius: every inherited `T?` member bridged on a subclass that fixes `T` (77 render-object `child` setters measured): a script cannot pass `null`. Found 2026-12-26 (06k_addtest_extended3). |
@@ -479,12 +478,20 @@ work: `widgets/animated_widget_test.dart` passes.
 and there is no proxy through which the framework would call the script's
 `build`.
 
-### [ ] Open (GEN-136) — a bridged `remove*(callback)` gets a new native wrapper, so it never removes what `add*` registered
+### [X] Fixed (GEN-136) — a bridged `remove*(callback)` gets a new native wrapper, so it never removes what `add*` registered
 
 **Found:** 2026-12-26, 05b_addtest_base7's runs of `flutter_extended_27` in
 both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
 0.278.1, tom_d4rt_generator 1.85.0). Todo
 `gen136_alza-callback-wrapper-identity-remove`.
+
+**Fixed:** 2026-12-28 in tom_d4rt 1.298.0 / tom_d4rt_ast 0.279.0 (`D4.stableCallback`)
+and tom_d4rt_generator 1.86.0 (option `stableCallbackWrappers`, on in both
+twins' `buildkit.yaml`); the twins' bridges are regenerated (tom_d4rt_flutter
+3.0.4, tom_d4rt_flutter_ast 3.0.3). `gestures/pointer_router_test.dart` runs
+without its skip and passes in both twins; certified by the 2026-12-28
+full-corpus run under "Verification runs". The resolution is at the end of
+this entry.
 
 **Blast radius:** every native API that removes a callback by identity:
 `removeListener` on every `Listenable` / `ChangeNotifier`,
@@ -506,9 +513,21 @@ function it hands to native code, for example in `gestures_bridges.b.dart`:
 fails. `Listenable.removeListener` in `foundation_bridges.b.dart` has the same
 shape.
 
-**Fix direction:** one native wrapper per script function and callback
-signature (for example an Expando on the interpreted callable, looked up by the
-generated adapter), so `remove*` passes the function `add*` registered.
+**Resolution:** `D4.stableCallback(callback, wrapper)` in both interpreter
+trees keeps, in an `Expando` on the script function, one native wrapper per
+reified function type and answers it for every later adapter of the same type,
+so `addRoute(f)` and `removeRoute(f)` pass the same native closure. A
+primitive or record callback is not tracked. The generator emits every
+callback adapter as `D4.stableCallback(<callback>, <wrapper>)` when
+`stableCallbackWrappers` is on and the project resolves an interpreter at or
+above `stableCallbackInterpreterFloors`; otherwise it writes the adapters as
+before, with a warning. Method tear-offs were already stable (the interpreter
+caches the bound method per instance); a generic function instantiated anew
+each time is still a new object, so its adapters still differ. Tests:
+`gen136_stable_callback_test.dart` in tom_d4rt, tom_d4rt_ast (both bundle
+modes) and tom_d4rt_exec (seven add / remove cases against native Dart),
+`gen136_stable_callback_wrappers_test.dart` and GOPT-5 / GOPT-6 in
+tom_d4rt_generator.
 
 ### [ ] Open (GEN-137) — an int argument to a native function value is not widened to double
 
@@ -5285,10 +5304,68 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-27 — base corpus, both twins, at tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1 / tom_d4rt_generator 1.85.0, on Flutter 3.50.3: the source twin's bridges compile for the web (tom_d4rt_flutter 3.0.3, in the tree)
+### 2026-12-28 — BOTH corpora (one full run), both twins, at tom_d4rt 1.298.0 / tom_d4rt_ast 0.279.0 / tom_d4rt_generator 1.86.0, on Flutter 3.50.3: a bridged `remove*(callback)` removes what `add*` registered (GEN-136; 3.0.4 / 3.0.3, in the tree)
+
+**Current full-corpus baseline.** The newest run of the full corpus; a new full
+run is compared against this one, and moves the marker.
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** GEN-136 is fixed: tom_d4rt 1.298.0 / tom_d4rt_ast
+0.279.0 add `D4.stableCallback`, tom_d4rt_generator 1.86.0 emits every callback
+adapter through it when `stableCallbackWrappers` is on, and both twins turn it
+on and regenerate their bridges (about 2,400 adapters each). Every adapter of
+every twin changed, so the whole corpus is run. The GEN-136 skip of
+`gestures/pointer_router_test.dart` in both drivers' `flutter_extended_27` is
+lifted. The twins resolve themselves by path, the interpreters and the
+generator hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.298.0** | — | **1.86.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.298.0** | — | — |
+| `tom_d4rt_flutter_ast` | **1.298.0** | **0.279.0** | **1.86.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.279.0** | — |
+
+**Result.** `testkit :test --profile issue-analysis --run-id
+20261228-gen136-full` in each twin, on Flutter 3.50.3, the source twin first,
+one twin at a time. Per-file sums (testkit's own total adds the profile's three
+companion-app stages, 2303 / 11 / 0 in each twin):
+
+| Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | extended 28–29 | full |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `tom_d4rt_flutter` | `testlog_20261228-gen136-full` | 46 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 52 / 2 / 0 | 70 / 6 / 0 | **2300 / 11 / 0** |
+| `tom_d4rt_flutter_ast` | `testlog_20261228-gen136-full` | 46 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 52 / 2 / 0 | 70 / 6 / 0 | **2300 / 11 / 0** |
+
+**Against the baselines.** Every file exits 0 in both twins, and the two
+twins' per-file lines are identical. The base files and `flutter_extended_01`
+to `_25` equal the full-corpus entry below file for file, and the base files
+equal the 2026-12-27 base run. `flutter_extended_26` and `_27` grew and
+`flutter_extended_28` / `_29` are new since that entry (the addtest todos).
+`gestures/pointer_router_test.dart` passes in both twins (`after removal: 0
+calls`, `debugGlobalRouteCount: 0`).
+
+**Rising skip:** 11 against the full-corpus entry's 3. The three platform
+skips of `flutter_base_15`, `flutter_extended_22` and `flutter_extended_23`
+are unchanged; the eight more are recorded skips of open clusters in scripts
+added since: `flutter_extended_27` 2 (GEN-137, GEN-138), `flutter_extended_28`
+5 (GEN-139 to GEN-143), `flutter_extended_29` 1 (GEN-144). No skip rose in a
+file the entry below measured with the same scripts, and the GEN-136 skip is
+gone.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 2254 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 2254 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-27 — base corpus, both twins, at tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1 / tom_d4rt_generator 1.85.0, on Flutter 3.50.3: the source twin's bridges compile for the web (tom_d4rt_flutter 3.0.3, in the tree)
+
+**Superseded as the base-corpus baseline** by the 2026-12-28 BOTH-corpora run
+above (GEN-136).
 
 **Why this run exists.** tom_d4rt_flutter's bridges are regenerated with
 `SemanticsFlags` excluded and `SceneBuilder.pushOpacity` routed through
@@ -5314,8 +5391,9 @@ one twin at a time, the source twin first:
 
 **Against the baselines.** Against the entry below: no file fails in either
 twin and the one skip is `flutter_base_15`'s platform skip, unchanged: no
-rising skip. The three more passes are the corpus's own growth since
-2026-12-25, equal in both twins. The full corpus was not run; its baseline
+rising skip. The counts are testkit's totals, which add the profile's
+three companion-app stages to the drivers' 927 / 1 / 0; per file they equal the
+entry below. The full corpus was not run; its baseline
 stays on the 2026-12-25 BOTH-corpora entry.
 
 **Framework errors** (SCE247 trailer):
@@ -5408,8 +5486,8 @@ anything.
 
 ### 2026-12-25 — BOTH corpora (base gate and full run), both twins, at tom_d4rt 1.297.0 / tom_d4rt_ast 0.278.0 / tom_d4rt_generator 1.84.0, on Flutter 3.50.3: the material_ui / cupertino_ui line (2.1.4, in the tree)
 
-**Current full-corpus baseline.** The newest run of the full corpus; a new full
-run is compared against this one, and moves the marker.
+**Superseded as the full-corpus baseline** by the 2026-12-28 BOTH-corpora run
+above (GEN-136).
 
 **Superseded as the base-corpus baseline** by the 2026-12-25 post-publish base
 run above (3.0.0 on pub.dev).
