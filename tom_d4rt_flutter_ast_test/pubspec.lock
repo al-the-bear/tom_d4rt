@@ -537,10 +537,10 @@ packages:
     dependency: "direct dev"
     description:
       name: tom_ast_generator
-      sha256: f8ed7d165f95e1f8d497796786d465e7e836cf02e434d984e827db9a54d2ba2d
+      sha256: "18830fe97291b74d9487d161e67cf43afd5ca69cbb3492f8449ca674f52da3bc"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.22"
+    version: "0.2.23"
   tom_ast_model:
     dependency: transitive
     description:
@@ -553,10 +553,10 @@ packages:
     dependency: transitive
     description:
       name: tom_build_base
-      sha256: dbc667437886cb7a294745d4362c4f60ac967f5c942989da50af0adb1e45d04e
+      sha256: dcdc960f2238696939921dc29df3f289a3e39329e86b2287cd39268d02a166cd
       url: "https://pub.dev"
     source: hosted
-    version: "2.80.2"
+    version: "2.81.0"
   tom_d4rt_ast:
     dependency: "direct main"
     description:
