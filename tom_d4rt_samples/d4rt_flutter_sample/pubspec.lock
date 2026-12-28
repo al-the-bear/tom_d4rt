@@ -305,10 +305,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_d4rt_flutter
-      sha256: ae5be7ac435d896138de2a0cd0c2c3107e7f39396615097c0e1d4391a70d98bd
+      sha256: f3b6b889844ec258ae9993d8973a5bde7b06589d5ddf8dcfa98396935f5352d0
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.5"
+    version: "3.0.6"
   typed_data:
     dependency: transitive
     description:

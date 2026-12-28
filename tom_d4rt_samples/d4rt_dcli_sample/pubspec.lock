@@ -405,10 +405,10 @@ packages:
     dependency: transitive
     description:
       name: pubspec_manager
-      sha256: "124139d84f1003be3dd69fb28868f8965d6405c296e5d394a40a2cc504c1b4f7"
+      sha256: f5af06c0d568ced1942539e87385a44301fe7287f430b27fbd35d7e780cf52ac
       url: "https://pub.dev"
     source: hosted
-    version: "4.1.1"
+    version: "4.2.0"
   scope:
     dependency: transitive
     description:
@@ -517,10 +517,10 @@ packages:
     dependency: transitive
     description:
       name: strings
-      sha256: "5eaa4285d0f8309233d0b9d7fa7c8bb3a811730d5055696660e9fe7e654b539b"
+      sha256: b7afb79c2a2f287263f23a621159e901cce35e3391d26f2415e40e811b885c3f
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.0"
+    version: "4.2.1"
   sum_types:
     dependency: transitive
     description:
@@ -605,10 +605,10 @@ packages:
     dependency: "direct dev"
     description:
       name: tom_d4rt_generator
-      sha256: "80ed65f386d61edc7f6976222574fd14f41e59bb1cf70aaf987ad2d84d868e8a"
+      sha256: efc6916c5737417abfb0e0982f157861e691f3d35d074d11c7c4ad5b4edb30d8
       url: "https://pub.dev"
     source: hosted
-    version: "1.86.0"
+    version: "1.86.1"
   tom_dcli:
     dependency: "direct main"
     description:
