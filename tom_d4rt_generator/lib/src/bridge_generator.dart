@@ -7815,7 +7815,7 @@ class BridgeGenerator {
           } else if (p.isNamed &&
               p.defaultValue == null &&
               !p.isRequired &&
-              !p.type.endsWith('?')) {
+              !_admitsNull(p.type)) {
             // GEN-087: Named non-required non-nullable param with unavailable default
             // (e.g., const factory redirects where analyzer can't read the default).
             // Must use combinatorial dispatch to omit when not provided.
@@ -8045,7 +8045,7 @@ class BridgeGenerator {
                 );
               }
             } else {
-              if (param.type.endsWith('?')) {
+              if (_admitsNull(param.type)) {
                 // Truly optional nullable parameter with no default
                 final nullableType = _makeNullable(resolvedType);
                 argDeclarations.add(
@@ -9982,7 +9982,7 @@ class BridgeGenerator {
         )) {
           nonWrappableDefaults.add(p);
         }
-      } else if (!p.isRequired && !p.type.endsWith('?')) {
+      } else if (!p.isRequired && !_admitsNull(p.type)) {
         // GEN-087: Named non-required non-nullable param with unavailable default
         // (e.g., const factory redirects where analyzer can't read the default).
         // Must use combinatorial dispatch to omit when not provided.
@@ -10753,9 +10753,9 @@ class BridgeGenerator {
           );
         }
       } else {
-        if (param.type.endsWith('?')) {
+        if (_admitsNull(param.type)) {
           buffer.writeln(
-            "            final $localName = D4.getOptionalNamedArg<$typeArg?>(named, '${_escapeString(param.name)}');",
+            "            final $localName = D4.getOptionalNamedArg<${_makeNullable(typeArg)}>(named, '${_escapeString(param.name)}');",
           );
         } else {
           buffer.writeln(
@@ -10901,7 +10901,7 @@ class BridgeGenerator {
         )) {
           nonWrappableDefaults.add(p);
         }
-      } else if (!p.isRequired && !p.type.endsWith('?')) {
+      } else if (!p.isRequired && !_admitsNull(p.type)) {
         // GEN-087: Named non-required non-nullable param with unavailable default
         // (e.g., const factory redirects where analyzer can't read the default).
         // Must use combinatorial dispatch to omit when not provided.
@@ -12112,6 +12112,15 @@ class BridgeGenerator {
     return '$type?';
   }
 
+  /// Whether a parameter of [type] admits null as written: a `?` type, or
+  /// `dynamic` / `Null`, which admit null without one. An optional parameter
+  /// of such a type without a default is truly optional (GEN-142:
+  /// `PlatformViewsService.initAndroidView`'s `dynamic creationParams`).
+  static bool _admitsNull(String type) {
+    final t = type.trim();
+    return t.endsWith('?') || t == 'dynamic' || t == 'Null';
+  }
+
   /// Generates extraction code for a named parameter.
   /// Handles List and Map types with coercion helpers.
   /// Returns false if this parameter cannot be bridged (e.g., required function type).
@@ -12824,7 +12833,7 @@ class BridgeGenerator {
         );
       }
     } else {
-      if (!param.isRequired && !param.type.endsWith('?')) {
+      if (!param.isRequired && !_admitsNull(param.type)) {
         buffer.writeln(
           "        final $localName = D4.getRequiredNamedArgTodoDefault<$typeArg>"
           "(named, '${_escapeString(param.name)}', '${_escapeString(contextName)}', '<default unavailable>');",

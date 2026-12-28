@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.86.4
+
+### Fixed — an optional `dynamic` parameter without a default is optional
+
+The generator took a named parameter for "optional, may be null" only when
+its type ends in `?`. `dynamic` admits null without one, so an optional
+`dynamic` parameter without a default was read as required with an
+unavailable default (`getRequiredNamedArgTodoDefault<dynamic>(...,
+'<default unavailable>')`), or through a `containsKey` split whose present
+branch refused `null` (GEN-142). A script calling
+`PlatformViewsService.initAndroidView(...)` without `creationParams` failed
+with `Parameter "creationParams" has non-wrappable default`. One helper now
+decides whether a type admits null (`?`, `dynamic`, `Null`), and such a
+parameter is read with `getOptionalNamedArg`. In the Flutter bridges: the six
+`PlatformViewsService.init*View` methods, `AndroidView`, `UiKitView`,
+`AppKitView` (`creationParams`), `MetaData`, `RenderMetaData` (`metaData`)
+and `PlatformException` (`details`).
+
 ## 1.86.3
 
 ### Fixed — a relaxer leaves out an omitted defaulted function parameter
