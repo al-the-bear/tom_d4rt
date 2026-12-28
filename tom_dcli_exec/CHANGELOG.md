@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.12.3
+
+### Changed — on tom_d4rt_exec 1.65.3 / tom_d4rt_ast 0.279.0
+
+Requires tom_d4rt_exec 1.65.3, tom_d4rt_ast 0.279.0 (`D4.stableCallback`,
+one native wrapper per script callback) and tom_ast_generator 0.2.22.
+
 ## 2.12.2
 
 ### Changed — bridges regenerated with tom_d4rt_generator 1.85.0
