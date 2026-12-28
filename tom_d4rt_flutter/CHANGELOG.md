@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.6
+
+### Fixed — an inherited `T?` setter of a bridged class accepts `null` (GEN-139)
+
+The bridges are regenerated with tom_d4rt_generator 1.86.1, which keeps the
+`?` of an inherited member declared `T?` when the class fixes `T`. A script
+can clear a render object's child (`render.child = null` on
+`RenderMergeSemantics`, `RenderSliverPadding` and every other
+`RenderObjectWithChildMixin` user), a parent data's `nextSibling` /
+`previousSibling`, a clip render object's `clipper`, and the other inherited
+`T?` setters; their signatures show the `?`. Requires tom_d4rt_generator
+1.86.1.
+
 ## 3.0.5
 
 ### Fixed — a script extends `AnimatedWidget`, `InheritedNotifier` and `ImplicitlyAnimatedWidget` (GEN-138)

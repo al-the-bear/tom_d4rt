@@ -85,7 +85,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | Radius | Corner radius - rounded corners | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_min_test.dart, +980 |
 | Rect | Rectangle geometry - layout and rendering | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_local_listeners_mixin_test.dart, animation/animationstyle_test.dart, +344 |
 | Shadow | Drop shadows - visual effects | ✅ | animation/color_tween_test.dart, dart_ui/dart_ui_image_codec_test.dart, foundation/stack_filter_test.dart, +50 |
-| Size | Width/height dimensions - layout fundamentals | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +543 |
+| Size | Width/height dimensions - layout fundamentals | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +544 |
 | TextAlign | Whether and how to align text horizontally | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_behavior_test.dart, animation/animation_eager_listener_mixin_test.dart, +1111 |
 | TextDirection | The direction in which text flows | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +370 |
 | TextStyle | Text styling - all text rendering | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
@@ -226,7 +226,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| BoxConstraints | Box layout constraints | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +271 |
+| BoxConstraints | Box layout constraints | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +272 |
 | BoxParentData | Box parent data | ✅ | rendering/parent_data_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/render_custom_layout_boxes_test.dart, +8 |
 | ContainerLayer | Layer container | ✅ | rendering/layer_kinds_test.dart, rendering/render_layers_pipeline_test.dart |
 | CrossAxisAlignment | How the children should be placed along the cross axis in a flex layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
@@ -237,7 +237,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | PaintingContext | Painting context | ✅ | material/range_slider_track_shape_test.dart, material/thumb_test.dart, rendering/box_hit_test_result_test.dart, +11 |
 | PipelineOwner | Render pipeline | ✅ | rendering/sliver_hit_entry_binding_test.dart, widgets/widgets_binding_test.dart |
 | RenderBox | Box layout model - fundamental | ✅ | material/range_slider_track_shape_test.dart, material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart, +43 |
-| RenderConstrainedBox | Constrained render | ✅ | material/slider_shape_bases_test.dart, rendering/box_parent_data_kinds_test.dart, rendering/constraints_base_kinds_test.dart, +20 |
+| RenderConstrainedBox | Constrained render | ✅ | material/slider_shape_bases_test.dart, rendering/box_parent_data_kinds_test.dart, rendering/constraints_base_kinds_test.dart, +21 |
 | RenderDecoratedBox | Decorated render | ✅ | rendering/render_proxy_boxes_test.dart |
 | RenderFlex | Flex layout (Row/Column) | ✅ | rendering/render_flex_test.dart, rendering/rendering_binding_overflow_mixin_test.dart |
 | RenderObject | Base render object | ✅ | rendering/relayout_when_system_fonts_change_mixin_test.dart, rendering/render_absorb_pointer_test.dart, rendering/render_aligning_shifted_box_test.dart, +29 |
@@ -286,7 +286,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | --- | --- | --- | --- |
 | Align | Alignment wrapper | ✅ | animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_status_test.dart, +200 |
 | BottomNavigationBarItem | An interactive button within either material's BottomNavigationBar or the iOS themed... | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/cupertino_tabbar_scaffold_test.dart, cupertino/scaffold_test.dart, +18 |
-| BuildContext | Build context | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2167 |
+| BuildContext | Build context | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2168 |
 | Center | Center alignment | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1361 |
 | Column | Vertical layout | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2079 |
 | ConnectionState | The state of connection to an asynchronous computation | ✅ | widgets/futurebuilder_test.dart |
@@ -318,4 +318,4 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | State | Widget state | ✅ | cupertino/textfield_test.dart, dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, +364 |
 | StatefulWidget | Stateful base | ✅ | cupertino/focus_halo_shapes_test.dart, cupertino/textfield_test.dart, dart_ui/clip_r_superellipse_engine_layer_test.dart, +366 |
 | StatelessWidget | Stateless base | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +506 |
-| Text | Text display | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2139 |
+| Text | Text display | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2140 |

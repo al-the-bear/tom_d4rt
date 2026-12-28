@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 28 files
-// Generated: 2026-12-28T01:03:44.068644 by tom_d4rt_generator 1.86.0
+// Generated: 2026-12-28T08:05:26.274992 by tom_d4rt_generator 1.86.1
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -2566,7 +2566,7 @@ BridgedClass _createStringPropertyBridge() {
       'style': 'DiagnosticsTreeStyle? get style',
       'level': 'DiagnosticLevel get level',
       'emptyBodyDescription': 'String? get emptyBodyDescription',
-      'value': 'String get value',
+      'value': 'String? get value',
       'allowWrap': 'bool get allowWrap',
       'allowNameWrap': 'bool get allowNameWrap',
       'allowTruncate': 'bool get allowTruncate',
@@ -2749,7 +2749,7 @@ BridgedClass _createDoublePropertyBridge() {
       'tooltip': 'String? get tooltip',
       'missingIfNull': 'bool get missingIfNull',
       'propertyType': 'Type get propertyType',
-      'value': 'double get value',
+      'value': 'double? get value',
       'exception': 'Object? get exception',
       'defaultValue': 'Object? get defaultValue',
       'isInteresting': 'bool get isInteresting',
@@ -2907,7 +2907,7 @@ BridgedClass _createIntPropertyBridge() {
       'tooltip': 'String? get tooltip',
       'missingIfNull': 'bool get missingIfNull',
       'propertyType': 'Type get propertyType',
-      'value': 'int get value',
+      'value': 'int? get value',
       'exception': 'Object? get exception',
       'defaultValue': 'Object? get defaultValue',
       'isInteresting': 'bool get isInteresting',
@@ -3058,7 +3058,7 @@ BridgedClass _createPercentPropertyBridge() {
       'tooltip': 'String? get tooltip',
       'missingIfNull': 'bool get missingIfNull',
       'propertyType': 'Type get propertyType',
-      'value': 'double get value',
+      'value': 'double? get value',
       'exception': 'Object? get exception',
       'defaultValue': 'Object? get defaultValue',
       'isInteresting': 'bool get isInteresting',
@@ -3203,7 +3203,7 @@ BridgedClass _createFlagPropertyBridge() {
       'style': 'DiagnosticsTreeStyle? get style',
       'level': 'DiagnosticLevel get level',
       'emptyBodyDescription': 'String? get emptyBodyDescription',
-      'value': 'bool get value',
+      'value': 'bool? get value',
       'allowWrap': 'bool get allowWrap',
       'allowNameWrap': 'bool get allowNameWrap',
       'allowTruncate': 'bool get allowTruncate',
@@ -3360,7 +3360,7 @@ BridgedClass _createIterablePropertyBridge() {
       'style': 'DiagnosticsTreeStyle? get style',
       'level': 'DiagnosticLevel get level',
       'emptyBodyDescription': 'String? get emptyBodyDescription',
-      'value': 'Iterable<T> get value',
+      'value': 'Iterable<T>? get value',
       'allowWrap': 'bool get allowWrap',
       'allowNameWrap': 'bool get allowNameWrap',
       'allowTruncate': 'bool get allowTruncate',
@@ -3507,7 +3507,7 @@ BridgedClass _createEnumPropertyBridge() {
       'style': 'DiagnosticsTreeStyle? get style',
       'level': 'DiagnosticLevel get level',
       'emptyBodyDescription': 'String? get emptyBodyDescription',
-      'value': 'T get value',
+      'value': 'T? get value',
       'allowWrap': 'bool get allowWrap',
       'allowNameWrap': 'bool get allowNameWrap',
       'allowTruncate': 'bool get allowTruncate',
@@ -3809,7 +3809,7 @@ BridgedClass _createObjectFlagPropertyBridge() {
       'style': 'DiagnosticsTreeStyle? get style',
       'level': 'DiagnosticLevel get level',
       'emptyBodyDescription': 'String? get emptyBodyDescription',
-      'value': 'T get value',
+      'value': 'T? get value',
       'allowWrap': 'bool get allowWrap',
       'allowNameWrap': 'bool get allowNameWrap',
       'allowTruncate': 'bool get allowTruncate',

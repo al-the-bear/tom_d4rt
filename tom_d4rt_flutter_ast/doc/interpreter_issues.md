@@ -25,7 +25,6 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | Marker | Section (heading text, verbatim) | What it is |
 | --- | --- | --- |
 | `[ ]` | Open (GEN-125) — an interpreted closure is rejected against a bridged function typedef (`VoidCallback`, `ValueChanged`) | An **interpreter / bridge** defect. Blast radius: every script closure passed to a parameter typed as a Flutter function typedef — which is every Flutter callback, on every widget, wherever a declared parameter type is checked. Nothing narrows it to the widgets the corpus happens to contain. Found 2026-09-06. **Fixed in the interpreter (scd136) and published in 1.192.0 / 0.177.0; re-measured 2026-09-28**, base corpus, both twins: 0 refused callbacks across 910 scripts, against 117 on 2026-09-15. Open until a FULL-corpus run at a published fix confirms the 4 failing extended files (sce160). |
-| `[ ]` | Open (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null` | A **generator** defect. Blast radius: every inherited `T?` member bridged on a subclass that fixes `T` (77 render-object `child` setters measured): a script cannot pass `null`. Found 2026-12-26 (06k_addtest_extended3). |
 | `[ ]` | Open (GEN-140) — an int returned from a function declared `double` is not widened | An **interpreter** defect. Blast radius: every script function, getter or method declared `double` that returns an int literal or int value: the script reads an `int` (`is double` false, `20` where Dart prints `20.0`). Found 2026-12-26 (06k_addtest_extended8). |
 | `[ ]` | Open (GEN-141) — a relaxer calls an omitted defaulted function parameter as null | A **generator** defect. Blast radius: every generic constructor built with an explicit type argument whose non-nullable function parameter has a default the script leaves out (`TreeSliver<T>`, `PageRouteBuilder<T>.transitionsBuilder`, `RestorableRouteFuture<T>.navigatorFinder`). Found 2026-12-26 (06k_addtest_extended9). |
 | `[ ]` | Open (GEN-142) — an optional `dynamic` parameter without a default is generated as required | A **generator** defect. Blast radius: every bridged parameter typed `dynamic` (no `?`) that is optional without a default: the script must pass a non-null value (6 `creationParams` of `PlatformViewsService.init*View` measured). Found 2026-12-26 (06k_addtest_extended17). |
@@ -428,12 +427,18 @@ and variables.
 **Mirror sites:** both interpreter trees, the return path of block and
 expression bodies.
 
-### [ ] Open (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null`
+### [X] Fixed (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null`
 
 **Found:** 2026-12-26, 06k_addtest_extended3's runs of `flutter_extended_28`
 in both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
 0.278.1, tom_d4rt_generator 1.85.0). Todo
 `gen139_alzf-substituted-nullable-setter-drops-null`.
+
+**Fixed:** 2026-12-28 in tom_d4rt_generator 1.86.1; the twins' bridges are
+regenerated (tom_d4rt_flutter 3.0.6, tom_d4rt_flutter_ast 3.0.5).
+`rendering/render_child_setter_null_test.dart` runs without its skip and
+passes in both twins; certified by the 2026-12-28 full-corpus run under
+"Verification runs". The resolution is at the end of this entry.
 
 **Blast radius:** every inherited member whose declared type is a class type
 parameter made nullable (`T?`), bridged on a subclass that fixes the type
@@ -455,6 +460,23 @@ declares `set child(ChildType? value)`. The mixin's own bridge reads it with
 generator substitutes `ChildType` with `RenderBox` and drops the `?`:
 `RenderMergeSemantics` gets `.child = D4.extractBridgedArg<RenderBox>(value,
 'child')`.
+
+**Resolution:** the generator's type-parameter substitution for inherited
+fields, getters and setters (`_substituteTypeParameters` in
+`element_mode_extractor.dart`) keeps the declared type's nullability: `C?`
+with C := RenderBox is `RenderBox?`, `List<C>?` is `List<RenderBox>?`, a
+nullable function type keeps its `?`. Inherited methods were not affected:
+they take the analyzer's substituted member. Regenerating the twins changed
+685 lines per twin in 9 bridge files. Setters that now accept `null`, counted
+in the AST twin: the render objects' `child` (65 `RenderBox`, 13
+`RenderSliver`), the parent data's `nextSibling` / `previousSibling` (14
+each), `clipper` of the clip render objects (`CustomClipper<Rect>`, `<RRect>`,
+`<Path>`), a tween's `end`, and four `int?` members; getter signatures gain
+the `?` (`firstChild`, `lastChild`, `currentResult`, ...). Test:
+`test/gen139_substituted_nullable_type_param_test.dart` in
+tom_d4rt_generator (a generic mixin and class, each subclassed with `T`
+fixed: `T?` setter, field, parameter and `List<T>?` stay nullable, a `T`
+parameter stays required, the output analyzes clean).
 
 ### [X] Fixed (GEN-138) — a script cannot extend an abstract bridged widget such as `AnimatedWidget`
 
@@ -5361,13 +5383,63 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-28 — BOTH corpora (one full run), both twins, at tom_d4rt 1.298.1 / tom_d4rt_ast 0.279.1 / tom_d4rt_generator 1.86.0, on Flutter 3.50.3: a script extends `AnimatedWidget`, `InheritedNotifier` and `ImplicitlyAnimatedWidget` (GEN-138; 3.0.5 / 3.0.4, in the tree)
+### 2026-12-28 — BOTH corpora (one full run), both twins, at tom_d4rt 1.298.1 / tom_d4rt_ast 0.279.1 / tom_d4rt_generator 1.86.1, on Flutter 3.50.3: an inherited `T?` setter accepts `null` (GEN-139; 3.0.6 / 3.0.5, in the tree)
 
 **Current full-corpus baseline.** The newest run of the full corpus; a new full
 run is compared against this one, and moves the marker.
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** GEN-139 is fixed in tom_d4rt_generator 1.86.1: an
+inherited member declared `T?` keeps its `?` when the class fixes `T`. Both
+twins' bridges are regenerated (685 lines in 9 files per twin: the render
+objects' `child`, the parent data's siblings, `clipper`, ...), so the whole
+corpus is run. The GEN-139 skip of `rendering/render_child_setter_null_test.dart`
+in both drivers' `flutter_extended_28` is lifted. The twins resolve themselves
+by path, the interpreters and the generator hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.298.1** | — | **1.86.1** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.298.1** | — | — |
+| `tom_d4rt_flutter_ast` | **1.298.1** | **0.279.1** | **1.86.1** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.279.1** | — |
+
+**Result.** `testkit :test --profile issue-analysis --run-id
+20261228-gen139-full` in each twin, on Flutter 3.50.3, one twin at a time: the
+AST twin, then the source twin. (A first source-twin run under the same id
+produced no result: its version line was raised while it started, and every
+file stopped at the companion-app resolution check; it was deleted and run
+again.) Per-file sums (testkit's own total adds the profile's three
+companion-app stages, 2306 / 8 / 0 in each twin):
+
+| Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | extended 28–29 | full |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `tom_d4rt_flutter_ast` | `testlog_20261228-gen139-full` | 46 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 54 / 0 / 0 | 71 / 5 / 0 | **2303 / 8 / 0** |
+| `tom_d4rt_flutter` | `testlog_20261228-gen139-full` | 46 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 54 / 0 / 0 | 71 / 5 / 0 | **2303 / 8 / 0** |
+
+**Against the baselines.** Every file exits 0 in both twins, and the two
+twins' per-file lines are identical. Against the entry below every file
+equals except `flutter_extended_28`, 41 / 5 / 0 there and 42 / 4 / 0 here: the
+GEN-139 skip is lifted and the script passes (`child after clearing: null`).
+No skip rose.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 2257 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 2257 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-28 — BOTH corpora (one full run), both twins, at tom_d4rt 1.298.1 / tom_d4rt_ast 0.279.1 / tom_d4rt_generator 1.86.0, on Flutter 3.50.3: a script extends `AnimatedWidget`, `InheritedNotifier` and `ImplicitlyAnimatedWidget` (GEN-138; 3.0.5 / 3.0.4, in the tree)
+
+**Superseded as the full-corpus baseline** by the 2026-12-28 BOTH-corpora run
+above (GEN-139).
+
+**Superseded as the base-corpus baseline** by the 2026-12-28 BOTH-corpora run
+above (GEN-139).
 
 **Why this run exists.** GEN-138 is fixed in the twins' runtime registrations:
 new proxies for three abstract widget bases, and the exact-type inherited

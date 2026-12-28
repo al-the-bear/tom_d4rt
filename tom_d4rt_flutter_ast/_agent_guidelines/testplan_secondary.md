@@ -456,7 +456,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderIndexedStack | Indexed stack | ✅ | rendering/render_rotated_indexed_test.dart |
 | RenderLeaderLayer | Leader layer | ✅ | rendering/render_leader_follower_test.dart |
 | RenderListWheelViewport | Wheel viewport | ✅ | rendering/render_animated_size_list_wheel_test.dart |
-| RenderMergeSemantics | Merge semantics | ✅ | rendering/render_semantics_proxies_test.dart |
+| RenderMergeSemantics | Merge semantics | ✅ | rendering/render_child_setter_null_test.dart, rendering/render_semantics_proxies_test.dart |
 | RenderMetaData | Meta data | ✅ | rendering/render_meta_annotated_test.dart |
 | RenderMouseRegion | Mouse region | ✅ | rendering/render_pointer_proxies_test.dart |
 | RenderObjectWithChildMixin | Child mixin | ✅ | rendering/render_semantics_proxies_test.dart |
@@ -485,7 +485,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderSliverPersistentHeader | Persistent header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
 | RenderSliverPinnedPersistentHeader | Pinned header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
 | RenderSliverScrollingPersistentHeader | Scrolling header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
-| RenderSliverToBoxAdapter | Box adapter | ✅ | rendering/render_sliver_multi_box_adaptor_helpers_test.dart, rendering/render_sliver_proxies_test.dart, rendering/sliver_hit_entry_binding_test.dart, +1 |
+| RenderSliverToBoxAdapter | Box adapter | ✅ | rendering/render_child_setter_null_test.dart, rendering/render_sliver_multi_box_adaptor_helpers_test.dart, rendering/render_sliver_proxies_test.dart, +2 |
 | RenderSliverVariedExtentList | Varied extent list | ✅ | rendering/render_sliver_extent_lists_test.dart |
 | RenderSliverWithKeepAliveMixin | Keep alive sliver | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | RenderTreeSliver | Tree sliver | ✅ | rendering/viewports_keepalive_tree_test.dart |

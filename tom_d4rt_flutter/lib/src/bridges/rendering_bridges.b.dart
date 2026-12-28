@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 50 files
-// Generated: 2026-12-28T01:03:47.797978 by tom_d4rt_generator 1.86.0
+// Generated: 2026-12-28T08:05:29.583802 by tom_d4rt_generator 1.86.1
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -2244,7 +2244,7 @@ BridgedClass _createRenderAnimatedSizeBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_39.RenderAnimatedSize>(target, 'RenderAnimatedSize').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_39.RenderAnimatedSize>(target, 'RenderAnimatedSize').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_39.RenderAnimatedSize>(target, 'RenderAnimatedSize').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'alignment': (visitor, target, value) => 
         D4.validateTarget<$flutter_39.RenderAnimatedSize>(target, 'RenderAnimatedSize').alignment = D4.extractBridgedArg<$flutter_21.AlignmentGeometry>(value, 'alignment'),
       'textDirection': (visitor, target, value) => 
@@ -2888,7 +2888,7 @@ BridgedClass _createRenderAnimatedSizeBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'resolvedAlignment': 'Alignment get resolvedAlignment',
       'alignment': 'AlignmentGeometry get alignment',
       'textDirection': 'TextDirection? get textDirection',
@@ -2908,7 +2908,7 @@ BridgedClass _createRenderAnimatedSizeBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'alignment': 'set alignment(AlignmentGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
       'duration': 'set duration(Duration value)',
@@ -4882,9 +4882,9 @@ BridgedClass _createContainerBoxParentDataBridge() {
       'offset': (visitor, target, value) => 
         D4.validateTarget<$flutter_41.ContainerBoxParentData>(target, 'ContainerBoxParentData').offset = D4.extractBridgedArg<Offset>(value, 'offset'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_41.ContainerBoxParentData>(target, 'ContainerBoxParentData').previousSibling = D4.extractBridgedArg<$flutter_58.RenderObject>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_41.ContainerBoxParentData>(target, 'ContainerBoxParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_58.RenderObject>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_41.ContainerBoxParentData>(target, 'ContainerBoxParentData').nextSibling = D4.extractBridgedArg<$flutter_58.RenderObject>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_41.ContainerBoxParentData>(target, 'ContainerBoxParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_58.RenderObject>(value, 'nextSibling'),
     },
     methods: {
       'detach': (visitor, target, positional, named, typeArgs) {
@@ -4903,13 +4903,13 @@ BridgedClass _createContainerBoxParentDataBridge() {
     },
     getterSignatures: {
       'offset': 'Offset get offset',
-      'previousSibling': 'ChildType get previousSibling',
-      'nextSibling': 'ChildType get nextSibling',
+      'previousSibling': 'ChildType? get previousSibling',
+      'nextSibling': 'ChildType? get nextSibling',
     },
     setterSignatures: {
       'offset': 'set offset(Offset value)',
-      'previousSibling': 'set previousSibling(ChildType value)',
-      'nextSibling': 'set nextSibling(ChildType value)',
+      'previousSibling': 'set previousSibling(ChildType? value)',
+      'nextSibling': 'set nextSibling(ChildType? value)',
     },
   );
 }
@@ -6103,8 +6103,8 @@ BridgedClass _createRenderBoxContainerDefaultsMixinBridge() {
     },
     getterSignatures: {
       'childCount': 'int get childCount',
-      'firstChild': 'ChildType get firstChild',
-      'lastChild': 'ChildType get lastChild',
+      'firstChild': 'ChildType? get firstChild',
+      'lastChild': 'ChildType? get lastChild',
       'debugDisposed': 'bool? get debugDisposed',
       'parentData': 'ParentData? get parentData',
       'depth': 'int get depth',
@@ -6166,9 +6166,9 @@ BridgedClass _createMultiChildLayoutParentDataBridge() {
       'offset': (visitor, target, value) => 
         D4.validateTarget<$flutter_42.MultiChildLayoutParentData>(target, 'MultiChildLayoutParentData').offset = D4.extractBridgedArg<Offset>(value, 'offset'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_42.MultiChildLayoutParentData>(target, 'MultiChildLayoutParentData').previousSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_42.MultiChildLayoutParentData>(target, 'MultiChildLayoutParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_42.MultiChildLayoutParentData>(target, 'MultiChildLayoutParentData').nextSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_42.MultiChildLayoutParentData>(target, 'MultiChildLayoutParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'nextSibling'),
       'id': (visitor, target, value) => 
         D4.validateTarget<$flutter_42.MultiChildLayoutParentData>(target, 'MultiChildLayoutParentData').id = D4.extractBridgedArgOrNull<Object>(value, 'id'),
     },
@@ -6192,14 +6192,14 @@ BridgedClass _createMultiChildLayoutParentDataBridge() {
     },
     getterSignatures: {
       'offset': 'Offset get offset',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
       'id': 'Object? get id',
     },
     setterSignatures: {
       'offset': 'set offset(Offset value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
       'id': 'set id(dynamic value)',
     },
   );
@@ -7052,8 +7052,8 @@ BridgedClass _createRenderCustomMultiChildLayoutBoxBridge() {
       'size': 'Size get size',
       'delegate': 'MultiChildLayoutDelegate get delegate',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -7255,7 +7255,7 @@ BridgedClass _createRenderCustomPaintBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_43.RenderCustomPaint>(target, 'RenderCustomPaint').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_43.RenderCustomPaint>(target, 'RenderCustomPaint').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_43.RenderCustomPaint>(target, 'RenderCustomPaint').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'isComplex': (visitor, target, value) => 
         D4.validateTarget<$flutter_43.RenderCustomPaint>(target, 'RenderCustomPaint').isComplex = D4.extractBridgedArg<bool>(value, 'isComplex'),
       'willChange': (visitor, target, value) => 
@@ -7899,7 +7899,7 @@ BridgedClass _createRenderCustomPaintBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'isComplex': 'bool get isComplex',
       'willChange': 'bool get willChange',
       'painter': 'CustomPainter? get painter',
@@ -7911,7 +7911,7 @@ BridgedClass _createRenderCustomPaintBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'isComplex': 'set isComplex(dynamic value)',
       'willChange': 'set willChange(dynamic value)',
       'painter': 'set painter(CustomPainter? value)',
@@ -8474,7 +8474,7 @@ BridgedClass _createRenderDecoratedSliverBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_46.RenderDecoratedSliver>(target, 'RenderDecoratedSliver').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_46.RenderDecoratedSliver>(target, 'RenderDecoratedSliver').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_46.RenderDecoratedSliver>(target, 'RenderDecoratedSliver').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
       'decoration': (visitor, target, value) => 
         D4.validateTarget<$flutter_46.RenderDecoratedSliver>(target, 'RenderDecoratedSliver').decoration = D4.extractBridgedArg<$flutter_28.Decoration>(value, 'decoration'),
       'position': (visitor, target, value) => 
@@ -8991,7 +8991,7 @@ BridgedClass _createRenderDecoratedSliverBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
       'decoration': 'Decoration get decoration',
       'position': 'DecorationPosition get position',
       'configuration': 'ImageConfiguration get configuration',
@@ -9001,7 +9001,7 @@ BridgedClass _createRenderDecoratedSliverBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
       'decoration': 'set decoration(Decoration value)',
       'position': 'set position(DecorationPosition value)',
       'configuration': 'set configuration(ImageConfiguration value)',
@@ -10326,8 +10326,8 @@ BridgedClass _createRenderEditableBridge() {
       'lastSecondaryTapDownPosition': 'Offset? get lastSecondaryTapDownPosition',
       'wordBoundaries': 'WordBoundary get wordBoundaries',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -11180,9 +11180,9 @@ BridgedClass _createFlexParentDataBridge() {
       'offset': (visitor, target, value) => 
         D4.validateTarget<$flutter_49.FlexParentData>(target, 'FlexParentData').offset = D4.extractBridgedArg<Offset>(value, 'offset'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_49.FlexParentData>(target, 'FlexParentData').previousSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_49.FlexParentData>(target, 'FlexParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_49.FlexParentData>(target, 'FlexParentData').nextSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_49.FlexParentData>(target, 'FlexParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'nextSibling'),
       'flex': (visitor, target, value) => 
         D4.validateTarget<$flutter_49.FlexParentData>(target, 'FlexParentData').flex = D4.extractBridgedArgOrNull<int>(value, 'flex'),
       'fit': (visitor, target, value) => 
@@ -11208,15 +11208,15 @@ BridgedClass _createFlexParentDataBridge() {
     },
     getterSignatures: {
       'offset': 'Offset get offset',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
       'flex': 'int? get flex',
       'fit': 'FlexFit? get fit',
     },
     setterSignatures: {
       'offset': 'set offset(Offset value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
       'flex': 'set flex(dynamic value)',
       'fit': 'set fit(dynamic value)',
     },
@@ -12067,8 +12067,8 @@ BridgedClass _createRenderFlexBridge() {
       'clipBehavior': 'Clip get clipBehavior',
       'spacing': 'double get spacing',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -12224,9 +12224,9 @@ BridgedClass _createFlowParentDataBridge() {
       'offset': (visitor, target, value) => 
         D4.validateTarget<$flutter_50.FlowParentData>(target, 'FlowParentData').offset = D4.extractBridgedArg<Offset>(value, 'offset'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_50.FlowParentData>(target, 'FlowParentData').previousSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_50.FlowParentData>(target, 'FlowParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_50.FlowParentData>(target, 'FlowParentData').nextSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_50.FlowParentData>(target, 'FlowParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'nextSibling'),
     },
     methods: {
       'detach': (visitor, target, positional, named, typeArgs) {
@@ -12248,13 +12248,13 @@ BridgedClass _createFlowParentDataBridge() {
     },
     getterSignatures: {
       'offset': 'Offset get offset',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
     },
     setterSignatures: {
       'offset': 'set offset(Offset value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
     },
   );
 }
@@ -13058,8 +13058,8 @@ BridgedClass _createRenderFlowBridge() {
       'delegate': 'FlowDelegate get delegate',
       'clipBehavior': 'Clip get clipBehavior',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -19677,9 +19677,9 @@ BridgedClass _createListBodyParentDataBridge() {
       'offset': (visitor, target, value) => 
         D4.validateTarget<$flutter_55.ListBodyParentData>(target, 'ListBodyParentData').offset = D4.extractBridgedArg<Offset>(value, 'offset'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_55.ListBodyParentData>(target, 'ListBodyParentData').previousSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_55.ListBodyParentData>(target, 'ListBodyParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_55.ListBodyParentData>(target, 'ListBodyParentData').nextSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_55.ListBodyParentData>(target, 'ListBodyParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'nextSibling'),
     },
     methods: {
       'detach': (visitor, target, positional, named, typeArgs) {
@@ -19701,13 +19701,13 @@ BridgedClass _createListBodyParentDataBridge() {
     },
     getterSignatures: {
       'offset': 'Offset get offset',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
     },
     setterSignatures: {
       'offset': 'set offset(Offset value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
     },
   );
 }
@@ -20506,8 +20506,8 @@ BridgedClass _createRenderListBodyBridge() {
       'axisDirection': 'AxisDirection get axisDirection',
       'mainAxis': 'Axis get mainAxis',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -20594,9 +20594,9 @@ BridgedClass _createListWheelParentDataBridge() {
       'offset': (visitor, target, value) => 
         D4.validateTarget<$flutter_56.ListWheelParentData>(target, 'ListWheelParentData').offset = D4.extractBridgedArg<Offset>(value, 'offset'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_56.ListWheelParentData>(target, 'ListWheelParentData').previousSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_56.ListWheelParentData>(target, 'ListWheelParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_56.ListWheelParentData>(target, 'ListWheelParentData').nextSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_56.ListWheelParentData>(target, 'ListWheelParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'nextSibling'),
       'index': (visitor, target, value) => 
         D4.validateTarget<$flutter_56.ListWheelParentData>(target, 'ListWheelParentData').index = D4.extractBridgedArgOrNull<int>(value, 'index'),
       'transform': (visitor, target, value) => 
@@ -20622,15 +20622,15 @@ BridgedClass _createListWheelParentDataBridge() {
     },
     getterSignatures: {
       'offset': 'Offset get offset',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
       'index': 'int? get index',
       'transform': 'Matrix4? get transform',
     },
     setterSignatures: {
       'offset': 'set offset(Offset value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
       'index': 'set index(dynamic value)',
       'transform': 'set transform(dynamic value)',
     },
@@ -21476,8 +21476,8 @@ BridgedClass _createRenderListWheelViewportBridge() {
       'renderChildrenOutsideViewport': 'bool get renderChildrenOutsideViewport',
       'clipBehavior': 'Clip get clipBehavior',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -22824,7 +22824,7 @@ BridgedClass _createDiagnosticsDebugCreatorBridge() {
       'tooltip': 'String? get tooltip',
       'missingIfNull': 'bool get missingIfNull',
       'propertyType': 'Type get propertyType',
-      'value': 'Object get value',
+      'value': 'Object? get value',
       'exception': 'Object? get exception',
       'defaultValue': 'Object? get defaultValue',
       'isInteresting': 'bool get isInteresting',
@@ -25471,9 +25471,9 @@ BridgedClass _createTextParentDataBridge() {
       'span': (visitor, target, value) => 
         D4.validateTarget<$flutter_59.TextParentData>(target, 'TextParentData').span = D4.extractBridgedArgOrNull<$flutter_35.PlaceholderSpan>(value, 'span'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_59.TextParentData>(target, 'TextParentData').previousSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_59.TextParentData>(target, 'TextParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_59.TextParentData>(target, 'TextParentData').nextSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_59.TextParentData>(target, 'TextParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'nextSibling'),
     },
     methods: {
       'detach': (visitor, target, positional, named, typeArgs) {
@@ -25496,13 +25496,13 @@ BridgedClass _createTextParentDataBridge() {
     getterSignatures: {
       'span': 'PlaceholderSpan? get span',
       'offset': 'Offset? get offset',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
     },
     setterSignatures: {
       'span': 'set span(dynamic value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
     },
   );
 }
@@ -26480,8 +26480,8 @@ BridgedClass _createRenderParagraphBridge() {
       'textSize': 'Size get textSize',
       'didExceedMaxLines': 'bool get didExceedMaxLines',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -27263,8 +27263,8 @@ BridgedClass _createRenderInlineChildrenContainerDefaultsBridge() {
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -31390,7 +31390,7 @@ BridgedClass _createRenderProxyBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderProxyBox>(target, 'RenderProxyBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderProxyBox>(target, 'RenderProxyBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderProxyBox>(target, 'RenderProxyBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -32017,14 +32017,14 @@ BridgedClass _createRenderProxyBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -32085,7 +32085,7 @@ BridgedClass _createRenderProxyBoxWithHitTestBehaviorBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderProxyBoxWithHitTestBehavior>(target, 'RenderProxyBoxWithHitTestBehavior').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderProxyBoxWithHitTestBehavior>(target, 'RenderProxyBoxWithHitTestBehavior').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderProxyBoxWithHitTestBehavior>(target, 'RenderProxyBoxWithHitTestBehavior').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'behavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderProxyBoxWithHitTestBehavior>(target, 'RenderProxyBoxWithHitTestBehavior').behavior = D4.extractBridgedArg<$flutter_62.HitTestBehavior>(value, 'behavior'),
     },
@@ -32711,7 +32711,7 @@ BridgedClass _createRenderProxyBoxWithHitTestBehaviorBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'behavior': 'HitTestBehavior get behavior',
     },
     setterSignatures: {
@@ -32719,7 +32719,7 @@ BridgedClass _createRenderProxyBoxWithHitTestBehaviorBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'behavior': 'set behavior(dynamic value)',
     },
   );
@@ -32785,7 +32785,7 @@ BridgedClass _createRenderConstrainedBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderConstrainedBox>(target, 'RenderConstrainedBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderConstrainedBox>(target, 'RenderConstrainedBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderConstrainedBox>(target, 'RenderConstrainedBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'additionalConstraints': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderConstrainedBox>(target, 'RenderConstrainedBox').additionalConstraints = D4.extractBridgedArg<$flutter_41.BoxConstraints>(value, 'additionalConstraints'),
     },
@@ -33414,7 +33414,7 @@ BridgedClass _createRenderConstrainedBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'additionalConstraints': 'BoxConstraints get additionalConstraints',
     },
     setterSignatures: {
@@ -33422,7 +33422,7 @@ BridgedClass _createRenderConstrainedBoxBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'additionalConstraints': 'set additionalConstraints(BoxConstraints value)',
     },
   );
@@ -33490,7 +33490,7 @@ BridgedClass _createRenderLimitedBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderLimitedBox>(target, 'RenderLimitedBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderLimitedBox>(target, 'RenderLimitedBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderLimitedBox>(target, 'RenderLimitedBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'maxWidth': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderLimitedBox>(target, 'RenderLimitedBox').maxWidth = D4.extractBridgedArg<double>(value, 'maxWidth'),
       'maxHeight': (visitor, target, value) => 
@@ -34121,7 +34121,7 @@ BridgedClass _createRenderLimitedBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'maxWidth': 'double get maxWidth',
       'maxHeight': 'double get maxHeight',
     },
@@ -34130,7 +34130,7 @@ BridgedClass _createRenderLimitedBoxBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'maxWidth': 'set maxWidth(double value)',
       'maxHeight': 'set maxHeight(double value)',
     },
@@ -34197,7 +34197,7 @@ BridgedClass _createRenderAspectRatioBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderAspectRatio>(target, 'RenderAspectRatio').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderAspectRatio>(target, 'RenderAspectRatio').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderAspectRatio>(target, 'RenderAspectRatio').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'aspectRatio': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderAspectRatio>(target, 'RenderAspectRatio').aspectRatio = D4.extractBridgedArg<double>(value, 'aspectRatio'),
     },
@@ -34826,7 +34826,7 @@ BridgedClass _createRenderAspectRatioBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'aspectRatio': 'double get aspectRatio',
     },
     setterSignatures: {
@@ -34834,7 +34834,7 @@ BridgedClass _createRenderAspectRatioBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'aspectRatio': 'set aspectRatio(double value)',
     },
   );
@@ -34902,7 +34902,7 @@ BridgedClass _createRenderIntrinsicWidthBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderIntrinsicWidth>(target, 'RenderIntrinsicWidth').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderIntrinsicWidth>(target, 'RenderIntrinsicWidth').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderIntrinsicWidth>(target, 'RenderIntrinsicWidth').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'stepWidth': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderIntrinsicWidth>(target, 'RenderIntrinsicWidth').stepWidth = D4.extractBridgedArgOrNull<double>(value, 'stepWidth'),
       'stepHeight': (visitor, target, value) => 
@@ -35533,7 +35533,7 @@ BridgedClass _createRenderIntrinsicWidthBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'stepWidth': 'double? get stepWidth',
       'stepHeight': 'double? get stepHeight',
     },
@@ -35542,7 +35542,7 @@ BridgedClass _createRenderIntrinsicWidthBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'stepWidth': 'set stepWidth(double? value)',
       'stepHeight': 'set stepHeight(double? value)',
     },
@@ -35607,7 +35607,7 @@ BridgedClass _createRenderIntrinsicHeightBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderIntrinsicHeight>(target, 'RenderIntrinsicHeight').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderIntrinsicHeight>(target, 'RenderIntrinsicHeight').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderIntrinsicHeight>(target, 'RenderIntrinsicHeight').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -36234,14 +36234,14 @@ BridgedClass _createRenderIntrinsicHeightBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -36304,7 +36304,7 @@ BridgedClass _createRenderIgnoreBaselineBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderIgnoreBaseline>(target, 'RenderIgnoreBaseline').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderIgnoreBaseline>(target, 'RenderIgnoreBaseline').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderIgnoreBaseline>(target, 'RenderIgnoreBaseline').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -36931,14 +36931,14 @@ BridgedClass _createRenderIgnoreBaselineBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -37005,7 +37005,7 @@ BridgedClass _createRenderOpacityBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderOpacity>(target, 'RenderOpacity').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderOpacity>(target, 'RenderOpacity').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderOpacity>(target, 'RenderOpacity').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'opacity': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderOpacity>(target, 'RenderOpacity').opacity = D4.extractBridgedArg<double>(value, 'opacity'),
       'alwaysIncludeSemantics': (visitor, target, value) => 
@@ -37636,7 +37636,7 @@ BridgedClass _createRenderOpacityBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'opacity': 'double get opacity',
       'alwaysIncludeSemantics': 'bool get alwaysIncludeSemantics',
     },
@@ -37645,7 +37645,7 @@ BridgedClass _createRenderOpacityBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'opacity': 'set opacity(double value)',
       'alwaysIncludeSemantics': 'set alwaysIncludeSemantics(bool value)',
     },
@@ -37714,7 +37714,7 @@ BridgedClass _createRenderAnimatedOpacityBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderAnimatedOpacity>(target, 'RenderAnimatedOpacity').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderAnimatedOpacity>(target, 'RenderAnimatedOpacity').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderAnimatedOpacity>(target, 'RenderAnimatedOpacity').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'opacity': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderAnimatedOpacity>(target, 'RenderAnimatedOpacity').opacity = D4.extractBridgedArg<$flutter_1.Animation<double>>(value, 'opacity'),
       'alwaysIncludeSemantics': (visitor, target, value) => 
@@ -38345,7 +38345,7 @@ BridgedClass _createRenderAnimatedOpacityBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'opacity': 'Animation<double> get opacity',
       'alwaysIncludeSemantics': 'bool get alwaysIncludeSemantics',
     },
@@ -38354,7 +38354,7 @@ BridgedClass _createRenderAnimatedOpacityBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'opacity': 'set opacity(Animation<double> value)',
       'alwaysIncludeSemantics': 'set alwaysIncludeSemantics(bool value)',
     },
@@ -38426,7 +38426,7 @@ BridgedClass _createRenderShaderMaskBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderShaderMask>(target, 'RenderShaderMask').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderShaderMask>(target, 'RenderShaderMask').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderShaderMask>(target, 'RenderShaderMask').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'shaderCallback': (visitor, target, value) {
         final shaderCallbackRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'shaderCallback');
         D4.validateTarget<$flutter_62.RenderShaderMask>(target, 'RenderShaderMask').shaderCallback = D4.stableCallback(shaderCallbackRaw, ((Rect p0) { return D4.extractBridgedArg<Shader>(D4.callInterpreterCallback(visitor!, shaderCallbackRaw, [p0]), 'callback', visitor) as Shader; }) as Shader Function(Rect));
@@ -39059,7 +39059,7 @@ BridgedClass _createRenderShaderMaskBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'shaderCallback': 'ShaderCallback get shaderCallback',
       'blendMode': 'BlendMode get blendMode',
     },
@@ -39068,7 +39068,7 @@ BridgedClass _createRenderShaderMaskBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'shaderCallback': 'set shaderCallback(ShaderCallback value)',
       'blendMode': 'set blendMode(BlendMode value)',
     },
@@ -39143,7 +39143,7 @@ BridgedClass _createRenderBackdropFilterBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderBackdropFilter>(target, 'RenderBackdropFilter').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderBackdropFilter>(target, 'RenderBackdropFilter').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderBackdropFilter>(target, 'RenderBackdropFilter').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'enabled': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderBackdropFilter>(target, 'RenderBackdropFilter').enabled = D4.extractBridgedArg<bool>(value, 'enabled'),
       'filter': (visitor, target, value) => 
@@ -39780,7 +39780,7 @@ BridgedClass _createRenderBackdropFilterBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'enabled': 'bool get enabled',
       'filter': 'ImageFilter get filter',
       'filterConfig': 'ImageFilterConfig get filterConfig',
@@ -39792,7 +39792,7 @@ BridgedClass _createRenderBackdropFilterBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'enabled': 'set enabled(bool value)',
       'filter': 'set filter(ImageFilter value)',
       'filterConfig': 'set filterConfig(ImageFilterConfig value)',
@@ -40007,7 +40007,7 @@ BridgedClass _createRenderClipRectBridge() {
     },
     setters: {
       'clipper': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderClipRect>(target, 'RenderClipRect').clipper = D4.extractBridgedArg<$flutter_62.CustomClipper<$flutter_58.Rect>>(value, 'clipper'),
+        D4.validateTarget<$flutter_62.RenderClipRect>(target, 'RenderClipRect').clipper = D4.extractBridgedArgOrNull<$flutter_62.CustomClipper<$flutter_58.Rect>>(value, 'clipper'),
       'clipBehavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipRect>(target, 'RenderClipRect').clipBehavior = D4.extractBridgedArg<Clip>(value, 'clipBehavior'),
       'size': (visitor, target, value) => 
@@ -40019,7 +40019,7 @@ BridgedClass _createRenderClipRectBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipRect>(target, 'RenderClipRect').layer = D4.extractBridgedArgOrNull<$flutter_53.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderClipRect>(target, 'RenderClipRect').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderClipRect>(target, 'RenderClipRect').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'hitTest': (visitor, target, positional, named, typeArgs) {
@@ -40617,7 +40617,7 @@ BridgedClass _createRenderClipRectBridge() {
       'computeSizeForNoChild': 'Size computeSizeForNoChild(BoxConstraints constraints)',
     },
     getterSignatures: {
-      'clipper': 'CustomClipper<Rect> get clipper',
+      'clipper': 'CustomClipper<Rect>? get clipper',
       'clipBehavior': 'Clip get clipBehavior',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
@@ -40648,16 +40648,16 @@ BridgedClass _createRenderClipRectBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
-      'clipper': 'set clipper(CustomClipper<Rect> value)',
+      'clipper': 'set clipper(CustomClipper<Rect>? value)',
       'clipBehavior': 'set clipBehavior(Clip value)',
       'size': 'set size(Size value)',
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -40724,7 +40724,7 @@ BridgedClass _createRenderClipRRectBridge() {
       'textDirection': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipRRect>(target, 'RenderClipRRect').textDirection = D4.extractBridgedArgOrNull<TextDirection>(value, 'textDirection'),
       'clipper': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderClipRRect>(target, 'RenderClipRRect').clipper = D4.extractBridgedArg<$flutter_62.CustomClipper<$flutter_58.RRect>>(value, 'clipper'),
+        D4.validateTarget<$flutter_62.RenderClipRRect>(target, 'RenderClipRRect').clipper = D4.extractBridgedArgOrNull<$flutter_62.CustomClipper<$flutter_58.RRect>>(value, 'clipper'),
       'clipBehavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipRRect>(target, 'RenderClipRRect').clipBehavior = D4.extractBridgedArg<Clip>(value, 'clipBehavior'),
       'size': (visitor, target, value) => 
@@ -40736,7 +40736,7 @@ BridgedClass _createRenderClipRRectBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipRRect>(target, 'RenderClipRRect').layer = D4.extractBridgedArgOrNull<$flutter_53.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderClipRRect>(target, 'RenderClipRRect').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderClipRRect>(target, 'RenderClipRRect').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'hitTest': (visitor, target, positional, named, typeArgs) {
@@ -41336,7 +41336,7 @@ BridgedClass _createRenderClipRRectBridge() {
     getterSignatures: {
       'borderRadius': 'BorderRadiusGeometry get borderRadius',
       'textDirection': 'TextDirection? get textDirection',
-      'clipper': 'CustomClipper<RRect> get clipper',
+      'clipper': 'CustomClipper<RRect>? get clipper',
       'clipBehavior': 'Clip get clipBehavior',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
@@ -41367,18 +41367,18 @@ BridgedClass _createRenderClipRRectBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'borderRadius': 'set borderRadius(BorderRadiusGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
-      'clipper': 'set clipper(CustomClipper<RRect> value)',
+      'clipper': 'set clipper(CustomClipper<RRect>? value)',
       'clipBehavior': 'set clipBehavior(Clip value)',
       'size': 'set size(Size value)',
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -41445,7 +41445,7 @@ BridgedClass _createRenderClipRSuperellipseBridge() {
       'textDirection': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipRSuperellipse>(target, 'RenderClipRSuperellipse').textDirection = D4.extractBridgedArgOrNull<TextDirection>(value, 'textDirection'),
       'clipper': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderClipRSuperellipse>(target, 'RenderClipRSuperellipse').clipper = D4.extractBridgedArg<$flutter_62.CustomClipper<$flutter_58.RSuperellipse>>(value, 'clipper'),
+        D4.validateTarget<$flutter_62.RenderClipRSuperellipse>(target, 'RenderClipRSuperellipse').clipper = D4.extractBridgedArgOrNull<$flutter_62.CustomClipper<$flutter_58.RSuperellipse>>(value, 'clipper'),
       'clipBehavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipRSuperellipse>(target, 'RenderClipRSuperellipse').clipBehavior = D4.extractBridgedArg<Clip>(value, 'clipBehavior'),
       'size': (visitor, target, value) => 
@@ -41457,7 +41457,7 @@ BridgedClass _createRenderClipRSuperellipseBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipRSuperellipse>(target, 'RenderClipRSuperellipse').layer = D4.extractBridgedArgOrNull<$flutter_53.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderClipRSuperellipse>(target, 'RenderClipRSuperellipse').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderClipRSuperellipse>(target, 'RenderClipRSuperellipse').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'hitTest': (visitor, target, positional, named, typeArgs) {
@@ -42057,7 +42057,7 @@ BridgedClass _createRenderClipRSuperellipseBridge() {
     getterSignatures: {
       'borderRadius': 'BorderRadiusGeometry get borderRadius',
       'textDirection': 'TextDirection? get textDirection',
-      'clipper': 'CustomClipper<RSuperellipse> get clipper',
+      'clipper': 'CustomClipper<RSuperellipse>? get clipper',
       'clipBehavior': 'Clip get clipBehavior',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
@@ -42088,18 +42088,18 @@ BridgedClass _createRenderClipRSuperellipseBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'borderRadius': 'set borderRadius(BorderRadiusGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
-      'clipper': 'set clipper(CustomClipper<RSuperellipse> value)',
+      'clipper': 'set clipper(CustomClipper<RSuperellipse>? value)',
       'clipBehavior': 'set clipBehavior(Clip value)',
       'size': 'set size(Size value)',
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -42158,7 +42158,7 @@ BridgedClass _createRenderClipOvalBridge() {
     },
     setters: {
       'clipper': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderClipOval>(target, 'RenderClipOval').clipper = D4.extractBridgedArg<$flutter_62.CustomClipper<$flutter_58.Rect>>(value, 'clipper'),
+        D4.validateTarget<$flutter_62.RenderClipOval>(target, 'RenderClipOval').clipper = D4.extractBridgedArgOrNull<$flutter_62.CustomClipper<$flutter_58.Rect>>(value, 'clipper'),
       'clipBehavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipOval>(target, 'RenderClipOval').clipBehavior = D4.extractBridgedArg<Clip>(value, 'clipBehavior'),
       'size': (visitor, target, value) => 
@@ -42170,7 +42170,7 @@ BridgedClass _createRenderClipOvalBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipOval>(target, 'RenderClipOval').layer = D4.extractBridgedArgOrNull<$flutter_53.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderClipOval>(target, 'RenderClipOval').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderClipOval>(target, 'RenderClipOval').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'hitTest': (visitor, target, positional, named, typeArgs) {
@@ -42768,7 +42768,7 @@ BridgedClass _createRenderClipOvalBridge() {
       'computeSizeForNoChild': 'Size computeSizeForNoChild(BoxConstraints constraints)',
     },
     getterSignatures: {
-      'clipper': 'CustomClipper<Rect> get clipper',
+      'clipper': 'CustomClipper<Rect>? get clipper',
       'clipBehavior': 'Clip get clipBehavior',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
@@ -42799,16 +42799,16 @@ BridgedClass _createRenderClipOvalBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
-      'clipper': 'set clipper(CustomClipper<Rect> value)',
+      'clipper': 'set clipper(CustomClipper<Rect>? value)',
       'clipBehavior': 'set clipBehavior(Clip value)',
       'size': 'set size(Size value)',
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -42867,7 +42867,7 @@ BridgedClass _createRenderClipPathBridge() {
     },
     setters: {
       'clipper': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderClipPath>(target, 'RenderClipPath').clipper = D4.extractBridgedArg<$flutter_62.CustomClipper<Path>>(value, 'clipper'),
+        D4.validateTarget<$flutter_62.RenderClipPath>(target, 'RenderClipPath').clipper = D4.extractBridgedArgOrNull<$flutter_62.CustomClipper<Path>>(value, 'clipper'),
       'clipBehavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipPath>(target, 'RenderClipPath').clipBehavior = D4.extractBridgedArg<Clip>(value, 'clipBehavior'),
       'size': (visitor, target, value) => 
@@ -42879,7 +42879,7 @@ BridgedClass _createRenderClipPathBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderClipPath>(target, 'RenderClipPath').layer = D4.extractBridgedArgOrNull<$flutter_53.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderClipPath>(target, 'RenderClipPath').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderClipPath>(target, 'RenderClipPath').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'hitTest': (visitor, target, positional, named, typeArgs) {
@@ -43477,7 +43477,7 @@ BridgedClass _createRenderClipPathBridge() {
       'computeSizeForNoChild': 'Size computeSizeForNoChild(BoxConstraints constraints)',
     },
     getterSignatures: {
-      'clipper': 'CustomClipper<Path> get clipper',
+      'clipper': 'CustomClipper<Path>? get clipper',
       'clipBehavior': 'Clip get clipBehavior',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
@@ -43508,16 +43508,16 @@ BridgedClass _createRenderClipPathBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
-      'clipper': 'set clipper(CustomClipper<Path> value)',
+      'clipper': 'set clipper(CustomClipper<Path>? value)',
       'clipBehavior': 'set clipBehavior(Clip value)',
       'size': 'set size(Size value)',
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -43595,7 +43595,7 @@ BridgedClass _createRenderPhysicalModelBridge() {
       'color': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderPhysicalModel>(target, 'RenderPhysicalModel').color = D4.extractBridgedArg<Color>(value, 'color'),
       'clipper': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderPhysicalModel>(target, 'RenderPhysicalModel').clipper = D4.extractBridgedArg<$flutter_62.CustomClipper<$flutter_58.RRect>>(value, 'clipper'),
+        D4.validateTarget<$flutter_62.RenderPhysicalModel>(target, 'RenderPhysicalModel').clipper = D4.extractBridgedArgOrNull<$flutter_62.CustomClipper<$flutter_58.RRect>>(value, 'clipper'),
       'clipBehavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderPhysicalModel>(target, 'RenderPhysicalModel').clipBehavior = D4.extractBridgedArg<Clip>(value, 'clipBehavior'),
       'size': (visitor, target, value) => 
@@ -43607,7 +43607,7 @@ BridgedClass _createRenderPhysicalModelBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderPhysicalModel>(target, 'RenderPhysicalModel').layer = D4.extractBridgedArgOrNull<$flutter_53.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderPhysicalModel>(target, 'RenderPhysicalModel').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderPhysicalModel>(target, 'RenderPhysicalModel').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'hitTest': (visitor, target, positional, named, typeArgs) {
@@ -44210,7 +44210,7 @@ BridgedClass _createRenderPhysicalModelBridge() {
       'elevation': 'double get elevation',
       'shadowColor': 'Color get shadowColor',
       'color': 'Color get color',
-      'clipper': 'CustomClipper<RRect> get clipper',
+      'clipper': 'CustomClipper<RRect>? get clipper',
       'clipBehavior': 'Clip get clipBehavior',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
@@ -44241,7 +44241,7 @@ BridgedClass _createRenderPhysicalModelBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'shape': 'set shape(BoxShape value)',
@@ -44249,13 +44249,13 @@ BridgedClass _createRenderPhysicalModelBridge() {
       'elevation': 'set elevation(double value)',
       'shadowColor': 'set shadowColor(Color value)',
       'color': 'set color(Color value)',
-      'clipper': 'set clipper(CustomClipper<RRect> value)',
+      'clipper': 'set clipper(CustomClipper<RRect>? value)',
       'clipBehavior': 'set clipBehavior(Clip value)',
       'size': 'set size(Size value)',
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -44326,7 +44326,7 @@ BridgedClass _createRenderPhysicalShapeBridge() {
       'color': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderPhysicalShape>(target, 'RenderPhysicalShape').color = D4.extractBridgedArg<Color>(value, 'color'),
       'clipper': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderPhysicalShape>(target, 'RenderPhysicalShape').clipper = D4.extractBridgedArg<$flutter_62.CustomClipper<Path>>(value, 'clipper'),
+        D4.validateTarget<$flutter_62.RenderPhysicalShape>(target, 'RenderPhysicalShape').clipper = D4.extractBridgedArgOrNull<$flutter_62.CustomClipper<Path>>(value, 'clipper'),
       'clipBehavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderPhysicalShape>(target, 'RenderPhysicalShape').clipBehavior = D4.extractBridgedArg<Clip>(value, 'clipBehavior'),
       'size': (visitor, target, value) => 
@@ -44338,7 +44338,7 @@ BridgedClass _createRenderPhysicalShapeBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderPhysicalShape>(target, 'RenderPhysicalShape').layer = D4.extractBridgedArgOrNull<$flutter_53.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderPhysicalShape>(target, 'RenderPhysicalShape').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderPhysicalShape>(target, 'RenderPhysicalShape').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'hitTest': (visitor, target, positional, named, typeArgs) {
@@ -44939,7 +44939,7 @@ BridgedClass _createRenderPhysicalShapeBridge() {
       'elevation': 'double get elevation',
       'shadowColor': 'Color get shadowColor',
       'color': 'Color get color',
-      'clipper': 'CustomClipper<Path> get clipper',
+      'clipper': 'CustomClipper<Path>? get clipper',
       'clipBehavior': 'Clip get clipBehavior',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
@@ -44970,19 +44970,19 @@ BridgedClass _createRenderPhysicalShapeBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'elevation': 'set elevation(double value)',
       'shadowColor': 'set shadowColor(Color value)',
       'color': 'set color(Color value)',
-      'clipper': 'set clipper(CustomClipper<Path> value)',
+      'clipper': 'set clipper(CustomClipper<Path>? value)',
       'clipBehavior': 'set clipBehavior(Clip value)',
       'size': 'set size(Size value)',
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -45051,7 +45051,7 @@ BridgedClass _createRenderDecoratedBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderDecoratedBox>(target, 'RenderDecoratedBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderDecoratedBox>(target, 'RenderDecoratedBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderDecoratedBox>(target, 'RenderDecoratedBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'decoration': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderDecoratedBox>(target, 'RenderDecoratedBox').decoration = D4.extractBridgedArg<$flutter_28.Decoration>(value, 'decoration'),
       'position': (visitor, target, value) => 
@@ -45684,7 +45684,7 @@ BridgedClass _createRenderDecoratedBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'decoration': 'Decoration get decoration',
       'position': 'DecorationPosition get position',
       'configuration': 'ImageConfiguration get configuration',
@@ -45694,7 +45694,7 @@ BridgedClass _createRenderDecoratedBoxBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'decoration': 'set decoration(Decoration value)',
       'position': 'set position(DecorationPosition value)',
       'configuration': 'set configuration(ImageConfiguration value)',
@@ -45771,7 +45771,7 @@ BridgedClass _createRenderTransformBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderTransform>(target, 'RenderTransform').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderTransform>(target, 'RenderTransform').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderTransform>(target, 'RenderTransform').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'transformHitTests': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderTransform>(target, 'RenderTransform').transformHitTests = D4.extractBridgedArg<bool>(value, 'transformHitTests'),
       'origin': (visitor, target, value) => 
@@ -46460,7 +46460,7 @@ BridgedClass _createRenderTransformBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'transformHitTests': 'bool get transformHitTests',
       'origin': 'Offset? get origin',
       'alignment': 'AlignmentGeometry? get alignment',
@@ -46472,7 +46472,7 @@ BridgedClass _createRenderTransformBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'transformHitTests': 'set transformHitTests(dynamic value)',
       'origin': 'set origin(Offset? value)',
       'alignment': 'set alignment(AlignmentGeometry? value)',
@@ -46549,7 +46549,7 @@ BridgedClass _createRenderFittedBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderFittedBox>(target, 'RenderFittedBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderFittedBox>(target, 'RenderFittedBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderFittedBox>(target, 'RenderFittedBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'fit': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderFittedBox>(target, 'RenderFittedBox').fit = D4.extractBridgedArg<$flutter_26.BoxFit>(value, 'fit'),
       'alignment': (visitor, target, value) => 
@@ -47184,7 +47184,7 @@ BridgedClass _createRenderFittedBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'fit': 'BoxFit get fit',
       'alignment': 'AlignmentGeometry get alignment',
       'textDirection': 'TextDirection? get textDirection',
@@ -47195,7 +47195,7 @@ BridgedClass _createRenderFittedBoxBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'fit': 'set fit(BoxFit value)',
       'alignment': 'set alignment(AlignmentGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
@@ -47266,7 +47266,7 @@ BridgedClass _createRenderFractionalTranslationBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderFractionalTranslation>(target, 'RenderFractionalTranslation').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderFractionalTranslation>(target, 'RenderFractionalTranslation').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderFractionalTranslation>(target, 'RenderFractionalTranslation').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'transformHitTests': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderFractionalTranslation>(target, 'RenderFractionalTranslation').transformHitTests = D4.extractBridgedArg<bool>(value, 'transformHitTests'),
       'translation': (visitor, target, value) => 
@@ -47897,7 +47897,7 @@ BridgedClass _createRenderFractionalTranslationBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'transformHitTests': 'bool get transformHitTests',
       'translation': 'Offset get translation',
     },
@@ -47906,7 +47906,7 @@ BridgedClass _createRenderFractionalTranslationBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'transformHitTests': 'set transformHitTests(dynamic value)',
       'translation': 'set translation(Offset value)',
     },
@@ -47991,7 +47991,7 @@ BridgedClass _createRenderPointerListenerBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'behavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderPointerListener>(target, 'RenderPointerListener').behavior = D4.extractBridgedArg<$flutter_62.HitTestBehavior>(value, 'behavior'),
       'onPointerDown': (visitor, target, value) {
@@ -48656,7 +48656,7 @@ BridgedClass _createRenderPointerListenerBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'behavior': 'HitTestBehavior get behavior',
       'onPointerDown': 'PointerDownEventListener? get onPointerDown',
       'onPointerMove': 'PointerMoveEventListener? get onPointerMove',
@@ -48673,7 +48673,7 @@ BridgedClass _createRenderPointerListenerBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'behavior': 'set behavior(HitTestBehavior value)',
       'onPointerDown': 'set onPointerDown(dynamic value)',
       'onPointerMove': 'set onPointerMove(dynamic value)',
@@ -48761,7 +48761,7 @@ BridgedClass _createRenderMouseRegionBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'behavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderMouseRegion>(target, 'RenderMouseRegion').behavior = D4.extractBridgedArg<$flutter_62.HitTestBehavior>(value, 'behavior'),
       'onEnter': (visitor, target, value) {
@@ -49408,7 +49408,7 @@ BridgedClass _createRenderMouseRegionBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'behavior': 'HitTestBehavior get behavior',
       'onEnter': 'PointerEnterEventListener? get onEnter',
       'onHover': 'PointerHoverEventListener? get onHover',
@@ -49423,7 +49423,7 @@ BridgedClass _createRenderMouseRegionBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'behavior': 'set behavior(HitTestBehavior value)',
       'onEnter': 'set onEnter(dynamic value)',
       'onHover': 'set onHover(dynamic value)',
@@ -49495,7 +49495,7 @@ BridgedClass _createRenderRepaintBoundaryBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderRepaintBoundary>(target, 'RenderRepaintBoundary').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderRepaintBoundary>(target, 'RenderRepaintBoundary').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderRepaintBoundary>(target, 'RenderRepaintBoundary').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -50140,7 +50140,7 @@ BridgedClass _createRenderRepaintBoundaryBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'debugSymmetricPaintCount': 'int get debugSymmetricPaintCount',
       'debugAsymmetricPaintCount': 'int get debugAsymmetricPaintCount',
     },
@@ -50149,7 +50149,7 @@ BridgedClass _createRenderRepaintBoundaryBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -50214,7 +50214,7 @@ BridgedClass _createRenderIgnorePointerBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderIgnorePointer>(target, 'RenderIgnorePointer').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderIgnorePointer>(target, 'RenderIgnorePointer').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderIgnorePointer>(target, 'RenderIgnorePointer').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'ignoring': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderIgnorePointer>(target, 'RenderIgnorePointer').ignoring = D4.extractBridgedArg<bool>(value, 'ignoring'),
     },
@@ -50843,7 +50843,7 @@ BridgedClass _createRenderIgnorePointerBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'ignoring': 'bool get ignoring',
     },
     setterSignatures: {
@@ -50851,7 +50851,7 @@ BridgedClass _createRenderIgnorePointerBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'ignoring': 'set ignoring(bool value)',
     },
   );
@@ -50917,7 +50917,7 @@ BridgedClass _createRenderOffstageBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderOffstage>(target, 'RenderOffstage').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderOffstage>(target, 'RenderOffstage').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderOffstage>(target, 'RenderOffstage').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'offstage': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderOffstage>(target, 'RenderOffstage').offstage = D4.extractBridgedArg<bool>(value, 'offstage'),
     },
@@ -51546,7 +51546,7 @@ BridgedClass _createRenderOffstageBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'offstage': 'bool get offstage',
     },
     setterSignatures: {
@@ -51554,7 +51554,7 @@ BridgedClass _createRenderOffstageBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'offstage': 'set offstage(bool value)',
     },
   );
@@ -51620,7 +51620,7 @@ BridgedClass _createRenderAbsorbPointerBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderAbsorbPointer>(target, 'RenderAbsorbPointer').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderAbsorbPointer>(target, 'RenderAbsorbPointer').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderAbsorbPointer>(target, 'RenderAbsorbPointer').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'absorbing': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderAbsorbPointer>(target, 'RenderAbsorbPointer').absorbing = D4.extractBridgedArg<bool>(value, 'absorbing'),
     },
@@ -52249,7 +52249,7 @@ BridgedClass _createRenderAbsorbPointerBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'absorbing': 'bool get absorbing',
     },
     setterSignatures: {
@@ -52257,7 +52257,7 @@ BridgedClass _createRenderAbsorbPointerBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'absorbing': 'set absorbing(bool value)',
     },
   );
@@ -52331,7 +52331,7 @@ BridgedClass _createRenderMetaDataBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderMetaData>(target, 'RenderMetaData').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderMetaData>(target, 'RenderMetaData').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderMetaData>(target, 'RenderMetaData').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'behavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderMetaData>(target, 'RenderMetaData').behavior = D4.extractBridgedArg<$flutter_62.HitTestBehavior>(value, 'behavior'),
       'metaData': (visitor, target, value) => 
@@ -52962,7 +52962,7 @@ BridgedClass _createRenderMetaDataBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'behavior': 'HitTestBehavior get behavior',
       'metaData': 'dynamic get metaData',
     },
@@ -52971,7 +52971,7 @@ BridgedClass _createRenderMetaDataBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'behavior': 'set behavior(HitTestBehavior value)',
       'metaData': 'set metaData(dynamic value)',
     },
@@ -53049,7 +53049,7 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'behavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderSemanticsGestureHandler>(target, 'RenderSemanticsGestureHandler').behavior = D4.extractBridgedArg<$flutter_62.HitTestBehavior>(value, 'behavior'),
       'scrollFactor': (visitor, target, value) => 
@@ -53698,7 +53698,7 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'behavior': 'HitTestBehavior get behavior',
       'scrollFactor': 'double get scrollFactor',
       'validActions': 'Set<SemanticsAction>? get validActions',
@@ -53712,7 +53712,7 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'behavior': 'set behavior(HitTestBehavior value)',
       'scrollFactor': 'set scrollFactor(dynamic value)',
       'validActions': 'set validActions(Set<SemanticsAction>? value)',
@@ -53796,7 +53796,7 @@ BridgedClass _createRenderSemanticsAnnotationsBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderSemanticsAnnotations>(target, 'RenderSemanticsAnnotations').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderSemanticsAnnotations>(target, 'RenderSemanticsAnnotations').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderSemanticsAnnotations>(target, 'RenderSemanticsAnnotations').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'properties': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderSemanticsAnnotations>(target, 'RenderSemanticsAnnotations').properties = D4.extractBridgedArg<$flutter_92.SemanticsProperties>(value, 'properties'),
       'container': (visitor, target, value) => 
@@ -54450,7 +54450,7 @@ BridgedClass _createRenderSemanticsAnnotationsBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'properties': 'SemanticsProperties get properties',
       'container': 'bool get container',
       'explicitChildNodes': 'bool get explicitChildNodes',
@@ -54464,7 +54464,7 @@ BridgedClass _createRenderSemanticsAnnotationsBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'properties': 'set properties(SemanticsProperties value)',
       'container': 'set container(bool value)',
       'explicitChildNodes': 'set explicitChildNodes(bool value)',
@@ -54536,7 +54536,7 @@ BridgedClass _createRenderBlockSemanticsBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderBlockSemantics>(target, 'RenderBlockSemantics').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderBlockSemantics>(target, 'RenderBlockSemantics').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderBlockSemantics>(target, 'RenderBlockSemantics').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'blocking': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderBlockSemantics>(target, 'RenderBlockSemantics').blocking = D4.extractBridgedArg<bool>(value, 'blocking'),
     },
@@ -55165,7 +55165,7 @@ BridgedClass _createRenderBlockSemanticsBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'blocking': 'bool get blocking',
     },
     setterSignatures: {
@@ -55173,7 +55173,7 @@ BridgedClass _createRenderBlockSemanticsBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'blocking': 'set blocking(bool value)',
     },
   );
@@ -55237,7 +55237,7 @@ BridgedClass _createRenderMergeSemanticsBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderMergeSemantics>(target, 'RenderMergeSemantics').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderMergeSemantics>(target, 'RenderMergeSemantics').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderMergeSemantics>(target, 'RenderMergeSemantics').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -55864,14 +55864,14 @@ BridgedClass _createRenderMergeSemanticsBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -55936,7 +55936,7 @@ BridgedClass _createRenderExcludeSemanticsBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderExcludeSemantics>(target, 'RenderExcludeSemantics').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderExcludeSemantics>(target, 'RenderExcludeSemantics').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderExcludeSemantics>(target, 'RenderExcludeSemantics').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'excluding': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderExcludeSemantics>(target, 'RenderExcludeSemantics').excluding = D4.extractBridgedArg<bool>(value, 'excluding'),
     },
@@ -56565,7 +56565,7 @@ BridgedClass _createRenderExcludeSemanticsBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'excluding': 'bool get excluding',
     },
     setterSignatures: {
@@ -56573,7 +56573,7 @@ BridgedClass _createRenderExcludeSemanticsBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'excluding': 'set excluding(bool value)',
     },
   );
@@ -56639,7 +56639,7 @@ BridgedClass _createRenderIndexedSemanticsBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderIndexedSemantics>(target, 'RenderIndexedSemantics').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderIndexedSemantics>(target, 'RenderIndexedSemantics').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderIndexedSemantics>(target, 'RenderIndexedSemantics').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'index': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderIndexedSemantics>(target, 'RenderIndexedSemantics').index = D4.extractBridgedArg<int>(value, 'index'),
     },
@@ -57268,7 +57268,7 @@ BridgedClass _createRenderIndexedSemanticsBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'index': 'int get index',
     },
     setterSignatures: {
@@ -57276,7 +57276,7 @@ BridgedClass _createRenderIndexedSemanticsBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'index': 'set index(int value)',
     },
   );
@@ -57342,7 +57342,7 @@ BridgedClass _createRenderLeaderLayerBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderLeaderLayer>(target, 'RenderLeaderLayer').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderLeaderLayer>(target, 'RenderLeaderLayer').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderLeaderLayer>(target, 'RenderLeaderLayer').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'link': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderLeaderLayer>(target, 'RenderLeaderLayer').link = D4.extractBridgedArg<$flutter_53.LayerLink>(value, 'link'),
     },
@@ -57971,7 +57971,7 @@ BridgedClass _createRenderLeaderLayerBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'link': 'LayerLink get link',
     },
     setterSignatures: {
@@ -57979,7 +57979,7 @@ BridgedClass _createRenderLeaderLayerBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'link': 'set link(LayerLink value)',
     },
   );
@@ -58053,7 +58053,7 @@ BridgedClass _createRenderFollowerLayerBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderFollowerLayer>(target, 'RenderFollowerLayer').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderFollowerLayer>(target, 'RenderFollowerLayer').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderFollowerLayer>(target, 'RenderFollowerLayer').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'link': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderFollowerLayer>(target, 'RenderFollowerLayer').link = D4.extractBridgedArg<$flutter_53.LayerLink>(value, 'link'),
       'showWhenUnlinked': (visitor, target, value) => 
@@ -58695,7 +58695,7 @@ BridgedClass _createRenderFollowerLayerBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'link': 'LayerLink get link',
       'showWhenUnlinked': 'bool get showWhenUnlinked',
       'offset': 'Offset get offset',
@@ -58707,7 +58707,7 @@ BridgedClass _createRenderFollowerLayerBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'link': 'set link(LayerLink value)',
       'showWhenUnlinked': 'set showWhenUnlinked(bool value)',
       'offset': 'set offset(Offset value)',
@@ -58779,7 +58779,7 @@ BridgedClass _createRenderAnnotatedRegionBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderAnnotatedRegion>(target, 'RenderAnnotatedRegion').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderAnnotatedRegion>(target, 'RenderAnnotatedRegion').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderAnnotatedRegion>(target, 'RenderAnnotatedRegion').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'value': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderAnnotatedRegion>(target, 'RenderAnnotatedRegion').value = D4.extractBridgedArg<Object>(value, 'value'),
       'sized': (visitor, target, value) => 
@@ -59410,7 +59410,7 @@ BridgedClass _createRenderAnnotatedRegionBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'value': 'T get value',
       'sized': 'bool get sized',
     },
@@ -59419,7 +59419,7 @@ BridgedClass _createRenderAnnotatedRegionBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'value': 'set value(T value)',
       'sized': 'set sized(bool value)',
     },
@@ -59482,7 +59482,7 @@ BridgedClass _createRenderProxyBoxMixinBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderProxyBoxMixin>(target, 'RenderProxyBoxMixin').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderProxyBoxMixin>(target, 'RenderProxyBoxMixin').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderProxyBoxMixin>(target, 'RenderProxyBoxMixin').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -60106,14 +60106,14 @@ BridgedClass _createRenderProxyBoxMixinBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'T get child',
+      'child': 'T? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(T value)',
+      'child': 'set child(T? value)',
     },
   );
 }
@@ -60172,7 +60172,7 @@ BridgedClass _createRenderAnimatedOpacityMixinBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderAnimatedOpacityMixin>(target, 'RenderAnimatedOpacityMixin').layer = D4.extractBridgedArgOrNull<$flutter_53.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_62.RenderAnimatedOpacityMixin>(target, 'RenderAnimatedOpacityMixin').child = D4.extractBridgedArg<$flutter_58.RenderObject>(value, 'child'),
+        D4.validateTarget<$flutter_62.RenderAnimatedOpacityMixin>(target, 'RenderAnimatedOpacityMixin').child = D4.extractBridgedArgOrNull<$flutter_58.RenderObject>(value, 'child'),
       'opacity': (visitor, target, value) => 
         D4.validateTarget<$flutter_62.RenderAnimatedOpacityMixin>(target, 'RenderAnimatedOpacityMixin').opacity = D4.extractBridgedArg<$flutter_1.Animation<double>>(value, 'opacity'),
       'alwaysIncludeSemantics': (visitor, target, value) => 
@@ -60595,7 +60595,7 @@ BridgedClass _createRenderAnimatedOpacityMixinBridge() {
       'semanticBounds': 'Rect get semanticBounds',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'T get child',
+      'child': 'T? get child',
       'opacity': 'Animation<double> get opacity',
       'alwaysIncludeSemantics': 'bool get alwaysIncludeSemantics',
     },
@@ -60603,7 +60603,7 @@ BridgedClass _createRenderAnimatedOpacityMixinBridge() {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(T value)',
+      'child': 'set child(T? value)',
       'opacity': 'set opacity(Animation<double> value)',
       'alwaysIncludeSemantics': 'set alwaysIncludeSemantics(bool value)',
     },
@@ -60666,7 +60666,7 @@ BridgedClass _createRenderProxySliverBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderProxySliver>(target, 'RenderProxySliver').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_63.RenderProxySliver>(target, 'RenderProxySliver').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_63.RenderProxySliver>(target, 'RenderProxySliver').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -61167,14 +61167,14 @@ BridgedClass _createRenderProxySliverBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
     },
   );
 }
@@ -61242,7 +61242,7 @@ BridgedClass _createRenderSliverOpacityBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverOpacity>(target, 'RenderSliverOpacity').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_63.RenderSliverOpacity>(target, 'RenderSliverOpacity').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_63.RenderSliverOpacity>(target, 'RenderSliverOpacity').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
       'opacity': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverOpacity>(target, 'RenderSliverOpacity').opacity = D4.extractBridgedArg<double>(value, 'opacity'),
       'alwaysIncludeSemantics': (visitor, target, value) => 
@@ -61750,7 +61750,7 @@ BridgedClass _createRenderSliverOpacityBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
       'opacity': 'double get opacity',
       'alwaysIncludeSemantics': 'bool get alwaysIncludeSemantics',
     },
@@ -61759,7 +61759,7 @@ BridgedClass _createRenderSliverOpacityBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
       'opacity': 'set opacity(double value)',
       'alwaysIncludeSemantics': 'set alwaysIncludeSemantics(bool value)',
     },
@@ -61827,7 +61827,7 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverIgnorePointer>(target, 'RenderSliverIgnorePointer').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_63.RenderSliverIgnorePointer>(target, 'RenderSliverIgnorePointer').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_63.RenderSliverIgnorePointer>(target, 'RenderSliverIgnorePointer').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
       'ignoring': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverIgnorePointer>(target, 'RenderSliverIgnorePointer').ignoring = D4.extractBridgedArg<bool>(value, 'ignoring'),
     },
@@ -62333,7 +62333,7 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
       'ignoring': 'bool get ignoring',
     },
     setterSignatures: {
@@ -62341,7 +62341,7 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
       'ignoring': 'set ignoring(bool value)',
     },
   );
@@ -62408,7 +62408,7 @@ BridgedClass _createRenderSliverOffstageBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverOffstage>(target, 'RenderSliverOffstage').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_63.RenderSliverOffstage>(target, 'RenderSliverOffstage').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_63.RenderSliverOffstage>(target, 'RenderSliverOffstage').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
       'offstage': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverOffstage>(target, 'RenderSliverOffstage').offstage = D4.extractBridgedArg<bool>(value, 'offstage'),
     },
@@ -62914,7 +62914,7 @@ BridgedClass _createRenderSliverOffstageBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
       'offstage': 'bool get offstage',
     },
     setterSignatures: {
@@ -62922,7 +62922,7 @@ BridgedClass _createRenderSliverOffstageBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
       'offstage': 'set offstage(bool value)',
     },
   );
@@ -62991,7 +62991,7 @@ BridgedClass _createRenderSliverAnimatedOpacityBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverAnimatedOpacity>(target, 'RenderSliverAnimatedOpacity').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_63.RenderSliverAnimatedOpacity>(target, 'RenderSliverAnimatedOpacity').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_63.RenderSliverAnimatedOpacity>(target, 'RenderSliverAnimatedOpacity').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
       'opacity': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverAnimatedOpacity>(target, 'RenderSliverAnimatedOpacity').opacity = D4.extractBridgedArg<$flutter_1.Animation<double>>(value, 'opacity'),
       'alwaysIncludeSemantics': (visitor, target, value) => 
@@ -63499,7 +63499,7 @@ BridgedClass _createRenderSliverAnimatedOpacityBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
       'opacity': 'Animation<double> get opacity',
       'alwaysIncludeSemantics': 'bool get alwaysIncludeSemantics',
     },
@@ -63508,7 +63508,7 @@ BridgedClass _createRenderSliverAnimatedOpacityBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
       'opacity': 'set opacity(Animation<double> value)',
       'alwaysIncludeSemantics': 'set alwaysIncludeSemantics(bool value)',
     },
@@ -63575,7 +63575,7 @@ BridgedClass _createRenderSliverConstrainedCrossAxisBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverConstrainedCrossAxis>(target, 'RenderSliverConstrainedCrossAxis').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_63.RenderSliverConstrainedCrossAxis>(target, 'RenderSliverConstrainedCrossAxis').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_63.RenderSliverConstrainedCrossAxis>(target, 'RenderSliverConstrainedCrossAxis').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
       'maxExtent': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverConstrainedCrossAxis>(target, 'RenderSliverConstrainedCrossAxis').maxExtent = D4.extractBridgedArg<double>(value, 'maxExtent'),
     },
@@ -64081,7 +64081,7 @@ BridgedClass _createRenderSliverConstrainedCrossAxisBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
       'maxExtent': 'double get maxExtent',
     },
     setterSignatures: {
@@ -64089,7 +64089,7 @@ BridgedClass _createRenderSliverConstrainedCrossAxisBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
       'maxExtent': 'set maxExtent(double value)',
     },
   );
@@ -64168,7 +64168,7 @@ BridgedClass _createRenderSliverSemanticsAnnotationsBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverSemanticsAnnotations>(target, 'RenderSliverSemanticsAnnotations').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_63.RenderSliverSemanticsAnnotations>(target, 'RenderSliverSemanticsAnnotations').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_63.RenderSliverSemanticsAnnotations>(target, 'RenderSliverSemanticsAnnotations').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
       'properties': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderSliverSemanticsAnnotations>(target, 'RenderSliverSemanticsAnnotations').properties = D4.extractBridgedArg<$flutter_92.SemanticsProperties>(value, 'properties'),
       'container': (visitor, target, value) => 
@@ -64699,7 +64699,7 @@ BridgedClass _createRenderSliverSemanticsAnnotationsBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
       'properties': 'SemanticsProperties get properties',
       'container': 'bool get container',
       'explicitChildNodes': 'bool get explicitChildNodes',
@@ -64713,7 +64713,7 @@ BridgedClass _createRenderSliverSemanticsAnnotationsBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
       'properties': 'set properties(SemanticsProperties value)',
       'container': 'set container(bool value)',
       'explicitChildNodes': 'set explicitChildNodes(bool value)',
@@ -64787,7 +64787,7 @@ BridgedClass _createRenderRotatedBoxBridge() {
       'quarterTurns': (visitor, target, value) => 
         D4.validateTarget<$flutter_64.RenderRotatedBox>(target, 'RenderRotatedBox').quarterTurns = D4.extractBridgedArg<int>(value, 'quarterTurns'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_64.RenderRotatedBox>(target, 'RenderRotatedBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_64.RenderRotatedBox>(target, 'RenderRotatedBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -65400,7 +65400,7 @@ BridgedClass _createRenderRotatedBoxBridge() {
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
       'quarterTurns': 'int get quarterTurns',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -65408,7 +65408,7 @@ BridgedClass _createRenderRotatedBoxBridge() {
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
       'quarterTurns': 'set quarterTurns(int value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -66365,7 +66365,7 @@ BridgedClass _createRenderShiftedBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderShiftedBox>(target, 'RenderShiftedBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_67.RenderShiftedBox>(target, 'RenderShiftedBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_67.RenderShiftedBox>(target, 'RenderShiftedBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -66982,14 +66982,14 @@ BridgedClass _createRenderShiftedBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -67056,7 +67056,7 @@ BridgedClass _createRenderPaddingBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderPadding>(target, 'RenderPadding').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_67.RenderPadding>(target, 'RenderPadding').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_67.RenderPadding>(target, 'RenderPadding').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'padding': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderPadding>(target, 'RenderPadding').padding = D4.extractBridgedArg<$flutter_30.EdgeInsetsGeometry>(value, 'padding'),
       'textDirection': (visitor, target, value) => 
@@ -67687,7 +67687,7 @@ BridgedClass _createRenderPaddingBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'padding': 'EdgeInsetsGeometry get padding',
       'textDirection': 'TextDirection? get textDirection',
     },
@@ -67696,7 +67696,7 @@ BridgedClass _createRenderPaddingBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'padding': 'set padding(EdgeInsetsGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
     },
@@ -67761,7 +67761,7 @@ BridgedClass _createRenderAligningShiftedBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderAligningShiftedBox>(target, 'RenderAligningShiftedBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_67.RenderAligningShiftedBox>(target, 'RenderAligningShiftedBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_67.RenderAligningShiftedBox>(target, 'RenderAligningShiftedBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'alignment': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderAligningShiftedBox>(target, 'RenderAligningShiftedBox').alignment = D4.extractBridgedArg<$flutter_21.AlignmentGeometry>(value, 'alignment'),
       'textDirection': (visitor, target, value) => 
@@ -68388,7 +68388,7 @@ BridgedClass _createRenderAligningShiftedBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'resolvedAlignment': 'Alignment get resolvedAlignment',
       'alignment': 'AlignmentGeometry get alignment',
       'textDirection': 'TextDirection? get textDirection',
@@ -68398,7 +68398,7 @@ BridgedClass _createRenderAligningShiftedBoxBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'alignment': 'set alignment(AlignmentGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
     },
@@ -68472,7 +68472,7 @@ BridgedClass _createRenderPositionedBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderPositionedBox>(target, 'RenderPositionedBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_67.RenderPositionedBox>(target, 'RenderPositionedBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_67.RenderPositionedBox>(target, 'RenderPositionedBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'alignment': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderPositionedBox>(target, 'RenderPositionedBox').alignment = D4.extractBridgedArg<$flutter_21.AlignmentGeometry>(value, 'alignment'),
       'textDirection': (visitor, target, value) => 
@@ -69113,7 +69113,7 @@ BridgedClass _createRenderPositionedBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'resolvedAlignment': 'Alignment get resolvedAlignment',
       'alignment': 'AlignmentGeometry get alignment',
       'textDirection': 'TextDirection? get textDirection',
@@ -69125,7 +69125,7 @@ BridgedClass _createRenderPositionedBoxBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'alignment': 'set alignment(AlignmentGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
       'widthFactor': 'set widthFactor(double? value)',
@@ -69207,7 +69207,7 @@ BridgedClass _createRenderConstrainedOverflowBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderConstrainedOverflowBox>(target, 'RenderConstrainedOverflowBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_67.RenderConstrainedOverflowBox>(target, 'RenderConstrainedOverflowBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_67.RenderConstrainedOverflowBox>(target, 'RenderConstrainedOverflowBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'alignment': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderConstrainedOverflowBox>(target, 'RenderConstrainedOverflowBox').alignment = D4.extractBridgedArg<$flutter_21.AlignmentGeometry>(value, 'alignment'),
       'textDirection': (visitor, target, value) => 
@@ -69854,7 +69854,7 @@ BridgedClass _createRenderConstrainedOverflowBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'resolvedAlignment': 'Alignment get resolvedAlignment',
       'alignment': 'AlignmentGeometry get alignment',
       'textDirection': 'TextDirection? get textDirection',
@@ -69869,7 +69869,7 @@ BridgedClass _createRenderConstrainedOverflowBoxBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'alignment': 'set alignment(AlignmentGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
       'minWidth': 'set minWidth(double? value)',
@@ -69951,7 +69951,7 @@ BridgedClass _createRenderConstraintsTransformBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderConstraintsTransformBox>(target, 'RenderConstraintsTransformBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_67.RenderConstraintsTransformBox>(target, 'RenderConstraintsTransformBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_67.RenderConstraintsTransformBox>(target, 'RenderConstraintsTransformBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'alignment': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderConstraintsTransformBox>(target, 'RenderConstraintsTransformBox').alignment = D4.extractBridgedArg<$flutter_21.AlignmentGeometry>(value, 'alignment'),
       'textDirection': (visitor, target, value) => 
@@ -70606,7 +70606,7 @@ BridgedClass _createRenderConstraintsTransformBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'resolvedAlignment': 'Alignment get resolvedAlignment',
       'alignment': 'AlignmentGeometry get alignment',
       'textDirection': 'TextDirection? get textDirection',
@@ -70618,7 +70618,7 @@ BridgedClass _createRenderConstraintsTransformBoxBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'alignment': 'set alignment(AlignmentGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
       'constraintsTransform': 'set constraintsTransform(BoxConstraintsTransform value)',
@@ -70692,7 +70692,7 @@ BridgedClass _createRenderSizedOverflowBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderSizedOverflowBox>(target, 'RenderSizedOverflowBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_67.RenderSizedOverflowBox>(target, 'RenderSizedOverflowBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_67.RenderSizedOverflowBox>(target, 'RenderSizedOverflowBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'alignment': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderSizedOverflowBox>(target, 'RenderSizedOverflowBox').alignment = D4.extractBridgedArg<$flutter_21.AlignmentGeometry>(value, 'alignment'),
       'textDirection': (visitor, target, value) => 
@@ -71331,7 +71331,7 @@ BridgedClass _createRenderSizedOverflowBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'resolvedAlignment': 'Alignment get resolvedAlignment',
       'alignment': 'AlignmentGeometry get alignment',
       'textDirection': 'TextDirection? get textDirection',
@@ -71342,7 +71342,7 @@ BridgedClass _createRenderSizedOverflowBoxBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'alignment': 'set alignment(AlignmentGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
       'requestedSize': 'set requestedSize(Size value)',
@@ -71417,7 +71417,7 @@ BridgedClass _createRenderFractionallySizedOverflowBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderFractionallySizedOverflowBox>(target, 'RenderFractionallySizedOverflowBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_67.RenderFractionallySizedOverflowBox>(target, 'RenderFractionallySizedOverflowBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_67.RenderFractionallySizedOverflowBox>(target, 'RenderFractionallySizedOverflowBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'alignment': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderFractionallySizedOverflowBox>(target, 'RenderFractionallySizedOverflowBox').alignment = D4.extractBridgedArg<$flutter_21.AlignmentGeometry>(value, 'alignment'),
       'textDirection': (visitor, target, value) => 
@@ -72058,7 +72058,7 @@ BridgedClass _createRenderFractionallySizedOverflowBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'resolvedAlignment': 'Alignment get resolvedAlignment',
       'alignment': 'AlignmentGeometry get alignment',
       'textDirection': 'TextDirection? get textDirection',
@@ -72070,7 +72070,7 @@ BridgedClass _createRenderFractionallySizedOverflowBoxBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'alignment': 'set alignment(AlignmentGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
       'widthFactor': 'set widthFactor(double? value)',
@@ -72187,7 +72187,7 @@ BridgedClass _createRenderCustomSingleChildLayoutBoxBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderCustomSingleChildLayoutBox>(target, 'RenderCustomSingleChildLayoutBox').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_67.RenderCustomSingleChildLayoutBox>(target, 'RenderCustomSingleChildLayoutBox').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_67.RenderCustomSingleChildLayoutBox>(target, 'RenderCustomSingleChildLayoutBox').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'delegate': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderCustomSingleChildLayoutBox>(target, 'RenderCustomSingleChildLayoutBox').delegate = D4.extractBridgedArg<$flutter_67.SingleChildLayoutDelegate>(value, 'delegate'),
     },
@@ -72816,7 +72816,7 @@ BridgedClass _createRenderCustomSingleChildLayoutBoxBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'delegate': 'SingleChildLayoutDelegate get delegate',
     },
     setterSignatures: {
@@ -72824,7 +72824,7 @@ BridgedClass _createRenderCustomSingleChildLayoutBoxBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'delegate': 'set delegate(SingleChildLayoutDelegate value)',
     },
   );
@@ -72892,7 +72892,7 @@ BridgedClass _createRenderBaselineBridge() {
       'size': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderBaseline>(target, 'RenderBaseline').size = D4.extractBridgedArg<Size>(value, 'size'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_67.RenderBaseline>(target, 'RenderBaseline').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_67.RenderBaseline>(target, 'RenderBaseline').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'baseline': (visitor, target, value) => 
         D4.validateTarget<$flutter_67.RenderBaseline>(target, 'RenderBaseline').baseline = D4.extractBridgedArg<double>(value, 'baseline'),
       'baselineType': (visitor, target, value) => 
@@ -73523,7 +73523,7 @@ BridgedClass _createRenderBaselineBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'hasSize': 'bool get hasSize',
       'size': 'Size get size',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'baseline': 'double get baseline',
       'baselineType': 'TextBaseline get baselineType',
     },
@@ -73532,7 +73532,7 @@ BridgedClass _createRenderBaselineBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'size': 'set size(Size value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'baseline': 'set baseline(double value)',
       'baselineType': 'set baselineType(TextBaseline value)',
     },
@@ -74036,9 +74036,9 @@ BridgedClass _createSliverLogicalContainerParentDataBridge() {
       'layoutOffset': (visitor, target, value) => 
         D4.validateTarget<$flutter_68.SliverLogicalContainerParentData>(target, 'SliverLogicalContainerParentData').layoutOffset = D4.extractBridgedArgOrNull<double>(value, 'layoutOffset'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_68.SliverLogicalContainerParentData>(target, 'SliverLogicalContainerParentData').previousSibling = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_68.SliverLogicalContainerParentData>(target, 'SliverLogicalContainerParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_68.SliverLogicalContainerParentData>(target, 'SliverLogicalContainerParentData').nextSibling = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_68.SliverLogicalContainerParentData>(target, 'SliverLogicalContainerParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'nextSibling'),
     },
     methods: {
       'detach': (visitor, target, positional, named, typeArgs) {
@@ -74060,13 +74060,13 @@ BridgedClass _createSliverLogicalContainerParentDataBridge() {
     },
     getterSignatures: {
       'layoutOffset': 'double? get layoutOffset',
-      'previousSibling': 'RenderSliver get previousSibling',
-      'nextSibling': 'RenderSliver get nextSibling',
+      'previousSibling': 'RenderSliver? get previousSibling',
+      'nextSibling': 'RenderSliver? get nextSibling',
     },
     setterSignatures: {
       'layoutOffset': 'set layoutOffset(double? value)',
-      'previousSibling': 'set previousSibling(RenderSliver value)',
-      'nextSibling': 'set nextSibling(RenderSliver value)',
+      'previousSibling': 'set previousSibling(RenderSliver? value)',
+      'nextSibling': 'set nextSibling(RenderSliver? value)',
     },
   );
 }
@@ -74160,9 +74160,9 @@ BridgedClass _createSliverPhysicalContainerParentDataBridge() {
       'crossAxisFlex': (visitor, target, value) => 
         D4.validateTarget<$flutter_68.SliverPhysicalContainerParentData>(target, 'SliverPhysicalContainerParentData').crossAxisFlex = D4.extractBridgedArgOrNull<int>(value, 'crossAxisFlex'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_68.SliverPhysicalContainerParentData>(target, 'SliverPhysicalContainerParentData').previousSibling = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_68.SliverPhysicalContainerParentData>(target, 'SliverPhysicalContainerParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_68.SliverPhysicalContainerParentData>(target, 'SliverPhysicalContainerParentData').nextSibling = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_68.SliverPhysicalContainerParentData>(target, 'SliverPhysicalContainerParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'nextSibling'),
     },
     methods: {
       'detach': (visitor, target, positional, named, typeArgs) {
@@ -74193,14 +74193,14 @@ BridgedClass _createSliverPhysicalContainerParentDataBridge() {
     getterSignatures: {
       'paintOffset': 'Offset get paintOffset',
       'crossAxisFlex': 'int? get crossAxisFlex',
-      'previousSibling': 'RenderSliver get previousSibling',
-      'nextSibling': 'RenderSliver get nextSibling',
+      'previousSibling': 'RenderSliver? get previousSibling',
+      'nextSibling': 'RenderSliver? get nextSibling',
     },
     setterSignatures: {
       'paintOffset': 'set paintOffset(Offset value)',
       'crossAxisFlex': 'set crossAxisFlex(int? value)',
-      'previousSibling': 'set previousSibling(RenderSliver value)',
-      'nextSibling': 'set nextSibling(RenderSliver value)',
+      'previousSibling': 'set previousSibling(RenderSliver? value)',
+      'nextSibling': 'set nextSibling(RenderSliver? value)',
     },
   );
 }
@@ -74825,7 +74825,7 @@ BridgedClass _createRenderSliverSingleBoxAdapterBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_68.RenderSliverSingleBoxAdapter>(target, 'RenderSliverSingleBoxAdapter').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_68.RenderSliverSingleBoxAdapter>(target, 'RenderSliverSingleBoxAdapter').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_68.RenderSliverSingleBoxAdapter>(target, 'RenderSliverSingleBoxAdapter').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -75362,14 +75362,14 @@ BridgedClass _createRenderSliverSingleBoxAdapterBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -75433,7 +75433,7 @@ BridgedClass _createRenderSliverToBoxAdapterBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_68.RenderSliverToBoxAdapter>(target, 'RenderSliverToBoxAdapter').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_68.RenderSliverToBoxAdapter>(target, 'RenderSliverToBoxAdapter').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_68.RenderSliverToBoxAdapter>(target, 'RenderSliverToBoxAdapter').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -75973,14 +75973,14 @@ BridgedClass _createRenderSliverToBoxAdapterBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -76639,7 +76639,7 @@ BridgedClass _createRenderSliverClipRectBridge() {
     },
     setters: {
       'clipper': (visitor, target, value) => 
-        D4.validateTarget<$flutter_69.RenderSliverClipRect>(target, 'RenderSliverClipRect').clipper = D4.extractBridgedArg<$flutter_62.CustomClipper<$flutter_58.Rect>>(value, 'clipper'),
+        D4.validateTarget<$flutter_69.RenderSliverClipRect>(target, 'RenderSliverClipRect').clipper = D4.extractBridgedArgOrNull<$flutter_62.CustomClipper<$flutter_58.Rect>>(value, 'clipper'),
       'clipBehavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_69.RenderSliverClipRect>(target, 'RenderSliverClipRect').clipBehavior = D4.extractBridgedArg<Clip>(value, 'clipBehavior'),
       'clipOverlap': (visitor, target, value) => 
@@ -76653,7 +76653,7 @@ BridgedClass _createRenderSliverClipRectBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_69.RenderSliverClipRect>(target, 'RenderSliverClipRect').layer = D4.extractBridgedArgOrNull<$flutter_53.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_69.RenderSliverClipRect>(target, 'RenderSliverClipRect').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_69.RenderSliverClipRect>(target, 'RenderSliverClipRect').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
     },
     methods: {
       'buildClip': (visitor, target, positional, named, typeArgs) {
@@ -77160,7 +77160,7 @@ BridgedClass _createRenderSliverClipRectBridge() {
       'debugValidateChild': 'bool debugValidateChild(RenderObject child)',
     },
     getterSignatures: {
-      'clipper': 'CustomClipper<Rect> get clipper',
+      'clipper': 'CustomClipper<Rect>? get clipper',
       'clipBehavior': 'Clip get clipBehavior',
       'clipOverlap': 'ClipOverlapBehavior get clipOverlap',
       'semanticBounds': 'Rect get semanticBounds',
@@ -77193,17 +77193,17 @@ BridgedClass _createRenderSliverClipRectBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
     },
     setterSignatures: {
-      'clipper': 'set clipper(CustomClipper<Rect> value)',
+      'clipper': 'set clipper(CustomClipper<Rect>? value)',
       'clipBehavior': 'set clipBehavior(Clip value)',
       'clipOverlap': 'set clipOverlap(ClipOverlapBehavior value)',
       'geometry': 'set geometry(SliverGeometry? value)',
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
     },
   );
 }
@@ -77305,7 +77305,7 @@ BridgedClass _createRenderSliverClipRRectBridge() {
       'textDirection': (visitor, target, value) => 
         D4.validateTarget<$flutter_69.RenderSliverClipRRect>(target, 'RenderSliverClipRRect').textDirection = D4.extractBridgedArgOrNull<TextDirection>(value, 'textDirection'),
       'clipper': (visitor, target, value) => 
-        D4.validateTarget<$flutter_69.RenderSliverClipRRect>(target, 'RenderSliverClipRRect').clipper = D4.extractBridgedArg<$flutter_62.CustomClipper<$flutter_58.RRect>>(value, 'clipper'),
+        D4.validateTarget<$flutter_69.RenderSliverClipRRect>(target, 'RenderSliverClipRRect').clipper = D4.extractBridgedArgOrNull<$flutter_62.CustomClipper<$flutter_58.RRect>>(value, 'clipper'),
       'clipBehavior': (visitor, target, value) => 
         D4.validateTarget<$flutter_69.RenderSliverClipRRect>(target, 'RenderSliverClipRRect').clipBehavior = D4.extractBridgedArg<Clip>(value, 'clipBehavior'),
       'clipOverlap': (visitor, target, value) => 
@@ -77319,7 +77319,7 @@ BridgedClass _createRenderSliverClipRRectBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_69.RenderSliverClipRRect>(target, 'RenderSliverClipRRect').layer = D4.extractBridgedArgOrNull<$flutter_53.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_69.RenderSliverClipRRect>(target, 'RenderSliverClipRRect').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_69.RenderSliverClipRRect>(target, 'RenderSliverClipRRect').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
     },
     methods: {
       'buildClip': (visitor, target, positional, named, typeArgs) {
@@ -77828,7 +77828,7 @@ BridgedClass _createRenderSliverClipRRectBridge() {
     getterSignatures: {
       'borderRadius': 'BorderRadiusGeometry get borderRadius',
       'textDirection': 'TextDirection? get textDirection',
-      'clipper': 'CustomClipper<RRect> get clipper',
+      'clipper': 'CustomClipper<RRect>? get clipper',
       'clipBehavior': 'Clip get clipBehavior',
       'clipOverlap': 'ClipOverlapBehavior get clipOverlap',
       'semanticBounds': 'Rect get semanticBounds',
@@ -77861,19 +77861,19 @@ BridgedClass _createRenderSliverClipRRectBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
     },
     setterSignatures: {
       'borderRadius': 'set borderRadius(BorderRadiusGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
-      'clipper': 'set clipper(CustomClipper<RRect> value)',
+      'clipper': 'set clipper(CustomClipper<RRect>? value)',
       'clipBehavior': 'set clipBehavior(Clip value)',
       'clipOverlap': 'set clipOverlap(ClipOverlapBehavior value)',
       'geometry': 'set geometry(SliverGeometry? value)',
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
     },
   );
 }
@@ -78657,8 +78657,8 @@ BridgedClass _createRenderSliverFillViewportBridge() {
       'childManager': 'RenderSliverBoxChildManager get childManager',
       'debugChildIntegrityEnabled': 'bool get debugChildIntegrityEnabled',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
       'itemExtent': 'double get itemExtent',
       'itemExtentBuilder': 'ItemExtentBuilder? get itemExtentBuilder',
       'layoutDimensions': 'SliverLayoutDimensions get layoutDimensions',
@@ -78736,7 +78736,7 @@ BridgedClass _createRenderSliverFillRemainingWithScrollableBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_70.RenderSliverFillRemainingWithScrollable>(target, 'RenderSliverFillRemainingWithScrollable').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_70.RenderSliverFillRemainingWithScrollable>(target, 'RenderSliverFillRemainingWithScrollable').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_70.RenderSliverFillRemainingWithScrollable>(target, 'RenderSliverFillRemainingWithScrollable').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -79276,14 +79276,14 @@ BridgedClass _createRenderSliverFillRemainingWithScrollableBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -79347,7 +79347,7 @@ BridgedClass _createRenderSliverFillRemainingBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_70.RenderSliverFillRemaining>(target, 'RenderSliverFillRemaining').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_70.RenderSliverFillRemaining>(target, 'RenderSliverFillRemaining').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_70.RenderSliverFillRemaining>(target, 'RenderSliverFillRemaining').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -79887,14 +79887,14 @@ BridgedClass _createRenderSliverFillRemainingBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -79958,7 +79958,7 @@ BridgedClass _createRenderSliverFillRemainingAndOverscrollBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_70.RenderSliverFillRemainingAndOverscroll>(target, 'RenderSliverFillRemainingAndOverscroll').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_70.RenderSliverFillRemainingAndOverscroll>(target, 'RenderSliverFillRemainingAndOverscroll').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_70.RenderSliverFillRemainingAndOverscroll>(target, 'RenderSliverFillRemainingAndOverscroll').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -80498,14 +80498,14 @@ BridgedClass _createRenderSliverFillRemainingAndOverscrollBridge() {
       'ensureSemantics': 'bool get ensureSemantics',
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -81275,8 +81275,8 @@ BridgedClass _createRenderSliverFixedExtentBoxAdaptorBridge() {
       'childManager': 'RenderSliverBoxChildManager get childManager',
       'debugChildIntegrityEnabled': 'bool get debugChildIntegrityEnabled',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
       'itemExtent': 'double? get itemExtent',
       'itemExtentBuilder': 'ItemExtentBuilder? get itemExtentBuilder',
       'layoutDimensions': 'SliverLayoutDimensions get layoutDimensions',
@@ -82065,8 +82065,8 @@ BridgedClass _createRenderSliverFixedExtentListBridge() {
       'childManager': 'RenderSliverBoxChildManager get childManager',
       'debugChildIntegrityEnabled': 'bool get debugChildIntegrityEnabled',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
       'itemExtent': 'double get itemExtent',
       'itemExtentBuilder': 'ItemExtentBuilder? get itemExtentBuilder',
       'layoutDimensions': 'SliverLayoutDimensions get layoutDimensions',
@@ -82861,8 +82861,8 @@ BridgedClass _createRenderSliverVariedExtentListBridge() {
       'childManager': 'RenderSliverBoxChildManager get childManager',
       'debugChildIntegrityEnabled': 'bool get debugChildIntegrityEnabled',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
       'itemExtent': 'double? get itemExtent',
       'itemExtentBuilder': 'ItemExtentBuilder get itemExtentBuilder',
       'layoutDimensions': 'SliverLayoutDimensions get layoutDimensions',
@@ -83233,9 +83233,9 @@ BridgedClass _createSliverGridParentDataBridge() {
       'index': (visitor, target, value) => 
         D4.validateTarget<$flutter_72.SliverGridParentData>(target, 'SliverGridParentData').index = D4.extractBridgedArgOrNull<int>(value, 'index'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_72.SliverGridParentData>(target, 'SliverGridParentData').previousSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_72.SliverGridParentData>(target, 'SliverGridParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_72.SliverGridParentData>(target, 'SliverGridParentData').nextSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_72.SliverGridParentData>(target, 'SliverGridParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'nextSibling'),
       'keepAlive': (visitor, target, value) => 
         D4.validateTarget<$flutter_72.SliverGridParentData>(target, 'SliverGridParentData').keepAlive = D4.extractBridgedArg<bool>(value, 'keepAlive'),
       'crossAxisOffset': (visitor, target, value) => 
@@ -83263,16 +83263,16 @@ BridgedClass _createSliverGridParentDataBridge() {
       'layoutOffset': 'double? get layoutOffset',
       'index': 'int? get index',
       'keptAlive': 'bool get keptAlive',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
       'keepAlive': 'bool get keepAlive',
       'crossAxisOffset': 'double? get crossAxisOffset',
     },
     setterSignatures: {
       'layoutOffset': 'set layoutOffset(double? value)',
       'index': 'set index(int? value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
       'keepAlive': 'set keepAlive(bool value)',
       'crossAxisOffset': 'set crossAxisOffset(dynamic value)',
     },
@@ -84008,8 +84008,8 @@ BridgedClass _createRenderSliverGridBridge() {
       'childManager': 'RenderSliverBoxChildManager get childManager',
       'debugChildIntegrityEnabled': 'bool get debugChildIntegrityEnabled',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
       'gridDelegate': 'SliverGridDelegate get gridDelegate',
     },
     setterSignatures: {
@@ -84658,8 +84658,8 @@ BridgedClass _createRenderSliverCrossAxisGroupBridge() {
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderSliver get firstChild',
-      'lastChild': 'RenderSliver get lastChild',
+      'firstChild': 'RenderSliver? get firstChild',
+      'lastChild': 'RenderSliver? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -85305,8 +85305,8 @@ BridgedClass _createRenderSliverMainAxisGroupBridge() {
       'geometry': 'SliverGeometry? get geometry',
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderSliver get firstChild',
-      'lastChild': 'RenderSliver get lastChild',
+      'firstChild': 'RenderSliver? get firstChild',
+      'lastChild': 'RenderSliver? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -86042,8 +86042,8 @@ BridgedClass _createRenderSliverListBridge() {
       'childManager': 'RenderSliverBoxChildManager get childManager',
       'debugChildIntegrityEnabled': 'bool get debugChildIntegrityEnabled',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -86172,9 +86172,9 @@ BridgedClass _createSliverMultiBoxAdaptorParentDataBridge() {
       'index': (visitor, target, value) => 
         D4.validateTarget<$flutter_75.SliverMultiBoxAdaptorParentData>(target, 'SliverMultiBoxAdaptorParentData').index = D4.extractBridgedArgOrNull<int>(value, 'index'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_75.SliverMultiBoxAdaptorParentData>(target, 'SliverMultiBoxAdaptorParentData').previousSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_75.SliverMultiBoxAdaptorParentData>(target, 'SliverMultiBoxAdaptorParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_75.SliverMultiBoxAdaptorParentData>(target, 'SliverMultiBoxAdaptorParentData').nextSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_75.SliverMultiBoxAdaptorParentData>(target, 'SliverMultiBoxAdaptorParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'nextSibling'),
       'keepAlive': (visitor, target, value) => 
         D4.validateTarget<$flutter_75.SliverMultiBoxAdaptorParentData>(target, 'SliverMultiBoxAdaptorParentData').keepAlive = D4.extractBridgedArg<bool>(value, 'keepAlive'),
     },
@@ -86200,15 +86200,15 @@ BridgedClass _createSliverMultiBoxAdaptorParentDataBridge() {
       'layoutOffset': 'double? get layoutOffset',
       'index': 'int? get index',
       'keptAlive': 'bool get keptAlive',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
       'keepAlive': 'bool get keepAlive',
     },
     setterSignatures: {
       'layoutOffset': 'set layoutOffset(double? value)',
       'index': 'set index(dynamic value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
       'keepAlive': 'set keepAlive(bool value)',
     },
   );
@@ -86933,8 +86933,8 @@ BridgedClass _createRenderSliverMultiBoxAdaptorBridge() {
       'childManager': 'RenderSliverBoxChildManager get childManager',
       'debugChildIntegrityEnabled': 'bool get debugChildIntegrityEnabled',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -87619,7 +87619,7 @@ BridgedClass _createRenderSliverEdgeInsetsPaddingBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_76.RenderSliverEdgeInsetsPadding>(target, 'RenderSliverEdgeInsetsPadding').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_76.RenderSliverEdgeInsetsPadding>(target, 'RenderSliverEdgeInsetsPadding').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_76.RenderSliverEdgeInsetsPadding>(target, 'RenderSliverEdgeInsetsPadding').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -88132,14 +88132,14 @@ BridgedClass _createRenderSliverEdgeInsetsPaddingBridge() {
       'afterPadding': 'double get afterPadding',
       'mainAxisPadding': 'double get mainAxisPadding',
       'crossAxisPadding': 'double get crossAxisPadding',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
     },
   );
 }
@@ -88212,7 +88212,7 @@ BridgedClass _createRenderSliverPaddingBridge() {
       'geometry': (visitor, target, value) => 
         D4.validateTarget<$flutter_76.RenderSliverPadding>(target, 'RenderSliverPadding').geometry = D4.extractBridgedArgOrNull<$flutter_68.SliverGeometry>(value, 'geometry'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_76.RenderSliverPadding>(target, 'RenderSliverPadding').child = D4.extractBridgedArg<$flutter_68.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_76.RenderSliverPadding>(target, 'RenderSliverPadding').child = D4.extractBridgedArgOrNull<$flutter_68.RenderSliver>(value, 'child'),
       'padding': (visitor, target, value) => 
         D4.validateTarget<$flutter_76.RenderSliverPadding>(target, 'RenderSliverPadding').padding = D4.extractBridgedArg<$flutter_30.EdgeInsetsGeometry>(value, 'padding'),
       'textDirection': (visitor, target, value) => 
@@ -88732,7 +88732,7 @@ BridgedClass _createRenderSliverPaddingBridge() {
       'afterPadding': 'double get afterPadding',
       'mainAxisPadding': 'double get mainAxisPadding',
       'crossAxisPadding': 'double get crossAxisPadding',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
       'padding': 'EdgeInsetsGeometry get padding',
       'textDirection': 'TextDirection? get textDirection',
     },
@@ -88741,7 +88741,7 @@ BridgedClass _createRenderSliverPaddingBridge() {
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
       'padding': 'set padding(EdgeInsetsGeometry value)',
       'textDirection': 'set textDirection(TextDirection? value)',
     },
@@ -88872,7 +88872,7 @@ BridgedClass _createRenderSliverPersistentHeaderBridge() {
       'stretchConfiguration': (visitor, target, value) => 
         D4.validateTarget<$flutter_77.RenderSliverPersistentHeader>(target, 'RenderSliverPersistentHeader').stretchConfiguration = D4.extractBridgedArgOrNull<$flutter_77.OverScrollHeaderStretchConfiguration>(value, 'stretchConfiguration'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_77.RenderSliverPersistentHeader>(target, 'RenderSliverPersistentHeader').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_77.RenderSliverPersistentHeader>(target, 'RenderSliverPersistentHeader').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -89417,7 +89417,7 @@ BridgedClass _createRenderSliverPersistentHeaderBridge() {
       'childExtent': 'double get childExtent',
       'lastShrinkOffset': 'double get lastShrinkOffset',
       'lastOverlapsContent': 'bool get lastOverlapsContent',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -89425,7 +89425,7 @@ BridgedClass _createRenderSliverPersistentHeaderBridge() {
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
       'stretchConfiguration': 'set stretchConfiguration(dynamic value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -89494,7 +89494,7 @@ BridgedClass _createRenderSliverScrollingPersistentHeaderBridge() {
       'stretchConfiguration': (visitor, target, value) => 
         D4.validateTarget<$flutter_77.RenderSliverScrollingPersistentHeader>(target, 'RenderSliverScrollingPersistentHeader').stretchConfiguration = D4.extractBridgedArgOrNull<$flutter_77.OverScrollHeaderStretchConfiguration>(value, 'stretchConfiguration'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_77.RenderSliverScrollingPersistentHeader>(target, 'RenderSliverScrollingPersistentHeader').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_77.RenderSliverScrollingPersistentHeader>(target, 'RenderSliverScrollingPersistentHeader').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -90044,7 +90044,7 @@ BridgedClass _createRenderSliverScrollingPersistentHeaderBridge() {
       'childExtent': 'double get childExtent',
       'lastShrinkOffset': 'double get lastShrinkOffset',
       'lastOverlapsContent': 'bool get lastOverlapsContent',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -90052,7 +90052,7 @@ BridgedClass _createRenderSliverScrollingPersistentHeaderBridge() {
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
       'stretchConfiguration': 'set stretchConfiguration(OverScrollHeaderStretchConfiguration? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -90122,7 +90122,7 @@ BridgedClass _createRenderSliverPinnedPersistentHeaderBridge() {
       'stretchConfiguration': (visitor, target, value) => 
         D4.validateTarget<$flutter_77.RenderSliverPinnedPersistentHeader>(target, 'RenderSliverPinnedPersistentHeader').stretchConfiguration = D4.extractBridgedArgOrNull<$flutter_77.OverScrollHeaderStretchConfiguration>(value, 'stretchConfiguration'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_77.RenderSliverPinnedPersistentHeader>(target, 'RenderSliverPinnedPersistentHeader').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_77.RenderSliverPinnedPersistentHeader>(target, 'RenderSliverPinnedPersistentHeader').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'showOnScreenConfiguration': (visitor, target, value) => 
         D4.validateTarget<$flutter_77.RenderSliverPinnedPersistentHeader>(target, 'RenderSliverPinnedPersistentHeader').showOnScreenConfiguration = D4.extractBridgedArgOrNull<$flutter_77.PersistentHeaderShowOnScreenConfiguration>(value, 'showOnScreenConfiguration'),
     },
@@ -90669,7 +90669,7 @@ BridgedClass _createRenderSliverPinnedPersistentHeaderBridge() {
       'childExtent': 'double get childExtent',
       'lastShrinkOffset': 'double get lastShrinkOffset',
       'lastOverlapsContent': 'bool get lastOverlapsContent',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'showOnScreenConfiguration': 'PersistentHeaderShowOnScreenConfiguration? get showOnScreenConfiguration',
     },
     setterSignatures: {
@@ -90678,7 +90678,7 @@ BridgedClass _createRenderSliverPinnedPersistentHeaderBridge() {
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
       'stretchConfiguration': 'set stretchConfiguration(OverScrollHeaderStretchConfiguration? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'showOnScreenConfiguration': 'set showOnScreenConfiguration(dynamic value)',
     },
   );
@@ -90781,7 +90781,7 @@ BridgedClass _createRenderSliverFloatingPersistentHeaderBridge() {
       'stretchConfiguration': (visitor, target, value) => 
         D4.validateTarget<$flutter_77.RenderSliverFloatingPersistentHeader>(target, 'RenderSliverFloatingPersistentHeader').stretchConfiguration = D4.extractBridgedArgOrNull<$flutter_77.OverScrollHeaderStretchConfiguration>(value, 'stretchConfiguration'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_77.RenderSliverFloatingPersistentHeader>(target, 'RenderSliverFloatingPersistentHeader').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_77.RenderSliverFloatingPersistentHeader>(target, 'RenderSliverFloatingPersistentHeader').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'snapConfiguration': (visitor, target, value) => 
         D4.validateTarget<$flutter_77.RenderSliverFloatingPersistentHeader>(target, 'RenderSliverFloatingPersistentHeader').snapConfiguration = D4.extractBridgedArgOrNull<$flutter_77.FloatingHeaderSnapConfiguration>(value, 'snapConfiguration'),
       'showOnScreenConfiguration': (visitor, target, value) => 
@@ -91361,7 +91361,7 @@ BridgedClass _createRenderSliverFloatingPersistentHeaderBridge() {
       'childExtent': 'double get childExtent',
       'lastShrinkOffset': 'double get lastShrinkOffset',
       'lastOverlapsContent': 'bool get lastOverlapsContent',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'snapConfiguration': 'FloatingHeaderSnapConfiguration? get snapConfiguration',
       'showOnScreenConfiguration': 'PersistentHeaderShowOnScreenConfiguration? get showOnScreenConfiguration',
       'vsync': 'TickerProvider? get vsync',
@@ -91372,7 +91372,7 @@ BridgedClass _createRenderSliverFloatingPersistentHeaderBridge() {
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
       'stretchConfiguration': 'set stretchConfiguration(OverScrollHeaderStretchConfiguration? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'snapConfiguration': 'set snapConfiguration(dynamic value)',
       'showOnScreenConfiguration': 'set showOnScreenConfiguration(dynamic value)',
       'vsync': 'set vsync(TickerProvider? value)',
@@ -91447,7 +91447,7 @@ BridgedClass _createRenderSliverFloatingPinnedPersistentHeaderBridge() {
       'stretchConfiguration': (visitor, target, value) => 
         D4.validateTarget<$flutter_77.RenderSliverFloatingPinnedPersistentHeader>(target, 'RenderSliverFloatingPinnedPersistentHeader').stretchConfiguration = D4.extractBridgedArgOrNull<$flutter_77.OverScrollHeaderStretchConfiguration>(value, 'stretchConfiguration'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_77.RenderSliverFloatingPinnedPersistentHeader>(target, 'RenderSliverFloatingPinnedPersistentHeader').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_77.RenderSliverFloatingPinnedPersistentHeader>(target, 'RenderSliverFloatingPinnedPersistentHeader').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
       'snapConfiguration': (visitor, target, value) => 
         D4.validateTarget<$flutter_77.RenderSliverFloatingPinnedPersistentHeader>(target, 'RenderSliverFloatingPinnedPersistentHeader').snapConfiguration = D4.extractBridgedArgOrNull<$flutter_77.FloatingHeaderSnapConfiguration>(value, 'snapConfiguration'),
       'showOnScreenConfiguration': (visitor, target, value) => 
@@ -92027,7 +92027,7 @@ BridgedClass _createRenderSliverFloatingPinnedPersistentHeaderBridge() {
       'childExtent': 'double get childExtent',
       'lastShrinkOffset': 'double get lastShrinkOffset',
       'lastOverlapsContent': 'bool get lastOverlapsContent',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
       'snapConfiguration': 'FloatingHeaderSnapConfiguration? get snapConfiguration',
       'showOnScreenConfiguration': 'PersistentHeaderShowOnScreenConfiguration? get showOnScreenConfiguration',
       'vsync': 'TickerProvider? get vsync',
@@ -92038,7 +92038,7 @@ BridgedClass _createRenderSliverFloatingPinnedPersistentHeaderBridge() {
       'layer': 'set layer(ContainerLayer? value)',
       'geometry': 'set geometry(SliverGeometry? value)',
       'stretchConfiguration': 'set stretchConfiguration(OverScrollHeaderStretchConfiguration? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
       'snapConfiguration': 'set snapConfiguration(FloatingHeaderSnapConfiguration? value)',
       'showOnScreenConfiguration': 'set showOnScreenConfiguration(PersistentHeaderShowOnScreenConfiguration? value)',
       'vsync': 'set vsync(TickerProvider? value)',
@@ -92076,9 +92076,9 @@ BridgedClass _createTreeSliverNodeParentDataBridge() {
       'index': (visitor, target, value) => 
         D4.validateTarget<$flutter_78.TreeSliverNodeParentData>(target, 'TreeSliverNodeParentData').index = D4.extractBridgedArgOrNull<int>(value, 'index'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_78.TreeSliverNodeParentData>(target, 'TreeSliverNodeParentData').previousSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_78.TreeSliverNodeParentData>(target, 'TreeSliverNodeParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_78.TreeSliverNodeParentData>(target, 'TreeSliverNodeParentData').nextSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_78.TreeSliverNodeParentData>(target, 'TreeSliverNodeParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'nextSibling'),
       'keepAlive': (visitor, target, value) => 
         D4.validateTarget<$flutter_78.TreeSliverNodeParentData>(target, 'TreeSliverNodeParentData').keepAlive = D4.extractBridgedArg<bool>(value, 'keepAlive'),
       'depth': (visitor, target, value) => 
@@ -92106,16 +92106,16 @@ BridgedClass _createTreeSliverNodeParentDataBridge() {
       'layoutOffset': 'double? get layoutOffset',
       'index': 'int? get index',
       'keptAlive': 'bool get keptAlive',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
       'keepAlive': 'bool get keepAlive',
       'depth': 'int get depth',
     },
     setterSignatures: {
       'layoutOffset': 'set layoutOffset(double? value)',
       'index': 'set index(int? value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
       'keepAlive': 'set keepAlive(bool value)',
       'depth': 'set depth(dynamic value)',
     },
@@ -92948,8 +92948,8 @@ BridgedClass _createRenderTreeSliverBridge() {
       'childManager': 'RenderSliverBoxChildManager get childManager',
       'debugChildIntegrityEnabled': 'bool get debugChildIntegrityEnabled',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
       'itemExtent': 'double? get itemExtent',
       'itemExtentBuilder': 'ItemExtentBuilder get itemExtentBuilder',
       'layoutDimensions': 'SliverLayoutDimensions get layoutDimensions',
@@ -93141,9 +93141,9 @@ BridgedClass _createStackParentDataBridge() {
       'offset': (visitor, target, value) => 
         D4.validateTarget<$flutter_79.StackParentData>(target, 'StackParentData').offset = D4.extractBridgedArg<Offset>(value, 'offset'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_79.StackParentData>(target, 'StackParentData').previousSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_79.StackParentData>(target, 'StackParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_79.StackParentData>(target, 'StackParentData').nextSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_79.StackParentData>(target, 'StackParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'nextSibling'),
       'top': (visitor, target, value) => 
         D4.validateTarget<$flutter_79.StackParentData>(target, 'StackParentData').top = D4.extractBridgedArgOrNull<double>(value, 'top'),
       'right': (visitor, target, value) => 
@@ -93186,8 +93186,8 @@ BridgedClass _createStackParentDataBridge() {
     },
     getterSignatures: {
       'offset': 'Offset get offset',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
       'top': 'double? get top',
       'right': 'double? get right',
       'bottom': 'double? get bottom',
@@ -93199,8 +93199,8 @@ BridgedClass _createStackParentDataBridge() {
     },
     setterSignatures: {
       'offset': 'set offset(Offset value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
       'top': 'set top(dynamic value)',
       'right': 'set right(dynamic value)',
       'bottom': 'set bottom(dynamic value)',
@@ -94048,8 +94048,8 @@ BridgedClass _createRenderStackBridge() {
       'fit': 'StackFit get fit',
       'clipBehavior': 'Clip get clipBehavior',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -94888,8 +94888,8 @@ BridgedClass _createRenderIndexedStackBridge() {
       'fit': 'StackFit get fit',
       'clipBehavior': 'Clip get clipBehavior',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
       'index': 'int? get index',
     },
     setterSignatures: {
@@ -97159,9 +97159,9 @@ BridgedClass _createAlignmentTweenBridge() {
     },
     setters: {
       'begin': (visitor, target, value) => 
-        D4.validateTarget<$flutter_83.AlignmentTween>(target, 'AlignmentTween').begin = D4.extractBridgedArg<$flutter_21.Alignment>(value, 'begin'),
+        D4.validateTarget<$flutter_83.AlignmentTween>(target, 'AlignmentTween').begin = D4.extractBridgedArgOrNull<$flutter_21.Alignment>(value, 'begin'),
       'end': (visitor, target, value) => 
-        D4.validateTarget<$flutter_83.AlignmentTween>(target, 'AlignmentTween').end = D4.extractBridgedArg<$flutter_21.Alignment>(value, 'end'),
+        D4.validateTarget<$flutter_83.AlignmentTween>(target, 'AlignmentTween').end = D4.extractBridgedArgOrNull<$flutter_21.Alignment>(value, 'end'),
     },
     methods: {
       'lerp': (visitor, target, positional, named, typeArgs) {
@@ -97211,12 +97211,12 @@ BridgedClass _createAlignmentTweenBridge() {
       'chain': 'Animatable<Alignment> chain(Animatable<double> parent)',
     },
     getterSignatures: {
-      'begin': 'Alignment get begin',
-      'end': 'Alignment get end',
+      'begin': 'Alignment? get begin',
+      'end': 'Alignment? get end',
     },
     setterSignatures: {
-      'begin': 'set begin(Alignment value)',
-      'end': 'set end(Alignment value)',
+      'begin': 'set begin(Alignment? value)',
+      'end': 'set end(Alignment? value)',
     },
   );
 }
@@ -97447,7 +97447,7 @@ BridgedClass _createRenderViewBridge() {
       'configuration': (visitor, target, value) => 
         D4.validateTarget<$flutter_84.RenderView>(target, 'RenderView').configuration = D4.extractBridgedArg<$flutter_84.ViewConfiguration>(value, 'configuration'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_84.RenderView>(target, 'RenderView').child = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_84.RenderView>(target, 'RenderView').child = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'child'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -97929,7 +97929,7 @@ BridgedClass _createRenderViewBridge() {
       'configuration': 'ViewConfiguration get configuration',
       'hasConfiguration': 'bool get hasConfiguration',
       'flutterView': 'FlutterView get flutterView',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -97937,7 +97937,7 @@ BridgedClass _createRenderViewBridge() {
       'layer': 'set layer(ContainerLayer? value)',
       'automaticSystemUiAdjustment': 'set automaticSystemUiAdjustment(dynamic value)',
       'configuration': 'set configuration(ViewConfiguration value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
     staticMethodSignatures: {
       'debugAddPaintCallback': 'void debugAddPaintCallback(DebugPaintCallback callback)',
@@ -99401,8 +99401,8 @@ BridgedClass _createRenderViewportBaseBridge() {
       'childrenInPaintOrder': 'Iterable<RenderSliver> get childrenInPaintOrder',
       'childrenInHitTestOrder': 'Iterable<RenderSliver> get childrenInHitTestOrder',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderSliver get firstChild',
-      'lastChild': 'RenderSliver get lastChild',
+      'firstChild': 'RenderSliver? get firstChild',
+      'lastChild': 'RenderSliver? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -100314,8 +100314,8 @@ BridgedClass _createRenderViewportBridge() {
       'childrenInPaintOrder': 'Iterable<RenderSliver> get childrenInPaintOrder',
       'childrenInHitTestOrder': 'Iterable<RenderSliver> get childrenInHitTestOrder',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderSliver get firstChild',
-      'lastChild': 'RenderSliver get lastChild',
+      'firstChild': 'RenderSliver? get firstChild',
+      'lastChild': 'RenderSliver? get lastChild',
       'anchor': 'double get anchor',
       'center': 'RenderSliver? get center',
     },
@@ -101211,8 +101211,8 @@ BridgedClass _createRenderShrinkWrappingViewportBridge() {
       'childrenInPaintOrder': 'Iterable<RenderSliver> get childrenInPaintOrder',
       'childrenInHitTestOrder': 'Iterable<RenderSliver> get childrenInHitTestOrder',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderSliver get firstChild',
-      'lastChild': 'RenderSliver get lastChild',
+      'firstChild': 'RenderSliver? get firstChild',
+      'lastChild': 'RenderSliver? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -101401,9 +101401,9 @@ BridgedClass _createWrapParentDataBridge() {
       'offset': (visitor, target, value) => 
         D4.validateTarget<$flutter_87.WrapParentData>(target, 'WrapParentData').offset = D4.extractBridgedArg<Offset>(value, 'offset'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_87.WrapParentData>(target, 'WrapParentData').previousSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_87.WrapParentData>(target, 'WrapParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_87.WrapParentData>(target, 'WrapParentData').nextSibling = D4.extractBridgedArg<$flutter_41.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_87.WrapParentData>(target, 'WrapParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_41.RenderBox>(value, 'nextSibling'),
     },
     methods: {
       'detach': (visitor, target, positional, named, typeArgs) {
@@ -101425,13 +101425,13 @@ BridgedClass _createWrapParentDataBridge() {
     },
     getterSignatures: {
       'offset': 'Offset get offset',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
     },
     setterSignatures: {
       'offset': 'set offset(Offset value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
     },
   );
 }
@@ -102268,8 +102268,8 @@ BridgedClass _createRenderWrapBridge() {
       'verticalDirection': 'VerticalDirection get verticalDirection',
       'clipBehavior': 'Clip get clipBehavior',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderBox get firstChild',
-      'lastChild': 'RenderBox get lastChild',
+      'firstChild': 'RenderBox? get firstChild',
+      'lastChild': 'RenderBox? get lastChild',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',

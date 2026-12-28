@@ -349,7 +349,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RenderSliverGrid | Sliver grid | ✅ | rendering/render_slivers_test.dart |
 | RenderSliverList | Sliver list | ✅ | rendering/render_slivers_test.dart |
 | RenderSliverOpacity | Sliver opacity | ✅ | rendering/render_slivers_test.dart |
-| RenderSliverPadding | Sliver padding | ✅ | rendering/render_slivers_test.dart |
+| RenderSliverPadding | Sliver padding | ✅ | rendering/render_child_setter_null_test.dart, rendering/render_slivers_test.dart |
 | RenderTable | Table layout | ✅ | rendering/box_parent_data_kinds_test.dart, rendering/render_paragraph_image_table_test.dart |
 | RenderTransform | Transform render | ✅ | rendering/render_proxy_boxes_test.dart |
 | RenderView | Root view | ✅ | rendering/render_view_layer_flow_test.dart |

@@ -1,4 +1,4 @@
-// Generated: 2026-12-27T21:05:43.081769 by tom_d4rt_generator 1.85.0
+// Generated: 2026-12-28T08:05:37.783093 by tom_d4rt_generator 1.86.1
 /// D4rt GEN-079 Relaxer Wrappers for flutter_material_bridges
 ///
 /// Auto-generated wrapper classes and factory functions for generic
@@ -433,16 +433,16 @@ class $RelaxedConstantTween<V> extends ConstantTween<V> {
   }
 
   @override
-  V get begin => _coerceToV<V>(_inner.begin);
+  V? get begin => _inner.begin as V?;
 
   @override
-  V get end => _coerceToV<V>(_inner.end);
+  V? get end => _inner.end as V?;
 
   @override
-  set begin(covariant V value) { _inner.begin = value; }
+  set begin(covariant V? value) { _inner.begin = value; }
 
   @override
-  set end(covariant V value) { _inner.end = value; }
+  set end(covariant V? value) { _inner.end = value; }
 
   @override
   V transform(double t) => _coerceToV<V>(_inner.transform(t));
@@ -833,7 +833,7 @@ class $RelaxedObjectFlagProperty<V> implements ObjectFlagProperty<V> {
     _inner.toString();
 
   @override
-  V get value => _coerceToV<V>(_inner.value);
+  V? get value => _inner.value as V?;
 
   @override
   String toDescription({TextTreeConfiguration? parentConfiguration}) => _inner.toDescription(parentConfiguration: parentConfiguration);

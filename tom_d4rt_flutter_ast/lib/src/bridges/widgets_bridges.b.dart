@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 175 files
-// Generated: 2026-12-28T01:05:23.716721 by tom_d4rt_generator 1.86.0
+// Generated: 2026-12-28T08:07:06.523098 by tom_d4rt_generator 1.86.1
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -6947,7 +6947,7 @@ BridgedClass _createContextActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<T> get callingAction',
+      'callingAction': 'Action<T>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -7070,7 +7070,7 @@ BridgedClass _createCallbackActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<T> get callingAction',
+      'callingAction': 'Action<T>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
       'onInvoke': 'OnInvokeCallback<T> get onInvoke',
@@ -7615,7 +7615,7 @@ BridgedClass _createVoidCallbackActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<VoidCallbackIntent> get callingAction',
+      'callingAction': 'Action<VoidCallbackIntent>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -7837,7 +7837,7 @@ BridgedClass _createDoNothingActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<Intent> get callingAction',
+      'callingAction': 'Action<Intent>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -8052,7 +8052,7 @@ BridgedClass _createActivateActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<ActivateIntent> get callingAction',
+      'callingAction': 'Action<ActivateIntent>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -8216,7 +8216,7 @@ BridgedClass _createSelectActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<SelectIntent> get callingAction',
+      'callingAction': 'Action<SelectIntent>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -8380,7 +8380,7 @@ BridgedClass _createDismissActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<DismissIntent> get callingAction',
+      'callingAction': 'Action<DismissIntent>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -8562,7 +8562,7 @@ BridgedClass _createPrioritizedActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<PrioritizedIntents> get callingAction',
+      'callingAction': 'Action<PrioritizedIntents>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -12740,7 +12740,7 @@ BridgedClass _createStreamBuilderBridge() {
     getterSignatures: {
       'key': 'Key? get key',
       'hashCode': 'int get hashCode',
-      'stream': 'Stream<T> get stream',
+      'stream': 'Stream<T>? get stream',
       'builder': 'AsyncWidgetBuilder<T> get builder',
       'initialData': 'T? get initialData',
     },
@@ -13438,7 +13438,7 @@ BridgedClass _createAutocompleteHighlightedOptionBridge() {
       'key': 'Key? get key',
       'hashCode': 'int get hashCode',
       'child': 'Widget get child',
-      'notifier': 'ValueNotifier<int> get notifier',
+      'notifier': 'ValueNotifier<int>? get notifier',
     },
     staticMethodSignatures: {
       'of': 'int of(BuildContext context)',
@@ -28499,7 +28499,7 @@ BridgedClass _createLongPressDraggableBridge() {
     getterSignatures: {
       'key': 'Key? get key',
       'hashCode': 'int get hashCode',
-      'data': 'T get data',
+      'data': 'T? get data',
       'axis': 'Axis? get axis',
       'child': 'Widget get child',
       'childWhenDragging': 'Widget? get childWhenDragging',
@@ -28510,14 +28510,14 @@ BridgedClass _createLongPressDraggableBridge() {
       'ignoringFeedbackPointer': 'bool get ignoringFeedbackPointer',
       'affinity': 'Axis? get affinity',
       'maxSimultaneousDrags': 'int? get maxSimultaneousDrags',
-      'onDragStarted': 'void Function() get onDragStarted',
-      'onDragUpdate': 'void Function(DragUpdateDetails details) get onDragUpdate',
-      'onDraggableCanceled': 'void Function(Velocity velocity, Offset offset) get onDraggableCanceled',
-      'onDragCompleted': 'void Function() get onDragCompleted',
-      'onDragEnd': 'void Function(DraggableDetails details) get onDragEnd',
+      'onDragStarted': 'void Function()? get onDragStarted',
+      'onDragUpdate': 'void Function(DragUpdateDetails details)? get onDragUpdate',
+      'onDraggableCanceled': 'void Function(Velocity velocity, Offset offset)? get onDraggableCanceled',
+      'onDragCompleted': 'void Function()? get onDragCompleted',
+      'onDragEnd': 'void Function(DraggableDetails details)? get onDragEnd',
       'rootOverlay': 'bool get rootOverlay',
       'hitTestBehavior': 'HitTestBehavior get hitTestBehavior',
-      'allowedButtonsFilter': 'bool Function(int buttons) get allowedButtonsFilter',
+      'allowedButtonsFilter': 'bool Function(int buttons)? get allowedButtonsFilter',
       'hapticFeedbackOnStart': 'bool get hapticFeedbackOnStart',
       'delay': 'Duration get delay',
     },
@@ -33446,7 +33446,7 @@ BridgedClass _createRequestFocusActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<RequestFocusIntent> get callingAction',
+      'callingAction': 'Action<RequestFocusIntent>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -33615,7 +33615,7 @@ BridgedClass _createNextFocusActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<NextFocusIntent> get callingAction',
+      'callingAction': 'Action<NextFocusIntent>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -33784,7 +33784,7 @@ BridgedClass _createPreviousFocusActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<PreviousFocusIntent> get callingAction',
+      'callingAction': 'Action<PreviousFocusIntent>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -33969,7 +33969,7 @@ BridgedClass _createDirectionalFocusActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<DirectionalFocusIntent> get callingAction',
+      'callingAction': 'Action<DirectionalFocusIntent>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -34980,7 +34980,7 @@ BridgedClass _createLabeledGlobalKeyBridge() {
     getterSignatures: {
       'currentContext': 'BuildContext? get currentContext',
       'currentWidget': 'Widget? get currentWidget',
-      'currentState': 'T get currentState',
+      'currentState': 'T? get currentState',
     },
   );
 }
@@ -35031,7 +35031,7 @@ BridgedClass _createGlobalObjectKeyBridge() {
     getterSignatures: {
       'currentContext': 'BuildContext? get currentContext',
       'currentWidget': 'Widget? get currentWidget',
-      'currentState': 'T get currentState',
+      'currentState': 'T? get currentState',
       'value': 'Object get value',
       'hashCode': 'int get hashCode',
     },
@@ -44325,7 +44325,7 @@ BridgedClass _createIconDataPropertyBridge() {
       'tooltip': 'String? get tooltip',
       'missingIfNull': 'bool get missingIfNull',
       'propertyType': 'Type get propertyType',
-      'value': 'IconData get value',
+      'value': 'IconData? get value',
       'exception': 'Object? get exception',
       'defaultValue': 'Object? get defaultValue',
       'isInteresting': 'bool get isInteresting',
@@ -45119,9 +45119,9 @@ BridgedClass _createBoxConstraintsTweenBridge() {
     },
     setters: {
       'begin': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.BoxConstraintsTween>(target, 'BoxConstraintsTween').begin = D4.extractBridgedArg<$flutter_136.BoxConstraints>(value, 'begin'),
+        D4.validateTarget<$flutter_176.BoxConstraintsTween>(target, 'BoxConstraintsTween').begin = D4.extractBridgedArgOrNull<$flutter_136.BoxConstraints>(value, 'begin'),
       'end': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.BoxConstraintsTween>(target, 'BoxConstraintsTween').end = D4.extractBridgedArg<$flutter_136.BoxConstraints>(value, 'end'),
+        D4.validateTarget<$flutter_176.BoxConstraintsTween>(target, 'BoxConstraintsTween').end = D4.extractBridgedArgOrNull<$flutter_136.BoxConstraints>(value, 'end'),
     },
     methods: {
       'lerp': (visitor, target, positional, named, typeArgs) {
@@ -45171,12 +45171,12 @@ BridgedClass _createBoxConstraintsTweenBridge() {
       'chain': 'Animatable<BoxConstraints> chain(Animatable<double> parent)',
     },
     getterSignatures: {
-      'begin': 'BoxConstraints get begin',
-      'end': 'BoxConstraints get end',
+      'begin': 'BoxConstraints? get begin',
+      'end': 'BoxConstraints? get end',
     },
     setterSignatures: {
-      'begin': 'set begin(BoxConstraints value)',
-      'end': 'set end(BoxConstraints value)',
+      'begin': 'set begin(BoxConstraints? value)',
+      'end': 'set end(BoxConstraints? value)',
     },
   );
 }
@@ -45204,9 +45204,9 @@ BridgedClass _createDecorationTweenBridge() {
     },
     setters: {
       'begin': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.DecorationTween>(target, 'DecorationTween').begin = D4.extractBridgedArg<$flutter_136.Decoration>(value, 'begin'),
+        D4.validateTarget<$flutter_176.DecorationTween>(target, 'DecorationTween').begin = D4.extractBridgedArgOrNull<$flutter_136.Decoration>(value, 'begin'),
       'end': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.DecorationTween>(target, 'DecorationTween').end = D4.extractBridgedArg<$flutter_136.Decoration>(value, 'end'),
+        D4.validateTarget<$flutter_176.DecorationTween>(target, 'DecorationTween').end = D4.extractBridgedArgOrNull<$flutter_136.Decoration>(value, 'end'),
     },
     methods: {
       'lerp': (visitor, target, positional, named, typeArgs) {
@@ -45256,12 +45256,12 @@ BridgedClass _createDecorationTweenBridge() {
       'chain': 'Animatable<Decoration> chain(Animatable<double> parent)',
     },
     getterSignatures: {
-      'begin': 'Decoration get begin',
-      'end': 'Decoration get end',
+      'begin': 'Decoration? get begin',
+      'end': 'Decoration? get end',
     },
     setterSignatures: {
-      'begin': 'set begin(Decoration value)',
-      'end': 'set end(Decoration value)',
+      'begin': 'set begin(Decoration? value)',
+      'end': 'set end(Decoration? value)',
     },
   );
 }
@@ -45289,9 +45289,9 @@ BridgedClass _createEdgeInsetsTweenBridge() {
     },
     setters: {
       'begin': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.EdgeInsetsTween>(target, 'EdgeInsetsTween').begin = D4.extractBridgedArg<$flutter_136.EdgeInsets>(value, 'begin'),
+        D4.validateTarget<$flutter_176.EdgeInsetsTween>(target, 'EdgeInsetsTween').begin = D4.extractBridgedArgOrNull<$flutter_136.EdgeInsets>(value, 'begin'),
       'end': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.EdgeInsetsTween>(target, 'EdgeInsetsTween').end = D4.extractBridgedArg<$flutter_136.EdgeInsets>(value, 'end'),
+        D4.validateTarget<$flutter_176.EdgeInsetsTween>(target, 'EdgeInsetsTween').end = D4.extractBridgedArgOrNull<$flutter_136.EdgeInsets>(value, 'end'),
     },
     methods: {
       'lerp': (visitor, target, positional, named, typeArgs) {
@@ -45341,12 +45341,12 @@ BridgedClass _createEdgeInsetsTweenBridge() {
       'chain': 'Animatable<EdgeInsets> chain(Animatable<double> parent)',
     },
     getterSignatures: {
-      'begin': 'EdgeInsets get begin',
-      'end': 'EdgeInsets get end',
+      'begin': 'EdgeInsets? get begin',
+      'end': 'EdgeInsets? get end',
     },
     setterSignatures: {
-      'begin': 'set begin(EdgeInsets value)',
-      'end': 'set end(EdgeInsets value)',
+      'begin': 'set begin(EdgeInsets? value)',
+      'end': 'set end(EdgeInsets? value)',
     },
   );
 }
@@ -45374,9 +45374,9 @@ BridgedClass _createEdgeInsetsGeometryTweenBridge() {
     },
     setters: {
       'begin': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.EdgeInsetsGeometryTween>(target, 'EdgeInsetsGeometryTween').begin = D4.extractBridgedArg<$flutter_136.EdgeInsetsGeometry>(value, 'begin'),
+        D4.validateTarget<$flutter_176.EdgeInsetsGeometryTween>(target, 'EdgeInsetsGeometryTween').begin = D4.extractBridgedArgOrNull<$flutter_136.EdgeInsetsGeometry>(value, 'begin'),
       'end': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.EdgeInsetsGeometryTween>(target, 'EdgeInsetsGeometryTween').end = D4.extractBridgedArg<$flutter_136.EdgeInsetsGeometry>(value, 'end'),
+        D4.validateTarget<$flutter_176.EdgeInsetsGeometryTween>(target, 'EdgeInsetsGeometryTween').end = D4.extractBridgedArgOrNull<$flutter_136.EdgeInsetsGeometry>(value, 'end'),
     },
     methods: {
       'lerp': (visitor, target, positional, named, typeArgs) {
@@ -45426,12 +45426,12 @@ BridgedClass _createEdgeInsetsGeometryTweenBridge() {
       'chain': 'Animatable<EdgeInsetsGeometry> chain(Animatable<double> parent)',
     },
     getterSignatures: {
-      'begin': 'EdgeInsetsGeometry get begin',
-      'end': 'EdgeInsetsGeometry get end',
+      'begin': 'EdgeInsetsGeometry? get begin',
+      'end': 'EdgeInsetsGeometry? get end',
     },
     setterSignatures: {
-      'begin': 'set begin(EdgeInsetsGeometry value)',
-      'end': 'set end(EdgeInsetsGeometry value)',
+      'begin': 'set begin(EdgeInsetsGeometry? value)',
+      'end': 'set end(EdgeInsetsGeometry? value)',
     },
   );
 }
@@ -45629,9 +45629,9 @@ BridgedClass _createMatrix4TweenBridge() {
     },
     setters: {
       'begin': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.Matrix4Tween>(target, 'Matrix4Tween').begin = D4.extractBridgedArg<$vector_math_1.Matrix4>(value, 'begin'),
+        D4.validateTarget<$flutter_176.Matrix4Tween>(target, 'Matrix4Tween').begin = D4.extractBridgedArgOrNull<$vector_math_1.Matrix4>(value, 'begin'),
       'end': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.Matrix4Tween>(target, 'Matrix4Tween').end = D4.extractBridgedArg<$vector_math_1.Matrix4>(value, 'end'),
+        D4.validateTarget<$flutter_176.Matrix4Tween>(target, 'Matrix4Tween').end = D4.extractBridgedArgOrNull<$vector_math_1.Matrix4>(value, 'end'),
     },
     methods: {
       'lerp': (visitor, target, positional, named, typeArgs) {
@@ -45681,12 +45681,12 @@ BridgedClass _createMatrix4TweenBridge() {
       'chain': 'Animatable<Matrix4> chain(Animatable<double> parent)',
     },
     getterSignatures: {
-      'begin': 'Matrix4 get begin',
-      'end': 'Matrix4 get end',
+      'begin': 'Matrix4? get begin',
+      'end': 'Matrix4? get end',
     },
     setterSignatures: {
-      'begin': 'set begin(Matrix4 value)',
-      'end': 'set end(Matrix4 value)',
+      'begin': 'set begin(Matrix4? value)',
+      'end': 'set end(Matrix4? value)',
     },
   );
 }
@@ -45714,9 +45714,9 @@ BridgedClass _createTextStyleTweenBridge() {
     },
     setters: {
       'begin': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.TextStyleTween>(target, 'TextStyleTween').begin = D4.extractBridgedArg<$flutter_136.TextStyle>(value, 'begin'),
+        D4.validateTarget<$flutter_176.TextStyleTween>(target, 'TextStyleTween').begin = D4.extractBridgedArgOrNull<$flutter_136.TextStyle>(value, 'begin'),
       'end': (visitor, target, value) => 
-        D4.validateTarget<$flutter_176.TextStyleTween>(target, 'TextStyleTween').end = D4.extractBridgedArg<$flutter_136.TextStyle>(value, 'end'),
+        D4.validateTarget<$flutter_176.TextStyleTween>(target, 'TextStyleTween').end = D4.extractBridgedArgOrNull<$flutter_136.TextStyle>(value, 'end'),
     },
     methods: {
       'lerp': (visitor, target, positional, named, typeArgs) {
@@ -45766,12 +45766,12 @@ BridgedClass _createTextStyleTweenBridge() {
       'chain': 'Animatable<TextStyle> chain(Animatable<double> parent)',
     },
     getterSignatures: {
-      'begin': 'TextStyle get begin',
-      'end': 'TextStyle get end',
+      'begin': 'TextStyle? get begin',
+      'end': 'TextStyle? get end',
     },
     setterSignatures: {
-      'begin': 'set begin(TextStyle value)',
-      'end': 'set end(TextStyle value)',
+      'begin': 'set begin(TextStyle? value)',
+      'end': 'set end(TextStyle? value)',
     },
   );
 }
@@ -49881,7 +49881,7 @@ BridgedClass _createRenderAbstractLayoutBuilderMixinBridge() {
     },
     setters: {
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_183.RenderAbstractLayoutBuilderMixin>(target, 'RenderAbstractLayoutBuilderMixin').child = D4.extractBridgedArg<$flutter_165.RenderObject>(value, 'child'),
+        D4.validateTarget<$flutter_183.RenderAbstractLayoutBuilderMixin>(target, 'RenderAbstractLayoutBuilderMixin').child = D4.extractBridgedArgOrNull<$flutter_165.RenderObject>(value, 'child'),
       'parentData': (visitor, target, value) => 
         D4.validateTarget<$flutter_183.RenderAbstractLayoutBuilderMixin>(target, 'RenderAbstractLayoutBuilderMixin').parentData = D4.extractBridgedArgOrNull<$flutter_67.ParentData>(value, 'parentData'),
       'debugCreator': (visitor, target, value) => 
@@ -50299,7 +50299,7 @@ BridgedClass _createRenderAbstractLayoutBuilderMixinBridge() {
     },
     getterSignatures: {
       'layoutInfo': 'LayoutInfoType get layoutInfo',
-      'child': 'ChildType get child',
+      'child': 'ChildType? get child',
       'debugDisposed': 'bool? get debugDisposed',
       'parentData': 'ParentData? get parentData',
       'depth': 'int get depth',
@@ -50329,7 +50329,7 @@ BridgedClass _createRenderAbstractLayoutBuilderMixinBridge() {
       'debugSemantics': 'SemanticsNode? get debugSemantics',
     },
     setterSignatures: {
-      'child': 'set child(ChildType value)',
+      'child': 'set child(ChildType? value)',
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
@@ -56532,7 +56532,7 @@ BridgedClass _createRenderSliverOverlapAbsorberBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_193.RenderSliverOverlapAbsorber>(target, 'RenderSliverOverlapAbsorber').layer = D4.extractBridgedArgOrNull<$flutter_63.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_193.RenderSliverOverlapAbsorber>(target, 'RenderSliverOverlapAbsorber').child = D4.extractBridgedArg<$aux_flutter.RenderSliver>(value, 'child'),
+        D4.validateTarget<$flutter_193.RenderSliverOverlapAbsorber>(target, 'RenderSliverOverlapAbsorber').child = D4.extractBridgedArgOrNull<$aux_flutter.RenderSliver>(value, 'child'),
     },
     methods: {
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -57037,7 +57037,7 @@ BridgedClass _createRenderSliverOverlapAbsorberBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderSliver get child',
+      'child': 'RenderSliver? get child',
     },
     setterSignatures: {
       'handle': 'set handle(SliverOverlapAbsorberHandle value)',
@@ -57045,7 +57045,7 @@ BridgedClass _createRenderSliverOverlapAbsorberBridge() {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderSliver value)',
+      'child': 'set child(RenderSliver? value)',
     },
   );
 }
@@ -58781,8 +58781,8 @@ BridgedClass _createRenderNestedScrollViewViewportBridge() {
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
       'childCount': 'int get childCount',
-      'firstChild': 'RenderSliver get firstChild',
-      'lastChild': 'RenderSliver get lastChild',
+      'firstChild': 'RenderSliver? get firstChild',
+      'lastChild': 'RenderSliver? get lastChild',
     },
     setterSignatures: {
       'handle': 'set handle(SliverOverlapAbsorberHandle value)',
@@ -62293,29 +62293,29 @@ BridgedClass _createPageRouteBridge() {
       'overlayEntries': 'List<OverlayEntry> get overlayEntries',
       'popDisposition': 'RoutePopDisposition get popDisposition',
       'willHandlePopInternally': 'bool get willHandlePopInternally',
-      'currentResult': 'T get currentResult',
-      'popped': 'Future<T> get popped',
+      'currentResult': 'T? get currentResult',
+      'popped': 'Future<T?> get popped',
       'isCurrent': 'bool get isCurrent',
       'isFirst': 'bool get isFirst',
       'hasActiveRouteBelow': 'bool get hasActiveRouteBelow',
       'isActive': 'bool get isActive',
       'finishedWhenPopped': 'bool get finishedWhenPopped',
       'willDisposeAnimationController': 'bool get willDisposeAnimationController',
-      'completed': 'Future<T> get completed',
+      'completed': 'Future<T?> get completed',
       'transitionDuration': 'Duration get transitionDuration',
       'reverseTransitionDuration': 'Duration get reverseTransitionDuration',
       'opaque': 'bool get opaque',
       'allowSnapshotting': 'bool get allowSnapshotting',
-      'animation': 'Animation<double> get animation',
+      'animation': 'Animation<double>? get animation',
       'controller': 'AnimationController? get controller',
-      'secondaryAnimation': 'Animation<double> get secondaryAnimation',
+      'secondaryAnimation': 'Animation<double>? get secondaryAnimation',
       'debugLabel': 'String get debugLabel',
       'popGestureEnabled': 'bool get popGestureEnabled',
       'filter': 'ImageFilter? get filter',
       'traversalEdgeBehavior': 'TraversalEdgeBehavior? get traversalEdgeBehavior',
       'directionalTraversalEdgeBehavior': 'TraversalEdgeBehavior? get directionalTraversalEdgeBehavior',
-      'receivedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) get receivedTransition',
-      'delegatedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) get delegatedTransition',
+      'receivedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? get receivedTransition',
+      'delegatedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? get delegatedTransition',
       'barrierDismissible': 'bool get barrierDismissible',
       'semanticsDismissible': 'bool get semanticsDismissible',
       'barrierColor': 'Color? get barrierColor',
@@ -62332,7 +62332,7 @@ BridgedClass _createPageRouteBridge() {
     },
     setterSignatures: {
       'willDisposeAnimationController': 'set willDisposeAnimationController(bool value)',
-      'receivedTransition': 'set receivedTransition(Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) value)',
+      'receivedTransition': 'set receivedTransition(Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? value)',
       'offstage': 'set offstage(bool value)',
     },
   );
@@ -62710,29 +62710,29 @@ BridgedClass _createPageRouteBuilderBridge() {
       'overlayEntries': 'List<OverlayEntry> get overlayEntries',
       'popDisposition': 'RoutePopDisposition get popDisposition',
       'willHandlePopInternally': 'bool get willHandlePopInternally',
-      'currentResult': 'T get currentResult',
-      'popped': 'Future<T> get popped',
+      'currentResult': 'T? get currentResult',
+      'popped': 'Future<T?> get popped',
       'isCurrent': 'bool get isCurrent',
       'isFirst': 'bool get isFirst',
       'hasActiveRouteBelow': 'bool get hasActiveRouteBelow',
       'isActive': 'bool get isActive',
       'finishedWhenPopped': 'bool get finishedWhenPopped',
       'willDisposeAnimationController': 'bool get willDisposeAnimationController',
-      'completed': 'Future<T> get completed',
+      'completed': 'Future<T?> get completed',
       'transitionDuration': 'Duration get transitionDuration',
       'reverseTransitionDuration': 'Duration get reverseTransitionDuration',
       'opaque': 'bool get opaque',
       'allowSnapshotting': 'bool get allowSnapshotting',
-      'animation': 'Animation<double> get animation',
+      'animation': 'Animation<double>? get animation',
       'controller': 'AnimationController? get controller',
-      'secondaryAnimation': 'Animation<double> get secondaryAnimation',
+      'secondaryAnimation': 'Animation<double>? get secondaryAnimation',
       'debugLabel': 'String get debugLabel',
       'popGestureEnabled': 'bool get popGestureEnabled',
       'filter': 'ImageFilter? get filter',
       'traversalEdgeBehavior': 'TraversalEdgeBehavior? get traversalEdgeBehavior',
       'directionalTraversalEdgeBehavior': 'TraversalEdgeBehavior? get directionalTraversalEdgeBehavior',
-      'receivedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) get receivedTransition',
-      'delegatedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) get delegatedTransition',
+      'receivedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? get receivedTransition',
+      'delegatedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? get delegatedTransition',
       'barrierDismissible': 'bool get barrierDismissible',
       'semanticsDismissible': 'bool get semanticsDismissible',
       'barrierColor': 'Color? get barrierColor',
@@ -62751,7 +62751,7 @@ BridgedClass _createPageRouteBuilderBridge() {
     },
     setterSignatures: {
       'willDisposeAnimationController': 'set willDisposeAnimationController(bool value)',
-      'receivedTransition': 'set receivedTransition(Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) value)',
+      'receivedTransition': 'set receivedTransition(Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? value)',
       'offstage': 'set offstage(bool value)',
     },
   );
@@ -65890,7 +65890,7 @@ BridgedClass _createDismissMenuActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<DismissIntent> get callingAction',
+      'callingAction': 'Action<DismissIntent>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
       'controller': 'MenuController get controller',
@@ -71114,7 +71114,7 @@ BridgedClass _createPopNavigatorRouterDelegateMixinBridge() {
       'removeListener': 'void removeListener(VoidCallback listener)',
     },
     getterSignatures: {
-      'currentConfiguration': 'T get currentConfiguration',
+      'currentConfiguration': 'T? get currentConfiguration',
       'navigatorKey': 'GlobalKey<NavigatorState>? get navigatorKey',
     },
   );
@@ -71270,8 +71270,8 @@ BridgedClass _createOverlayRouteBridge() {
       'overlayEntries': 'List<OverlayEntry> get overlayEntries',
       'popDisposition': 'RoutePopDisposition get popDisposition',
       'willHandlePopInternally': 'bool get willHandlePopInternally',
-      'currentResult': 'T get currentResult',
-      'popped': 'Future<T> get popped',
+      'currentResult': 'T? get currentResult',
+      'popped': 'Future<T?> get popped',
       'isCurrent': 'bool get isCurrent',
       'isFirst': 'bool get isFirst',
       'hasActiveRouteBelow': 'bool get hasActiveRouteBelow',
@@ -71512,8 +71512,8 @@ BridgedClass _createTransitionRouteBridge() {
       'overlayEntries': 'List<OverlayEntry> get overlayEntries',
       'popDisposition': 'RoutePopDisposition get popDisposition',
       'willHandlePopInternally': 'bool get willHandlePopInternally',
-      'currentResult': 'T get currentResult',
-      'popped': 'Future<T> get popped',
+      'currentResult': 'T? get currentResult',
+      'popped': 'Future<T?> get popped',
       'isCurrent': 'bool get isCurrent',
       'isFirst': 'bool get isFirst',
       'hasActiveRouteBelow': 'bool get hasActiveRouteBelow',
@@ -72019,15 +72019,15 @@ BridgedClass _createModalRouteBridge() {
       'overlayEntries': 'List<OverlayEntry> get overlayEntries',
       'popDisposition': 'RoutePopDisposition get popDisposition',
       'willHandlePopInternally': 'bool get willHandlePopInternally',
-      'currentResult': 'T get currentResult',
-      'popped': 'Future<T> get popped',
+      'currentResult': 'T? get currentResult',
+      'popped': 'Future<T?> get popped',
       'isCurrent': 'bool get isCurrent',
       'isFirst': 'bool get isFirst',
       'hasActiveRouteBelow': 'bool get hasActiveRouteBelow',
       'isActive': 'bool get isActive',
       'finishedWhenPopped': 'bool get finishedWhenPopped',
       'willDisposeAnimationController': 'bool get willDisposeAnimationController',
-      'completed': 'Future<T> get completed',
+      'completed': 'Future<T?> get completed',
       'transitionDuration': 'Duration get transitionDuration',
       'reverseTransitionDuration': 'Duration get reverseTransitionDuration',
       'opaque': 'bool get opaque',
@@ -72417,29 +72417,29 @@ BridgedClass _createPopupRouteBridge() {
       'overlayEntries': 'List<OverlayEntry> get overlayEntries',
       'popDisposition': 'RoutePopDisposition get popDisposition',
       'willHandlePopInternally': 'bool get willHandlePopInternally',
-      'currentResult': 'T get currentResult',
-      'popped': 'Future<T> get popped',
+      'currentResult': 'T? get currentResult',
+      'popped': 'Future<T?> get popped',
       'isCurrent': 'bool get isCurrent',
       'isFirst': 'bool get isFirst',
       'hasActiveRouteBelow': 'bool get hasActiveRouteBelow',
       'isActive': 'bool get isActive',
       'finishedWhenPopped': 'bool get finishedWhenPopped',
       'willDisposeAnimationController': 'bool get willDisposeAnimationController',
-      'completed': 'Future<T> get completed',
+      'completed': 'Future<T?> get completed',
       'transitionDuration': 'Duration get transitionDuration',
       'reverseTransitionDuration': 'Duration get reverseTransitionDuration',
       'opaque': 'bool get opaque',
       'allowSnapshotting': 'bool get allowSnapshotting',
-      'animation': 'Animation<double> get animation',
+      'animation': 'Animation<double>? get animation',
       'controller': 'AnimationController? get controller',
-      'secondaryAnimation': 'Animation<double> get secondaryAnimation',
+      'secondaryAnimation': 'Animation<double>? get secondaryAnimation',
       'debugLabel': 'String get debugLabel',
       'popGestureEnabled': 'bool get popGestureEnabled',
       'filter': 'ImageFilter? get filter',
       'traversalEdgeBehavior': 'TraversalEdgeBehavior? get traversalEdgeBehavior',
       'directionalTraversalEdgeBehavior': 'TraversalEdgeBehavior? get directionalTraversalEdgeBehavior',
-      'receivedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) get receivedTransition',
-      'delegatedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) get delegatedTransition',
+      'receivedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? get receivedTransition',
+      'delegatedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? get delegatedTransition',
       'barrierDismissible': 'bool get barrierDismissible',
       'semanticsDismissible': 'bool get semanticsDismissible',
       'barrierColor': 'Color? get barrierColor',
@@ -72456,7 +72456,7 @@ BridgedClass _createPopupRouteBridge() {
     },
     setterSignatures: {
       'willDisposeAnimationController': 'set willDisposeAnimationController(bool value)',
-      'receivedTransition': 'set receivedTransition(Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) value)',
+      'receivedTransition': 'set receivedTransition(Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? value)',
       'offstage': 'set offstage(bool value)',
     },
   );
@@ -72985,29 +72985,29 @@ BridgedClass _createRawDialogRouteBridge() {
       'overlayEntries': 'List<OverlayEntry> get overlayEntries',
       'popDisposition': 'RoutePopDisposition get popDisposition',
       'willHandlePopInternally': 'bool get willHandlePopInternally',
-      'currentResult': 'T get currentResult',
-      'popped': 'Future<T> get popped',
+      'currentResult': 'T? get currentResult',
+      'popped': 'Future<T?> get popped',
       'isCurrent': 'bool get isCurrent',
       'isFirst': 'bool get isFirst',
       'hasActiveRouteBelow': 'bool get hasActiveRouteBelow',
       'isActive': 'bool get isActive',
       'finishedWhenPopped': 'bool get finishedWhenPopped',
       'willDisposeAnimationController': 'bool get willDisposeAnimationController',
-      'completed': 'Future<T> get completed',
+      'completed': 'Future<T?> get completed',
       'transitionDuration': 'Duration get transitionDuration',
       'reverseTransitionDuration': 'Duration get reverseTransitionDuration',
       'opaque': 'bool get opaque',
       'allowSnapshotting': 'bool get allowSnapshotting',
-      'animation': 'Animation<double> get animation',
+      'animation': 'Animation<double>? get animation',
       'controller': 'AnimationController? get controller',
-      'secondaryAnimation': 'Animation<double> get secondaryAnimation',
+      'secondaryAnimation': 'Animation<double>? get secondaryAnimation',
       'debugLabel': 'String get debugLabel',
       'popGestureEnabled': 'bool get popGestureEnabled',
       'filter': 'ImageFilter? get filter',
       'traversalEdgeBehavior': 'TraversalEdgeBehavior? get traversalEdgeBehavior',
       'directionalTraversalEdgeBehavior': 'TraversalEdgeBehavior? get directionalTraversalEdgeBehavior',
-      'receivedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) get receivedTransition',
-      'delegatedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) get delegatedTransition',
+      'receivedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? get receivedTransition',
+      'delegatedTransition': 'Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? get delegatedTransition',
       'barrierDismissible': 'bool get barrierDismissible',
       'semanticsDismissible': 'bool get semanticsDismissible',
       'barrierColor': 'Color? get barrierColor',
@@ -73026,7 +73026,7 @@ BridgedClass _createRawDialogRouteBridge() {
     },
     setterSignatures: {
       'willDisposeAnimationController': 'set willDisposeAnimationController(bool value)',
-      'receivedTransition': 'set receivedTransition(Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child) value)',
+      'receivedTransition': 'set receivedTransition(Widget? Function(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, bool allowSnapshotting, Widget? child)? value)',
       'offstage': 'set offstage(bool value)',
     },
   );
@@ -73276,8 +73276,8 @@ BridgedClass _createLocalHistoryRouteBridge() {
       'overlayEntries': 'List<OverlayEntry> get overlayEntries',
       'popDisposition': 'RoutePopDisposition get popDisposition',
       'willHandlePopInternally': 'bool get willHandlePopInternally',
-      'currentResult': 'T get currentResult',
-      'popped': 'Future<T> get popped',
+      'currentResult': 'T? get currentResult',
+      'popped': 'Future<T?> get popped',
       'isCurrent': 'bool get isCurrent',
       'isFirst': 'bool get isFirst',
       'hasActiveRouteBelow': 'bool get hasActiveRouteBelow',
@@ -80996,7 +80996,7 @@ BridgedClass _createScrollActionBridge() {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
     },
     getterSignatures: {
-      'callingAction': 'Action<ScrollIntent> get callingAction',
+      'callingAction': 'Action<ScrollIntent>? get callingAction',
       'intentType': 'Type get intentType',
       'isActionEnabled': 'bool get isActionEnabled',
     },
@@ -92251,7 +92251,7 @@ BridgedClass _createRenderTapRegionSurfaceBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_266.RenderTapRegionSurface>(target, 'RenderTapRegionSurface').layer = D4.extractBridgedArgOrNull<$flutter_63.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_266.RenderTapRegionSurface>(target, 'RenderTapRegionSurface').child = D4.extractBridgedArg<$flutter_165.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_266.RenderTapRegionSurface>(target, 'RenderTapRegionSurface').child = D4.extractBridgedArgOrNull<$flutter_165.RenderBox>(value, 'child'),
     },
     methods: {
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -92902,7 +92902,7 @@ BridgedClass _createRenderTapRegionSurfaceBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'behavior': 'set behavior(HitTestBehavior value)',
@@ -92910,7 +92910,7 @@ BridgedClass _createRenderTapRegionSurfaceBridge() {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -93167,7 +93167,7 @@ BridgedClass _createRenderTapRegionBridge() {
       'layer': (visitor, target, value) => 
         D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').layer = D4.extractBridgedArgOrNull<$flutter_63.ContainerLayer>(value, 'layer'),
       'child': (visitor, target, value) => 
-        D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').child = D4.extractBridgedArg<$flutter_165.RenderBox>(value, 'child'),
+        D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').child = D4.extractBridgedArgOrNull<$flutter_165.RenderBox>(value, 'child'),
     },
     methods: {
       'layout': (visitor, target, positional, named, typeArgs) {
@@ -93811,7 +93811,7 @@ BridgedClass _createRenderTapRegionBridge() {
       'debugNeedsCompositedLayerUpdate': 'bool get debugNeedsCompositedLayerUpdate',
       'debugNeedsSemanticsUpdate': 'bool get debugNeedsSemanticsUpdate',
       'debugSemantics': 'SemanticsNode? get debugSemantics',
-      'child': 'RenderBox get child',
+      'child': 'RenderBox? get child',
     },
     setterSignatures: {
       'onTapOutside': 'set onTapOutside(dynamic value)',
@@ -93828,7 +93828,7 @@ BridgedClass _createRenderTapRegionBridge() {
       'parentData': 'set parentData(ParentData? value)',
       'debugCreator': 'set debugCreator(Object? value)',
       'layer': 'set layer(ContainerLayer? value)',
-      'child': 'set child(RenderBox value)',
+      'child': 'set child(RenderBox? value)',
     },
   );
 }
@@ -96173,9 +96173,9 @@ BridgedClass _createToolbarItemsParentDataBridge() {
       'offset': (visitor, target, value) => 
         D4.validateTarget<$flutter_269.ToolbarItemsParentData>(target, 'ToolbarItemsParentData').offset = D4.extractBridgedArg<Offset>(value, 'offset'),
       'previousSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_269.ToolbarItemsParentData>(target, 'ToolbarItemsParentData').previousSibling = D4.extractBridgedArg<$flutter_165.RenderBox>(value, 'previousSibling'),
+        D4.validateTarget<$flutter_269.ToolbarItemsParentData>(target, 'ToolbarItemsParentData').previousSibling = D4.extractBridgedArgOrNull<$flutter_165.RenderBox>(value, 'previousSibling'),
       'nextSibling': (visitor, target, value) => 
-        D4.validateTarget<$flutter_269.ToolbarItemsParentData>(target, 'ToolbarItemsParentData').nextSibling = D4.extractBridgedArg<$flutter_165.RenderBox>(value, 'nextSibling'),
+        D4.validateTarget<$flutter_269.ToolbarItemsParentData>(target, 'ToolbarItemsParentData').nextSibling = D4.extractBridgedArgOrNull<$flutter_165.RenderBox>(value, 'nextSibling'),
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -96198,14 +96198,14 @@ BridgedClass _createToolbarItemsParentDataBridge() {
     getterSignatures: {
       'shouldPaint': 'bool get shouldPaint',
       'offset': 'Offset get offset',
-      'previousSibling': 'RenderBox get previousSibling',
-      'nextSibling': 'RenderBox get nextSibling',
+      'previousSibling': 'RenderBox? get previousSibling',
+      'nextSibling': 'RenderBox? get nextSibling',
     },
     setterSignatures: {
       'shouldPaint': 'set shouldPaint(dynamic value)',
       'offset': 'set offset(Offset value)',
-      'previousSibling': 'set previousSibling(RenderBox value)',
-      'nextSibling': 'set nextSibling(RenderBox value)',
+      'previousSibling': 'set previousSibling(RenderBox? value)',
+      'nextSibling': 'set nextSibling(RenderBox? value)',
     },
   );
 }
@@ -99755,9 +99755,9 @@ BridgedClass _createRelativeRectTweenBridge() {
     },
     setters: {
       'begin': (visitor, target, value) => 
-        D4.validateTarget<$flutter_276.RelativeRectTween>(target, 'RelativeRectTween').begin = D4.extractBridgedArg<$flutter_136.RelativeRect>(value, 'begin'),
+        D4.validateTarget<$flutter_276.RelativeRectTween>(target, 'RelativeRectTween').begin = D4.extractBridgedArgOrNull<$flutter_136.RelativeRect>(value, 'begin'),
       'end': (visitor, target, value) => 
-        D4.validateTarget<$flutter_276.RelativeRectTween>(target, 'RelativeRectTween').end = D4.extractBridgedArg<$flutter_136.RelativeRect>(value, 'end'),
+        D4.validateTarget<$flutter_276.RelativeRectTween>(target, 'RelativeRectTween').end = D4.extractBridgedArgOrNull<$flutter_136.RelativeRect>(value, 'end'),
     },
     methods: {
       'lerp': (visitor, target, positional, named, typeArgs) {
@@ -99807,12 +99807,12 @@ BridgedClass _createRelativeRectTweenBridge() {
       'chain': 'Animatable<RelativeRect> chain(Animatable<double> parent)',
     },
     getterSignatures: {
-      'begin': 'RelativeRect get begin',
-      'end': 'RelativeRect get end',
+      'begin': 'RelativeRect? get begin',
+      'end': 'RelativeRect? get end',
     },
     setterSignatures: {
-      'begin': 'set begin(RelativeRect value)',
-      'end': 'set end(RelativeRect value)',
+      'begin': 'set begin(RelativeRect? value)',
+      'end': 'set end(RelativeRect? value)',
     },
   );
 }
@@ -104057,7 +104057,7 @@ BridgedClass _createDevToolsDeepLinkPropertyBridge() {
       'tooltip': 'String? get tooltip',
       'missingIfNull': 'bool get missingIfNull',
       'propertyType': 'Type get propertyType',
-      'value': 'String get value',
+      'value': 'String? get value',
       'exception': 'Object? get exception',
       'defaultValue': 'Object? get defaultValue',
       'isInteresting': 'bool get isInteresting',

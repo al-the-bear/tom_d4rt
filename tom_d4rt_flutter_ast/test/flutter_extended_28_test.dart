@@ -109,18 +109,7 @@ void main() {
           'sliver child after clearing: null',
         ]),
       );
-    },
-      // GEN-139 (todo gen139_alzf-substituted-nullable-setter-drops-null): the
-      // generated child setters of RenderMergeSemantics and RenderSliverPadding
-      // read `ChildType?` as a non-null RenderBox / RenderSliver, so
-      // `child = null` fails in both twins (run 20261226 flutter_extended_28,
-      // Flutter 3.50.3, tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1: `Invalid
-      // parameter "child": expected RenderBox, got Null`). Native prints the
-      // lines below; remove the skip with the generator fix
-      // (rendering/render_child_setter_null_test.dart).
-      skip:
-          'GEN-139: a substituted T? child setter of a render object rejects null',
-    );
+    });
   });
 
   group('Rendering: baselines and overflow boxes (addtest_extended4)', () {
