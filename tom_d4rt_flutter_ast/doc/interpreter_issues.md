@@ -25,7 +25,6 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | Marker | Section (heading text, verbatim) | What it is |
 | --- | --- | --- |
 | `[ ]` | Open (GEN-125) — an interpreted closure is rejected against a bridged function typedef (`VoidCallback`, `ValueChanged`) | An **interpreter / bridge** defect. Blast radius: every script closure passed to a parameter typed as a Flutter function typedef — which is every Flutter callback, on every widget, wherever a declared parameter type is checked. Nothing narrows it to the widgets the corpus happens to contain. Found 2026-09-06. **Fixed in the interpreter (scd136) and published in 1.192.0 / 0.177.0; re-measured 2026-09-28**, base corpus, both twins: 0 refused callbacks across 910 scripts, against 117 on 2026-09-15. Open until a FULL-corpus run at a published fix confirms the 4 failing extended files (sce160). |
-| `[ ]` | Open (GEN-137) — an int argument to a native function value is not widened to double | An **interpreter** defect. Blast radius: every script call of a native function value with `double` parameters made with an int. Found 2026-12-26 (05b_addtest_base7). |
 | `[ ]` | Open (GEN-138) — a script cannot extend an abstract bridged widget such as `AnimatedWidget` | A **generator** defect (a case of C.1). Blast radius: every script widget extending an abstract bridged widget base other than `StatelessWidget` / `StatefulWidget` (`AnimatedWidget` measured). Found 2026-12-26 (05b_addtest_base10). |
 | `[ ]` | Open (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null` | A **generator** defect. Blast radius: every inherited `T?` member bridged on a subclass that fixes `T` (77 render-object `child` setters measured): a script cannot pass `null`. Found 2026-12-26 (06k_addtest_extended3). |
 | `[ ]` | Open (GEN-140) — an int returned from a function declared `double` is not widened | An **interpreter** defect. Blast radius: every script function, getter or method declared `double` that returns an int literal or int value: the script reads an `int` (`is double` false, `20` where Dart prints `20.0`). Found 2026-12-26 (06k_addtest_extended8). |
@@ -529,10 +528,15 @@ modes) and tom_d4rt_exec (seven add / remove cases against native Dart),
 `gen136_stable_callback_wrappers_test.dart` and GOPT-5 / GOPT-6 in
 tom_d4rt_generator.
 
-### [ ] Open (GEN-137) — an int argument to a native function value is not widened to double
+### [X] Fixed (GEN-137) — an int argument to a native function value is not widened to double
 
 **Found:** 2026-12-26, the same runs. Todo
 `gen137_alza-int-arg-native-function-double`.
+
+**Fixed:** 2026-12-28 in tom_d4rt 1.298.1 / tom_d4rt_ast 0.279.1.
+`gestures/force_press_gesture_recognizer_test.dart` runs without its skip and
+passes in both twins; certified by the 2026-12-28 run under "Verification
+runs". The resolution is at the end of this entry.
 
 **Blast radius:** every script call of a native function *value* (a field or
 getter holding a Dart function, a callback the framework hands the script) whose
@@ -556,6 +560,20 @@ not a subtype of type 'double' of 'min'` at
 visitor have the same shape.
 
 **Mirror sites:** both interpreter trees, the same branch.
+
+**Resolution:** `D4.applyNativeFunction(function, positional, named)` in both
+trees reads the parameter types from the function's reified type (the VM
+prints `(double, double, double) => double`) and widens an int argument that
+meets a `double` or `double?` parameter, positional, optional or named; a
+`num`, `Object` or type-variable parameter keeps the int, as in Dart. Every
+`Function.apply` of the visitor goes through it. A type whose text it cannot
+read widens nothing; on the web an int already is a double. Int variables are
+widened like literals: Dart refuses them at compile time, the interpreter has
+no static types. The same change calls a bridged static getter whose value is
+callable with arguments (`C.getter(args)`), which threw "no constructor or
+static method" before. Tests: `gen137_native_function_double_args_test.dart`
+in tom_d4rt, tom_d4rt_ast (both bundle modes) and tom_d4rt_exec (ten cases
+against native Dart, plus int variables).
 
 ### [X] Fixed (GEN-134) — a generic bridged instance's function-typed field cannot be read back through its getter adapter
 
@@ -5304,13 +5322,61 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
+### 2026-12-28 — base corpus and `flutter_extended_27`, both twins, at tom_d4rt 1.298.1 / tom_d4rt_ast 0.279.1 / tom_d4rt_generator 1.86.0, on Flutter 3.50.3: an int argument to a native function value's `double` parameter is widened (GEN-137)
+
+**Current base-corpus baseline.** The newest run of the base corpus; a new base
+run is compared against this one, and moves the marker.
+
+**Why this run exists.** GEN-137 is fixed in tom_d4rt 1.298.1 / tom_d4rt_ast
+0.279.1: every `Function.apply` of the interpreter goes through
+`D4.applyNativeFunction`, which widens an int argument meeting a `double`
+parameter, so every call of a native function value changed path; the base
+corpus is run for that, and `flutter_extended_27` for the lifted GEN-137 skip
+of `gestures/force_press_gesture_recognizer_test.dart`. The bridges are
+unchanged. The twins resolve themselves by path, the interpreters and the
+generator hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.298.1** | — | **1.86.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.298.1** | — | — |
+| `tom_d4rt_flutter_ast` | **1.298.1** | **0.279.1** | **1.86.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.279.1** | — |
+
+**Result.** `testkit :test --profile issue-analysis --drive
+test/flutter_extended_27_test.dart`, then `testkit :test --profile base`, in
+each twin, on Flutter 3.50.3, the source twin first, one twin at a time.
+Per-file sums (testkit's totals add the profiles' three companion-app stages):
+
+| Twin | Run | files | base (17) | extended 27 |
+| --- | --- | --- | --- | --- |
+| `tom_d4rt_flutter` | `testlog_20261228-gen137-ext27` | 1 | — | **44 / 1 / 0** |
+| `tom_d4rt_flutter_ast` | `testlog_20261228-gen137-ext27` | 1 | — | **44 / 1 / 0** |
+| `tom_d4rt_flutter` | `basetestlog_20261228-gen137-base` | 17 | **927 / 1 / 0** | — |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261228-gen137-base` | 17 | **927 / 1 / 0** | — |
+
+**Against the baselines.** The base files equal the full-corpus entry below
+file for file in both twins, every file exiting 0; the skip is
+`flutter_base_15`'s platform skip. In `flutter_extended_27` the force-press
+script passes in both twins (`interpolation(0, 1, 0.25): 0.25`); its one skip
+is GEN-138, recorded, one fewer than the entry below. The full corpus was not
+run; its baseline stays on the entry below.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
 ### 2026-12-28 — BOTH corpora (one full run), both twins, at tom_d4rt 1.298.0 / tom_d4rt_ast 0.279.0 / tom_d4rt_generator 1.86.0, on Flutter 3.50.3: a bridged `remove*(callback)` removes what `add*` registered (GEN-136; 3.0.4 / 3.0.3, in the tree)
 
 **Current full-corpus baseline.** The newest run of the full corpus; a new full
 run is compared against this one, and moves the marker.
 
-**Current base-corpus baseline.** The newest run of the base corpus; a new base
-run is compared against this one, and moves the marker.
+**Superseded as the base-corpus baseline** by the 2026-12-28 base run above
+(GEN-137).
 
 **Why this run exists.** GEN-136 is fixed: tom_d4rt 1.298.0 / tom_d4rt_ast
 0.279.0 add `D4.stableCallback`, tom_d4rt_generator 1.86.0 emits every callback

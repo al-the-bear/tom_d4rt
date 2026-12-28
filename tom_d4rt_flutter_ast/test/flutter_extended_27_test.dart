@@ -222,18 +222,7 @@ void main() {
           'is OneSequenceGestureRecognizer: true',
         ]),
       );
-    },
-      // GEN-137 (todo gen137_alza-int-arg-native-function-double): the
-      // interpreter calls the native `interpolation` function value through
-      // Function.apply with the int literals as written, and the native
-      // `double Function(double, double, double)` refuses them (`type 'int'
-      // is not a subtype of type 'double' of 'min'`, both twins, run 20261226
-      // flutter_extended_27; interpreter_visitor.dart `calleeValue is
-      // Function` branch). Native prints the lines below; remove the skip with
-      // the fix (gestures/force_press_gesture_recognizer_test.dart).
-      skip:
-          'GEN-137: an int argument to a native double-typed function value is not widened',
-    );
+    });
     // SystemMouseCursor
     test('services/system_mouse_cursor_test.dart', () async {
       final result = await SendTestRunner.send(
