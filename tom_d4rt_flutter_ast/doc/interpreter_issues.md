@@ -25,7 +25,6 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | Marker | Section (heading text, verbatim) | What it is |
 | --- | --- | --- |
 | `[ ]` | Open (GEN-125) — an interpreted closure is rejected against a bridged function typedef (`VoidCallback`, `ValueChanged`) | An **interpreter / bridge** defect. Blast radius: every script closure passed to a parameter typed as a Flutter function typedef — which is every Flutter callback, on every widget, wherever a declared parameter type is checked. Nothing narrows it to the widgets the corpus happens to contain. Found 2026-09-06. **Fixed in the interpreter (scd136) and published in 1.192.0 / 0.177.0; re-measured 2026-09-28**, base corpus, both twins: 0 refused callbacks across 910 scripts, against 117 on 2026-09-15. Open until a FULL-corpus run at a published fix confirms the 4 failing extended files (sce160). |
-| `[ ]` | Open (GEN-141) — a relaxer calls an omitted defaulted function parameter as null | A **generator** defect. Blast radius: every generic constructor built with an explicit type argument whose non-nullable function parameter has a default the script leaves out (`TreeSliver<T>`, `PageRouteBuilder<T>.transitionsBuilder`, `RestorableRouteFuture<T>.navigatorFinder`). Found 2026-12-26 (06k_addtest_extended9). |
 | `[ ]` | Open (GEN-142) — an optional `dynamic` parameter without a default is generated as required | A **generator** defect. Blast radius: every bridged parameter typed `dynamic` (no `?`) that is optional without a default: the script must pass a non-null value (6 `creationParams` of `PlatformViewsService.init*View` measured). Found 2026-12-26 (06k_addtest_extended17). |
 | `[ ]` | Open (GEN-143) — an async function fails `is Future<T> Function(...)` | An **interpreter** defect. Blast radius: every function-type test or check of an async function declared `Future<T>`: it reads false where Dart says true. Found 2026-12-26 (06k_addtest_extended17). |
 | `[ ]` | Open (GEN-144) — a native function value fails `is` against a function type | An **interpreter** defect. Blast radius: every function-type test or check of a native function value (a tear-off of a bridged or stdlib function, a closure a bridged API returns): it reads false where Dart says true, for inline function types and typedefs alike. Found 2026-12-27 (06k_addtest_extended31). |
@@ -362,7 +361,13 @@ named parameter with `param.type.endsWith('?')` (`bridge_generator.dart`);
 `dynamic` carries no `?`, so it emits `D4.getRequiredNamedArgTodoDefault`,
 which refuses an absent or null value.
 
-### [ ] Open (GEN-141) — a relaxer calls an omitted defaulted function parameter as null
+### [X] Fixed (GEN-141) — a relaxer calls an omitted defaulted function parameter as null
+
+**Fixed:** 2026-12-28 in tom_d4rt_generator 1.86.3 (tom_d4rt_flutter 3.0.8 /
+tom_d4rt_flutter_ast 3.0.7). `widgets/tree_sliver_default_builders_test.dart`
+runs without its skip and passes in both twins (`default row extent: 40.0`);
+certified by the 2026-12-28 GEN-141 run under "Verification runs". The
+resolution is at the end of this entry.
 
 **Found:** 2026-12-26, 06k_addtest_extended9's runs of `flutter_extended_28`
 in both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
@@ -391,6 +396,17 @@ so the wrapper calls `D4.callInterpreterCallback(visitor, null, ...)` when the
 framework invokes it. Several defaults are private
 (`_kDefaultSemanticIndexCallback`, `_defaultTransitionsBuilder`), so the
 relaxer cannot substitute the default; it must leave the argument out.
+
+**Resolution:** the arm of a constructor with such a parameter calls its
+tear-off through `Function.apply`, with an `if (x != null) #x: wrapper` entry
+for each optional non-nullable named function parameter that has a default
+(`'String' => Function.apply(TreeSliver<String>.new, const [], {...})`); a
+constructor without one keeps its plain call, byte-identical. The same
+pattern also caught `MaterialPage<T>` and `CupertinoPage<T>`, whose
+`onPopInvoked` has a private default. Regenerated: those five classes' arms in
+the four relaxer parts, nothing else (1874 type-argument cases per class in
+the AST twin, 1875 in the source twin). Test: `G141-1` / `G141-2` in
+tom_d4rt_generator's `gen141_relaxer_omitted_default_callback_test.dart`.
 
 ### [X] Fixed (GEN-140) — an int returned from a function declared `double` is not widened
 
@@ -5422,10 +5438,58 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-28 — base corpus, both twins, at tom_d4rt 1.298.4 / tom_d4rt_ast 0.279.3 / tom_d4rt_generator 1.86.2, on Flutter 3.50.3: a script callback returning an int to a `double` callback parameter (GEN-140; 3.0.7 / 3.0.6, in the tree)
+### 2026-12-28 — base corpus and `flutter_extended_28`, both twins, at tom_d4rt 1.298.4 / tom_d4rt_ast 0.279.3 / tom_d4rt_generator 1.86.3, on Flutter 3.50.3: a relaxer leaves out an omitted defaulted callback (GEN-141; 3.0.8 / 3.0.7, in the tree)
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** GEN-141 is fixed in tom_d4rt_generator 1.86.3: the
+relaxer arm of a generic constructor leaves out an optional non-nullable
+function parameter with a default when the script did. Both twins' relaxers
+are regenerated (the arms of `TreeSliver`, `PageRouteBuilder`,
+`RestorableRouteFuture`, `MaterialPage` and `CupertinoPage`, nothing else),
+so the base corpus is run, and `flutter_extended_28` for the lifted GEN-141
+skip of `widgets/tree_sliver_default_builders_test.dart`. The twins resolve
+themselves by path, the interpreters and the generator hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.298.4** | — | **1.86.3** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.298.4** | — | — |
+| `tom_d4rt_flutter_ast` | **1.298.4** | **0.279.3** | **1.86.3** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.279.3** | — |
+
+**Result.** `testkit :test --profile issue-analysis --drive
+test/flutter_extended_28_test.dart`, then `testkit :test --profile base`, in
+each twin, on Flutter 3.50.3, the source twin first, one twin at a time.
+Per-file sums (testkit's totals add the profiles' three companion-app stages):
+
+| Twin | Run | files | base (17) | extended 28 |
+| --- | --- | --- | --- | --- |
+| `tom_d4rt_flutter` | `testlog_20261228-2118-issue-analysis` | 1 | — | **44 / 2 / 0** |
+| `tom_d4rt_flutter_ast` | `testlog_20261228-2137-issue-analysis` | 1 | — | **44 / 2 / 0** |
+| `tom_d4rt_flutter` | `basetestlog_20261228-2119-base` | 17 | **927 / 1 / 0** | — |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261228-2140-base` | 17 | **927 / 1 / 0** | — |
+
+**Against the baselines.** The base files equal the base entry below in both
+twins, every file exiting 0; the skip is `flutter_base_15`'s platform skip. In
+`flutter_extended_28` the tree-sliver script passes in both twins (`default
+row extent: 40.0`); its two skips are GEN-142 and GEN-143, recorded, one fewer
+than the GEN-140 entry below. The full corpus was not run; its baseline stays
+on the entry below.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-28 — base corpus, both twins, at tom_d4rt 1.298.4 / tom_d4rt_ast 0.279.3 / tom_d4rt_generator 1.86.2, on Flutter 3.50.3: a script callback returning an int to a `double` callback parameter (GEN-140; 3.0.7 / 3.0.6, in the tree)
+
+**Superseded as the base-corpus baseline** by the 2026-12-28 base run above
+(GEN-141).
 
 **Why this run exists.** tom_d4rt_generator 1.86.2 widens the result of a
 script callback handed to a native `double` / `double?` callback parameter

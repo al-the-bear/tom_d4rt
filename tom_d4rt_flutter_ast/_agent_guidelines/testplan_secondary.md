@@ -506,7 +506,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SliverGridRegularTileLayout | Regular tile layout | ✅ | rendering/sliver_grid_regular_layout_test.dart |
 | SliverHitTestEntry | Sliver hit entry | ✅ | rendering/sliver_hit_entry_binding_test.dart |
 | SliverHitTestResult | Sliver hit test | ✅ | rendering/render_sliver_proxies_test.dart, rendering/sliver_hit_entry_binding_test.dart |
-| SliverLayoutDimensions | Layout dimensions | ✅ | rendering/render_sliver_extent_lists_test.dart, widgets/tree_sliver_state_mixin_test.dart |
+| SliverLayoutDimensions | Layout dimensions | ✅ | rendering/render_sliver_extent_lists_test.dart, widgets/tree_sliver_default_builders_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | SliverLogicalParentData | Logical sliver data | ✅ | rendering/sliver_logical_parent_data_test.dart |
 | SliverMultiBoxAdaptorParentData | Multi box data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
 | SliverPhysicalParentData | Physical sliver data | ✅ | rendering/sliver_grid_regular_layout_test.dart, rendering/viewports_keepalive_tree_test.dart |
@@ -850,9 +850,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | TooltipTriggerMode | Trigger mode | ✅ | material/tooltip_badge_test.dart, material/tooltip_feedback_test.dart, material/tooltip_state_test.dart, +3 |
 | TrackingScrollController | A ScrollController whose initialScrollOffset tracks its most recently updated... | ✅ | widgets/scroll_controllers_types_test.dart |
 | TransformationController | A thin wrapper on ValueNotifier whose value is a Matrix4 representing a transformation | ✅ | widgets/interactiveviewer_test.dart, widgets/transformation_controller_test.dart |
-| TreeSliver | A widget that displays TreeSliverNodes that expand and collapse in a vertically and... | ✅ | rendering/viewports_keepalive_tree_test.dart, widgets/tree_sliver_state_mixin_test.dart |
+| TreeSliver | A widget that displays TreeSliverNodes that expand and collapse in a vertically and... | ✅ | rendering/viewports_keepalive_tree_test.dart, widgets/tree_sliver_default_builders_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | TreeSliverController | Enables control over the TreeSliverNodes of a TreeSliver | ✅ | widgets/tree_sliver_state_mixin_test.dart |
-| TreeSliverNode | A data structure for configuring children of a TreeSliver | ✅ | rendering/viewports_keepalive_tree_test.dart, widgets/tree_sliver_state_mixin_test.dart |
+| TreeSliverNode | A data structure for configuring children of a TreeSliver | ✅ | rendering/viewports_keepalive_tree_test.dart, widgets/tree_sliver_default_builders_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | TweenAnimationBuilder | Tween builder | ✅ | animation/animatable_test.dart, material/toggle_buttons_theme_test.dart, proxies/custompaint_proxy_test.dart, +12 |
 | TwoDimensionalScrollView | A widget that combines a TwoDimensionalScrollable and a TwoDimensionalViewport to... | ✅ | widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_list_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart |
 | UiKitView | iOS view | ✅ | rendering/render_darwin_platform_view_test.dart, rendering/render_ui_kit_view_test.dart, services/uikit_view_gesture_blocking_policy_test.dart |

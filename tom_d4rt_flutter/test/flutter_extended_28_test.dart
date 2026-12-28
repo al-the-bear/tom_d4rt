@@ -383,19 +383,7 @@ void main() {
           'default row extent: 40.0',
         ]),
       );
-    },
-      // GEN-141 (todo gen141_alzl-relaxer-wraps-omitted-defaulted-callback):
-      // TreeSliver<String> goes through a generated relaxer that wraps the
-      // omitted defaulted treeRowExtentBuilder and semanticIndexCallback
-      // anyway; the wrapper calls null when the tree lays out, `Argument Error:
-      // Expected a callable function, got null`, in both twins (runs
-      // 20261226-1116 / 20261226-1120 flutter_extended_28, Flutter 3.50.3,
-      // tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1, generator 1.85.0). Native
-      // prints the lines below; remove the skip with the generator fix
-      // (widgets/tree_sliver_default_builders_test.dart).
-      skip:
-          'GEN-141: a relaxer calls an omitted defaulted function parameter as null',
-    );
+    });
   });
 
   group('Rendering: layers (addtest_extended10)', () {

@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.7
+
+### Fixed — a generic constructor accepts an omitted defaulted callback (GEN-141)
+
+The bridges are regenerated with tom_d4rt_generator 1.86.3. A generic
+constructor called with a type argument no longer passes a defaulted function
+parameter the script left out: `TreeSliver<String>(tree: ...)` keeps its
+default `treeNodeBuilder`, `treeRowExtentBuilder` and `semanticIndexCallback`
+instead of failing with `Expected a callable function, got null`; the same for
+`PageRouteBuilder<T>.transitionsBuilder`,
+`RestorableRouteFuture<T>.navigatorFinder` and the `onPopInvoked` of
+`MaterialPage<T>` and `CupertinoPage<T>`. Requires tom_d4rt_generator 1.86.3.
+
 ## 3.0.6
 
 ### Fixed — a script callback returning an int to a `double` callback parameter (GEN-140)

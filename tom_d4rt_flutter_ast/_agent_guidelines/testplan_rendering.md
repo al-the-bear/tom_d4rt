@@ -254,7 +254,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 242 | SliverGridRegularTileLayout | class | Secondary | ✅ | rendering/sliver_grid_regular_layout_test.dart |
 | 243 | SliverHitTestEntry | class | Secondary | ✅ | rendering/sliver_hit_entry_binding_test.dart |
 | 244 | SliverHitTestResult | class | Secondary | ✅ | rendering/render_sliver_proxies_test.dart, rendering/sliver_hit_entry_binding_test.dart |
-| 245 | SliverLayoutDimensions | class | Secondary | ✅ | rendering/render_sliver_extent_lists_test.dart, widgets/tree_sliver_state_mixin_test.dart |
+| 245 | SliverLayoutDimensions | class | Secondary | ✅ | rendering/render_sliver_extent_lists_test.dart, widgets/tree_sliver_default_builders_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | 246 | SliverLogicalContainerParentData | class | Hardly Relevant | ⬜ | |
 | 247 | SliverLogicalParentData | class | Secondary | ✅ | rendering/sliver_logical_parent_data_test.dart |
 | 248 | SliverMultiBoxAdaptorParentData | class | Secondary | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
