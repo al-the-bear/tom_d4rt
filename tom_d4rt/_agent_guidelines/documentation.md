@@ -5,7 +5,7 @@ This document provides project-specific documentation guidelines for the `tom_d4
 ## Documentation Structure
 
 | File | Location | Purpose |
-|------|----------|---------|
+| --- | --- | --- |
 | `README.md` | `tom_d4rt/` | Quick start guide, installation, features |
 | `CHANGELOG.md` | `tom_d4rt/` | Version history and changes |
 | `d4rt_user_guide.md` | `doc/` | Complete usage documentation |
@@ -16,7 +16,7 @@ This document provides project-specific documentation guidelines for the `tom_d4
 Use consistent terminology throughout documentation:
 
 | Term | Description |
-|------|-------------|
+| --- | --- |
 | D4rt | The interpreter (class name is `D4rt`) |
 | Script | User-provided Dart code to execute |
 | Bridge | Connection between native Dart and interpreted code |
@@ -56,11 +56,11 @@ d4rt.execute(
 When working with D4rt code, start here:
 
 | File | Purpose |
-|------|---------|
+| --- | --- |
 | `lib/d4rt.dart` | Public API exports |
-| `lib/src/d4rt.dart` | Main `D4rt` class implementation |
-| `lib/src/bridge/bridged_class.dart` | Bridge definition classes |
-| `lib/src/security/` | Permission system |
+| `lib/src/d4rt_base.dart` | The `D4rt` class |
+| `bridged_types.dart` | `BridgedClass` and the other bridge definitions (`lib/src/bridge/` in tom_d4rt, `lib/src/runtime/bridge/` in tom_d4rt_ast) |
+| `permissions.dart` | The permission system (`lib/src/security/` in tom_d4rt, `lib/src/runtime/security/` in tom_d4rt_ast) |
 
 ## Code Examples Rules
 
@@ -72,11 +72,13 @@ When working with D4rt code, start here:
    - BRIDGING_GUIDE.md examples → `example/bridging_guide/`
 
 2. **Inline examples in docs** must be short (< 20 lines). For longer examples, reference the file:
+
    ```markdown
    See [basic_execution_example.dart](../example/user_guide/basic_execution_example.dart) for a complete example.
    ```
 
 3. **All examples MUST be included in `run_all_examples.dart`** and verified to run:
+
    ```bash
    dart run example/run_all_examples.dart
    ```
