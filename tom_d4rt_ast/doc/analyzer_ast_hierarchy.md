@@ -1,6 +1,6 @@
 # Dart Analyzer AST Abstract Class Hierarchy
 
-**Source:** `analyzer` package v8.4.1  
+**Source:** the analyzer package v8.4.1  
 **File:** `lib/src/dart/ast/ast.dart` (26,370 lines)  
 **Extracted:** 2026-02-18
 

@@ -60,7 +60,7 @@ When working with D4rt code, start here:
 | `lib/d4rt.dart` | Public API exports |
 | `lib/src/d4rt.dart` | Main `D4rt` class implementation |
 | `lib/src/bridge/bridged_class.dart` | Bridge definition classes |
-| `lib/src/permissions/` | Permission system |
+| `tom_d4rt/lib/src/security/` | Permission system (in tom_d4rt) |
 
 ## Code Examples Rules
 

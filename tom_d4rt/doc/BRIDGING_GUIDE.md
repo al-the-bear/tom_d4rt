@@ -54,6 +54,7 @@ This guide provides a comprehensive overview of how to *manually* bridge your na
   - [When to Use Getters vs Variables](#when-to-use-getters-vs-variables)
   - [Registration Order](#registration-order)
 - [Best Practices](#best-practices)
+- [User Bridges (Overrides)](#user-bridges-overrides)
 
 ---
 

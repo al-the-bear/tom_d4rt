@@ -14,7 +14,7 @@ workspace's `_agent_guidelines/d4rt/` carry pointers to it.
 | Package | What it is | Path |
 | ------- | ---------- | ---- |
 | `tom_d4rt` | The analyzer-based interpreter, and the reference | `tom_ai/d4rt/tom_d4rt` |
-| `tom_d4rt_ast` | Its analyzer-free twin; every file named below has a mirror under `lib/src/runtime/` except `script_execution.dart` and `module_loader.dart`, which read source and so have no analyzer-free counterpart | `tom_ai/d4rt/tom_d4rt_ast` |
+| `tom_d4rt_ast` | Its analyzer-free twin; every file named below has a mirror under `tom_d4rt_ast/lib/src/runtime/` except `script_execution.dart` and `module_loader.dart`, which read source and so have no analyzer-free counterpart | `tom_ai/d4rt/tom_d4rt_ast` |
 | `tom_d4rt_generator` | The bridge generator — writes the `*.b.dart` files that call into the code below | `tom_ai/d4rt/tom_d4rt_generator` |
 
 Generator support code sits in the INTERPRETER packages, not in the generator,

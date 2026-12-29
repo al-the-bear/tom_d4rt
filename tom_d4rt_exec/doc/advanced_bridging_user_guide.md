@@ -12,6 +12,8 @@ This guide explains how to create robust bridges between native Dart code and D4
 6. [Bridging Global Functions](#bridging-global-functions)
 7. [Complete Example](#complete-example)
 8. [Best Practices](#best-practices)
+9. [Examples](#examples)
+10. [See Also](#see-also)
 
 ## Introduction
 

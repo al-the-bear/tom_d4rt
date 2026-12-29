@@ -13,6 +13,8 @@ This guide explains how to create robust bridges between native Dart code and D4
 7. [Complete Example](#complete-example)
 8. [Runtime Registration Mechanisms](#runtime-registration-mechanisms)
 9. [Best Practices](#best-practices)
+10. [Examples](#examples)
+11. [See Also](#see-also)
 
 ## Introduction
 
