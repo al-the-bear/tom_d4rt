@@ -701,18 +701,7 @@ void main() {
           'script sync factory type: true',
         ]),
       );
-    },
-      // GEN-143 (todo gen143_alzq-async-function-type-test-false): an async
-      // function declared `Future<T>` fails `is Future<T> Function(...)` in
-      // both interpreters, so the script prints `darwin factory type: false`
-      // and `script async factory type: false` in both twins (runs
-      // 20261226-1638 / 20261226-1642 flutter_extended_28, Flutter 3.50.3,
-      // tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1). Native prints the lines
-      // below; remove the skip with the interpreter fix
-      // (services/async_controller_factory_type_test.dart).
-      skip:
-          'GEN-143: an async function fails is Future<T> Function(...)',
-    );
+    });
   });
 
   group('Services: view registry, assets, version (addtest_extended18)', () {

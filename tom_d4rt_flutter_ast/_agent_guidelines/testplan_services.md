@@ -33,7 +33,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 21 | Clipboard | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, material/selection_area_state_test.dart |
 | 22 | ClipboardData | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, material/selection_area_state_test.dart, +1 |
 | 23 | ContentSensitivity | enum | Hardly Relevant | ✅ | services/content_sensitivity_test.dart, widgets/sensitive_content_host_test.dart, widgets/sensitive_content_test.dart |
-| 24 | DarwinPlatformViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
+| 24 | DarwinPlatformViewController | class | Secondary | ✅ | services/async_controller_factory_type_test.dart, services/platform_view_controllers_test.dart |
 | 25 | DefaultProcessTextService | class | Secondary | ✅ | services/default_process_text_service_test.dart |
 | 26 | DefaultSpellCheckService | class | Secondary | ✅ | services/default_spell_check_service_test.dart, services/spell_check_service_test.dart, services/spellcheck_test.dart |
 | 27 | DeferredComponent | class | Hardly Relevant | ⬜ | |
@@ -90,7 +90,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 78 | PlatformException | class | Hardly Relevant | ✅ | services/platform_channels_test.dart, services/platform_exception_test.dart |
 | 79 | PlatformViewController | class | Secondary | ✅ | widgets/platform_view_link_surface_test.dart |
 | 80 | PlatformViewsRegistry | class | Secondary | ✅ | services/assets_view_registry_version_test.dart |
-| 81 | PlatformViewsService | class | Secondary | ✅ | retest/widgets/android_view_surface_test.dart, services/android_view_default_creation_params_test.dart, services/platform_view_controllers_test.dart |
+| 81 | PlatformViewsService | class | Secondary | ✅ | retest/widgets/android_view_surface_test.dart, services/android_view_default_creation_params_test.dart, services/async_controller_factory_type_test.dart, +1 |
 | 82 | PredictiveBackEvent | class | Secondary | ✅ | services/predictive_back_event_decode_test.dart |
 | 83 | ProcessTextAction | class | Secondary | ✅ | services/default_process_text_service_test.dart, services/process_text_action_test.dart |
 | 84 | ProcessTextService | class | Secondary | ✅ | services/default_process_text_service_test.dart |
@@ -147,7 +147,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 135 | TextSelection | class | Hardly Relevant | ✅ | material/search_controller_test.dart, painting/text_selection_test.dart, rendering/render_editable_painter_test.dart, +25 |
 | 136 | TextSelectionDelegate | class | Secondary | ✅ | widgets/text_selection_controls_test.dart |
 | 137 | TextureAndroidViewController | class | Secondary | ✅ | services/android_view_default_creation_params_test.dart, services/platform_view_controllers_test.dart |
-| 138 | UiKitViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
+| 138 | UiKitViewController | class | Secondary | ✅ | services/async_controller_factory_type_test.dart, services/platform_view_controllers_test.dart |
 | 139 | UiKitViewGestureBlockingPolicy | enum | Hardly Relevant | ✅ | services/uikit_view_gesture_blocking_policy_test.dart |
 | 140 | UndoDirection | enum | Hardly Relevant | ✅ | services/undo_direction_test.dart |
 | 141 | UndoManager | class | Secondary | ✅ | services/text_input_undo_test.dart |

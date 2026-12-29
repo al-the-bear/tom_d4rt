@@ -25,7 +25,6 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | Marker | Section (heading text, verbatim) | What it is |
 | --- | --- | --- |
 | `[ ]` | Open (GEN-125) — an interpreted closure is rejected against a bridged function typedef (`VoidCallback`, `ValueChanged`) | An **interpreter / bridge** defect. Blast radius: every script closure passed to a parameter typed as a Flutter function typedef — which is every Flutter callback, on every widget, wherever a declared parameter type is checked. Nothing narrows it to the widgets the corpus happens to contain. Found 2026-09-06. **Fixed in the interpreter (scd136) and published in 1.192.0 / 0.177.0; re-measured 2026-09-28**, base corpus, both twins: 0 refused callbacks across 910 scripts, against 117 on 2026-09-15. Open until a FULL-corpus run at a published fix confirms the 4 failing extended files (sce160). |
-| `[ ]` | Open (GEN-143) — an async function fails `is Future<T> Function(...)` | An **interpreter** defect. Blast radius: every function-type test or check of an async function declared `Future<T>`: it reads false where Dart says true. Found 2026-12-26 (06k_addtest_extended17). |
 | `[ ]` | Open (GEN-144) — a native function value fails `is` against a function type | An **interpreter** defect. Blast radius: every function-type test or check of a native function value (a tear-off of a bridged or stdlib function, a closure a bridged API returns): it reads false where Dart says true, for inline function types and typedefs alike. Found 2026-12-27 (06k_addtest_extended31). |
 | `[~]` | Partially fixed — script-side / Flutter framework limitations | **Not an interpreter defect** — a rolling sweep log of demo-script fixes (layout overflow, unbounded constraints, platform-unsupported services). Rows whose "After" column reads `1*` note a residual that *is* interpreter-side; each of those is tracked by its own cluster. Last sweep 2026-04-29. |
 
@@ -306,7 +305,13 @@ visitor)` an interpreter `NativeFunction` wrapping the framework's visitor,
 since the native one is refused with `type 'Tween' is not a subtype of type
 'TweenVisitor' of 'visitor'`. With this cluster fixed, the wrap can go.
 
-### [ ] Open (GEN-143) — an async function fails `is Future<T> Function(...)`
+### [X] Fixed (GEN-143) — an async function fails `is Future<T> Function(...)`
+
+**Fixed:** 2026-12-29 in tom_d4rt 1.298.5 / tom_d4rt_ast 0.279.4.
+`services/async_controller_factory_type_test.dart` runs without its skip and
+passes in both twins (`darwin factory type: true`, `script async factory
+type: true`); certified by the 2026-12-29 GEN-143 run under "Verification
+runs". The resolution is at the end of this entry.
 
 **Found:** 2026-12-26, 06k_addtest_extended17's runs of `flutter_extended_28`
 in both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
@@ -334,6 +339,25 @@ the declared `Future<T>`.
 
 **Mirror sites:** both interpreter trees, the callable runtime type and the
 function-type subtype check.
+
+**Resolution:** an async function's declared type is recorded as the inner
+`T` its returns are checked against, and `callableRuntimeType` built the
+function type from it, so `Future<int> h(bool) async` was an
+`int Function(bool)`. The function now records how its return type is
+written (`asyncReturnWrapper`: `Future`, `FutureOr`, or `Stream` for
+`async*`) and its function type wraps `T` back. A function type annotation's
+`Future<T>` / `FutureOr<T>` / `Stream<T>` return keeps its type argument
+(`_functionReturnRuntimeType`; `FutureOr` was not found at all, and the
+argument was dropped, so every `Future` return matched every other), and a
+type is a `FutureOr<T>` when it is a `T` or a `Future<T>`
+(`_runtimeTypeCompatible`). A raw type whose arguments were not recorded (a
+sync function declared `Future<int>`) still fits an applied type of its base.
+The AST tree unwrapped only an async `Future<T>`; it now also unwraps
+`FutureOr<T>` and `Stream<T>` as the analyzer tree does
+(`FutureOr<int> f() async` threw `Type 'FutureOr' not found`). Methods and
+closures keep a `dynamic` function return (their return types are not
+resolved), which matches any. Tests: `gen143_async_function_type_test.dart`
+in tom_d4rt and tom_d4rt_exec (19 cases against native Dart).
 
 ### [X] Fixed (GEN-142) — an optional `dynamic` parameter without a default is generated as required
 
@@ -5457,10 +5481,59 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-28 — base corpus and `flutter_extended_28`, both twins, at tom_d4rt 1.298.4 / tom_d4rt_ast 0.279.3 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: an optional `dynamic` parameter is optional (GEN-142; 3.0.9 / 3.0.8, in the tree)
+### 2026-12-29 — base corpus and `flutter_extended_28`, both twins, at tom_d4rt 1.298.5 / tom_d4rt_ast 0.279.4 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: an async function has its written `Future<T>` function type (GEN-143)
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** GEN-143 is fixed in tom_d4rt 1.298.5 / tom_d4rt_ast
+0.279.4: an async function's function type carries its written `Future<T>`
+(`FutureOr<T>`, `Stream<T>`), and a function type annotation's
+`Future<T>` return keeps its argument. Every function type test and every
+check of a function against a function-typed parameter changed path, so the
+base corpus is run, and `flutter_extended_28` for the lifted GEN-143 skip of
+`services/async_controller_factory_type_test.dart`. The bridges are
+unchanged. The twins resolve themselves by path, the interpreters and the
+generator hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.298.5** | — | **1.86.4** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.298.5** | — | — |
+| `tom_d4rt_flutter_ast` | **1.298.5** | **0.279.4** | **1.86.4** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.279.4** | — |
+
+**Result.** `testkit :test --profile issue-analysis --drive
+test/flutter_extended_28_test.dart`, then `testkit :test --profile base`, in
+each twin, on Flutter 3.50.3, the source twin first, one twin at a time.
+Per-file sums (testkit's totals add the profiles' three companion-app stages):
+
+| Twin | Run | files | base (17) | extended 28 |
+| --- | --- | --- | --- | --- |
+| `tom_d4rt_flutter` | `testlog_20261229-0027-issue-analysis` | 1 | — | **46 / 0 / 0** |
+| `tom_d4rt_flutter_ast` | `testlog_20261229-0047-issue-analysis` | 1 | — | **46 / 0 / 0** |
+| `tom_d4rt_flutter` | `basetestlog_20261229-0029-base` | 17 | **927 / 1 / 0** | — |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261229-0050-base` | 17 | **927 / 1 / 0** | — |
+
+**Against the baselines.** The base files equal the base entry below in both
+twins, every file exiting 0; the skip is `flutter_base_15`'s platform skip. In
+`flutter_extended_28` the async-controller script passes in both twins
+(`darwin factory type: true`, `script async factory type: true`); the driver
+has no skip left, one fewer than the GEN-142 entry below. The full corpus was
+not run; its baseline stays on the entry below.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-28 — base corpus and `flutter_extended_28`, both twins, at tom_d4rt 1.298.4 / tom_d4rt_ast 0.279.3 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: an optional `dynamic` parameter is optional (GEN-142; 3.0.9 / 3.0.8, in the tree)
+
+**Superseded as the base-corpus baseline** by the 2026-12-29 base run above
+(GEN-143).
 
 **Why this run exists.** GEN-142 is fixed in tom_d4rt_generator 1.86.4: an
 optional `dynamic` parameter without a default is read with
