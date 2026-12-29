@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.298.7
+
+### Fixed — a native function value has its Dart function type
+
+A native function value - a closure a bridged API returns
+(`Feedback.wrapForTap`), a tear-off of a bridged static method
+(`Comparable.compare`), a stdlib native function (`identical`) - answered
+false to `is <function type>`, inline or through a typedef, where Dart
+answers true, and a script parameter typed with a function typedef refused
+it (GEN-144: a closure taking `Comparable` was typed as `Comparable`). Such a
+value now has a function type: a host closure from its `runtimeType`, a
+bridged static tear-off from its bridge's `staticMethodSignatures`, a
+`NativeFunction` from its new `signature` (given for `identical`; the
+`Comparable` bridge declares `compare`'s). A non-matching function type still
+reads false, and a `void Function()` is no longer taken for an untyped
+function that matches any (`void f() {}` failed `void Function(int)` only by
+chance before).
+
 ## 1.298.6
 
 ### Fixed — a method's function type has its written return type

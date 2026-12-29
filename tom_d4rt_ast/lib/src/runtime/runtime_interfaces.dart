@@ -168,8 +168,10 @@ class FunctionRuntimeType implements RuntimeType {
   factory FunctionRuntimeType.untyped() =>
       const FunctionRuntimeType(returnType: NamedRuntimeType('dynamic'));
 
+  // `dynamic` alone: a `void Function()` is a type, not the absence of one
+  // (GEN-144: a host closure `() {}` matched `void Function(int)`).
   bool get _isUntyped =>
-      _isWildcardTypeName(returnType.name) &&
+      returnType.name == 'dynamic' &&
       positionalParameterTypes.isEmpty &&
       optionalPositionalParameterTypes.isEmpty &&
       namedParameterTypes.isEmpty;
@@ -611,4 +613,256 @@ class WrittenCollectionType implements Type {
 
   @override
   int get hashCode => toString().hashCode;
+}
+
+/// GEN-144: the function type a native function value's Dart text spells.
+///
+/// A native function value - a closure a bridged API returns, a tear-off of a
+/// bridged static method or of a stdlib function - has no interpreted
+/// declaration to build a [FunctionRuntimeType] from, so `is <function type>`
+/// and a function-typed parameter refused it. Its type is read from the text
+/// the host gives: a closure's `runtimeType`, e.g.
+/// `(Comparable<dynamic>, Comparable<dynamic>) => int`
+/// ([fromRuntimeTypeText]), or a bridge's declaration signature, e.g.
+/// `int compare(Comparable a, Comparable b)` ([fromSignature]). Names resolve through [resolve]; a name it does not know
+/// stays a [NamedRuntimeType] of that name. A generic function (`<T>(T) => T`)
+/// and text that does not parse answer null: the caller keeps its fallback.
+abstract final class NativeFunctionTypes {
+  /// The function type of a host closure's `runtimeType` text.
+  static FunctionRuntimeType? fromRuntimeTypeText(
+    String text,
+    RuntimeType Function(String name) resolve,
+  ) {
+    final t = text.trim();
+    if (!t.startsWith('(')) return null;
+    final close = _matchingClose(t, 0);
+    if (close < 0) return null;
+    final rest = t.substring(close + 1).trim();
+    if (!rest.startsWith('=>')) return null;
+    return _function(
+      t.substring(1, close),
+      rest.substring(2).trim(),
+      resolve,
+      namesWritten: false,
+    );
+  }
+
+  /// The function type of a bridge's declaration signature, e.g.
+  /// `static int compare(Comparable a, Comparable b)`.
+  static FunctionRuntimeType? fromSignature(
+    String signature,
+    RuntimeType Function(String name) resolve,
+  ) {
+    var s = signature.trim();
+    for (final keyword in const ['static ', 'external ']) {
+      if (s.startsWith(keyword)) s = s.substring(keyword.length).trim();
+    }
+    if (!s.endsWith(')')) return null;
+    final open = _matchingOpen(s, s.length - 1);
+    if (open <= 0) return null;
+    final head = s.substring(0, open).trim();
+    final split = _lastTopLevelSpace(head);
+    final name = split < 0 ? head : head.substring(split + 1);
+    if (name.contains('<')) return null;
+    final returnText = split < 0 ? 'dynamic' : head.substring(0, split);
+    return _function(
+      s.substring(open + 1, s.length - 1),
+      returnText,
+      resolve,
+      namesWritten: true,
+    );
+  }
+
+  /// [paramsText] the text between a parameter list's parentheses;
+  /// [namesWritten]: a positional parameter's text is `Type name` (a
+  /// signature) rather than a bare type (a `runtimeType`).
+  static FunctionRuntimeType? _function(
+    String paramsText,
+    String returnText,
+    RuntimeType Function(String name) resolve, {
+    required bool namesWritten,
+  }) {
+    final positional = <RuntimeType>[];
+    final optional = <RuntimeType>[];
+    final named = <String, RuntimeType>{};
+    var required = paramsText.trim();
+    String? group;
+    var groupKind = '';
+    final groupStart = _topLevelIndexOfAny(required, const ['[', '{']);
+    if (groupStart >= 0) {
+      groupKind = required[groupStart];
+      final groupEnd = required.lastIndexOf(groupKind == '[' ? ']' : '}');
+      if (groupEnd < groupStart) return null;
+      group = required.substring(groupStart + 1, groupEnd);
+      required = required.substring(0, groupStart);
+    }
+    for (final item in _splitTopLevel(required)) {
+      positional.add(_parameterType(item, resolve, namesWritten: namesWritten));
+    }
+    if (group != null) {
+      for (final item in _splitTopLevel(group)) {
+        if (groupKind == '[') {
+          optional.add(
+            _parameterType(item, resolve, namesWritten: namesWritten),
+          );
+        } else {
+          final (type, name) = _typeAndName(item);
+          if (name == null) return null;
+          named[name] = typeFromText(type, resolve);
+        }
+      }
+    }
+    return FunctionRuntimeType(
+      returnType: typeFromText(returnText, resolve),
+      positionalParameterTypes: positional,
+      optionalPositionalParameterTypes: optional,
+      namedParameterTypes: named,
+    );
+  }
+
+  static RuntimeType _parameterType(
+    String item,
+    RuntimeType Function(String name) resolve, {
+    required bool namesWritten,
+  }) {
+    if (!namesWritten) return typeFromText(item, resolve);
+    final (type, name) = _typeAndName(item);
+    return name == null
+        ? const NamedRuntimeType('dynamic')
+        : typeFromText(type, resolve);
+  }
+
+  /// `required Type name = default` as its type and name; a lone token is a
+  /// name without a type.
+  static (String, String?) _typeAndName(String item) {
+    var t = item.trim();
+    final equals = _topLevelIndexOfAny(t, const ['=']);
+    if (equals >= 0) t = t.substring(0, equals).trim();
+    for (final keyword in const ['required ', 'covariant ', 'final ']) {
+      if (t.startsWith(keyword)) t = t.substring(keyword.length).trim();
+    }
+    final split = _lastTopLevelSpace(t);
+    if (split < 0) return ('dynamic', t.isEmpty ? null : t);
+    return (t.substring(0, split).trim(), t.substring(split + 1).trim());
+  }
+
+  /// A type written as Dart text: `T?`, `Name<A, B>`, an inline function type
+  /// (`R Function(...)`), a host function type (`(...) => R`); a record is
+  /// `dynamic`.
+  static RuntimeType typeFromText(
+    String text,
+    RuntimeType Function(String name) resolve,
+  ) {
+    final t = text.trim();
+    if (t.isEmpty) return const NamedRuntimeType('dynamic');
+    final functionAt = _topLevelIndexOfAny(t, const [' Function(']);
+    if (functionAt >= 0 && !t.endsWith('?')) {
+      final open = functionAt + ' Function'.length;
+      final close = _matchingClose(t, open);
+      if (close == t.length - 1) {
+        return _function(
+              t.substring(open + 1, close),
+              t.substring(0, functionAt),
+              resolve,
+              namesWritten: false,
+            ) ??
+            const NamedRuntimeType('dynamic');
+      }
+    }
+    if (t.endsWith('?')) {
+      final inner = t.substring(0, t.length - 1);
+      return inner == 'dynamic' || inner == 'Object'
+          ? const NamedRuntimeType('dynamic')
+          : NullableRuntimeType(typeFromText(inner, resolve));
+    }
+    if (t.startsWith('(')) {
+      return fromRuntimeTypeText(t, resolve) ??
+          const NamedRuntimeType('dynamic');
+    }
+    final open = t.indexOf('<');
+    if (open > 0 && t.endsWith('>')) {
+      return AppliedRuntimeType(resolve(t.substring(0, open)), [
+        for (final argument in _splitTopLevel(t.substring(open + 1, t.length - 1)))
+          typeFromText(argument, resolve),
+      ]);
+    }
+    return resolve(t);
+  }
+
+  static int _matchingClose(String text, int open) {
+    var depth = 0;
+    for (var i = open; i < text.length; i++) {
+      final c = text[i];
+      if (c == '(' || c == '<' || c == '[' || c == '{') depth++;
+      if (c == ')' || c == '>' || c == ']' || c == '}') {
+        if (c == '>' && i > 0 && text[i - 1] == '=') continue;
+        depth--;
+        if (depth == 0) return c == ')' ? i : -1;
+      }
+    }
+    return -1;
+  }
+
+  static int _matchingOpen(String text, int close) {
+    var depth = 0;
+    for (var i = close; i >= 0; i--) {
+      final c = text[i];
+      if (c == ')' || c == ']' || c == '}') depth++;
+      if (c == '>' && !(i > 0 && text[i - 1] == '=')) depth++;
+      if (c == '(' || c == '<' || c == '[' || c == '{') {
+        depth--;
+        if (depth == 0) return c == '(' ? i : -1;
+      }
+    }
+    return -1;
+  }
+
+  static List<String> _splitTopLevel(String text) {
+    final parts = <String>[];
+    var depth = 0;
+    var start = 0;
+    for (var i = 0; i < text.length; i++) {
+      final c = text[i];
+      if (c == '(' || c == '<' || c == '[' || c == '{') depth++;
+      if (c == ')' || c == ']' || c == '}') depth--;
+      if (c == '>' && !(i > 0 && text[i - 1] == '=')) depth--;
+      if (c == ',' && depth == 0) {
+        parts.add(text.substring(start, i));
+        start = i + 1;
+      }
+    }
+    parts.add(text.substring(start));
+    return [
+      for (final part in parts)
+        if (part.trim().isNotEmpty) part.trim(),
+    ];
+  }
+
+  static int _topLevelIndexOfAny(String text, List<String> needles) {
+    var depth = 0;
+    for (var i = 0; i < text.length; i++) {
+      if (depth == 0) {
+        for (final needle in needles) {
+          if (text.startsWith(needle, i)) return i;
+        }
+      }
+      final c = text[i];
+      if (c == '(' || c == '<' || c == '[' || c == '{') depth++;
+      if (c == ')' || c == ']' || c == '}') depth--;
+      if (c == '>' && !(i > 0 && text[i - 1] == '=')) depth--;
+    }
+    return -1;
+  }
+
+  static int _lastTopLevelSpace(String text) {
+    var depth = 0;
+    for (var i = text.length - 1; i >= 0; i--) {
+      final c = text[i];
+      if (c == ')' || c == ']' || c == '}') depth++;
+      if (c == '>' && !(i > 0 && text[i - 1] == '=')) depth++;
+      if (c == '(' || c == '<' || c == '[' || c == '{') depth--;
+      if (c == ' ' && depth == 0) return i;
+    }
+    return -1;
+  }
 }

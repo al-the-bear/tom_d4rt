@@ -13,6 +13,11 @@ class ComparableCore {
     // method". `test/scc24_native_name_coverage_test.dart` pins the count.
     typeParameterCount: 0,
     constructors: {},
+    // GEN-144: the tear-off `Comparable.compare` takes its function type from
+    // this signature.
+    staticMethodSignatures: {
+      'compare': 'static int compare(Comparable a, Comparable b)',
+    },
     staticMethods: {
       'compare': (visitor, positionalArgs, namedArgs, _) {
         if (positionalArgs.length != 2 ||

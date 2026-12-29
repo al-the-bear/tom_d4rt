@@ -2556,6 +2556,37 @@ class Environment {
   }
 
   // Placeholder helper to get RuntimeType - needs actual implementation
+
+  /// The function type of a native function value ([getRuntimeType]):
+  /// parsed from a [NativeFunction]'s or a bridged static tear-off's
+  /// signature, or from a host closure's `runtimeType`; an untyped function
+  /// type when a host closure's text does not parse (a generic function).
+  /// Null for every other value, and for a native function without a
+  /// signature.
+  FunctionRuntimeType? _nativeFunctionRuntimeType(Object? value) {
+    RuntimeType named(String name) {
+      final found = lookup(name);
+      return found is RuntimeType ? found : NamedRuntimeType(name);
+    }
+
+    final signature = switch (value) {
+      NativeFunction() => value.signature,
+      BridgedStaticMethodCallable() => value.signature,
+      _ => null,
+    };
+    if (signature != null) {
+      return NativeFunctionTypes.fromSignature(signature, named);
+    }
+    if (value is Function) {
+      return NativeFunctionTypes.fromRuntimeTypeText(
+            value.runtimeType.toString(),
+            named,
+          ) ??
+          FunctionRuntimeType.untyped();
+    }
+    return null;
+  }
+
   RuntimeType? getRuntimeType(Object? value) {
     if (value is InterpretedInstance) {
       return value.klass; // InterpretedClass is a RuntimeType
@@ -2593,6 +2624,14 @@ class Environment {
     if (value is InterpretedFunction) {
       return value.callableRuntimeType;
     }
+    // GEN-144: a native function value - a stdlib native function, a tear-off
+    // of a bridged static method, a closure a bridged API returns - has its
+    // own Dart function type, read from its signature or its `runtimeType`.
+    // Without it `is int Function(...)` read false and a function-typed
+    // parameter refused the value (a closure taking `Comparable` was typed
+    // as `Comparable`).
+    final nativeFunctionType = _nativeFunctionRuntimeType(value);
+    if (nativeFunctionType != null) return nativeFunctionType;
     // A record's runtime type is a structural RecordRuntimeType derived
     // from its field values, so `is (int, {String label})` and record
     // return-type checks compare shape + field types.

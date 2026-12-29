@@ -1612,6 +1612,39 @@ class ModuleLoader implements context.ModuleContext {
             );
           }
         }
+        // GEN-079: function typedefs as BridgedClass(nativeType: Function),
+        // mirroring tom_d4rt's loader. This copy never registered them, so a
+        // bridged typedef (`GestureTapCallback`) was undefined in exec
+        // wherever a script named it: `is`, a type argument (GEN-144).
+        for (final typedef in d4rt!.functionTypedefs) {
+          if (typedef.library != uriString) continue;
+          if (!_shouldRegisterName(
+            typedef.name,
+            showNames: showNames,
+            hideNames: hideNames,
+          )) {
+            continue;
+          }
+          try {
+            targetEnvironment.defineBridge(
+              BridgedClass(
+                nativeType: Function,
+                name: typedef.name,
+                // Carries through when the generator emitted it.
+                typedefRequiredPositional: typedef.requiredPositional,
+                typedefMaxPositional: typedef.maxPositional,
+              ),
+              sourceUri: uriString,
+            );
+            Logger.debug(
+              ' [execute] Registered function typedef: ${typedef.name} from $uriString',
+            );
+          } catch (e) {
+            Logger.error(
+              "registering function typedef '${typedef.name}' into module env: $e",
+            );
+          }
+        }
       }
 
       // Register library-scoped functions for this import

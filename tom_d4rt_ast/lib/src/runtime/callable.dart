@@ -8120,8 +8120,18 @@ class NativeFunction implements Callable, RuntimeType {
   final int arity;
   final String _name;
 
-  NativeFunction(this._function, {required this.arity, String? name})
-    : _name = name ?? "<native>";
+  /// The function's Dart declaration signature, e.g.
+  /// `bool identical(Object? a, Object? b)`: the source of its function type
+  /// for `is` and a function-typed parameter (GEN-144). Null when not given;
+  /// the value then has no function type beyond `Function`.
+  final String? signature;
+
+  NativeFunction(
+    this._function, {
+    required this.arity,
+    String? name,
+    this.signature,
+  }) : _name = name ?? "<native>";
 
   @override
   Object? call(
@@ -8257,6 +8267,10 @@ class BridgedStaticMethodCallable implements Callable {
     this._adapter,
     this._methodName,
   );
+
+  /// The method's declaration signature from its bridge, the source of the
+  /// tear-off's function type (GEN-144); null when the bridge declares none.
+  String? get signature => _bridgedClass.staticMethodSignatures[_methodName];
 
   @override
   int get arity {

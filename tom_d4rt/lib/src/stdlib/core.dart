@@ -155,6 +155,7 @@ class CoreStdlib {
         },
         arity: 2,
         name: 'identical',
+        signature: 'bool identical(Object? a, Object? b)',
       ),
     );
     environment.define(

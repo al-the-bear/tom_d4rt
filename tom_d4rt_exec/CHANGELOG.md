@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.65.9
+
+### Fixed — bridged function typedefs resolve; native function values are typed
+
+A function typedef registered with `registerFunctionTypedef`
+(`GestureTapCallback`) was never installed into the script's library: the
+loader had no loop for it, so a script naming one in `is` or a type argument
+got "Undefined variable". It is installed as in tom_d4rt. Requires
+tom_d4rt_ast 0.279.6, which gives a native function value its Dart function
+type (GEN-144). `test/gen144_native_function_value_type_test.dart` runs the
+cases.
+
 ## 1.65.8
 
 ### Fixed — a method's function type has its written return type
