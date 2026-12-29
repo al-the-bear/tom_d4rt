@@ -19,3 +19,9 @@ example/**/bin/*
 **/last_testrun.json
 **/all_tests.*
 doc/baseline_*.csv
+
+# Development tools that import another package's sources (tom_d4rt's test
+# support), and the tests importing them: they cannot load from the
+# published archive.
+tool/check_mirrored_sources.dart
+test/runtime/mirrored_sources_test.dart

@@ -22,3 +22,9 @@ doc/baseline_*.csv
 
 # Internal development docs — issue log (P5: not user-facing).
 doc/issues.md
+
+# A development tool that imports another package's sources (tom_d4rt_ast's
+# stdlib member audit), and the test importing it: they cannot load from the
+# published archive.
+tool/stdlib_member_diff.dart
+test/dart313b1_sdk_313_members_test.dart

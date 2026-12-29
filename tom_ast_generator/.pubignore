@@ -24,3 +24,7 @@ doc/baseline_*.csv
 # repository: script inputs (they import packages this package does not
 # depend on), never consumed from the published package.
 tool/bundle_fixtures/
+
+# A development tool that imports another package's sources (tom_d4rt's test
+# fixtures): it cannot load from the published archive.
+tool/write_bundle_fixtures.dart
