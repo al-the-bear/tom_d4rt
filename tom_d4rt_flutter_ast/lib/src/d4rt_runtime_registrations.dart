@@ -4781,10 +4781,12 @@ class _InterpretedAnimatedWidgetBaseState
     method.bind(_instance).call(_visitor, [_scriptTweenVisitor(visitor)], {});
   }
 
-  /// [visitor] as the script calls it: an interpreter callable, which its
-  /// `TweenVisitor<dynamic>` parameter accepts (a native function value is
-  /// refused there, GEN-144), with the script's tween constructor closure
-  /// handed on as a native `TweenConstructor`.
+  /// [visitor] as the script calls it, with the script's tween constructor
+  /// closure handed on as a native `TweenConstructor`. The native visitor
+  /// itself is accepted by the script's `TweenVisitor<dynamic>` parameter
+  /// (GEN-144), but a script closure the script passes to it would arrive
+  /// as a `(dynamic) => Object?` wrapper, which the framework refuses as a
+  /// `(dynamic) => Tween<dynamic>`.
   NativeFunction _scriptTweenVisitor(TweenVisitor<dynamic> visitor) =>
       NativeFunction(
         (callVisitor, positional, named, typeArguments) => visitor(

@@ -663,7 +663,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Expansible | A StatefulWidget that expands and collapses | ✅ | widgets/expansible_test.dart |
 | ExpansibleController | A controller for managing the expansion state of an Expansible | ✅ | widgets/expansible_test.dart |
 | FadeInImage | Fade-in images | ✅ | widgets/fade_in_image_test.dart |
-| Feedback | Provides platform-specific acoustic and/or haptic feedback for certain actions | ✅ | widgets/reorderable_list_feedback_test.dart |
+| Feedback | Provides platform-specific acoustic and/or haptic feedback for certain actions | ✅ | widgets/native_function_value_type_test.dart, widgets/reorderable_list_feedback_test.dart |
 | FixedExtentMetrics | Extent metrics | ✅ | widgets/viewports_semantics_metrics_test.dart |
 | FixedExtentScrollController | Extent controller | ✅ | cupertino/controls_test.dart, cupertino/cupertino_picker_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, +3 |
 | FixedExtentScrollPhysics | Fixed extent | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_list_delegate_test.dart, +5 |

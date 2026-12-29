@@ -25,7 +25,6 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | Marker | Section (heading text, verbatim) | What it is |
 | --- | --- | --- |
 | `[ ]` | Open (GEN-125) — an interpreted closure is rejected against a bridged function typedef (`VoidCallback`, `ValueChanged`) | An **interpreter / bridge** defect. Blast radius: every script closure passed to a parameter typed as a Flutter function typedef — which is every Flutter callback, on every widget, wherever a declared parameter type is checked. Nothing narrows it to the widgets the corpus happens to contain. Found 2026-09-06. **Fixed in the interpreter (scd136) and published in 1.192.0 / 0.177.0; re-measured 2026-09-28**, base corpus, both twins: 0 refused callbacks across 910 scripts, against 117 on 2026-09-15. Open until a FULL-corpus run at a published fix confirms the 4 failing extended files (sce160). |
-| `[ ]` | Open (GEN-144) — a native function value fails `is` against a function type | An **interpreter** defect. Blast radius: every function-type test or check of a native function value (a tear-off of a bridged or stdlib function, a closure a bridged API returns): it reads false where Dart says true, for inline function types and typedefs alike. Found 2026-12-27 (06k_addtest_extended31). |
 | `[~]` | Partially fixed — script-side / Flutter framework limitations | **Not an interpreter defect** — a rolling sweep log of demo-script fixes (layout overflow, unbounded constraints, platform-unsupported services). Rows whose "After" column reads `1*` note a residual that *is* interpreter-side; each of those is tracked by its own cluster. Last sweep 2026-04-29. |
 
 ## No corpus numbers live in this header
@@ -266,7 +265,13 @@ decision honest, and a closed cluster has no decision left to make.
 
 ## Active clusters
 
-### [ ] Open (GEN-144) — a native function value fails `is` against a function type
+### [X] Fixed (GEN-144) — a native function value fails `is` against a function type
+
+**Fixed:** 2026-12-29 in tom_d4rt 1.298.7 / tom_d4rt_ast 0.279.6
+(tom_d4rt_exec 1.65.9; tom_d4rt_flutter 3.0.10 / tom_d4rt_flutter_ast 3.0.9).
+`widgets/native_function_value_type_test.dart` runs without its skip and
+passes in both twins; certified by the 2026-12-29 GEN-144 run under
+"Verification runs". The resolution is at the end of this entry.
 
 **Found:** 2026-12-27, 06k_addtest_extended31's runs of `flutter_extended_29`
 in both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
@@ -303,7 +308,28 @@ with a function typedef refuses a native function value the same way.
 works around it: it hands the script's `forEachTween(TweenVisitor<dynamic>
 visitor)` an interpreter `NativeFunction` wrapping the framework's visitor,
 since the native one is refused with `type 'Tween' is not a subtype of type
-'TweenVisitor' of 'visitor'`. With this cluster fixed, the wrap can go.
+'TweenVisitor' of 'visitor'`.
+
+**Resolution:** `Environment.getRuntimeType` gives a native function value
+its Dart function type (`_nativeFunctionRuntimeType`, parsed by
+`NativeFunctionTypes`): a host closure from its `runtimeType` text, a
+bridged static tear-off (`BridgedStaticMethodCallable`) from its bridge's
+`staticMethodSignatures`, a `NativeFunction` from its new `signature`
+(given for `identical`; the stdlib `Comparable` bridge declares `compare`'s);
+a host closure whose text does not parse (a generic function) is untyped. A
+host closure taking `Comparable` had been typed as the bridged class
+`Comparable`, which is what the typed parameter refused. Against a bridged
+function typedef the arity check of GEN-125 applies, as for a script
+function. `FunctionRuntimeType`'s untyped case is now a `dynamic` return
+only: a `void Function()` matched every function type. tom_d4rt_exec's
+loader never installed bridged function typedefs, so `GestureTapCallback`
+was undefined in exec; it now does, as tom_d4rt's. Tests:
+`gen144_native_function_value_type_test.dart` in tom_d4rt and tom_d4rt_exec
+(23 cases against native Dart, typed parameters included). The
+`_scriptTweenVisitor` wrap stays for a different reason: the native visitor
+is accepted now, but the tween constructor closure a script passes back to
+it would arrive as `(dynamic) => Object?`, refused as a `TweenConstructor`
+(todo `gen144closure_alöd-script-closure-to-native-function-value`).
 
 ### [X] Fixed (GEN-143) — an async function fails `is Future<T> Function(...)`
 
@@ -636,8 +662,10 @@ script `InheritedNotifier` subclass by its class, as they did an
 `InheritedWidget` one. Tests: `test/gen138_abstract_widget_bases_test.dart` in
 both twins (guards profile): the three fixed bases driven over time and the
 two that already worked. The script's `forEachTween` receives an interpreter
-callable wrapping the framework's visitor, because a native function value is
-refused at its `TweenVisitor` parameter (GEN-144).
+callable wrapping the framework's visitor, which hands the tween constructor
+closure the script passes back on as a native `TweenConstructor` (a script
+closure would arrive as `(dynamic) => Object?`; the native visitor itself is
+accepted since GEN-144).
 
 ### [X] Fixed (GEN-136) — a bridged `remove*(callback)` gets a new native wrapper, so it never removes what `add*` registered
 
@@ -5484,10 +5512,58 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-29 — base corpus, both twins, at tom_d4rt 1.298.6 / tom_d4rt_ast 0.279.5 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: a method's function type has its written return type (GEN-143 methods)
+### 2026-12-29 — base corpus and `flutter_extended_29`, both twins, at tom_d4rt 1.298.7 / tom_d4rt_ast 0.279.6 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: a native function value has its Dart function type (GEN-144; 3.0.10 / 3.0.9, in the tree)
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** GEN-144 is fixed in tom_d4rt 1.298.7 / tom_d4rt_ast
+0.279.6: a native function value has a function type, and a `void
+Function()` no longer matches every function type. Every check of a native
+function value and of a `void`-returning function against a function type
+changed path, so the base corpus is run, and `flutter_extended_29` for the
+lifted GEN-144 skip of `widgets/native_function_value_type_test.dart`. The
+bridges are unchanged. The twins resolve themselves by path, the
+interpreters and the generator hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.298.7** | — | **1.86.4** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.298.7** | — | — |
+| `tom_d4rt_flutter_ast` | **1.298.7** | **0.279.6** | **1.86.4** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.279.6** | — |
+
+**Result.** `testkit :test --profile issue-analysis --drive
+test/flutter_extended_29_test.dart`, then `testkit :test --profile base`, in
+each twin, on Flutter 3.50.3, the source twin first, one twin at a time.
+Per-file sums (testkit's totals add the profiles' three companion-app stages):
+
+| Twin | Run | files | base (17) | extended 29 |
+| --- | --- | --- | --- | --- |
+| `tom_d4rt_flutter` | `testlog_20261229-0304-issue-analysis` | 1 | — | **30 / 0 / 0** |
+| `tom_d4rt_flutter_ast` | `testlog_20261229-0324-issue-analysis` | 1 | — | **30 / 0 / 0** |
+| `tom_d4rt_flutter` | `basetestlog_20261229-0306-base` | 17 | **927 / 1 / 0** | — |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261229-0326-base` | 17 | **927 / 1 / 0** | — |
+
+**Against the baselines.** The base files equal the base entry below in both
+twins, every file exiting 0; the skip is `flutter_base_15`'s platform skip; no
+refused callback. In `flutter_extended_29` the native-function script passes
+in both twins (`wrapForTap is GestureTapCallback: true`, `compare is int
+Function(Comparable, Comparable): true`); the driver has no skip left. The
+full corpus was not run; its baseline stays on the entry below.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-29 — base corpus, both twins, at tom_d4rt 1.298.6 / tom_d4rt_ast 0.279.5 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: a method's function type has its written return type (GEN-143 methods)
+
+**Superseded as the base-corpus baseline** by the 2026-12-29 base run above
+(GEN-144).
 
 **Why this run exists.** tom_d4rt 1.298.6 / tom_d4rt_ast 0.279.5 give a
 method's function type its written return type, where it was `dynamic`.

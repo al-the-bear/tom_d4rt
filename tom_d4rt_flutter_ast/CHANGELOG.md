@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.0.9
+
+### Fixed — a native function value has its Dart function type (GEN-144)
+
+Requires tom_d4rt 1.298.7 / tom_d4rt_ast 0.279.6. A closure a bridged API
+returns (`Feedback.wrapForTap`) passes `is GestureTapCallback`, a tear-off
+such as `Comparable.compare` passes `is int Function(Comparable,
+Comparable)`, and a script parameter typed with a function typedef accepts
+a native function value (the framework's `TweenVisitor` reaches a script's
+`forEachTween`). The `ImplicitlyAnimatedWidget` state still adapts the tween
+constructor closure a script passes back to that visitor.
+
 ## 3.0.8
 
 ### Fixed — an omitted optional `dynamic` parameter reaches native code as null (GEN-142)

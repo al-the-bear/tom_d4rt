@@ -391,18 +391,7 @@ void main() {
           'script compare is int Function(Comparable, Comparable): true',
         ]),
       );
-    },
-      // GEN-144 (todo gen144_aläe-native-function-value-type-test-false): a
-      // native function value fails `is` against a function type, inline or
-      // typedef, in both interpreters, so the script prints
-      // `wrapForTap is GestureTapCallback: false` and
-      // `compare is int Function(Comparable, Comparable): false` in both twins
-      // (runs 20261227-0455 / 20261227-0456 flutter_extended_29, Flutter
-      // 3.50.3, tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1). Native prints the
-      // lines below; remove the skip with the interpreter fix
-      // (widgets/native_function_value_type_test.dart).
-      skip: 'GEN-144: a native function value fails is <function type>',
-    );
+    });
   });
 
   group('Widgets navigation, overlay and sliver clipping (addtest_extended32)', () {
