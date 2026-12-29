@@ -332,6 +332,9 @@ const _divergentBodies = <String, Map<String, String>>{
     // GEN143: the body flags are `_isBodyAsync` / `_isBodyGenerator` and the
     // type's name is nullable in the AST tree.
     'InterpretedFunction._asyncReturnWrapper': '7f2324ae',
+    // GEN143 methods: the type node is an `SAstNode` and its name nullable
+    // in the AST tree.
+    'InterpretedFunction._writtenReturnRuntimeType': '79c7e75f',
     'InterpretedFunction.new expression': '73245b03',
     // GEN140: 3847e56b -> ad8c6853, both trees pass `writesDoubleReturn`
     // from the written return type; the residue is the body-flag helpers.

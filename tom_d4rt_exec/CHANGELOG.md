@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.65.8
+
+### Fixed — a method's function type has its written return type
+
+Requires tom_d4rt_ast 0.279.5: `int m(bool b)` no longer passes
+`m is String Function(bool)`, nor `Future<int> m(bool b) async` an
+`int Function(bool)` test. `test/gen143_async_function_type_test.dart` runs
+the cases.
+
 ## 1.65.7
 
 ### Fixed — an async function has its written `Future<T>` function type

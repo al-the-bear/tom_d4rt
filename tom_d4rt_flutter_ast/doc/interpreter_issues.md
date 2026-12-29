@@ -354,10 +354,13 @@ type is a `FutureOr<T>` when it is a `T` or a `Future<T>`
 sync function declared `Future<int>`) still fits an applied type of its base.
 The AST tree unwrapped only an async `Future<T>`; it now also unwraps
 `FutureOr<T>` and `Stream<T>` as the analyzer tree does
-(`FutureOr<int> f() async` threw `Type 'FutureOr' not found`). Methods and
-closures keep a `dynamic` function return (their return types are not
-resolved), which matches any. Tests: `gen143_async_function_type_test.dart`
-in tom_d4rt and tom_d4rt_exec (19 cases against native Dart).
+(`FutureOr<int> f() async` threw `Type 'FutureOr' not found`). A method's
+function type resolves its written return type when asked for (tom_d4rt
+1.298.6 / tom_d4rt_ast 0.279.5; a return type naming the method's own type
+parameter stays `dynamic`); a closure literal declares no return type and
+keeps a `dynamic` function return, which matches any. Tests:
+`gen143_async_function_type_test.dart` in tom_d4rt and tom_d4rt_exec (28
+cases against native Dart).
 
 ### [X] Fixed (GEN-142) — an optional `dynamic` parameter without a default is generated as required
 

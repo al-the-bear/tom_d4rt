@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.298.6
+
+### Fixed — a method's function type has its written return type
+
+A method keeps no resolved declared return type, so its function type had a
+`dynamic` return, which matches any: `int m(bool b)` passed
+`m is String Function(bool)` and `Future<int> m(bool b) async` passed
+`m is int Function(bool)`, where Dart says false. The function type now
+resolves the method's written return type when it is asked for, an async
+method's wrapped as written (`Future<T>`, `FutureOr<T>`, `Stream<T>`). A
+return type naming the method's own type parameter, or one that does not
+resolve, stays `dynamic`. A closure literal declares no return type and
+still matches any function return.
+
 ## 1.298.5
 
 ### Fixed — an async function has its written `Future<T>` function type

@@ -30,6 +30,14 @@ Iterable<int> syncStar() sync* {
 class G143M {
   Future<int> method(bool b) async => 1;
   static Future<String> staticMethod() async => '';
+  int syncMethod(bool b) => 1;
+  static int staticSyncMethod() => 1;
+}
+
+class G143Box<T> {
+  G143Box(this.value);
+  final T value;
+  T get(bool b) => value;
 }
 
 String _accepts(Future<int> Function(bool) factory) => 'accepted';
@@ -54,6 +62,33 @@ String syncStarMatches() => '${syncStar is Iterable<int> Function()}';
 String methodMatches() => '${G143M().method is Future<int> Function(bool)}';
 String staticMethodMatches() =>
     '${G143M.staticMethod is Future<String> Function()}';
+String methodNotSync() => '${G143M().method is int Function(bool)}';
+String methodWrongArgument() =>
+    '${G143M().method is Future<String> Function(bool)}';
+String syncMethodMatches() => '${G143M().syncMethod is int Function(bool)}';
+String syncMethodWrongReturn() =>
+    '${G143M().syncMethod is String Function(bool)}';
+String staticMethodWrongArgument() =>
+    '${G143M.staticMethod is Future<int> Function()}';
+String staticSyncMethodWrongReturn() =>
+    '${G143M.staticSyncMethod is String Function()}';
+// A return type naming the class's type parameter is matched loosely (the
+// interpreter keeps `dynamic` for it), so only the matching case is asked.
+String classTypeParameterMatches() =>
+    '${G143Box<int>(1).get is int Function(bool)}';
+String localFunctionWrongReturn() {
+  int local(bool b) => 1;
+  return '${local is String Function(bool)}';
+}
+
+String localAsyncNotSync() {
+  Future<int> local(bool b) async => 1;
+  return '${local is int Function(bool)}';
+}
+
+// A closure literal declares no return type; the interpreter does not infer
+// one from its body, so `(b) async => 1` still matches any function return
+// (Dart infers `Future<int>`). Not asked here.
 String typedClosureMatches() {
   final Future<int> Function(bool) closure = (b) async => 1;
   return '${closure is Future<int> Function(bool)}';
@@ -79,6 +114,15 @@ final Map<String, String Function()> cases = {
   'syncStarMatches': syncStarMatches,
   'methodMatches': methodMatches,
   'staticMethodMatches': staticMethodMatches,
+  'methodNotSync': methodNotSync,
+  'methodWrongArgument': methodWrongArgument,
+  'syncMethodMatches': syncMethodMatches,
+  'syncMethodWrongReturn': syncMethodWrongReturn,
+  'staticMethodWrongArgument': staticMethodWrongArgument,
+  'staticSyncMethodWrongReturn': staticSyncMethodWrongReturn,
+  'classTypeParameterMatches': classTypeParameterMatches,
+  'localFunctionWrongReturn': localFunctionWrongReturn,
+  'localAsyncNotSync': localAsyncNotSync,
   'typedClosureMatches': typedClosureMatches,
   'passedThroughFunction': passedThroughFunction,
   'typedParameterAccepts': typedParameterAccepts,

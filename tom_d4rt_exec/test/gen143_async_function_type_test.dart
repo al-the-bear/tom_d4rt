@@ -36,7 +36,7 @@ void main() {
       expect(native.asyncMatches(), 'true');
       expect(native.asyncNotSync(), 'false');
       expect(native.asyncFutureOrNotFuture(), 'false');
-      expect(native.cases, hasLength(19));
+      expect(native.cases, hasLength(28));
     });
 
     var n = 0;

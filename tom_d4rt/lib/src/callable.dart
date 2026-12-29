@@ -228,6 +228,13 @@ class InterpretedFunction implements Callable {
   /// is a `Future<int> Function()`, not an `int Function()`).
   final String? asyncReturnWrapper;
 
+  /// A method's written return type, resolved by [callableRuntimeType] when
+  /// the function's type is asked for: a method keeps no resolved
+  /// [declaredReturnType], and without it the function type's return was
+  /// `dynamic`, which matches any (GEN-143 methods: `int m(bool b)` matched
+  /// `String Function(bool)`). Null for every other function.
+  final TypeAnnotation? _writtenReturnType;
+
   // Store type parameter names from the original declaration
   final List<String> typeParameterNames; // e.g., ['T', 'U', 'V']
 
@@ -695,8 +702,11 @@ class InterpretedFunction implements Callable {
     if (cached != null) return cached;
     final declared = declaredReturnType;
     final wrapper = asyncReturnWrapper;
+    final written = _writtenReturnType;
     final RuntimeType returnType = declared == null
-        ? const NamedRuntimeType('dynamic')
+        ? written == null
+              ? const NamedRuntimeType('dynamic')
+              : _writtenReturnRuntimeType(written, wrapper)
         : wrapper == null
         ? declared
         : AppliedRuntimeType(asyncWrapperType(wrapper, _closure), [declared]);
@@ -745,6 +755,7 @@ class InterpretedFunction implements Callable {
     this.isNullable = false,
     this.writesDoubleReturn = false,
     this.asyncReturnWrapper,
+    this._writtenReturnType,
     this.typeParameterNames = const [],
     this.typeParameterBounds = const {},
   }) {
@@ -850,6 +861,11 @@ class InterpretedFunction implements Callable {
            declaration.returnType,
            isAsync: declaration.body.isAsynchronous,
          ),
+         asyncReturnWrapper: _asyncReturnWrapper(
+           declaration.body,
+           declaration.returnType,
+         ),
+         writtenReturnType: declaration.returnType,
          typeParameterNames: _extractTypeParameterNames(
            declaration.typeParameters,
          ),
@@ -859,6 +875,33 @@ class InterpretedFunction implements Callable {
            lenient: lenientBounds,
          ),
        );
+
+  /// The function-type return of a method from its written return type
+  /// [node]: resolved in the method's environment, the inner type of an
+  /// async method wrapped as written ([wrapper]). A name the environment does
+  /// not resolve, and the method's own type parameters, stay `dynamic`.
+  RuntimeType _writtenReturnRuntimeType(TypeAnnotation node, String? wrapper) {
+    RuntimeType resolve(TypeAnnotation? type) {
+      if (type == null) return const NamedRuntimeType('dynamic');
+      if (type is NamedType &&
+          typeParameterNames.contains(type.name.lexeme)) {
+        return const NamedRuntimeType('dynamic');
+      }
+      try {
+        return _resolveTypeAnnotationDynamic(type, _closure);
+      } catch (_) {
+        return const NamedRuntimeType('dynamic');
+      }
+    }
+
+    if (wrapper == null) return resolve(node);
+    final arguments = node is NamedType ? node.typeArguments?.arguments : null;
+    return AppliedRuntimeType(asyncWrapperType(wrapper, _closure), [
+      arguments != null && arguments.length == 1
+          ? resolve(arguments.single)
+          : const NamedRuntimeType('dynamic'),
+    ]);
+  }
 
   /// The type an async function's return type is written as
   /// ([asyncReturnWrapper]): `Stream` for `async*`, `FutureOr` when written
@@ -1082,6 +1125,7 @@ class InterpretedFunction implements Callable {
       declaredReturnType: declaredReturnType,
       writesDoubleReturn: writesDoubleReturn,
       asyncReturnWrapper: asyncReturnWrapper,
+      writtenReturnType: _writtenReturnType,
       typeParameterNames: typeParameterNames, // Copy type parameter names
       typeParameterBounds: typeParameterBounds, // Copy type parameter bounds
     );
