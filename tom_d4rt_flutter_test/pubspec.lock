@@ -510,17 +510,17 @@ packages:
     dependency: "direct dev"
     description:
       name: tom_d4rt
-      sha256: "9dc70a2f23b7bda02e822656d6be28239038354a7b7ee6cc288df5f0d6ef5cc3"
+      sha256: "6ece7a327f591f997f14c9c6dade8c268bcc2a5a0017d3ea7dcc72d28f1c3ec9"
       url: "https://pub.dev"
     source: hosted
-    version: "1.298.8"
+    version: "1.298.9"
   tom_d4rt_flutter:
     dependency: "direct main"
     description:
       path: "../tom_d4rt_flutter"
       relative: true
     source: path
-    version: "3.0.11"
+    version: "3.0.12"
   typed_data:
     dependency: transitive
     description:
