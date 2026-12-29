@@ -5484,10 +5484,50 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-29 — base corpus and `flutter_extended_28`, both twins, at tom_d4rt 1.298.5 / tom_d4rt_ast 0.279.4 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: an async function has its written `Future<T>` function type (GEN-143)
+### 2026-12-29 — base corpus, both twins, at tom_d4rt 1.298.6 / tom_d4rt_ast 0.279.5 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: a method's function type has its written return type (GEN-143 methods)
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** tom_d4rt 1.298.6 / tom_d4rt_ast 0.279.5 give a
+method's function type its written return type, where it was `dynamic`.
+Every check of a script method against a function type (a tear-off passed as
+a callback, an `is` test) changed path, so the base corpus is run. The
+bridges are unchanged. The twins resolve themselves by path, the interpreters
+and the generator hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.298.6** | — | **1.86.4** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.298.6** | — | — |
+| `tom_d4rt_flutter_ast` | **1.298.6** | **0.279.5** | **1.86.4** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.279.5** | — |
+
+**Result.** `testkit :test --profile base` in each twin, on Flutter 3.50.3,
+the source twin first, one twin at a time. Per-file sums (testkit's totals add
+the profile's three companion-app stages):
+
+| Twin | Run | files | base (17) |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | `basetestlog_20261229-0140-base` | 17 | **927 / 1 / 0** |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261229-0159-base` | 17 | **927 / 1 / 0** |
+
+**Against the baselines.** Equal to the base entry below in both twins, every
+file exiting 0; the skip is `flutter_base_15`'s platform skip; no refused
+callback. The full corpus was not run; its baseline stays on the entry below.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-29 — base corpus and `flutter_extended_28`, both twins, at tom_d4rt 1.298.5 / tom_d4rt_ast 0.279.4 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: an async function has its written `Future<T>` function type (GEN-143)
+
+**Superseded as the base-corpus baseline** by the 2026-12-29 base run above
+(GEN-143 methods).
 
 **Why this run exists.** GEN-143 is fixed in tom_d4rt 1.298.5 / tom_d4rt_ast
 0.279.4: an async function's function type carries its written `Future<T>`
