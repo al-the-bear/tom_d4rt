@@ -3629,7 +3629,7 @@ extension that defines `&`, `|`, and `~` for the `WidgetState` enum.
 #### Verification
 
 - `widgets/widget_state_mapper_test.dart` and `widgets/widget_state_test.dart` no longer raise `Unsupported binary operator`. Both run to completion under `D4RT_SKIP_BRIDGE_REGEN=1 flutter test test/hardly_relevant_classes_5_test.dart --plain-name widget_state_`.
-- After regenerating bridges (`tool/regenerate_bridges.dart`), the only `(t as dynamic) [&|^]` patterns in the generated `lib/src/bridges/*.b.dart` belong to enum/instance-method emission; the `WidgetStateOperators` adapter now contains `t & (positional[0] as $flutter_285.WidgetStatesConstraint)` (statically dispatched).
+- After regenerating bridges (`tool/regenerate_bridges.dart`), the only `(t as dynamic) [&|^]` patterns in the generated `lib/src/bridges/*.b.dart` belong to enum/instance-method emission. The generated `WidgetStateOperators` adapter now contains `t & (positional[0] as $flutter_285.WidgetStatesConstraint)` (statically dispatched).
 
 **Regression check** (post-fix vs post-cluster-22 state)
 

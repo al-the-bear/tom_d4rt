@@ -1370,8 +1370,8 @@ separate manifestation of the same proxy-dispatch limitation.
 
 - The fix touches both `tom_d4rt/lib/src/interpreter_visitor.dart`
   and `tom_d4rt_ast/lib/src/runtime/interpreter_visitor.dart`
-  (sync rule), and the bridged-mixin field-storage path is
-  consumed by every `RestorationMixin`-derived script —
+  (sync rule). Every `RestorationMixin`-derived script goes
+  through the bridged-mixin field-storage path, so the
   regression risk is broad.
 - Symptomatic closure is already in place (FE=0 on
   `restorable_property_test` and `restorable_string_test`),
@@ -7361,9 +7361,10 @@ went through the script's value chain.
 A real fix needs investigation in
 `tom_d4rt_ast/lib/src/runtime/generator/d4.dart`'s
 `extractBridgedArg<Uint8List>` adapter (and the equivalent in
-`tom_d4rt/lib/src/generator/d4.dart` for the source-direct path) plus
-the `MemoryImage` constructor bridge in
-`tom_d4rt_flutter_*/lib/src/bridges/painting_bridges.b.dart`. The
+`tom_d4rt/lib/src/generator/d4.dart` for the source-direct path).
+Beside it, the generated constructor bridge of `MemoryImage` in
+`tom_d4rt_flutter_*/lib/src/bridges/painting_bridges.b.dart` needs
+the same look. The
 inline-PNG-bytes test is the only repro in the corpus today; finding
 a smaller deterministic repro (e.g. a script that prints the bytes
 back out at every stage) is a prerequisite. Outside the scope of
