@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.279.7
+
+### Fixed — a script closure passed to a native function value has its parameter's type
+
+A script calling a native function value (a closure a bridged API returns,
+such as the framework's `TweenVisitor`) with a script closure for a
+function-typed parameter handed the closure on as an untyped
+`(dynamic) => Object?` wrapper, which the native function refused: `type
+'(dynamic) => Object?' is not a subtype of type '(dynamic) =>
+Tween<dynamic>'`; on the path of a bridged getter's function called as a
+method it was not wrapped at all. `D4.applyNativeFunctionTyped` now reads
+the parameter's function type from the native function's reified type and
+wraps the closure for its return type: `int`, `double`, `num`, `String` and
+`bool` (and their nullable forms) are built in, and an embedder registers
+its class types with `D4.registerCallbackReturnType<R>('R')`. A return type
+nobody registered, or a callback with optional or named parameters of its
+own, keeps the untyped wrapper.
+
 ## 0.279.6
 
 ### Fixed — a native function value has its Dart function type

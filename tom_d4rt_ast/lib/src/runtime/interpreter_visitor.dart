@@ -5394,7 +5394,8 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                       (k, v) => MapEntry(Symbol(k), v),
                     );
               try {
-                return D4.applyNativeFunction(
+                return D4.applyNativeFunctionTyped(
+                  this,
                   getterValue as Function,
                   positionalArgs,
                   symbolNamed,
@@ -5999,17 +6000,13 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                   return getterValue.call(this, positionalArgs, namedArgs);
                 }
                 try {
-                  return D4.applyNativeFunction(
+                  return D4.applyNativeFunctionTyped(
+                    this,
                     getterValue as Function,
-                    positionalArgs
-                        .map((a) => D4.coerceCallableToFunction(this, a))
-                        .toList(),
+                    positionalArgs,
                     {
                       for (final entry in namedArgs.entries)
-                        Symbol(entry.key): D4.coerceCallableToFunction(
-                          this,
-                          entry.value,
-                        ),
+                        Symbol(entry.key): entry.value,
                     },
                   );
                 } on ReturnException catch (e) {
@@ -6715,21 +6712,18 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         }
         final (positionalArgs, namedArgs) =
             evaluationResult as (List<Object?>, Map<String, Object?>);
-        final wrappedPositional = positionalArgs
-            .map((a) => D4.coerceCallableToFunction(this, a))
-            .toList();
-        final wrappedNamed = namedArgs.map(
-          (k, v) => MapEntry(k, D4.coerceCallableToFunction(this, v)),
-        );
-        final symbolNamed = wrappedNamed.isEmpty
+        // gen144closure: a script callable argument is wrapped for its
+        // parameter's function type there, not as an untyped wrapper here.
+        final symbolNamed = namedArgs.isEmpty
             ? const <Symbol, Object?>{}
-            : wrappedNamed.map<Symbol, Object?>(
+            : namedArgs.map<Symbol, Object?>(
                 (k, v) => MapEntry(Symbol(k), v),
               );
         try {
-          return D4.applyNativeFunction(
+          return D4.applyNativeFunctionTyped(
+            this,
             calleeValue,
-            wrappedPositional,
+            positionalArgs,
             symbolNamed,
           );
         } on ReturnException catch (e) {
@@ -15282,7 +15276,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       return function.call(this, arguments, namedArguments, typeArguments);
     }
     if (function is Function) {
-      return D4.applyNativeFunction(function, arguments, {
+      return D4.applyNativeFunctionTyped(this, function, arguments, {
         for (final entry in namedArguments.entries)
           Symbol(entry.key): entry.value,
       });
@@ -16847,21 +16841,18 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       // closures) are wrapped via `D4.coerceCallableToFunction` so they
       // satisfy the native function's typed parameters.
       if (calleeValue is Function) {
-        final wrappedPositional = positionalArgs
-            .map((a) => D4.coerceCallableToFunction(this, a))
-            .toList();
-        final wrappedNamed = namedArgs.map(
-          (k, v) => MapEntry(k, D4.coerceCallableToFunction(this, v)),
-        );
-        final symbolNamed = wrappedNamed.isEmpty
+        // gen144closure: a script callable argument is wrapped for its
+        // parameter's function type there, not as an untyped wrapper here.
+        final symbolNamed = namedArgs.isEmpty
             ? const <Symbol, Object?>{}
-            : wrappedNamed.map<Symbol, Object?>(
+            : namedArgs.map<Symbol, Object?>(
                 (k, v) => MapEntry(Symbol(k), v),
               );
         try {
-          return D4.applyNativeFunction(
+          return D4.applyNativeFunctionTyped(
+            this,
             calleeValue,
-            wrappedPositional,
+            positionalArgs,
             symbolNamed,
           );
         } on ReturnException catch (e) {

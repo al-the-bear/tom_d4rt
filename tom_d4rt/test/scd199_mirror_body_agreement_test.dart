@@ -513,7 +513,10 @@ const _divergentBodies = <String, Map<String, String>>{
     // GHISSUES71: 88671abb -> 5cf0c6b5, both trees let a deferred library's not-loaded error through alike.
     // OBJEXT1: b366ae13 -> 6a373d1d, both trees reach a nullable extension method on a null receiver alike.
     // GEN137: 6a373d1d -> 2a9b03f1, both trees widen ints through D4.applyNativeFunction and call a callable static getter alike.
-    'InterpreterVisitor.visitMethodInvocation': '2a9b03f1',
+    // gen144closure: 2a9b03f1 -> c75f08eb, both trees call
+    // `D4.applyNativeFunctionTyped` with the raw arguments; the residue is the
+    // null-aware receiver the AST tree reads first.
+    'InterpreterVisitor.visitMethodInvocation': 'c75f08eb',
     // GHISSUES70 (GitHub #18, option B2): the static-facts hooks. tom_d4rt_ast
     // reads a resolved bundle's facts attached to the node; tom_d4rt runs
     // source, has no facts, and returns null. Every caller is shared.

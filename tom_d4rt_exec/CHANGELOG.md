@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.65.10
+
+### Fixed — a script closure passed to a native function value has its parameter's type
+
+Requires tom_d4rt_ast 0.279.7: a script closure handed to a native function
+value's function-typed parameter is wrapped for that parameter's return type
+(`D4.registerCallbackReturnType`). `test/gen144closure_native_function_callback_test.dart`
+runs the cases.
+
 ## 1.65.9
 
 ### Fixed — bridged function typedefs resolve; native function values are typed

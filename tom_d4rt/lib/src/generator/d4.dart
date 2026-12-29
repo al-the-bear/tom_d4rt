@@ -2913,6 +2913,188 @@ class D4 {
     return wrapper;
   }
 
+  /// Calls the native [function] as [applyNativeFunction] does, first
+  /// wrapping each script callable argument in a closure of the function
+  /// type its parameter declares (gen144closure).
+  ///
+  /// A script closure handed to a native function value (the framework's
+  /// `TweenVisitor`, a closure a bridged API returns) became an untyped
+  /// `(dynamic) => Object?` wrapper ([coerceCallableToFunction]), which a
+  /// parameter typed `Tween<dynamic> Function(dynamic)` refuses. The
+  /// parameter's function type is read from [function]'s reified type; its
+  /// return type picks the wrapper ([registerCallbackReturnType]), whose
+  /// parameters stay `dynamic`, a supertype of any. A parameter type this
+  /// cannot read, a callback with optional or named parameters, or a return
+  /// type nobody registered keeps the untyped wrapper.
+  static Object? applyNativeFunctionTyped(
+    InterpreterVisitor visitor,
+    Function function,
+    List<Object?> positional, [
+    Map<Symbol, Object?> named = const <Symbol, Object?>{},
+  ]) {
+    if (!positional.any((a) => a is Callable) &&
+        !named.values.any((a) => a is Callable)) {
+      return applyNativeFunction(function, positional, named);
+    }
+    final parameters = _parameterTypeTexts(function.runtimeType.toString());
+    Object? coerce(Object? value, String? parameterType) {
+      if (value is! Callable) return value;
+      final typed = parameterType == null
+          ? null
+          : _typedCallback(visitor, value, parameterType);
+      return typed ?? coerceCallableToFunction(visitor, value);
+    }
+
+    return applyNativeFunction(
+      function,
+      [
+        for (var i = 0; i < positional.length; i++)
+          coerce(
+            positional[i],
+            parameters != null && i < parameters.positional.length
+                ? parameters.positional[i]
+                : null,
+          ),
+      ],
+      {
+        for (final entry in named.entries)
+          entry.key: coerce(
+            entry.value,
+            parameters?.named[_symbolName(entry.key)],
+          ),
+      },
+    );
+  }
+
+  /// The adapters minting a callback wrapper per return type text, as a
+  /// function type prints it (`int`, `Tween<dynamic>`).
+  static final Map<String, _CallbackReturnAdapter> _callbackReturnAdapters = {
+    'int': _CallbackReturnAdapter<int>(),
+    'int?': _CallbackReturnAdapter<int?>(),
+    'double': _CallbackReturnAdapter<double>(),
+    'double?': _CallbackReturnAdapter<double?>(),
+    'num': _CallbackReturnAdapter<num>(),
+    'num?': _CallbackReturnAdapter<num?>(),
+    'String': _CallbackReturnAdapter<String>(),
+    'String?': _CallbackReturnAdapter<String?>(),
+    'bool': _CallbackReturnAdapter<bool>(),
+    'bool?': _CallbackReturnAdapter<bool?>(),
+  };
+
+  /// Registers [R] as a return type a script callback passed to a native
+  /// function value is wrapped for ([applyNativeFunctionTyped]), under the
+  /// text a function type prints for it ([typeText], e.g. `Tween<dynamic>`).
+  /// The primitives are built in; an embedder registers the class types its
+  /// native callbacks return.
+  static void registerCallbackReturnType<R>(String typeText) {
+    _callbackReturnAdapters[typeText] = _CallbackReturnAdapter<R>();
+  }
+
+  /// [callable] wrapped as the function type [parameterType] prints
+  /// (`(dynamic) => Tween<dynamic>`); null when no adapter fits.
+  static Function? _typedCallback(
+    InterpreterVisitor visitor,
+    Callable callable,
+    String parameterType,
+  ) {
+    final t = parameterType.trim();
+    final nullable = t.endsWith('?') && t.startsWith('(');
+    final text = nullable ? t.substring(0, t.length - 1).trim() : t;
+    if (nullable && text.endsWith(')')) {
+      // `((int) => int)?`: the parenthesised function type.
+      return _typedCallback(visitor, callable, text.substring(1, text.length - 1));
+    }
+    if (!text.startsWith('(')) return null;
+    final close = _matchingClose(text, 0);
+    if (close < 0) return null;
+    final rest = text.substring(close + 1).trim();
+    if (!rest.startsWith('=>')) return null;
+    final params = text.substring(1, close).trim();
+    if (params.contains('[') || params.contains('{')) return null;
+    final arity = params.isEmpty ? 0 : _splitTopLevelTypes(params).length;
+    final adapter = _callbackReturnAdapters[rest.substring(2).trim()];
+    return adapter?.wrap(visitor, callable, arity);
+  }
+
+  /// The parameter types of a function type's text as the VM prints it,
+  /// e.g. `(int, (dynamic) => Tween<dynamic>) => int`: the positional ones
+  /// (optional ones after them) and the named ones by name; null when [text]
+  /// is not such a type.
+  static ({List<String> positional, Map<String, String> named})?
+  _parameterTypeTexts(String text) {
+    var start = 0;
+    if (text.startsWith('<')) {
+      final close = _matchingClose(text, 0);
+      if (close < 0) return null;
+      start = close + 1;
+    }
+    if (start >= text.length || text[start] != '(') return null;
+    final close = _matchingClose(text, start);
+    if (close < 0) return null;
+    var inner = text.substring(start + 1, close);
+    final named = <String, String>{};
+    var optional = <String>[];
+    final groupAt = _topLevelGroupStart(inner);
+    if (groupAt >= 0) {
+      final group = inner.substring(groupAt + 1, inner.length - 1);
+      if (inner[groupAt] == '{') {
+        for (var item in _splitTopLevelTypes(group)) {
+          if (item.startsWith('required ')) item = item.substring(9).trim();
+          final space = item.lastIndexOf(' ');
+          if (space < 0) continue;
+          named[item.substring(space + 1)] = item.substring(0, space).trim();
+        }
+      } else {
+        optional = _splitTopLevelTypes(group);
+      }
+      inner = inner.substring(0, groupAt);
+    }
+    return (
+      positional: [..._splitTopLevelTypes(inner), ...optional],
+      named: named,
+    );
+  }
+
+  /// The index of a top-level `[` or `{` in a parameter list's text, -1 if
+  /// there is none.
+  static int _topLevelGroupStart(String text) {
+    var depth = 0;
+    for (var i = 0; i < text.length; i++) {
+      final c = text[i];
+      if (depth == 0 && (c == '[' || c == '{')) return i;
+      if (c == '(' || c == '<') depth++;
+      if (c == ')') depth--;
+      if (c == '>' && !(i > 0 && text[i - 1] == '=')) depth--;
+    }
+    return -1;
+  }
+
+  /// [text] split at its top-level commas, each part trimmed.
+  static List<String> _splitTopLevelTypes(String text) {
+    final parts = <String>[];
+    var depth = 0;
+    var start = 0;
+    for (var i = 0; i < text.length; i++) {
+      final c = text[i];
+      if (c == '(' || c == '<' || c == '[' || c == '{') depth++;
+      if (c == ')' || c == ']' || c == '}') depth--;
+      if (c == '>' && !(i > 0 && text[i - 1] == '=')) depth--;
+      if (c == ',' && depth == 0) {
+        parts.add(text.substring(start, i).trim());
+        start = i + 1;
+      }
+    }
+    final last = text.substring(start).trim();
+    if (last.isNotEmpty) parts.add(last);
+    return parts;
+  }
+
+  /// The name of a [Symbol] built from a plain identifier.
+  static String _symbolName(Symbol symbol) {
+    final text = symbol.toString();
+    return text.substring('Symbol("'.length, text.length - 2);
+  }
+
   /// Calls the native [function] with [positional] and [named] arguments as
   /// `Function.apply` does, widening an `int` argument to `double` where the
   /// function's parameter is `double` or `double?` (GEN-137).
@@ -3637,4 +3819,27 @@ class _AdaptedSink<T> implements Sink<T> {
 
   @override
   String toString() => 'Sink<$T> adapting $_paramName (${_inner.runtimeType})';
+}
+
+/// Mints a script callback's native wrapper typed `R Function(dynamic, ...)`
+/// ([D4.applyNativeFunctionTyped]): the class's type argument is the one way
+/// to give a closure a return type chosen at run time.
+class _CallbackReturnAdapter<R> {
+  /// [callable] as a function of [arity] `dynamic` parameters returning [R];
+  /// null above four parameters.
+  Function? wrap(InterpreterVisitor visitor, Callable callable, int arity) {
+    R call(List<Object?> args) => D4.extractBridgedArg<R>(
+      D4.callInterpreterCallback(visitor, callable, args),
+      'callback',
+      visitor,
+    );
+    return switch (arity) {
+      0 => () => call(const []),
+      1 => (dynamic a) => call([a]),
+      2 => (dynamic a, dynamic b) => call([a, b]),
+      3 => (dynamic a, dynamic b, dynamic c) => call([a, b, c]),
+      4 => (dynamic a, dynamic b, dynamic c, dynamic d) => call([a, b, c, d]),
+      _ => null,
+    };
+  }
 }
