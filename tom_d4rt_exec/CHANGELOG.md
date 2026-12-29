@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.65.11
+
+### Fixed — `eval` of source that parses as nothing throws, as on the reference
+
+`D4rt.eval` ran the expression and statement wrappers even when they did not
+parse, executing the declarations the parser salvaged. A REPL that tries a
+line as `Object? __repl_expr__() { return <line>; }` first then called the
+`__repl_expr__` an earlier line had left behind, took its answer for the
+line's, and never ran a declaration such as `var x = 5;` (dclie's replays
+lost every such variable). A wrapper now runs only when it parses, and source
+that parses as neither declarations, an expression nor statements is a
+`SourceCodeD4rtException` (`Failed to parse expression:`), as tom_d4rt's
+`eval` answers. `test/gen146_eval_unparseable_source_test.dart` runs the
+cases, as in tom_d4rt.
+
 ## 1.65.10
 
 ### Fixed — a script closure passed to a native function value has its parameter's type

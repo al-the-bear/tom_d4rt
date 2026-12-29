@@ -2520,7 +2520,11 @@ class D4rt {
     final executionEnvironment = _moduleLoader.scriptEnvironment;
 
     // First, try to parse as a top-level declaration (function, class, variable)
-    final declarationParseResult = _parseSourceToAst(expression);
+    final declarationDiagnostics = <String>[];
+    final declarationParseResult = _parseSourceToAst(
+      expression,
+      diagnosticsOut: declarationDiagnostics,
+    );
 
     // Only treat as declarations if there are no parse errors.
     // The analyzer's error recovery may produce declarations from bare
@@ -2562,7 +2566,10 @@ class D4rt {
 
       final parseResult = _parseSourceToAst(wrappedSource);
 
-      {
+      // A wrapper that does not parse is not run: its salvaged fragments are
+      // not the source, and running them could call a function an earlier
+      // eval left behind (gen146). The statement wrapper is tried next.
+      if (!parseResult.hasParseErrors) {
         // Execute as expression with return value
         final compilationUnit = parseResult;
 
@@ -2613,7 +2620,7 @@ class D4rt {
 
     final statementParseResult = _parseSourceToAst(statementSource);
 
-    {
+    if (!statementParseResult.hasParseErrors) {
       final compilationUnit = statementParseResult;
 
       final declarationVisitor = DeclarationVisitor(executionEnvironment);
@@ -2639,6 +2646,12 @@ class D4rt {
       Logger.debug("[D4rt.eval] Executed statement");
       return null;
     }
+
+    // All parsing attempts failed
+    throw SourceCodeD4rtException(
+      'Failed to parse expression:\n${declarationDiagnostics.join('\n')}',
+      expression,
+    );
   }
 
   /// Invoke a property or method on the given instance.
