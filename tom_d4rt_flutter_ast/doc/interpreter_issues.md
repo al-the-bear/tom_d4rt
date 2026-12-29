@@ -325,11 +325,22 @@ only: a `void Function()` matched every function type. tom_d4rt_exec's
 loader never installed bridged function typedefs, so `GestureTapCallback`
 was undefined in exec; it now does, as tom_d4rt's. Tests:
 `gen144_native_function_value_type_test.dart` in tom_d4rt and tom_d4rt_exec
-(23 cases against native Dart, typed parameters included). The
-`_scriptTweenVisitor` wrap stays for a different reason: the native visitor
-is accepted now, but the tween constructor closure a script passes back to
-it would arrive as `(dynamic) => Object?`, refused as a `TweenConstructor`
-(todo `gen144closure_alöd-script-closure-to-native-function-value`).
+(23 cases against native Dart, typed parameters included).
+
+**Closures passed to a native function value:** a script closure a script
+passed to a native function value's function-typed parameter arrived as the
+untyped wrapper `(dynamic) => Object?` (`D4.coerceCallableToFunction`), which
+the framework refused as a `TweenConstructor`. Since tom_d4rt 1.298.8 /
+tom_d4rt_ast 0.279.7 every site applying a native function value goes
+through `D4.applyNativeFunctionTyped`: it reads the parameter types from the
+function's reified type and wraps a script callable in a closure returning
+the parameter's return type (`R Function(dynamic, ...)`, built by a generic
+adapter; primitives built in, other return types registered with
+`D4.registerCallbackReturnType<R>`). The runtime registrations register
+`Tween<dynamic>`, and `_InterpretedAnimatedWidgetBaseState` passes the
+framework's visitor straight through. Tests:
+`gen144closure_native_function_callback_test.dart` in tom_d4rt and
+tom_d4rt_exec (6 cases).
 
 ### [X] Fixed (GEN-143) — an async function fails `is Future<T> Function(...)`
 
@@ -661,11 +672,10 @@ each update and animates to the new target. The exact-type inherited lookups
 script `InheritedNotifier` subclass by its class, as they did an
 `InheritedWidget` one. Tests: `test/gen138_abstract_widget_bases_test.dart` in
 both twins (guards profile): the three fixed bases driven over time and the
-two that already worked. The script's `forEachTween` receives an interpreter
-callable wrapping the framework's visitor, which hands the tween constructor
-closure the script passes back on as a native `TweenConstructor` (a script
-closure would arrive as `(dynamic) => Object?`; the native visitor itself is
-accepted since GEN-144).
+two that already worked. The script's `forEachTween` receives the framework's
+visitor itself (accepted since GEN-144); the tween constructor closure the
+script passes back reaches it as a `(dynamic) => Tween<dynamic>` (GEN-144,
+closures passed to a native function value).
 
 ### [X] Fixed (GEN-136) — a bridged `remove*(callback)` gets a new native wrapper, so it never removes what `add*` registered
 
@@ -5512,10 +5522,55 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-29 — base corpus and `flutter_extended_29`, both twins, at tom_d4rt 1.298.7 / tom_d4rt_ast 0.279.6 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: a native function value has its Dart function type (GEN-144; 3.0.10 / 3.0.9, in the tree)
+### 2026-12-29 — base corpus, both twins, at tom_d4rt 1.298.8 / tom_d4rt_ast 0.279.7 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: a script closure passed to a native function value has its parameter's type (GEN-144 closures; 3.0.11 / 3.0.10, in the tree)
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** tom_d4rt 1.298.8 / tom_d4rt_ast 0.279.7 apply every
+native function value through `D4.applyNativeFunctionTyped`, which wraps a
+script closure argument with the parameter's return type; the runtime
+registrations register `Tween<dynamic>` as a callback return type, and the
+`ImplicitlyAnimatedWidget` state passes the framework's `TweenVisitor`
+straight to the script. Every call of a native function value with a script
+closure changed path, so the base corpus is run. The bridges are unchanged.
+The twins resolve themselves by path, the interpreters and the generator
+hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.298.8** | — | **1.86.4** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.298.8** | — | — |
+| `tom_d4rt_flutter_ast` | **1.298.8** | **0.279.7** | **1.86.4** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.279.7** | — |
+
+**Result.** `testkit :test --profile base` in each twin, on Flutter 3.50.3,
+the AST twin first, one twin at a time. Per-file sums (testkit's totals add
+the profile's three companion-app stages):
+
+| Twin | Run | files | base (17) |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261229-0832-base` | 17 | **927 / 1 / 0** |
+| `tom_d4rt_flutter` | `basetestlog_20261229-0911-base` | 17 | **927 / 1 / 0** |
+
+**Against the baselines.** The base files equal the base entry below in both
+twins, every file exiting 0; the skip is `flutter_base_15`'s platform skip; no
+refused callback. `test/gen138_abstract_widget_bases_test.dart` passes in both
+twins (5 / 0 / 0) with the visitor passed through. The full corpus was not
+run; its baseline stays on the entry below.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-29 — base corpus and `flutter_extended_29`, both twins, at tom_d4rt 1.298.7 / tom_d4rt_ast 0.279.6 / tom_d4rt_generator 1.86.4, on Flutter 3.50.3: a native function value has its Dart function type (GEN-144; 3.0.10 / 3.0.9, in the tree)
+
+**Superseded as the base-corpus baseline** by the 2026-12-29 base run above
+(GEN-144, closures passed to a native function value).
 
 **Why this run exists.** GEN-144 is fixed in tom_d4rt 1.298.7 / tom_d4rt_ast
 0.279.6: a native function value has a function type, and a `void

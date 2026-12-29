@@ -136,7 +136,6 @@ import 'dart:ui' show Clip;
 import 'dart:ui'
     show Canvas, Offset, Path, RRect, RSuperellipse, Radius, Rect, Size;
 import 'package:tom_d4rt_ast/d4rt.dart' show D4;
-import 'package:tom_d4rt_ast/src/runtime/callable.dart' show NativeFunction;
 import 'package:tom_d4rt_ast/src/runtime/bridge/bridged_types.dart'
     show BridgedInstance;
 import 'package:tom_d4rt_ast/src/runtime/interpreter_visitor.dart';
@@ -2476,6 +2475,12 @@ void _registerSupplementaryMethods() {
 /// These registrations will become redundant when the relaxer generator is
 /// updated to auto-detect which inner types are actually needed.
 void _registerSupplementaryRelaxers() {
+  // A script closure passed to a native function value's function-typed
+  // parameter is wrapped with that parameter's return type
+  // (D4.applyNativeFunctionTyped): the tween constructor a script hands the
+  // framework's `TweenVisitor` must be a `(dynamic) => Tween<dynamic>`.
+  D4.registerCallbackReturnType<Tween<dynamic>>('Tween<dynamic>');
+
   // Tween<T> — add commonly-used inner types matching Flutter's built-in
   // Tween subclasses (ColorTween, IntTween, etc.) and animation targets.
   D4.registerGenericTypeWrapper('Tween', (Object value, String innerTypeArg) {
@@ -4778,29 +4783,8 @@ class _InterpretedAnimatedWidgetBaseState
   void forEachTween(TweenVisitor<dynamic> visitor) {
     final method = _instance.klass.findInstanceMethod('forEachTween');
     if (method == null) return;
-    method.bind(_instance).call(_visitor, [_scriptTweenVisitor(visitor)], {});
+    method.bind(_instance).call(_visitor, [visitor], {});
   }
-
-  /// [visitor] as the script calls it, with the script's tween constructor
-  /// closure handed on as a native `TweenConstructor`. The native visitor
-  /// itself is accepted by the script's `TweenVisitor<dynamic>` parameter
-  /// (GEN-144), but a script closure the script passes to it would arrive
-  /// as a `(dynamic) => Object?` wrapper, which the framework refuses as a
-  /// `(dynamic) => Tween<dynamic>`.
-  NativeFunction _scriptTweenVisitor(TweenVisitor<dynamic> visitor) =>
-      NativeFunction(
-        (callVisitor, positional, named, typeArguments) => visitor(
-          positional[0] as Tween<dynamic>?,
-          positional[1],
-          (dynamic value) => D4.extractBridgedArg<Tween<dynamic>>(
-            D4.callInterpreterCallback(callVisitor, positional[2], [value]),
-            'constructor',
-            callVisitor,
-          ),
-        ),
-        arity: 3,
-        name: 'TweenVisitor',
-      );
 
   @override
   Widget build(BuildContext context) =>

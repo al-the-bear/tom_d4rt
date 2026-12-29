@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.0.10
+
+### Fixed — a script's tween constructor reaches the framework's `TweenVisitor` as a `TweenConstructor`
+
+Requires tom_d4rt 1.298.8 / tom_d4rt_ast 0.279.7, where a script closure
+passed to a native function value is wrapped with the parameter's function
+type. The `ImplicitlyAnimatedWidget` state passes the framework's
+`TweenVisitor` straight to a script's `forEachTween`; the runtime
+registrations register `Tween<dynamic>` as a callback return type
+(`D4.registerCallbackReturnType`), so the closure the script passes back
+is a `(dynamic) => Tween<dynamic>`.
+
 ## 3.0.9
 
 ### Fixed — a native function value has its Dart function type (GEN-144)
