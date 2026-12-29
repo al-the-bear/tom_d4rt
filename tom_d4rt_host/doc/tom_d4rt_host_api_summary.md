@@ -23,7 +23,7 @@ and `TomOutputTranscript` from `tom_basics`.
 | `D4rtWorkerFailure` | class | a recognised failure: `message`, `kind`, `withFrames` |
 | `D4rtWorker<K>` | class | the worker body: `receive(message)`, `serve(request) → Future<void>`, `programs`, `interpreterCount` |
 | `registerD4rtHostBridges` | function | registers `D4rtHostException` in a worker interpreter; the worker calls it before the delegate's `furnish` |
-| `d4rtHostLibrary` | constant | `package:tom_d4rt_host/tom_d4rt_host.dart`, the library a script imports to name `D4rtHostException` |
+| `d4rtHostLibrary` | const String | `package:tom_d4rt_host/tom_d4rt_host.dart`, the library a script imports to name `D4rtHostException` |
 | `d4rtWorkerMain` | function | the isolate entry point |
 | `D4rtInterpreterPool<K>` | class | `obtain(key)`, `release(key)`, `length` |
 | `D4rtProgramCache` | class | `obtain(interpreter, {sourceHash, source, capacity})`, `parseCount`, `length`, `defaultCapacity` |
@@ -41,6 +41,6 @@ and `TomOutputTranscript` from `tom_basics`.
 | `D4rtRunStatus` | enum | `ok`, `failed`, `timedOut`, `cancelled` |
 | `D4rtRunError` | class | `message`, `kind`, `frames`, `cause`; kinds `parseKind`, `timeoutKind`, `cancelledKind`, `isolateKind`, `rejectedKind`, `outstandingKind` |
 | `D4rtFrame` | class | `line`, `column`, `member` |
-| `D4rtWorkerMessage` | constants | worker → host: `ready`, `output`, `channel`, `request`, `done` |
-| `D4rtHostMessage` | constants | host → worker, beside run requests: `reply` |
+| `D4rtWorkerMessage` | abstract final class | worker → host: `ready`, `output`, `channel`, `request`, `done` |
+| `D4rtHostMessage` | abstract final class | host → worker, beside run requests: `reply` |
 | `D4rtHostException` | class | raised in a run whose request the host could not answer: `message`, `kind` (`refusedKind`, `unsendableKind`, or the handler's error type), `tag` |
