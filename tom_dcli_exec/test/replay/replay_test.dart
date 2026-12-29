@@ -17,26 +17,10 @@ import 'package:test/test.dart';
 
 import '../support/dclie_binary.dart';
 
-/// The replay files that fail today (measured 2026-12-27): their `import` lines
-/// are read as variables, and a declaration is not kept from one line to the
-/// next. Their tests end with `(FAIL)`, so testkit counts them as expected
-/// failures; the fix is `replayfix1_aläs-dcli-replay-imports-and-declarations`
-/// (quest d4rt), which empties this set as each file passes.
-const Set<String> _knownFailing = {
-  'test_dcli_basics',
-  'test_dcli_classes',
-  'test_dcli_collections',
-  'test_dcli_core',
-  'test_dcli_datetime',
-  'test_dcli_filesystem',
-  'test_dcli_functions',
-  'test_dcli_io',
-  'test_dcli_json',
-  'test_dcli_math',
-  'test_dcli_multiline',
-  'test_dcli_platform',
-  'test_dcli_strings',
-};
+/// The replay files that fail on purpose: a deliberate limitation, each
+/// explained here and in `doc/testing.md`. Their tests end with `(FAIL)`, so
+/// testkit counts them as expected failures. Every replay file passes today.
+const Set<String> _knownFailing = {};
 
 void main() {
   final replays = [

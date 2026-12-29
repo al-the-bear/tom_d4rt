@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.12.4
+
+### Fixed — replay and REPL `import` lines, and every replay file passes
+
+An `import '...';` line is continued as a compilation unit
+(`D4rt.continuedExecute`), so its library joins the REPL's environment; it
+was evaluated as an expression and failed. The replay files under
+`test/replay/` (`dcli -run-replay <file> -test`) all pass, and
+`test/replay/replay_test.dart` lists no expected failure.
+
+### Changed — bridges regenerated with tom_d4rt_generator 1.86.4
+
+An optional `dynamic` parameter without a default (`ExecuteResult.result`,
+`VSCodeBridgeResult.value`) is read as optional and passed in one call
+(GEN-142), where the bridge branched on whether the script named it.
+`RestoreFileException` carries the members dcli_core 10.4.1 added
+(`actionError`, `actionStackTrace`, `restoreFailures`, `backupDirectory`).
+
 ## 2.12.3
 
 ### Changed — bridges regenerated for pubspec_manager 4.2.0

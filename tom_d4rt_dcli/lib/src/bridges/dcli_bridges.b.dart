@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 76 files
-// Generated: 2026-12-28T11:55:14.312071 by tom_d4rt_generator 1.86.1
+// Generated: 2026-12-29T11:24:08.305247 by tom_d4rt_generator 1.86.4
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -1820,13 +1820,23 @@ BridgedClass _createRestoreFileExceptionBridge() {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'RestoreFileException');
         final message = D4.getRequiredArg<String>(positional, 0, 'message', 'RestoreFileException');
-        return $dcli_core_1.RestoreFileException(message);
+        final actionError = D4.getOptionalNamedArg<Object?>(named, 'actionError');
+        final actionStackTrace = D4.getOptionalNamedArg<StackTrace?>(named, 'actionStackTrace');
+        final restoreFailures = named.containsKey('restoreFailures') && named['restoreFailures'] != null
+            ? D4.coerceList<Object>(named['restoreFailures'], 'restoreFailures')
+            : const <Object>[];
+        final backupDirectory = D4.getOptionalNamedArg<String?>(named, 'backupDirectory');
+        return $dcli_core_1.RestoreFileException(message, actionError: actionError, actionStackTrace: actionStackTrace, restoreFailures: restoreFailures, backupDirectory: backupDirectory);
       },
     },
     getters: {
       'message': (visitor, target) => D4.validateTarget<$dcli_core_1.RestoreFileException>(target, 'RestoreFileException').message,
       'cause': (visitor, target) => D4.validateTarget<$dcli_core_1.RestoreFileException>(target, 'RestoreFileException').cause,
       'stackTrace': (visitor, target) => D4.validateTarget<$dcli_core_1.RestoreFileException>(target, 'RestoreFileException').stackTrace,
+      'actionError': (visitor, target) => D4.validateTarget<$dcli_core_1.RestoreFileException>(target, 'RestoreFileException').actionError,
+      'actionStackTrace': (visitor, target) => D4.validateTarget<$dcli_core_1.RestoreFileException>(target, 'RestoreFileException').actionStackTrace,
+      'restoreFailures': (visitor, target) => D4.validateTarget<$dcli_core_1.RestoreFileException>(target, 'RestoreFileException').restoreFailures,
+      'backupDirectory': (visitor, target) => D4.validateTarget<$dcli_core_1.RestoreFileException>(target, 'RestoreFileException').backupDirectory,
     },
     setters: {
       'stackTrace': (visitor, target, value) => 
@@ -1852,7 +1862,7 @@ BridgedClass _createRestoreFileExceptionBridge() {
       },
     },
     constructorSignatures: {
-      '': 'RestoreFileException(String message)',
+      '': 'RestoreFileException(String message, {Object? actionError, StackTrace? actionStackTrace, List<Object> restoreFailures = const [], String? backupDirectory})',
     },
     methodSignatures: {
       'toString': 'String toString()',
@@ -1864,6 +1874,10 @@ BridgedClass _createRestoreFileExceptionBridge() {
       'message': 'String get message',
       'cause': 'Object? get cause',
       'stackTrace': 'Trace get stackTrace',
+      'actionError': 'Object? get actionError',
+      'actionStackTrace': 'StackTrace? get actionStackTrace',
+      'restoreFailures': 'List<Object> get restoreFailures',
+      'backupDirectory': 'String? get backupDirectory',
     },
     setterSignatures: {
       'stackTrace': 'set stackTrace(Trace value)',

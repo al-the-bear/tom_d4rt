@@ -51,8 +51,15 @@ with the package's suite (`testkit :test`), or alone:
 testkit :test --test-args="test/replay/replay_test.dart"
 ```
 
-The reports go to a scratch folder under `.dart_tool/`. Files that fail today
-are listed in the test's `_knownFailing` and their tests end with `(FAIL)`.
+The reports go to a scratch folder under `.dart_tool/`. Every replay file
+passes. A file that fails on purpose (a deliberate limitation) would be listed
+in the test's `_knownFailing`, explained there and here, and its test would
+end with `(FAIL)`; the list is empty.
+
+A replay line is handled as the REPL handles typed input: an `import '...';`
+line extends the environment (the replay files start with the imports their
+lines use), and a top-level declaration (`var x = 5;`, a function, a class)
+stays visible to the following lines.
 
 ## Verification Functions
 

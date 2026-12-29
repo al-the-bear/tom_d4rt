@@ -1715,8 +1715,32 @@ $code
       return true;
     }
 
+    // An import directive is no expression or statement: it extends the
+    // environment, so it is continued as a compilation unit (a replay file
+    // starts with the imports its lines use).
+    if (_importLinePattern.hasMatch(line)) {
+      return _executeImport(d4rt, state, line, silent);
+    }
+
     // Execute D4rt code
     return _executeCode(d4rt, state, line, silent);
+  }
+
+  /// Runs an `import` line through `continuedExecute`, whose module loader
+  /// resolves the library into the REPL's environment.
+  Future<bool> _executeImport(
+    D4rt d4rt,
+    ReplState state,
+    String line,
+    bool silent,
+  ) async {
+    try {
+      var result = d4rt.continuedExecute(source: line);
+      if (result is Future) await result;
+    } catch (e) {
+      if (!silent) state.writeError('$e');
+    }
+    return true;
   }
 
   bool _handleDefineCommand(ReplState state, String line, bool silent) {
@@ -3156,6 +3180,9 @@ bool Function(String)? parseSearchFilter(String query) {
   if (filter == null) return null;
   return filter.matches;
 }
+
+/// Is [line] a single `import` directive (a REPL or replay line)?
+final _importLinePattern = RegExp(r'''^import\s+['"][^'"]+['"][^;]*;$''');
 
 /// Does [source] contain an `import` directive of its own?
 final _importDirectivePattern = RegExp('^\\s*import\\s+[\'"]', multiLine: true);
