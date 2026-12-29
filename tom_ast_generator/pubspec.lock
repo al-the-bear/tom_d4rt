@@ -181,18 +181,18 @@ packages:
     dependency: transitive
     description:
       name: dcli_core
-      sha256: "9739cb2f85df836f52c310f04a8669ce1aed2e82d6fc508735bbbb72b227d439"
+      sha256: "7cf059d6697549292051f87ab4a7eadc92319eb18a96ded45e33d75af90487e8"
       url: "https://pub.dev"
     source: hosted
-    version: "10.4.0"
+    version: "10.4.1"
   dcli_terminal:
     dependency: transitive
     description:
       name: dcli_terminal
-      sha256: "405054d77243e8f34e3abe80032f4039ca1bb6148bbddad29d087728b82c423d"
+      sha256: f5aefcb4e12b99d4aee66d4e620805392f0bb76379dffa1e3f16f48967c8b429
       url: "https://pub.dev"
     source: hosted
-    version: "10.4.0"
+    version: "10.4.1"
   equatable:
     dependency: transitive
     description:
@@ -613,10 +613,10 @@ packages:
     dependency: "direct dev"
     description:
       name: tom_d4rt_exec
-      sha256: "84bef3719fa5ddb102702c31d5221e6605c09c2cb79f83ec5711f7d2733860d3"
+      sha256: "014f32634ab36e492a374f76a37a1ee2860588368e10f17504232c6e71324021"
       url: "https://pub.dev"
     source: hosted
-    version: "1.65.10"
+    version: "1.65.11"
   tom_d4rt_generator:
     dependency: "direct dev"
     description:
