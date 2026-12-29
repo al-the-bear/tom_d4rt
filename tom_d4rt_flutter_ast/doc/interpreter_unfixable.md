@@ -1355,7 +1355,7 @@ limitation remains the same one catalogued for D3/D4).
 ### Deferred architectural fix (C-E4 closing route)
 
 The carry-over cluster **C-E4** (`testlog_20260428-2250` /
-1333 §E4) lists an alternative closing route: thread the
+1333, entry E4) lists an alternative closing route: thread the
 bridged `RestorableProperty.value` setter through the
 interpreter visitor's `_setBridgedInstanceField` path so that
 the assignment performed by the bridged constructor pipeline
@@ -1660,11 +1660,11 @@ important / secondary regression suite:
 
 | Script | Driver | Result |
 | --- | --- | --- |
-| `widgets/tooltip_window_controller_delegate_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (the gii failure analysed in §2.2) |
+| `widgets/tooltip_window_controller_delegate_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (the gii failure this entry analyses) |
 | `widgets/tooltip_window_controller_delegate_test.dart` | `tom_d4rt_flutter_test` | **PASS** |
-| `foundation/target_platform_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (the failure analysed in §2.3) |
+| `foundation/target_platform_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (the failure this entry analyses) |
 | `foundation/target_platform_test.dart` | `tom_d4rt_flutter_test` | **PASS** |
-| `material/time_of_day_format_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (the failure analysed in §2.4) |
+| `material/time_of_day_format_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (the failure this entry analyses) |
 | `material/time_of_day_format_test.dart` | `tom_d4rt_flutter_test` | **PASS** |
 
 Captured in the `cluster4_individual` run of the 2026-05-03
@@ -6157,7 +6157,7 @@ cold-start budget under contention) this is invisible. For this
 1219-line script the cold-start parse + execute pushes the build past
 30 s — and apparently past 50 s on the runs we measured.
 
-This is *distinct* from §1.3/E1 and §1.3/E2 (which were genuine
+This is *distinct* from section 1.3/E1 and section 1.3/E2 (which were genuine
 cold-start contention covered by the 25 s → 50 s caller-side
 `httpBuildTimeout` raise; the warm `httpMs` is well under 25 s for
 those). For E3 the warm `httpMs` is also well under 25 s, but the
@@ -6292,7 +6292,7 @@ factory is registered correctly and the surrounding interpreter
 code paths look identical.
 
 **Reproducer.** `essential_classes_test.dart` group `material`
-script `material/materialapp_test.dart` (the §6/F3 entry from
+script `material/materialapp_test.dart` (the section 6/F3 entry from
 the 2026-05-23 pass analysis). The
 script defines:
 
@@ -6379,7 +6379,7 @@ unsupported on the source-based runner for script-defined
 `RouterDelegate` subclasses. The ast-based runner is the
 operational verification surface for any script that exercises
 this constructor. Marked **PARTIAL** in
-the 2026-05-23 pass analysis §6 todo #8:
+the 2026-05-23 pass analysis section 6 todo #8:
 `RouteInformationParser` side fixed (buildkit gap), `RouterDelegate`
 side deferred to this U26.
 
@@ -7808,7 +7808,7 @@ than script-correlated.
   pre-fix files). Truly unfixable in this repo (lives in
   `flutter_tools`'s desktop-launch path).
 - 2026-05-24: **Extend U25 to cover interactive_tests on flutter_test
-  source variant (§6 todo #20).** The fix to `interactive_tests_test.dart`
+  source variant (section 6 todo #20).** The fix to `interactive_tests_test.dart`
   (corrected `tapText` labels + caller-side `httpBuildTimeout: 50 s` +
   `Timeout(90 s)` per test) closes the soft-fail cluster on warm runs.
   On the flutter_test source variant cold-start, the server-side 30 s
@@ -7818,11 +7818,11 @@ than script-correlated.
   interpreter has not yet warmed. Warm retry passes all 6 tests in
   ~35 s total. Same U25 cold-start performance ceiling — caller-side
   bump does not help when the server-side cap fires first.
-- 2026-05-24: **Add U26 (entry §6 todo #8 / F3, partial)** —
+- 2026-05-24: **Add U26 (entry section 6 todo #8 / F3, partial)** —
   Source-based interpreter rejects `InterpretedInstance` for
   `RouterDelegate<Object>?` parameter on
   `MaterialApp.router(routerDelegate:)` despite identical proxy
-  registration in both runners. Root cause of the §6/F3 cluster
+  registration in both runners. Root cause of the section 6/F3 cluster
   was two-fold: (1) `tom_d4rt_flutter_test/buildkit.yaml` was
   missing four proxy entries (`Decoration`, `BoxPainter`,
   `RouteInformationParser`, `RouterDelegate`) that the ast variant
@@ -7839,8 +7839,8 @@ than script-correlated.
   on the analyzer-based interpreter's coercion walk for the
   `RouterDelegate` (likely `Listenable` super-class) parameter.
   Marked **PARTIAL** in
-  the 2026-05-23 pass analysis §6
-  todo #8; §6 todo #9 (F4 Decoration / DecoratedBox) closes as a
+  the 2026-05-23 pass analysis section 6
+  todo #8; section 6 todo #9 (F4 Decoration / DecoratedBox) closes as a
   side benefit and is marked **FIXED**.
 - 2026-05-24: **Extend U25 to cover E5
   (`widgets/inherited_widget_test.dart`).** This 2535-line / 88 KB
@@ -7851,7 +7851,7 @@ than script-correlated.
   bump 25 s → 50 s does **not** help: the server fires at 30 s
   before the caller cap. Reverted the caller-side change (no
   net diff vs baseline). Marked **DEFERRED** in
-  the 2026-05-23 pass analysis §1.3/E5.
+  the 2026-05-23 pass analysis section 1.3/E5.
   Updates the U25 affected-scripts table; widens U25's scope to
   include the build/execute warm-up cost in addition to the
   source parse warm-up cost.
@@ -7865,7 +7865,7 @@ than script-correlated.
   (30 s → 50 s in both `main.dart` files) was attempted and
   reverted — the build does not complete within the new window
   either. Marked **partial** in
-  the 2026-05-23 pass analysis §1.3/E3:
+  the 2026-05-23 pass analysis section 1.3/E3:
   ast variant fixed, flutter_test variant deferred to a future
   interpreter perf pass (likely needs an app-startup warm-up of
   the d4rt parser / declaration visitor / Environment).

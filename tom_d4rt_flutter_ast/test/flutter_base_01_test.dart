@@ -111,7 +111,7 @@ void main() {
     // a freshly-launched test app. Historical 60 s wrapper +
     // `httpBuildTimeout: 50 s` on each. 1944 TODO C.2-C.5 (2026-05-31)
     // closures remove the wrappers one at a time as each script is
-    // re-verified under normal load after the §U25/§U28 mitigations
+    // re-verified under normal load after the `interpreter_unfixable.md` §U25/§U28 mitigations
     // from A.1-A.8 + B.1-B.12 closures.
     test('picker_test.dart', () async {
       // 1944 TODO C.2 (2026-05-31): wrapper REMOVED. Script runs in
@@ -144,7 +144,7 @@ void main() {
     test('textfield_test.dart', () async {
       // 1944 TODO C.5 (2026-05-31): wrapper REMOVED. Script runs in
       // ~1.8 s under normal load (httpMs=1825). This is the last of
-      // the historical §6/E1-E4 cluster (picker/scaffold/segmented/
+      // the historical section 6/E1-E4 cluster (picker/scaffold/segmented/
       // textfield) cold-start wrappers — all four removed across
       // C.2-C.5; the cluster comment above picker_test no longer
       // applies but is retained as historical context.

@@ -10,7 +10,7 @@ That covers the nine `D4.register*` sinks, the `BridgedClass` supertype
 mechanism + transitive walk + last-match-wins proxy filter, the
 `extractBridgedArg<T>` resolution order, the State-proxy field
 fallbacks, and the process-global **package pool + warm parent**
-(`providePackage`, § 5) — all of which exist identically here (in
+(`providePackage`, `tom_d4rt_ast/doc/runtime_registration_surface.md` § 5) — all of which exist identically here (in
 `lib/src/generator/d4.dart`, `lib/src/bridge/bridged_types.dart`,
 `lib/src/runtime_types.dart`, and `lib/src/d4rt_base.dart` for the pool),
 offset only by a constant comment-block delta.

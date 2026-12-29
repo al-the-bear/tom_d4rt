@@ -60,7 +60,7 @@ bool opensLexicalFrame(AstNode node) {
 /// function names are recorded with a null [node] so they correctly *shadow*
 /// outer same-named locals but are never themselves slotted). A candidate stays
 /// [eligible] until a depth>0 use (escape) — whether a read or an assignment
-/// target (S3d). A depth-0 assignment target no longer demotes (S3d, §4.7).
+/// target (S3d). A depth-0 assignment target no longer demotes (S3d).
 /// Only eligible candidates receive a compacted slot on block exit.
 class _Decl {
   final String name;

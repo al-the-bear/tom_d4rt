@@ -534,7 +534,7 @@ class ElementModeExtractor {
     // The element path treats a leading underscore as private — if
     // `skipPrivate` is on, the typedef is filtered out. This is the intended
     // semantics: private typedefs are implementation detail and must not be
-    // referenced from generated bridge code. Plan §4.1 records this as the
+    // referenced from generated bridge code. This is the
     // chosen policy for Phase 1.
     if (skipPrivate && name.startsWith('_')) return;
     if (_isInternalOrSkippable(alias)) return;

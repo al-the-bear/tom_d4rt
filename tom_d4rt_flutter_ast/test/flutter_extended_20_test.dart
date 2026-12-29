@@ -410,7 +410,7 @@ void main() {
   // RENDERING PACKAGE TESTS (21 files)
   // ============================================================
   group('rendering/', () {
-    // C.172 (1944) — FIXED 20260602: removed the §6/E8 cold-start wrapper
+    // C.172 (1944) — FIXED 20260602: removed the section 6/E8 cold-start wrapper
     // (50 s httpBuildTimeout + 60 s dart-test Timeout). Isolated retest
     // builds this 62 KB script in ~2.7 s (httpMs~2252, frameworkErrors=0);
     // the wrapper was padding that masked nothing. Defaults now apply
@@ -483,7 +483,7 @@ void main() {
       SendTestRunner.expectSuccess(result);
     });
 
-    // C.174 (1944) — FIXED 20260602: removed the §6/E7/E14/E17 + T4/T15/T18
+    // C.174 (1944) — FIXED 20260602: removed the section 6/E7/E14/E17 + T4/T15/T18
     // cold-start wrapper (50 s httpBuildTimeout + 60 s dart-test Timeout).
     // Isolated retest builds this 71 KB render-heavy script in ~2.6 s
     // (httpMs~2076, frameworkErrors=0, 1.15 MB bundle); the wrapper was

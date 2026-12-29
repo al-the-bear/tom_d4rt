@@ -165,7 +165,7 @@ class FlutterD4rt {
     ),
   );
 
-  /// §U28 / TODO #14 — Evict script-declared entries from the underlying
+  /// `interpreter_unfixable.md` §U28 / TODO #14 — Evict script-declared entries from the underlying
   /// interpreter so a follower [build] / [execute] starts with the same
   /// global-environment name-set the first build saw.
   ///
@@ -175,7 +175,7 @@ class FlutterD4rt {
   /// See `tom_d4rt_flutter_ast/doc/interpreter_unfixable.md` §U28 for
   /// the architectural caveat: the underlying runner already builds a
   /// fresh `Environment` per `executeBundle`, so this is a forward-
-  /// compatibility hook rather than the §U28 wedge fix. The existing
+  /// compatibility hook rather than the `interpreter_unfixable.md` §U28 wedge fix. The existing
   /// `SendTestRunner.requestRecycle()` hook in
   /// `interactive_tests_test.dart` is preserved as the actual wedge
   /// workaround.

@@ -202,7 +202,7 @@ class _D4rtTestPageState extends State<D4rtTestPage>
   /// HTTP port the test app's local server binds to. Resolves
   /// `TOM_D4RT_AST_TEST_PORT` env var at startup (matching
   /// `SendTestRunner.portEnvVar`); falls back to 4247. Lets the runner
-  /// bypass the §U28 / TODO #10/#11 kernel-zombie wedge on the default
+  /// bypass the `interpreter_unfixable.md` §U28 / TODO #10/#11 kernel-zombie wedge on the default
   /// port without requiring a host reboot.
   static final int _serverPort =
       int.tryParse(Platform.environment['TOM_D4RT_AST_TEST_PORT'] ?? '') ??
@@ -494,7 +494,7 @@ class _D4rtTestPageState extends State<D4rtTestPage>
         // `widgets/image_icon_test.dart` (replacing
         // `MemoryImage(Uint8List.fromList(<inline PNG bytes>))` with
         // `AssetImage('assets/checker.png')` / `AssetImage('plaster.png')`
-        // for every visible ImageIcon) means the §U29 MemoryImage →
+        // for every visible ImageIcon) means the `interpreter_unfixable.md` §U29 MemoryImage →
         // ImmutableBuffer → codec bridge path is no longer traversed by
         // any script in the corpus — so the codec error no longer fires,
         // and suppressing it is no longer needed. The underlying §U29
@@ -503,7 +503,7 @@ class _D4rtTestPageState extends State<D4rtTestPage>
         // image_icon_test.dart script for API documentation purposes.
         // If a future script reintroduces `MemoryImage(Uint8List)`, the
         // codec error will surface in the framework-error log (good — that
-        // signals the §U29 bug is being re-triggered and the new script
+        // signals the `interpreter_unfixable.md` §U29 bug is being re-triggered and the new script
         // needs the AssetImage substitution applied).
         // 1944 TODO A.2 (2026-05-30): the
         // `'A RenderConstraintsTransformBox overflowed by'` ignoredPatterns
@@ -529,12 +529,12 @@ class _D4rtTestPageState extends State<D4rtTestPage>
         // `'check that it really is our descendant'` ignoredPatterns
         // entry that previously lived here has been REMOVED. The
         // discovery sweep ran both `secondary_classes_test.dart` (where
-        // the historical §U30 cascade `render_constraints_transform_box_test`
+        // the historical `interpreter_unfixable.md` §U30 cascade `render_constraints_transform_box_test`
         // → `render_custom_multi_child_layout_box_test` lives) AND
-        // `timeout_tests_test.dart` (where §U30 was originally observed
+        // `timeout_tests_test.dart` (where `interpreter_unfixable.md` §U30 was originally observed
         // in 2026-05-26) on BOTH projects with this entry commented
         // out. Result: zero `'check that it really is our descendant'`
-        // hits across both projects. The §U30 position-dependent
+        // hits across both projects. The `interpreter_unfixable.md` §U30 position-dependent
         // cascade is no longer reproducible in the current corpus.
         // Likely contributors: (a) A.2 rewrote
         // `render_constraints_transform_box_test.dart` to remove its
@@ -592,9 +592,9 @@ class _D4rtTestPageState extends State<D4rtTestPage>
       // skipped adding to `_frameworkErrors` (so `result.frameworkErrors`
       // stayed clean), but the unconditional forward here still let
       // Flutter's default handler print the red `EXCEPTION CAUGHT BY ...`
-      // block to stdout — polluting per-file log captures with §U17
-      // (ConstraintsTransformBox overflow demo), §U29 (MemoryImage codec
-      // failure), §U30 (InheritedElement descendant-check), etc. lines
+      // block to stdout — polluting per-file log captures with `interpreter_unfixable.md` §U17
+      // (ConstraintsTransformBox overflow demo), `interpreter_unfixable.md` §U29 (MemoryImage codec
+      // failure), `interpreter_unfixable.md` §U30 (InheritedElement descendant-check), etc. lines
       // that the ignore-list was explicitly meant to suppress.
       //
       // Guarding the forward on `!isIgnored` makes the suppression
@@ -923,7 +923,7 @@ class _D4rtTestPageState extends State<D4rtTestPage>
             _capturedOutput = [];
             _widgetGeneration++; // force fresh element subtree on next build
           });
-          // §U28 / TODO #14 — Evict script-declared entries from the
+          // `interpreter_unfixable.md` §U28 / TODO #14 — Evict script-declared entries from the
           // interpreter's global environment so the next /build starts
           // with the same name-set the first build saw. Placed AFTER
           // setState per the TODO #14 design spec — setState has already

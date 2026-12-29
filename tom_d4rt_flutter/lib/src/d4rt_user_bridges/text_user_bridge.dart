@@ -32,7 +32,7 @@ import 'package:tom_d4rt/d4rt.dart';
 
 /// Overrides the `Text('')` default constructor to normalize a degenerate
 /// empty string into a zero-width space, sidestepping the bridged
-/// zero-glyph-paragraph NaN layout (OPEN A.7 / §U16).
+/// zero-glyph-paragraph NaN layout (OPEN A.7 / `interpreter_unfixable.md` §U16).
 @D4rtUserBridge('package:flutter/src/widgets/text.dart', 'Text')
 class TextUserBridge extends D4UserBridge {
   /// Sentinel substituted for an empty `data` so the engine always lays out at

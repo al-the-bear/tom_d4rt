@@ -1525,7 +1525,7 @@ class SendTestRunner {
     // own dart-test wrapper timeout so the wrapper does not fire first.
     Duration? httpBuildTimeout,
   }) async {
-    // §U28 / TODO #1404 port-override: `port = 0` is the sentinel meaning
+    // `interpreter_unfixable.md` §U28 / TODO #1404 port-override: `port = 0` is the sentinel meaning
     // "use the env-var-resolved [SendTestRunner.port]". Lets callers that
     // pass no `port` automatically pick up `TOM_D4RT_AST_TEST_PORT`.
     if (port == 0) port = SendTestRunner.port;
@@ -1893,7 +1893,7 @@ class SendTestRunner {
     int port = 0,
     bool clearFirst = true,
     bool includeSource = false,
-    // 20260524 §6 todo #20: passthrough so interactive tests can absorb
+    // 20260524 section 6 todo #20: passthrough so interactive tests can absorb
     // cold-start contention on large bundles (the showdialog / showmenu /
     // showdatepicker / showtimepicker static demos all bundle to ~800 KB+
     // AST and exceed the default 25 s cap on a fresh app start).

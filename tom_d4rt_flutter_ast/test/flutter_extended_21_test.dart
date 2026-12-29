@@ -45,7 +45,7 @@ void main() {
     // 20260602 TODO C.175: removed the 50 s httpBuildTimeout override +
     // 60 s dart-test Timeout wrapper. Isolated retest builds in ~2.6 s
     // (httpMs=2128, sourceChars=71147, bundleJsonBytes=956564,
-    // frameworkErrors=0) — the historical §1.10/E39 cold-start padding
+    // frameworkErrors=0) — the historical section 1.10/E39 cold-start padding
     // masked nothing. Defaults now apply (25 s httpBuildTimeout + 30 s
     // dart-test timeout) — ~22 s headroom over the build.
     test('retest: widgets/app_kit_view_test.dart', () async {
@@ -55,7 +55,7 @@ void main() {
       SendTestRunner.expectSuccess(result);
     });
 
-    // C.176 — FIXED 20260602: removed the §6/F6 cold-start wrapper
+    // C.176 — FIXED 20260602: removed the section 6/F6 cold-start wrapper
     // (50 s httpBuildTimeout + 60 s dart-test Timeout). Isolated retest
     // builds this 78 KB / 1.07 MB-bundle script in ~2.3 s (httpMs=1787,
     // frameworkErrors=0); the wrapper was padding that masked nothing.
@@ -67,7 +67,7 @@ void main() {
       SendTestRunner.expectSuccess(result);
     });
 
-    // C.177 — FIXED 20260602: removed the §6/E20 (= todo #4) cold-start
+    // C.177 — FIXED 20260602: removed the section 6/E20 (= todo #4) cold-start
     // wrapper (50 s httpBuildTimeout + 60 s dart-test Timeout). Isolated
     // retest builds this 61 KB / 837 KB-bundle script in ~2.2 s
     // (httpMs=1692, frameworkErrors=0); the wrapper was padding that
@@ -99,7 +99,7 @@ void main() {
       SendTestRunner.expectSuccess(result);
     });
 
-    // C.178 (1944) — FIXED 20260602: removed the §1.3/E8 cold-start wrapper
+    // C.178 (1944) — FIXED 20260602: removed the section 1.3/E8 cold-start wrapper
     // (50 s httpBuildTimeout + 60 s dart-test Timeout). Isolated retest
     // builds this 54 KB / 1456-line script in ~1.6 s (httpMs~1570,
     // bundleJsonBytes=606867, frameworkErrors=0); the wrapper was padding

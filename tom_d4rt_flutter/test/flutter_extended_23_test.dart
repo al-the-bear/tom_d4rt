@@ -286,7 +286,7 @@ void main() {
     // 1944 TODO C.162 (2026-06-02): the 60 s `_slowTestTimeout` wrapper was
     // removed. Pre-fix isolated retest builds the 54 KB source in ~2.0 s
     // (httpMs=1781, totalMs=2015, frameworkErrors=0, outputLines=19,
-    // sourceChars=54210, status=success) — the §U25 cold-start padding masked
+    // sourceChars=54210, status=success) — the `interpreter_unfixable.md` §U25 cold-start padding masked
     // nothing on the build side. Defaults now apply (25 s httpBuildTimeout +
     // 30 s dart-test timeout), leaving ~28 s headroom over the ~2.0 s build.
     // No `waitBeforeClear` buffer was attached, so the strip is wrapper-only.
@@ -306,7 +306,7 @@ void main() {
     });
 
     // 1944 TODO C.163 (2026-06-02): the 60 s `_slowTestTimeout` wrapper was
-    // §U25 cold-start padding only — the build runs in ~2.0 s (httpMs=1758,
+    // `interpreter_unfixable.md` §U25 cold-start padding only — the build runs in ~2.0 s (httpMs=1758,
     // totalMs=2034, frameworkErrors=0, outputLines=26, sourceChars=47530).
     // Stripped the `timeout: _slowTestTimeout` argument; defaults (25 s
     // httpBuildTimeout + 30 s dart-test timeout) leave ~28 s headroom.
@@ -326,13 +326,13 @@ void main() {
     });
 
     // 1944 TODO C.164 (2026-06-02): the 60 s `_slowTestTimeout` wrapper was
-    // §U25 cold-start padding that masked nothing on the build side. The
+    // `interpreter_unfixable.md` §U25 cold-start padding that masked nothing on the build side. The
     // isolated retest builds the 74 KB source in ~2.0 s (httpMs≈2006,
     // totalMs≈2237, frameworkErrors=0, outputLines=0, sourceChars=74407).
     // Stripped the `timeout: _slowTestTimeout` argument; defaults (25 s
     // httpBuildTimeout + 30 s dart-test timeout) now apply with ~28 s
     // headroom over the ~2.2 s build. No `waitBeforeClear` buffer and no
-    // B.6/B.7 requestRecycle() §U28 protection on this script — clean
+    // B.6/B.7 requestRecycle() `interpreter_unfixable.md` §U28 protection on this script — clean
     // wrapper-only strip. `_slowTestTimeout` const retained — still used by
     // 7 other entries.
     test('retest: widgets/raw_keyboard_listener_test.dart', () async {
@@ -350,13 +350,13 @@ void main() {
     });
 
     // 1944 TODO C.165 (2026-06-02): the 60 s `_slowTestTimeout` wrapper was
-    // §U25 cold-start padding that masked nothing on the build side. The
+    // `interpreter_unfixable.md` §U25 cold-start padding that masked nothing on the build side. The
     // isolated retest builds the 47 KB source in ~1.8 s (httpMs≈1751,
     // totalMs≈2026, frameworkErrors=0, outputLines=11, sourceChars=46879).
     // Stripped the `timeout: _slowTestTimeout` argument; defaults (25 s
     // httpBuildTimeout + 30 s dart-test timeout) now apply with ~28 s
     // headroom over the ~2.0 s build. No `waitBeforeClear` buffer and no
-    // B.6/B.7 requestRecycle() §U28 protection on this script — clean
+    // B.6/B.7 requestRecycle() `interpreter_unfixable.md` §U28 protection on this script — clean
     // wrapper-only strip. `_slowTestTimeout` const retained — still used by
     // 6 other entries.
     test('retest: widgets/raw_radio_test.dart', () async {
@@ -374,13 +374,13 @@ void main() {
     });
 
     // 1944 TODO C.166 (2026-06-02): the 60 s `_slowTestTimeout` wrapper was
-    // §U25 cold-start padding only — the build runs in ~1.85 s (httpMs=1638,
+    // `interpreter_unfixable.md` §U25 cold-start padding only — the build runs in ~1.85 s (httpMs=1638,
     // totalMs=1852, frameworkErrors=0, outputLines=1, sourceChars=67980 — 68 KB
     // source exercising the full RegularWindowControllerDelegate widget API).
     // Stripped the `timeout: _slowTestTimeout` argument; defaults (25 s
     // httpBuildTimeout + 30 s dart-test timeout) now apply with ~28 s headroom
     // over the ~1.9 s build. No `waitBeforeClear` buffer and no B.6/B.7
-    // requestRecycle() §U28 protection on this script — clean wrapper-only
+    // requestRecycle() `interpreter_unfixable.md` §U28 protection on this script — clean wrapper-only
     // strip. `_slowTestTimeout` const retained — still used by 5 other entries.
     test(
       'retest: widgets/regular_window_controller_delegate_test.dart',
@@ -400,13 +400,13 @@ void main() {
     });
 
     // 1944 TODO C.167 (2026-06-02): the 60 s `_slowTestTimeout` wrapper was
-    // §U25 cold-start padding only — the build runs in ~2.0 s (httpMs=1756,
+    // `interpreter_unfixable.md` §U25 cold-start padding only — the build runs in ~2.0 s (httpMs=1756,
     // totalMs=1990, frameworkErrors=0, outputLines=1, sourceChars=72928 — 73 KB
     // source exercising the full RegularWindowControllerMacOS widget API).
     // Stripped the `timeout: _slowTestTimeout` argument; defaults (25 s
     // httpBuildTimeout + 30 s dart-test timeout) now apply with ~28 s headroom
     // over the ~2.0 s build. No `waitBeforeClear` buffer and no B.6/B.7
-    // requestRecycle() §U28 protection on this script — clean wrapper-only
+    // requestRecycle() `interpreter_unfixable.md` §U28 protection on this script — clean wrapper-only
     // strip. `_slowTestTimeout` const retained — still used by 4 other entries.
     test(
       'retest: widgets/regular_window_controller_mac_o_s_test.dart',
@@ -426,13 +426,13 @@ void main() {
     });
 
     // 1944 TODO C.168 (2026-06-02): the 60 s `_slowTestTimeout` wrapper was
-    // §U25 cold-start padding only — the build runs in ~1.8 s (httpMs=1580,
+    // `interpreter_unfixable.md` §U25 cold-start padding only — the build runs in ~1.8 s (httpMs=1580,
     // totalMs=1799, frameworkErrors=0, outputLines=1, sourceChars=56775 — 57 KB
     // source exercising the full RegularWindowControllerWin32 widget API).
     // Stripped the `timeout: _slowTestTimeout` argument; defaults (25 s
     // httpBuildTimeout + 30 s dart-test timeout) now apply with ~28 s headroom
     // over the ~1.8 s build. No `waitBeforeClear` buffer and no B.6/B.7
-    // requestRecycle() §U28 protection on this script — clean wrapper-only
+    // requestRecycle() `interpreter_unfixable.md` §U28 protection on this script — clean wrapper-only
     // strip. `_slowTestTimeout` const retained — still used by 3 other entries.
     test('retest: widgets/regular_window_controller_win32_test.dart', () async {
       final result = await SendTestRunner.send(
@@ -449,14 +449,14 @@ void main() {
     });
 
     // 1944 TODO C.169 (2026-06-02): the 60 s `_slowTestTimeout` wrapper was
-    // §U25 cold-start padding that masked nothing on the build side. The
+    // `interpreter_unfixable.md` §U25 cold-start padding that masked nothing on the build side. The
     // isolated retest builds the 42 KB source in ~1.6 s (httpMs≈1566,
     // totalMs≈1784, frameworkErrors=0, outputLines=0, sourceChars=42352,
     // status=success; app stages appInterpretEndMs=1179, appFirstFrameMs=1355,
     // appPumpEndMs=1555). Stripped the `timeout: _slowTestTimeout` argument;
     // defaults (25 s httpBuildTimeout + 30 s dart-test timeout) now apply with
     // ~28 s headroom over the ~1.8 s build. No `waitBeforeClear` buffer and no
-    // B.6/B.7 requestRecycle() §U28 protection on this script — clean
+    // B.6/B.7 requestRecycle() `interpreter_unfixable.md` §U28 protection on this script — clean
     // wrapper-only strip. `_slowTestTimeout` const retained — still used by
     // 2 other entries.
     test(
@@ -480,12 +480,12 @@ void main() {
     );
 
     // 1944 TODO C.170 (2026-06-02): stripped the `timeout: _slowTestTimeout`
-    // (60 s) §U25 cold-start wrapper. Pre-fix isolated retest passed in
+    // (60 s) `interpreter_unfixable.md` §U25 cold-start wrapper. Pre-fix isolated retest passed in
     // ~1.8 s (httpMs=1573, totalMs=1789, frameworkErrors=0, sourceChars=38539
     // — exercises the full `RenderTapRegionSurface`/`TapRegion` widget API);
     // the 60 s padding masked nothing. TEST-side wrapper-only strip; AST
     // sibling never wrapped this script; no `waitBeforeClear` buffer and no
-    // B.6/B.7 requestRecycle() §U28 protection on this script. Defaults now
+    // B.6/B.7 requestRecycle() `interpreter_unfixable.md` §U28 protection on this script. Defaults now
     // apply (25 s httpBuildTimeout + 30 s dart-test timeout). `_slowTestTimeout`
     // const retained — still used by 1 other entry (request_focus_action C.171).
     test('retest: widgets/render_tap_region_surface_test.dart', () async {
@@ -503,12 +503,12 @@ void main() {
     });
 
     // 1944 TODO C.171 (2026-06-02): stripped the `timeout: _slowTestTimeout`
-    // (60 s) §U25 cold-start wrapper. Pre-fix isolated retest passed in
+    // (60 s) `interpreter_unfixable.md` §U25 cold-start wrapper. Pre-fix isolated retest passed in
     // ~1.6 s (httpMs=1403, totalMs=1619, frameworkErrors=0, sourceChars=49789,
     // outputLines=1 — exercises the full `RequestFocusAction`/`RequestFocusIntent`
     // widget API); the 60 s padding masked nothing. TEST-side wrapper-only
     // strip; AST sibling never wrapped this script; no `waitBeforeClear`
-    // buffer and no B.6/B.7 requestRecycle() §U28 protection on this script.
+    // buffer and no B.6/B.7 requestRecycle() `interpreter_unfixable.md` §U28 protection on this script.
     // Defaults now apply (25 s httpBuildTimeout + 30 s dart-test timeout).
     // This was the LAST `_slowTestTimeout` usage in the file, so the now-
     // orphaned const declaration (+ its doc comment) was removed — mirror of

@@ -239,7 +239,7 @@ void main() {
       // 1944 TODO C.13 (2026-05-31): historical 20260524-2003 §6/T10
       // cold-start wrapper REMOVED. Script runs in ~1.6 s under
       // normal load (httpMs=1600). The original cold-start
-      // contention from §6/T10 has been resolved by §U25/§U28
+      // contention from §6/T10 has been resolved by `interpreter_unfixable.md` §U25/§U28
       // mitigations shipped across A.1-A.8 + B.1-B.12 closures.
       final result = await SendTestRunner.send(
         'material/circleavatar_test.dart',

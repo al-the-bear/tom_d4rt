@@ -1,9 +1,9 @@
 /// I-U29: proof that the `Uint8List` bridge round-trips bytes intact.
 ///
-/// Background (OPEN A.6 / interpreter doc §U29). A flutter-material script
+/// Background (OPEN A.6 / interpreter doc `interpreter_unfixable.md` §U29). A flutter-material script
 /// (`image_icon_test.dart`) built a `MemoryImage(Uint8List)` from an inline
 /// PNG byte literal and the image codec rejected it ("Codec failed to produce
-/// an image"). §U29 originally blamed the `Uint8List`/`MemoryImage` bridge,
+/// an image"). `interpreter_unfixable.md` §U29 originally blamed the `Uint8List`/`MemoryImage` bridge,
 /// claiming the bytes were corrupted on the way through the interpreter.
 ///
 /// That diagnosis is wrong. The inline PNG literal in that script is itself
@@ -27,7 +27,7 @@ import 'dart:typed_data';
 import 'package:test/test.dart';
 import 'package:tom_d4rt/d4rt.dart';
 
-/// The malformed white 1x1 PNG literal from the §U29 script. Its IDAT CRC is
+/// The malformed white 1x1 PNG literal from the `interpreter_unfixable.md` §U29 script. Its IDAT CRC is
 /// invalid, so a real codec rejects it — but the *bytes* must survive the
 /// bridge unchanged.
 const List<int> _malformedPngWhite = <int>[

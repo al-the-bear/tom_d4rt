@@ -45,7 +45,7 @@
 ///   since a green test under an open entry looks like a stale document.
 /// F-SCE159-5 — every entry whose `**Repro:**` names a script has a test in the
 ///   reproduction suite naming its id, and every id the suite names exists in
-///   the document (open in §2–4, or retired into §1).
+///   the document (open in `interpreter_generator_open_issues.md` §2–4, or retired into its §1).
 /// F-SCE159-6 (control) — the parse found the sections, the section scoping
 ///   works, and the rules of -2 and -3 can actually fail.
 ///
@@ -66,7 +66,7 @@ const _doc = 'doc/interpreter_generator_open_issues.md';
 const _suite = 'test/interpreter_generator_open_issues_test.dart';
 const _scripts = 'test/tom_d4rt_flutter_ast_app/test/send_ast_via_http_scripts';
 
-/// Sections that hold entries. §1 is the excluded table and §5 is housekeeping;
+/// Sections of `interpreter_generator_open_issues.md` that hold entries: §1 is the excluded table and §5 is housekeeping;
 /// neither carries `###` entries, but scoping by heading rather than by
 /// "every `###` in the file" is what keeps this honest if either grows one.
 const _entrySections = <String>{
@@ -279,7 +279,7 @@ void main() {
       final resolved = entries.where((e) => e.resolved).toList();
 
       expect(
-        _registerCount(lines, 'entries (`### `)'),
+        _registerCount(lines, 'entries (`###` headings)'),
         entries.length,
         reason: 'the register\'s entry count and the `###` headings disagree',
       );
@@ -357,7 +357,7 @@ void main() {
         isEmpty,
         reason:
             'the reproduction suite drives these ids and the document knows '
-            'nothing about them — neither an open `###` entry nor a row in §1. '
+            'nothing about them — neither an open `###` entry nor a row in section 1. '
             'An entry resolved and deleted while its test lingers is exactly '
             'this shape: ${orphanTests.join(', ')}',
       );
@@ -401,7 +401,7 @@ void main() {
         isEmpty,
         reason:
             'a `###` outside the three entry sections must not be read as an '
-            'entry — §1 is a table and §5 is housekeeping',
+            'entry — section 1 is a table and section 5 is housekeeping',
       );
 
       // The rules of -2 and -3, exercised so neither is a claim that happens

@@ -283,7 +283,7 @@ void main() {
       // parallel-driver-contention wrapper REMOVED. Script runs in
       // ~2.0 s under normal load (httpMs=1981) on the 958 KB bundle.
       // The original concurrent-cold-start failure was resolved by
-      // §U25/§U28 mitigations shipped across A.1-A.8 + B.1-B.12
+      // `interpreter_unfixable.md` §U25/§U28 mitigations shipped across A.1-A.8 + B.1-B.12
       // closures.
       final result = await SendTestRunner.send(
         'rendering/render_custom_paint_test.dart',

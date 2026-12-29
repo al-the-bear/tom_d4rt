@@ -15,7 +15,7 @@
 /// B.6, B.7, B.8, B.10, C.2 (fully) and the
 /// `semanticsBuilder`/`EagerGestureRecognizer.new` sub-parts of C.5/C.6 — and
 /// 2026-08-04 retired three more: B.1, B.5 and B.9. Their tests below now PASS
-/// and serve as forward regression guards; the doc moved them to §1 (verified
+/// and serve as forward regression guards; the doc moved them to `interpreter_generator_open_issues.md` §1 (verified
 /// FIXED).
 ///
 /// The still-red reproductions are **A.2, A.3, A.5, C.1** (U3 and U5). A.4 is

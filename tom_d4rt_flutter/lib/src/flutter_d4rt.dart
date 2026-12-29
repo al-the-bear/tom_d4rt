@@ -155,7 +155,7 @@ class FlutterD4rt {
         return D4.unwrapAs<T>(raw, visitor: _interpreter.visitor);
       });
 
-  /// §U28 / TODO #14 — Evict script-declared entries from the underlying
+  /// `interpreter_unfixable.md` §U28 / TODO #14 — Evict script-declared entries from the underlying
   /// interpreter so a follower [build] / [execute] starts with the same
   /// global-environment name-set the last `execute` produced.
   ///

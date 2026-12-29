@@ -174,7 +174,7 @@ class _D4rtTestPageState extends State<D4rtTestPage>
   /// HTTP port the test app's local server binds to. Resolves
   /// `TOM_D4RT_TEST_TEST_PORT` env var at startup (matching
   /// `SendTestRunner.portEnvVar`); falls back to 4248. Lets the runner
-  /// bypass the §U28 / TODO #10/#11 kernel-zombie wedge on the default
+  /// bypass the `interpreter_unfixable.md` §U28 / TODO #10/#11 kernel-zombie wedge on the default
   /// port without requiring a host reboot.
   static final int _serverPort =
       int.tryParse(Platform.environment['TOM_D4RT_TEST_TEST_PORT'] ?? '') ??
@@ -400,7 +400,7 @@ class _D4rtTestPageState extends State<D4rtTestPage>
         // been REMOVED — see flutter_ast/main.dart for the full
         // rationale. The script-side workaround in
         // `widgets/image_icon_test.dart` (AssetImage instead of
-        // MemoryImage(Uint8List)) means the §U29 bridge path is no
+        // MemoryImage(Uint8List)) means the `interpreter_unfixable.md` §U29 bridge path is no
         // longer traversed by any script, so suppressing the codec
         // error is no longer needed. The underlying §U29 bridge bug
         // remains documented in `interpreter_unfixable.md` §U29.
@@ -426,13 +426,13 @@ class _D4rtTestPageState extends State<D4rtTestPage>
         // `'check that it really is our descendant'` ignoredPatterns
         // entry that previously lived here has been REMOVED. The
         // discovery sweep ran both `secondary_classes_test.dart` (where
-        // the historical §U30 cascade `render_constraints_transform_box_test`
+        // the historical `interpreter_unfixable.md` §U30 cascade `render_constraints_transform_box_test`
         // → `render_custom_multi_child_layout_box_test` lives) AND
-        // `timeout_tests_test.dart` (where §U30 was originally observed
+        // `timeout_tests_test.dart` (where `interpreter_unfixable.md` §U30 was originally observed
         // in 2026-05-26) on BOTH projects with this entry commented
         // out. Result: zero `'check that it really is our descendant'`
         // hits across both projects (the TEST sweep returned a clean
-        // `+704 ~1 All tests passed!`). The §U30 position-dependent
+        // `+704 ~1 All tests passed!`). The `interpreter_unfixable.md` §U30 position-dependent
         // cascade is no longer reproducible in the current corpus.
         // See flutter_ast's main.dart for the full rationale and
         // `interpreter_unfixable.md` §U30 for the architectural framing.
@@ -463,7 +463,7 @@ class _D4rtTestPageState extends State<D4rtTestPage>
     } else if (!isIgnored) {
       // 20260529 — testlog_20260528-2206 TODO #7/#8: mirror of the
       // flutter_ast fix. Forward only un-ignored errors. Previously
-      // this branch fired unconditionally so §U17/§U29/§U30 patterns
+      // this branch fired unconditionally so `interpreter_unfixable.md` §U17/§U29/§U30 patterns
       // matched by `ignoredPatterns` still hit Flutter's default
       // handler and printed `EXCEPTION CAUGHT BY ...` to stdout —
       // polluting per-file log captures even though the intended
@@ -738,11 +738,11 @@ class _D4rtTestPageState extends State<D4rtTestPage>
             _capturedOutput = [];
             _widgetGeneration++;
           });
-          // §U28 / TODO #14 — Evict script-declared entries from the
+          // `interpreter_unfixable.md` §U28 / TODO #14 — Evict script-declared entries from the
           // interpreter's global environment so the next /build starts
           // with the same name-set the last execute produced. Placed
           // AFTER setState per the TODO #14 design spec. Provided for
-          // parity with tom_d4rt_flutter_ast; per §U28, this
+          // parity with tom_d4rt_flutter_ast; per `interpreter_unfixable.md` §U28, this
           // source-direct path is NOT affected by the U28 wedge, so
           // this is a forward-compatibility hook only. See
           // interpreter_unfixable.md §U28.

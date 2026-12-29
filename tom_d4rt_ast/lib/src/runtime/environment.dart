@@ -170,7 +170,7 @@ class Environment {
   // WRITE path ([defineSlot] / [assign]) to keep [_slots] in sync when a value
   // is set by a path other than the original `define` (async-init resume, late
   // initialization). The resolved READ path never consults this — it indexes
-  // [_slots] by the coordinate's slot directly (note-6, §10.4). Stays `null`
+  // [_slots] by the coordinate's slot directly (note-6). Stays `null`
   // on frames with no slotted local.
   Map<String, int>? _slotIndex;
 
@@ -476,7 +476,7 @@ class Environment {
   /// Reads the value at [slot] in THIS frame's slot array. The caller guarantees
   /// (via the static resolver's depth-0 coordinate) that the slot was written by
   /// a preceding [defineSlot] in the same frame. No name hashing — one list
-  /// index (note-6, §10.4).
+  /// index (note-6).
   Object? getSlot(int slot) => _slots![slot];
 
   /// Removes [name] from this environment's local [_values] map.

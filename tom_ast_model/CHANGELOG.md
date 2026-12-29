@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.1
+
+### Changed — source comments name the documents their `§` references cite
+
+Comments only, no code change: every `§` reference in the shipped sources
+names the document it indexes (`interpreter_unfixable.md` for the `U`
+entries), and references to plans or analyses that are not in the
+repository say what they mean instead (`buildkit :check` rule
+`docs.section-refs`).
+
 ## 0.5.0
 
 ### Changed — requires Dart 3.14

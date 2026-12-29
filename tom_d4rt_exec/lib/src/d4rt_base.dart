@@ -790,7 +790,7 @@ class D4rt {
     execute(source: 'int main() => 0;');
   }
 
-  /// §U28 / TODO #14 — Evict script-declared entries from the inner
+  /// `interpreter_unfixable.md` §U28 / TODO #14 — Evict script-declared entries from the inner
   /// [D4rtRunner]'s global environment so a follower `executeBundle`
   /// call starts with the same name-set the first build saw.
   ///
@@ -798,7 +798,7 @@ class D4rt {
   /// method for the full contract and the architectural caveat
   /// (the runner already constructs a fresh [Environment] per
   /// [executeBundle] call, so this API is a forward-compatibility
-  /// hook rather than the §U28 wedge fix).
+  /// hook rather than the `interpreter_unfixable.md` §U28 wedge fix).
   ///
   /// This method does NOT walk the classic [execute]-path's
   /// `_moduleLoader` environments. Callers that mix [execute]

@@ -462,7 +462,7 @@ class ExecutionRun implements D4rtExecutionContext {
     Object? accepted() {
       // A new native entry after revocation is refused before any of its
       // interpreted code runs. Checked when the hooks proceed, so a hook may
-      // answer a substitute value instead (§6).
+      // answer a substitute value instead (`execution_hooks.md`, "Refusing an entry").
       if (_revoked && !partOfAccepted && !isEntryFunction) {
         throw D4rtExecutionRevokedException(_revokeReason, entry: name);
       }

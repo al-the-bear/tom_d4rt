@@ -248,7 +248,7 @@ void main() {
     });
 
     test('image_sampler_slot_test.dart', () async {
-      // 1944 TODO C.57 (2026-05-31): historical 20260525 §6.1/D1
+      // 1944 TODO C.57 (2026-05-31): historical 20260525 section 6.1/D1
       // "wedge" misattribution wrapper REMOVED. Script runs in
       // ~2.2 s under normal load (httpMs=2162, sourceChars=28842).
       final result = await SendTestRunner.send(

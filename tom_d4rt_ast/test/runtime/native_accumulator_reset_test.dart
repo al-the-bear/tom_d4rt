@@ -1,5 +1,5 @@
 /// Repro + regression for OPEN B.12 — framework/runtime state accumulates
-/// across `/build` cycles; the reset API was a no-op (§U28).
+/// across `/build` cycles; the reset API was a no-op (`interpreter_unfixable.md` §U28).
 ///
 /// The genuine cross-build accumulator is [D4]'s `_nativeToInterpreted`
 /// Expando: its entries are weak, but they are pinned by native framework

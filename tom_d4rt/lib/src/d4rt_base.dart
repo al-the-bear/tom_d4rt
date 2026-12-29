@@ -512,7 +512,7 @@ class D4rt {
   late ModuleLoader _moduleLoader;
   bool _hasExecutedOnce = false;
 
-  /// §U28 / TODO #14 — snapshot of `_moduleLoader.globalEnvironment.values`
+  /// `interpreter_unfixable.md` §U28 / TODO #14 — snapshot of `_moduleLoader.globalEnvironment.values`
   /// keys captured at the end of [_initModule], AFTER stdlib registration
   /// but BEFORE per-library bridge imports are processed during
   /// `execute*`.
@@ -1181,7 +1181,7 @@ class D4rt {
       moduleLoader: moduleLoader,
     );
 
-    // §U28 / TODO #14 — capture the baseline of the child's `_values` keys for
+    // `interpreter_unfixable.md` §U28 / TODO #14 — capture the baseline of the child's `_values` keys for
     // [resetScriptDeclarations]. With the step-8 split the child starts empty
     // (stdlib + bridge type baseline live on the immutable parent), so the
     // baseline is effectively empty and a reset evicts every script-declared /
@@ -1264,7 +1264,7 @@ class D4rt {
     return parent;
   }
 
-  /// §U28 / TODO #14 — Evict script-declared entries from the current
+  /// `interpreter_unfixable.md` §U28 / TODO #14 — Evict script-declared entries from the current
   /// [_moduleLoader].`globalEnvironment` so a follower `execute*` /
   /// `executeBundle*` call starts with the same name-set the last
   /// `_initModule` produced.
@@ -1278,10 +1278,10 @@ class D4rt {
   /// It additionally clears the process-global native-side accumulator via
   /// [D4.resetNativeAccumulators] — the [D4] `_nativeToInterpreted` Expando
   /// and its registration counter. That Expando is the genuine cross-build
-  /// accumulator (OPEN B.12 / §U28): its entries are pinned by framework
+  /// accumulator (OPEN B.12 / `interpreter_unfixable.md` §U28): its entries are pinned by framework
   /// objects the embedder keeps alive across `/build` cycles, so unlike the
   /// per-call-fresh `_values` map it does NOT self-clear. Dropping it here is
-  /// what makes the reset API more than a no-op for the §U28 wedge.
+  /// what makes the reset API more than a no-op for the `interpreter_unfixable.md` §U28 wedge.
   ///
   /// ## Architectural note
   ///

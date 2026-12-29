@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.65.12
+
+### Changed — source comments name the documents their `§` references cite
+
+Comments only, no code change: every `§` reference in the shipped sources
+names the document it indexes (`interpreter_unfixable.md` for the `U`
+entries), and references to plans or analyses that are not in the
+repository say what they mean instead (`buildkit :check` rule
+`docs.section-refs`).
+
 ## 1.65.11
 
 ### Fixed — `eval` of source that parses as nothing throws, as on the reference

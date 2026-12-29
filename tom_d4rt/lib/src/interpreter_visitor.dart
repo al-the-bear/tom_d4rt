@@ -229,7 +229,7 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
   /// produced by [StaticResolver]. A coordinate is emitted only for an eligible
   /// innermost-block local (depth 0); [visitSimpleIdentifier] reads such a use
   /// straight from the current frame's slot array via [Environment.getSlot]
-  /// (one Expando hop + one list index, no name hashing — note-6 §10.4). Empty
+  /// (one Expando hop + one list index, no name hashing — note-6). Empty
   /// until [resolveStaticCoordinates] runs; nodes with no entry take the
   /// name-keyed [Environment.get] walk.
   final Expando<StaticCoord> staticCoords = Expando<StaticCoord>();
@@ -882,7 +882,7 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
     // S3c (plan_3 §9.3 / §4.6): an eligible innermost-block local carries a
     // static coordinate; read it straight from the current frame's slot array
     // — one Expando hop + one list index, no name hashing and no chain walk
-    // (note-6 §10.4). Eligibility (the resolver) guarantees the matching
+    // (note-6). Eligibility (the resolver) guarantees the matching
     // `defineSlot` ran in this same frame before any read, and that the local
     // is never assigned or captured, so the slot is the sole live binding.
     // Every other use (bridge / prefixed / enum / non-local) carries no
@@ -959,7 +959,7 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
         }
       }
 
-      // note-6 (§10.4): keep the resolved-read return path free of any String
+      // note-6: keep the resolved-read return path free of any String
       // `==`/hash — the `name` comparison only runs when debug logging is on, so
       // a production read is just the slot index + LateVariable check above.
       if (Logger.isDebug && name == 'initialValue') {
@@ -5293,7 +5293,7 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
             // route teardown / parent-data update), it will surface
             // through the rethrow path below as a real RuntimeD4rtException
             // — at which point the right fix is either (a) restore this
-            // narrow null-return catch (the documented §U27 workaround,
+            // narrow null-return catch (the documented `interpreter_unfixable.md` §U27 workaround,
             // still semantically correct vs Flutter's `RenderObject?`
             // signature) or (b) rewrite the script to call
             // `findRenderObject()` only from guaranteed-active contexts

@@ -59,7 +59,7 @@ void main() {
     test('restorable_num_n_test.dart', () async {
       // 1944 TODO C.102 (2026-06-01): historical 20260523-1056 §1.8/E34
       // cold-start-contention wrapper REMOVED. First entry of §C.viii
-      // that uses the §1.8/E-series inline `httpBuildTimeout: 50s` +
+      // that uses the section 1.8/E-series inline `httpBuildTimeout: 50s` +
       // outer `Timeout: 60s` shape (rather than `_slowTestTimeout`).
       // Script runs in ~2.9 s under isolated retest (httpMs=2456,
       // totalMs=2899, frameworkErrors=0, sourceBytes=56838,

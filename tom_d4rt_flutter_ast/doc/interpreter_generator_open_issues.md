@@ -43,7 +43,7 @@ Numbering: **A.x** genuinely unfixable (→ add to
 
 ## Status register
 
-DERIVED FROM THE `### ` headings and the `**Repro:**` lines below — do not edit
+DERIVED FROM THE `###` headings and the `**Repro:**` lines below — do not edit
 these numbers or lists by hand. `test/sce159_open_issues_doc_test.dart`
 recomputes them from the entries and fails when this block disagrees, the same
 arrangement `interpreter_issues.md` uses for its header table and for the same
@@ -52,7 +52,7 @@ because it is believed.
 
 | state | count |
 | --- | ---: |
-| entries (`### `) | 16 |
+| entries (`###` headings) | 16 |
 | open | 13 |
 | marked resolved (✅) | 3 |
 
@@ -342,14 +342,14 @@ belt-and-braces fallback.
   `tom_d4rt/test/open_issues/b12_native_accumulator_reset_test.dart` (6 cases).
 - c. ✅ **Base-test gate** both (tom_d4rt +1826/−1, tom_d4rt_ast +147, tom_d4rt_exec
   +2308/−1 — only the pre-existing `I-BUG-14a` "Won't Fix"). `requestRecycle()`
-  kept; the §U28 audit note updated. `dart analyze` clean on all touched files.
+  kept; the `interpreter_unfixable.md` §U28 audit note updated. `dart analyze` clean on all touched files.
 
 ### B.13 — Interpreted-element dependent registrations not cleared on `/clear` (U30, latent) — ✅ ASSESSED / GUARDED
 
 **Repro:** none — skipped in the reproduction suite; latent, and the entry carries its assessment inline.
 Interpreted `InheritedElement` dependents leak across `/clear`; currently **no
 observable failure** (the one reproducing script was rewritten, `da4b3234`), so
-this is latent. §U30 is **FULLY CLOSED** — the historical reproducer is
+this is latent. `interpreter_unfixable.md` §U30 is **FULLY CLOSED** — the historical reproducer is
 non-reproducible and the `'check that it really is our descendant'` entry was
 **removed** from both test apps' `ignoredPatterns` (the removal is itself the
 active guard: a returning cascade now surfaces in `_frameworkErrors` and fails

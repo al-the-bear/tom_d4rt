@@ -225,7 +225,7 @@ fix.
 > `buildkit.yaml`. `test/web_build_test.dart` (`testkit :test --profile
 > web-build`) holds an app importing the package to `flutter build web`. Full
 > generator automation is behind the `enableVmWebSkewCoercion` gate; see the
-> canonical guide §4.5.
+> canonical guide `tom_d4rt/doc/manual_bridge_interventions.md` §4.5.
 
 ---
 

@@ -20,7 +20,7 @@
 ///     (alias preserved, type arguments recursively rendered).
 ///   - `FunctionType` with no alias → `Return Function(params)?`.
 ///   - `InterfaceType` → `BaseName<arg1, arg2>?` (class-rename typedef
-///     aliases are intentionally dropped — see §1.4 of the plan — so the
+///     aliases are intentionally dropped, so the
 ///     emitter resolves them via the concrete class's library URI).
 ///   - Anything else → `type.getDisplayString()`.
 library;

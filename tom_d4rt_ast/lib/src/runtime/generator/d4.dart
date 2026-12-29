@@ -257,7 +257,7 @@ class D4 {
   /// although individual entries are weak, the framework (Flutter Elements /
   /// RenderObjects / animations) keeps the *native keys* alive across `/build`
   /// cycles, so the entries pinned by them survive too. That is the genuine
-  /// cross-build accumulator identified in OPEN B.12 / §U28.
+  /// cross-build accumulator identified in OPEN B.12 / `interpreter_unfixable.md` §U28.
   static Expando<Object> _nativeToInterpreted = Expando<Object>(
     'd4rt:nativeToInterpreted',
   );
@@ -270,7 +270,7 @@ class D4 {
   static int _nativeRegistrationCount = 0;
 
   /// Number of native→interpreted registrations recorded since the last
-  /// [resetNativeAccumulators] (OPEN B.12 / §U28 instrumentation).
+  /// [resetNativeAccumulators] (OPEN B.12 / `interpreter_unfixable.md` §U28 instrumentation).
   static int get nativeRegistrationCount => _nativeRegistrationCount;
 
   /// Whether [value] can key [_nativeToInterpreted]. An [Expando] throws on
@@ -300,7 +300,7 @@ class D4 {
     return _nativeToInterpreted[nativeObject];
   }
 
-  /// Clears the cross-build native-side accumulator (OPEN B.12 / §U28).
+  /// Clears the cross-build native-side accumulator (OPEN B.12 / `interpreter_unfixable.md` §U28).
   ///
   /// Replaces the [_nativeToInterpreted] [Expando] with a fresh instance —
   /// the only way to bulk-drop its entries, since [Expando] exposes neither a
@@ -2692,7 +2692,7 @@ class D4 {
   ///     null on a non-nullable param is treated as an omission).
   /// Throws if present but the wrong runtime type.
   ///
-  /// Bug §G1 (2026-05-04): the prior implementation treated "key absent"
+  /// Bug G1 (2026-05-04): the prior implementation treated "key absent"
   /// and "explicit null" identically — `!containsKey || value == null →
   /// defaultValue` — which silently rewrote `maxLines: null` to `1` and
   /// triggered Flutter's `(maxLines == null) || (minLines == null) ||
@@ -3332,7 +3332,7 @@ class D4 {
   /// Generated proxies call this with [kind] [D4rtEntryKind.proxyMethod] and
   /// [name] `Class.member`; [callInterpreterCallback] calls it for every
   /// interpreted callback. Inlined, so without hooks a call site pays one
-  /// field read and a type test (§14 of the specification).
+  /// field read and a type test (`execution_hooks.md`, "Cost").
   @pragma('vm:prefer-inline')
   static Object? enterInterpreted(
     InterpreterVisitor visitor,

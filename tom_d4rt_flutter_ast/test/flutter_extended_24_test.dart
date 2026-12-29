@@ -47,7 +47,7 @@ void main() {
   });
 
   group('Interactive tests', () {
-    // §U28 deep-fix history (Cluster C TODO #7+#8 in testlog_20260525-1059):
+    // `interpreter_unfixable.md` §U28 deep-fix history (Cluster C TODO #7+#8 in testlog_20260525-1059):
     // flutter_ast accumulated state across `/clear → /build` cycles such that
     // the 2nd+ build of these ~800 KB-bundled static demos exceeded the test
     // app's internal 30 s build budget. The Cluster C workaround was to
@@ -59,7 +59,7 @@ void main() {
     // longer needed on the AST side. Empirical verification on alt port
     // 14280 with the hook removed: 6/6 tests pass in 35 s wall, with every
     // build completing in 1.8-2.5 s (far under the 30 s budget). Some
-    // intervening interpreter / bridge fix closed the §U28 cliff naturally
+    // intervening interpreter / bridge fix closed the `interpreter_unfixable.md` §U28 cliff naturally
     // — the exact closing change is not localised, but the outcome is
     // verified clean. If the cliff re-emerges in a future sweep, restore
     // the `setUp(() { SendTestRunner.requestRecycle(); })` hook here (the

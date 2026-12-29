@@ -250,9 +250,9 @@ void main() {
     });
 
     test('image_sampler_slot_test.dart', () async {
-      // 1944 TODO C.48 (2026-05-31): historical 20260525 §6.1/D1
+      // 1944 TODO C.48 (2026-05-31): historical 20260525 section 6.1/D1
       // "wedge" (originally diagnosed from 20260427 Linux baseline,
-      // later identified as §U25-family cold-start-cascade
+      // later identified as `interpreter_unfixable.md` §U25-family cold-start-cascade
       // misattribution) wrapper REMOVED. Script bundles to 448 KB
       // AST and runs in ~2.0 s under normal load (httpMs=2015,
       // bundleJsonBytes=448705).

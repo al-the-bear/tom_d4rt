@@ -1,4 +1,4 @@
-/// Tests for [D4rtRunner.resetScriptDeclarations] — the §U28 / TODO #14
+/// Tests for [D4rtRunner.resetScriptDeclarations] — the `interpreter_unfixable.md` §U28 / TODO #14
 /// forward-compatibility hook that evicts script-declared entries from
 /// `_globalEnvironment._values` while preserving bridge / stdlib
 /// registrations.
@@ -6,7 +6,7 @@
 /// See `tom_d4rt_flutter_ast/doc/interpreter_unfixable.md` §U28 for
 /// the architectural caveat: the runner already constructs a fresh
 /// `Environment` per `executeBundle`, so this API is a forward-
-/// compatibility hook rather than the §U28 wedge fix. These tests
+/// compatibility hook rather than the `interpreter_unfixable.md` §U28 wedge fix. These tests
 /// only verify the API contract — that the reset removes script-
 /// declared entries, preserves the bridge / stdlib baseline, and is
 /// safe to call before any execute (no-op) and between executes
@@ -166,7 +166,7 @@ void main() {
       expect(runner.executeBundleAs<int>(bundleWithExtraTopLevelFn(17)), 17);
     });
 
-    // TODO #14 risk §707 ("false positive — over-clearing"): if the
+    // TODO #14 risk ("false positive — over-clearing"): if the
     // reset accidentally evicts stdlib or bridge entries, subsequent
     // builds will fail with "Undefined name" errors. These cases pin
     // the contract that those classes of entry are preserved.
@@ -202,7 +202,7 @@ void main() {
       expect(
         parent.values.containsKey('print'),
         isTrue,
-        reason: 'reset must NOT evict stdlib `print` (TODO #14 §707)',
+        reason: 'reset must NOT evict stdlib `print` (TODO #14, over-clearing risk)',
       );
       // A second executeBundle that depends on stdlib still succeeds —
       // this is the integration-level guarantee equivalent to "smoke
@@ -240,7 +240,7 @@ void main() {
         reason:
             'reset must NOT evict any bridged class names — bridge '
             'registrations live on the warm parent\'s `_bridgedClasses`, '
-            'not the child\'s `_values` (TODO #14 §707 + §676)',
+            'not the child\'s `_values` (TODO #14, over-clearing risk)',
       );
     });
 

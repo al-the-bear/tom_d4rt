@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.279.8
+
+### Changed — source comments name the documents their `§` references cite
+
+Comments only, no code change: every `§` reference in the shipped sources
+names the document it indexes (`interpreter_unfixable.md` for the `U`
+entries), and references to plans or analyses that are not in the
+repository say what they mean instead (`buildkit :check` rule
+`docs.section-refs`).
+
 ## 0.279.7
 
 ### Fixed — a script closure passed to a native function value has its parameter's type

@@ -45,7 +45,7 @@ void main() {
     // 20260602 1944 TODO C.185 (TEST-side sibling of AST-side C.175):
     // pre-fix isolated retest built in totalMs=2529 (httpMs=2297) with
     // frameworkErrors=0 — far under the default 25 s HTTP cap, so the
-    // historical §1.10/E39 (= §S/S5) cold-start padding (50 s
+    // historical section 1.10/E39 (= S5) cold-start padding (50 s
     // httpBuildTimeout + 60 s dart-test wrapper) masked nothing.
     // Wrappers removed; defaults (25 s HTTP + 30 s dart-test) apply.
     test('retest: widgets/app_kit_view_test.dart', () async {
@@ -56,7 +56,7 @@ void main() {
     });
 
     // testlog_20260529-1944 TODO C.186 — wrapper removed (was 50 s
-    // httpBuildTimeout + 60 s dart-test Timeout). The §6 todo #5 baseline
+    // httpBuildTimeout + 60 s dart-test Timeout). The section 6 todo #5 baseline
     // "~18 s totalMs" was a cold-start contention flake; the isolated retest
     // builds in ~1.6 s (httpMs=1623, totalMs=1894, sourceChars=78203,
     // frameworkErrors=0) — far under the default 25 s cap. Defaults apply.
@@ -68,7 +68,7 @@ void main() {
     });
 
     // testlog_20260529-1944 TODO C.187 — removed the 50 s httpBuildTimeout
-    // override + 60 s dart-test wrapper (the §6/E20 cold-start padding). The
+    // override + 60 s dart-test wrapper (the section 6/E20 cold-start padding). The
     // pre-fix isolated retest built in ~1.8 s (httpMs=1563, totalMs=1789,
     // sourceChars=60999, frameworkErrors=0), far under the default 25 s HTTP
     // cap — the wrapper masked nothing. Defaults (25 s httpBuildTimeout +

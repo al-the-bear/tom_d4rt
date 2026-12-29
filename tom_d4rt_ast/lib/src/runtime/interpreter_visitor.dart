@@ -917,7 +917,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     // S3c (plan_3 §9.3 / §4.6): an eligible innermost-block local carries a
     // resolved slot directly on the node ([SSimpleIdentifier.resolvedSlot]);
     // read it straight from the current frame's slot array — one field read +
-    // one list index, no name hashing and no chain walk (note-6 §10.4).
+    // one list index, no name hashing and no chain walk (note-6).
     // Eligibility (the resolver) guarantees the matching `defineSlot` ran in
     // this same frame before any read, and that the local is never assigned or
     // captured, so the slot is the sole live binding. Every other use (bridge
@@ -996,7 +996,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         }
       }
 
-      // note-6 (§10.4): keep the resolved-read return path free of any String
+      // note-6: keep the resolved-read return path free of any String
       // `==`/hash — the `name` comparison only runs when debug logging is on, so
       // a production read is just the slot index + LateVariable check above.
       if (Logger.isDebug && name == 'initialValue') {

@@ -420,7 +420,7 @@ void main() {
   // ============================================================
   group('rendering/', () {
     // testlog_20260529-1944 TODO C.180 — removed the 50 s httpBuildTimeout
-    // override + 60 s dart-test wrapper (the §6/E8 cold-start padding). The
+    // override + 60 s dart-test wrapper (the section 6/E8 cold-start padding). The
     // pre-fix isolated retest built in ~3.0 s (httpMs=2770, frameworkErrors=0),
     // far under the default 25 s HTTP cap — the wrapper masked nothing.
     // Defaults (25 s httpBuildTimeout + 30 s dart-test timeout) now apply.
@@ -501,7 +501,7 @@ void main() {
     // testlog_20260529-1944 TODO C.183 — removed the 50 s `httpBuildTimeout`
     // override + 60 s dart-test `Timeout` wrapper. The pre-fix isolated retest
     // built in ~2.4 s (httpMs=2191, frameworkErrors=0), far under the default
-    // 25 s HTTP cap — the historical §6/E7/E14/E17 + T4/T15/T18 cold-start
+    // 25 s HTTP cap — the historical section 6/E7/E14/E17 + T4/T15/T18 cold-start
     // padding masked nothing. TEST-side sibling of the AST-side C.174. Defaults
     // (25 s httpBuildTimeout + 30 s dart-test timeout) now apply.
     test('render_custom_single_child_layout_box_test.dart', () async {
