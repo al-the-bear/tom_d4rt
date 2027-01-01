@@ -90,10 +90,8 @@ class ProcessIo {
     final includeParentEnvironment =
         namedArgs['includeParentEnvironment'] as bool? ?? true;
     final runInShell = namedArgs['runInShell'] as bool? ?? false;
-    final stdoutEncoding =
-        namedArgs['stdoutEncoding'] as Encoding? ?? systemEncoding;
-    final stderrEncoding =
-        namedArgs['stderrEncoding'] as Encoding? ?? systemEncoding;
+    final stdoutEncoding = _encodingArg(namedArgs, 'stdoutEncoding');
+    final stderrEncoding = _encodingArg(namedArgs, 'stderrEncoding');
 
     return await Process.run(
       executable,
@@ -106,6 +104,15 @@ class ProcessIo {
       stderrEncoding: stderrEncoding,
     );
   }
+
+  /// The `stdoutEncoding` / `stderrEncoding` of `Process.run` and
+  /// `Process.runSync`: [systemEncoding] when the script leaves it out, the
+  /// script's value otherwise — `null` included, which asks for the raw
+  /// bytes (`List<int>`) as the SDK does.
+  static Encoding? _encodingArg(Map<String, dynamic> namedArgs, String name) =>
+      namedArgs.containsKey(name)
+      ? namedArgs[name] as Encoding?
+      : systemEncoding;
 
   static ProcessResult _runSync(
     List<dynamic> positionalArgs,
@@ -129,10 +136,8 @@ class ProcessIo {
     final includeParentEnvironment =
         namedArgs['includeParentEnvironment'] as bool? ?? true;
     final runInShell = namedArgs['runInShell'] as bool? ?? false;
-    final stdoutEncoding =
-        namedArgs['stdoutEncoding'] as Encoding? ?? systemEncoding;
-    final stderrEncoding =
-        namedArgs['stderrEncoding'] as Encoding? ?? systemEncoding;
+    final stdoutEncoding = _encodingArg(namedArgs, 'stdoutEncoding');
+    final stderrEncoding = _encodingArg(namedArgs, 'stderrEncoding');
 
     return Process.runSync(
       executable,

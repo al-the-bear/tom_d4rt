@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.298.10
+
+### Fixed — `Stream.drain()` without an argument, and `Process.run` with `stdoutEncoding: null`
+
+- `Stream.drain()` and `Socket.drain()` without an argument threw
+  `type 'Null' is not a subtype of type 'Object'`: the bridge called
+  `drain(futureValue)` with an `Object?` variable, so `E` was inferred as
+  `Object` and the SDK's `null as E` failed. A script that started a process
+  and drained its stdout stopped there while the process's pipes stayed open,
+  which kept the host running (a buildkit D4rt step never finished). The
+  bridges call `drain<Object?>`.
+- `Process.run` and `Process.runSync` with an explicit `stdoutEncoding: null`
+  or `stderrEncoding: null` decoded the output anyway; they now return the raw
+  bytes (`List<int>`) as the SDK does. Left out, the encoding is still
+  `systemEncoding`.
+
+`test/d4io1_process_stdin_close_test.dart` writes bytes from
+`Process.run(..., stdoutEncoding: null)` to a started process's stdin,
+closes it and drains its output, as in tom_d4rt_exec.
+
 ## 1.298.9
 
 ### Changed — source comments name the documents their `§` references cite

@@ -402,7 +402,9 @@ class SocketIo {
         final futureValue = positionalArgs.isNotEmpty
             ? positionalArgs[0]
             : null;
-        return (target as Socket).drain(futureValue);
+        // `drain<Object?>`, as the `Stream.drain` bridge: with `E` inferred from
+        // the `Object?` variable, `drain()` would throw on the SDK's `null as E`.
+        return (target as Socket).drain<Object?>(futureValue);
       },
       '==': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Socket.==', atMost: 1);

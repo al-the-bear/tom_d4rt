@@ -540,7 +540,9 @@ class StreamAsync {
         final futureValue = positionalArgs.isNotEmpty
             ? positionalArgs[0]
             : null;
-        return (target as Stream).drain(futureValue);
+        // `drain<Object?>`: inferred from the `Object?` variable, `E` would be
+        // `Object` and the SDK's `null as E` would throw for `drain()`.
+        return (target as Stream).drain<Object?>(futureValue);
       },
       'cast': (visitor, target, positionalArgs, namedArgs, _) =>
           (target as Stream).cast(),
